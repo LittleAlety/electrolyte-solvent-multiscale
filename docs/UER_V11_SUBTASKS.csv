@@ -4,23 +4,23 @@ U11-S02,dipole direction vs polarizability principal axes,S-A,U11-C05,2,yes,pend
 U11-S03,molecular electrostatic potential / surface charge distribution,S-A,U11-C09,3,yes,pending,
 U11-S04,molecular quadrupole and higher multipoles,S-A,U11-C05,3,yes,pending,
 U11-S05,response change with conformation,S-A,U11-C01,2,yes,pending,
-U11-S06,dimer relative-orientation scan,S-B,U11-C09,2,yes,pending,
-U11-S07,dimer distance scan (potential energy curve),S-B,U11-C09,2,yes,pending,
-U11-S08,parallel vs antiparallel dimer competition,S-B,U11-C09,2,yes,pending,
+U11-S06,dimer relative-orientation scan,S-B,U11-C09,2,yes,partial,U11_S06_SCAN_{4 systems}.json; twist 12 pts each
+U11-S07,dimer distance scan (potential energy curve),S-B,U11-C09,2,yes,partial,U11_S06_SCAN_{4 systems}.json; distance 10 pts each
+U11-S08,parallel vs antiparallel dimer competition,S-B,U11-C09,2,yes,partial,twist curves: parallel vs antiparallel (theta=0 vs 180)
 U11-S09,hydrogen-bonded vs non-H-bonded conformer comparison,S-B,U11-C09,2,yes,pending,
 U11-S10,SAPT or other energy decomposition pilot,S-B,U11-C09,3,yes,pending,
-U11-S11,two-body thermal orientational average C_AB(T),S-B,U11-C09,2,yes,pending,
+U11-S11,two-body thermal orientational average C_AB(T),S-B,U11-C09,2,yes,partial,U11_S11_BOLTZMANN_1D.json (1-D toy only)
 U11-S12,three-body polarizability non-additivity tensor,S-C,U11-C09,3,yes,pending,
 U11-S13,conformational sensitivity of three-body energy,S-C,U11-C09,3,yes,pending,
 U11-S14,four-body non-additivity pilot,S-C,U11-C09,3,yes,pending,
 U11-S15,many-body expansion reconstruction error vs truncation order,S-C,U11-C09,3,yes,pending,
-U11-S16,relation between energy non-additivity and response non-additivity,S-C,U11-C09,3,no,pending,
-U11-S17,distance-resolved dipole correlation G(r),S-D,U11-D04,1,yes,pending,
-U11-S18,cumulative Kirkwood-type correlation factor,S-D,U11-D04,1,yes,pending,
-U11-S19,first/second solvation-shell contributions,S-D,U11-D04,1,yes,pending,
-U11-S20,self vs collective dipole time correlation,S-D,U11-D04,1,yes,pending,
-U11-S21,hydrogen-bond lifetime and orientational lifetime,S-D,U11-D04,1,yes,pending,
-U11-S22,molecular size/shape vs orientational correlation,S-D,U11-D04,1,no,pending,
+U11-S16,relation between energy non-additivity and response non-additivity,S-C,U11-C09,3,no,partial,U11_S16_ENERGY_VS_RESPONSE.json (n=4)
+U11-S17,distance-resolved dipole correlation G(r),S-D,U11-D04,1,yes,partial,"U11_S17_{acetonitrile,dmso,dmf}_spatial_time_dipole.json"
+U11-S18,cumulative Kirkwood-type correlation factor,S-D,U11-D04,1,yes,partial,G(r) cumulative in U11_S17_*.json
+U11-S19,first/second solvation-shell contributions,S-D,U11-D04,1,yes,partial,"U11_S19_{acetonitrile,dmso,dmf}_shells.json"
+U11-S20,self vs collective dipole time correlation,S-D,U11-D04,1,yes,partial,time C_self/C_coll in U11_S17_*.json
+U11-S21,hydrogen-bond lifetime and orientational lifetime,S-D,U11-D04,1,yes,partial,U11_S21_methanol_hbond.json
+U11-S22,molecular size/shape vs orientational correlation,S-D,U11-D04,1,no,partial,U11_S22_SHAPE_SIZE.json (n=3)
 U11-S23,binary-mixture component-resolved dipole fluctuation AA/AB/BB,S-E,U11-D08,4,yes,pending,
 U11-S24,mixture composition dependence of mechanism,S-E,U11-D08,4,yes,pending,
 U11-S25,hydrogen-bond network and cluster distribution in mixture,S-E,U11-D08,4,yes,pending,
@@ -31,11 +31,11 @@ U11-S29,ionization energy vs solvation shell,S-F,U11-C07,5,yes,pending,
 U11-S30,representative clusters from liquid MD,S-F,U11-D02,5,yes,pending,
 U11-S31,environment distribution of redox energies,S-F,U11-C07,5,yes,pending,
 U11-S32,stability ranking vs liquid information sufficiency,S-F,U11-C07,5,no,pending,
-U11-S33,conditional information gain theory (does L1 add beyond L0),S-G,U11-E05,1,no,pending,
-U11-S34,information redundancy and complementarity,S-G,U11-E05,1,no,pending,
-U11-S35,local sufficiency of information levels,S-G,U11-E05,1,no,pending,
-U11-S36,accuracy-cost Pareto frontier,S-G,U11-F03,1,no,pending,
+U11-S33,conditional information gain theory (does L1 add beyond L0),S-G,U11-E05,1,no,partial,U11_H01_INFO_GAIN.json + framework doc
+U11-S34,information redundancy and complementarity,S-G,U11-E05,1,no,partial,U11_S34_FEATURE_CORRELATION.json
+U11-S35,local sufficiency of information levels,S-G,U11-E05,1,no,partial,U11_S35_LOCAL_SUFFICIENCY.json
+U11-S36,accuracy-cost Pareto frontier,S-G,U11-F03,1,no,partial,U11_S36_COST_RISK_PARETO.json
 U11-S37,optimal next-information acquisition,S-G,U11-F06,1,no,pending,
-U11-S38,counterexample library for information-level failure,S-G,U11-E09,1,no,pending,
+U11-S38,counterexample library for information-level failure,S-G,U11-E09,1,no,partial,U11_S38_COUNTEREXAMPLE_LIBRARY.json (8 items)
 U11-S39,independent validation on a new chemical family,S-H,U11-E03,1,no,pending,
-U11-S40,competitive-theory blind prediction,S-H,U11-E04,1,no,pending
+U11-S40,competitive-theory blind prediction,S-H,U11-E04,1,no,pending,
