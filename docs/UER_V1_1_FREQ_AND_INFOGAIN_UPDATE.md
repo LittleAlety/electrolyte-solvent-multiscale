@@ -60,3 +60,23 @@ Strict fully-verified subset with dev data: n=4, where L0 with 2 features is
 already overfit (LOO R² = −2.86) so the ΔR² there (2.42) is **not interpretable**.
 The interpretable number remains the AB-verified n=9 result (ΔR²=+0.485,
 permutation p=0.0055) but it is still **exploratory** (shared components).
+
+## Update after the ethanolamine homodimer Freq (round 12)
+
+Pair-level verification: **8 of 11 pairs fully verified** (AB, AA, BB all zero
+imaginary). The two remaining pending pairs need one more AB Freq each
+(ethanolamine–ethanol, ethanol–DMF); ethanol–formamide remains a saddle.
+
+Clean subset (n=7 with dev data):
+
+| test | value |
+|---|---:|
+| Spearman ρ(|ΔE_ex|, dev) | 0.75 |
+| exact permutation p (7! = 5040) | 0.066 |
+| L0 {eps_lo, eps_hi} LOO R² | 0.021 |
+| L0 + |ΔE_ex| LOO R² | 0.582 |
+| incremental ΔR² | +0.561 |
+| permutation p (ΔR², 2000 shuffles) | 0.0145 |
+
+Still **EXPLORATORY_POSITIVE** (pairs share components). The earlier AB-only
+n=9 (ΔR²=+0.485, p=0.0055) and this fully verified n=7 give the same direction.
