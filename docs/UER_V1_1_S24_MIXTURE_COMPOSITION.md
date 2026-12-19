@@ -20,3 +20,18 @@ Observations (single short trajectories, NOT converged; descriptive only):
 
 Caveats: 80 ps only, one seed, ideal-volume box density, no composition-specific
 equilibration checks. S24 remains partial; needs longer runs / replicates.
+
+## Round 48: four systems at x=0.5 (single 80 ps runs each)
+
+| system | self | AA | BB | **AB** | gA | gB | corr | eps(MD) | dev |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DMSO–water | 0.496 | 0.058 | 0.173 | 0.273 | 1.144 | 2.812 | 0.388 | 14.05 | 6.56 |
+| DMF–formamide | 0.714 | −0.065 | 0.081 | 0.269 | 0.823 | 1.235 | 0.374 | 14.55 | 14.91 |
+| EG–formamide | 0.437 | 0.060 | 0.152 | **0.351** | 1.468 | 1.494 | **0.595** | 15.38 | 3.57 |
+| ethanol–formamide | 0.646 | 0.044 | 0.151 | **0.158** | 1.365 | 1.288 | 0.235 | 14.07 | 2.41 |
+
+- AB share does **not** follow the dielectric non-ideality dev (Spearman ρ=0.2, n=4).
+- Largest AB share: EG–formamide (0.351, dev only 3.57); smallest: ethanol–formamide
+  (0.158, smallest dev). DMF–formamide (largest dev 14.91) sits mid (0.269).
+- ε(MD) ~14–15 for all four mixtures (far below experiment; short runs /
+  fixed-charge) → not quantitative.

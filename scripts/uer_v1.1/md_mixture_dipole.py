@@ -18,7 +18,7 @@ OUT=WS/"07_runs/07_液相MD/u11_mixture"; OUT.mkdir(parents=True,exist_ok=True)
 E=1.602176634e-19; EPS0=8.8541878128e-12; KB=1.380649e-23; NA=6.02214076e23
 FF="openff-2.1.0.offxml"; CM="openff-gnn-am1bcc-1.0.0.pt"
 SPEC={"water":("O",0.997,18.015),"dmso":("CS(C)=O",1.100,78.13),"dmf":("CN(C)C=O",0.944,73.09),
-      "ethanol":("CCO",0.789,46.07),"formamide":("NC=O",1.133,45.04),"acetonitrile":("CC#N",0.786,41.05)}
+      "ethanol":("CCO",0.789,46.07),"formamide":("NC=O",1.133,45.04),"acetonitrile":("CC#N",0.786,41.05),"ethylene_glycol":("OCCO",1.113,62.07)}
 
 def build_mix(specA,specB,nA,nB,T,platform):
     import openmm, openmm.app as app, openmm.unit as u
