@@ -42,3 +42,24 @@ Those earlier "all-zero" results are invalid and are NOT used.
 Only 44 of the 96 trimer-fragment single points had actually been submitted
 (others were uploaded but never submitted while the queue was full). 13 of the
 52 missing were submitted; the rest will follow as slots free.
+
+## Distance scan — COMPLETE (10 points, after unit fix)
+
+| Δr (Å) | ΔE (kcal/mol) |
+|---:|---:|
+| −0.4 | 8.032 |
+| −0.2 | 1.474 |
+| **0.0** | **0.000** |
+| +0.2 | 0.820 |
+| +0.4 | 2.551 |
+| +0.8 | 6.332 |
+| +1.2 | 9.305 |
+| +1.6 | 11.347 |
+| +2.0 | 12.726 |
+| +2.4 | 13.642 |
+
+- Minimum at Δr = 0 (the optimised dimer; confirms the scan is centred right).
+- **Asymmetric**: compression (−0.4 Å) costs +8.03 kcal/mol while the same
+  extension costs +2.55; repulsion wall steeper than the attractive tail.
+- Rigid scan (no relaxation of internal geometry / no relaxation of the other
+  DOF) → the true relaxed distance PEC would be lower, especially at short r.
