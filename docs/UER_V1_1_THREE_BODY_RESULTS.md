@@ -89,3 +89,10 @@ ethanol–formamide, EG–formamide.
 
 - **EG–formamide ABB: −4.797 kcal/mol** (pairwise sum −24.36, ratio 19.7%) — largest |E3| so far.
 - Remaining: formamide–DMF ABB; BBB for dmso–water, ethanol–formamide, EG–formamide.
+
+## Update round 36: 13/16 compositions; all four ABB done
+
+- formamide–DMF ABB: −0.355 kcal/mol (pairwise sum −20.31, ratio 1.7%).
+- formamide–DMF is now complete across all four compositions:
+  AAA −1.357, AAB −0.600, ABB −0.355, BBB −0.349 (all negative; decreasing with B).
+- Remaining: BBB for dmso–water, ethanol–formamide, EG–formamide.
