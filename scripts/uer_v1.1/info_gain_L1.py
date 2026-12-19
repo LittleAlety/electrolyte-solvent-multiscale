@@ -29,7 +29,7 @@ def loo_r2(X,y):
 def main() -> int:
     d=pd.read_csv(EVID/"U11_C10_SYNERGY_VS_NONIDEALITY.csv").dropna(subset=["dev_mean","eps_lo","eps_hi"])
     if "verified_minimum" in d.columns:
-        d = d[d["verified_minimum"] != False]   # drop frequency-flagged saddles
+        d = d[d["pair_minimum_status"] == "verified_minimum"] if "pair_minimum_status" in d.columns else d[d["verified_minimum"] != False]
     d["abs_ex"]=d.synergy_kcal.abs()
     y=d.dev_mean.values
     X0=d[["eps_lo","eps_hi"]].to_numpy(float)

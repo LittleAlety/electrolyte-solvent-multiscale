@@ -32,7 +32,7 @@ def main() -> int:
         print("missing", f); return 1
     d = pd.read_csv(f).dropna(subset=["dev_mean"])
     if "verified_minimum" in d.columns:
-        d = d[d["verified_minimum"] != False]   # drop frequency-flagged saddles
+        d = d[d["pair_minimum_status"] == "verified_minimum"] if "pair_minimum_status" in d.columns else d[d["verified_minimum"] != False]
     d["abs_ex"] = d["synergy_kcal"].abs()
     n = len(d)
     if n < 3:

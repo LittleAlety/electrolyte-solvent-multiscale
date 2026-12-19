@@ -46,3 +46,17 @@ Exact permutation for \|ΔE_ex\| vs dev_mean: ρ = 0.60, two-sided **p = 0.097**
   smaller than 9. This is **EXPLORATORY_POSITIVE**, not independent validation.
 - The pair-level test is also small-sample; a confirmation panel that does not
   use target residuals (EXP07) is the required next step.
+
+## Update after 16 Freq jobs (round 11)
+
+16 dimers frequency-verified: **14 minima, 2 saddles** (same two: acetonitrile–DME
+−10.10 cm⁻¹, ethanol–formamide −40.66 cm⁻¹).
+
+**Pair-level** requirement (AB AND AA AND BB all minima): **5 of 11** pairs fully
+verified. The other fully-verifiable pairs wait on the ethanolamine homodimer
+Freq job (running) and on some AB Freq jobs for the newest batch-2 dimers.
+
+Strict fully-verified subset with dev data: n=4, where L0 with 2 features is
+already overfit (LOO R² = −2.86) so the ΔR² there (2.42) is **not interpretable**.
+The interpretable number remains the AB-verified n=9 result (ΔR²=+0.485,
+permutation p=0.0055) but it is still **exploratory** (shared components).

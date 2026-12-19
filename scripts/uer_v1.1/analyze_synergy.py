@@ -173,7 +173,10 @@ def main() -> int:
         if fv.exists():
             fdoc = json.loads(fv.read_text(encoding="utf-8"))
             vmap = {r["dimer"]: r["is_verified_minimum"] for r in fdoc["rows"]}
-            cdf["verified_minimum"] = cdf["pair"].str.replace("+", "__").map(vmap)
+            def _lookup(pair):
+                a, b = pair.split("+")
+                return vmap.get(f"{a}__{b}", vmap.get(f"{b}__{a}"))
+            cdf["verified_minimum"] = cdf["pair"].map(_lookup)
         cdf.to_csv(EVID / "U11_C10_SYNERGY_VS_NONIDEALITY.csv", index=False)
         sub = cdf.dropna(subset=["dev_mean"])
         if len(sub) >= 3:
