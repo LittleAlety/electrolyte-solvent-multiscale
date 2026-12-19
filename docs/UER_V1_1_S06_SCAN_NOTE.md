@@ -104,3 +104,20 @@ extension. Still rigid scans only.
 - dmso–water distance scan **complete 10/10** (last point +2.4 Å → +9.127 kcal/mol).
 - Ethanol–formamide and EG–formamide twist+distance scans generated (22 each),
   uploaded; 21 twist jobs submitted (ethanol 12 + EG 9); queue full at 20.
+
+## Round 42: four systems' twist scans complete
+
+| system | twist max (kcal/mol) | θ at max | −dE_dimer | barrier/\|dE\| | dev |
+|---|---:|---:|---:|---:|---:|
+| formamide–formamide | 48.322 | 180° | 14.765 | 3.27 | — |
+| dmso–water | 24.914 | 180° | 10.227 | 2.44 | 6.56 |
+| **ethanol–formamide** | **26.960** | 180° | 9.680 | 2.79 | 2.41 |
+| **EG–formamide** | **28.289** | **210°** | 13.136 | 2.15 | 3.57 |
+
+- Three systems are symmetric about 180°; EG–formamide is **asymmetric** (max at
+  210°): the EG dimer does not have a mirror symmetry about the twist plane.
+- Barrier vs |dE_dimer| across the 4 systems: Spearman ρ = **+0.8** (p=0.20) —
+  stronger binding tends to a higher twist barrier, but the ratio varies 2.15–3.27.
+- distance scans: ethanol–formamide 10/10 complete; EG–formamide 3/10 (running).
+
+All rigid scans (no relaxation).
