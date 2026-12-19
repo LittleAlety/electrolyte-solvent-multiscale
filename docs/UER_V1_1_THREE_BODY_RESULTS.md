@@ -102,3 +102,32 @@ ethanol–formamide, EG–formamide.
 - **dmso–water BBB: −1.758 kcal/mol** (pairwise sum −12.27, ratio 14.3%).
 - Remaining: ethanol–formamide BBB (5/6 fragments done at last check) and EG–formamide BBB.
 - dmso–water composition series: AAA −2.392, AAB −0.930, ABB −3.020, BBB −1.758.
+
+## FINAL (round 38): 16/16 compositions complete
+
+| comp | dmso–water | ethanol–formamide | EG–formamide | formamide–DMF |
+|---|---:|---:|---:|---:|
+| AAA | −2.392 | −2.062 | −1.330 | −1.357 |
+| AAB | −0.930 | −3.716 | −2.477 | −0.600 |
+| ABB | −3.020 | −3.460 | −4.797 | −0.355 |
+| BBB | −1.758 | −1.367 | −1.358 | −0.349 |
+| **mean** | −2.025 | −2.651 | −2.490 | **−0.665** |
+
+All 16 E(3) are **negative** (cooperative). Mean |E3| per system vs its dielectric
+dev (dmso–water 6.56, ethanol–formamide 2.41, EG–formamide 3.57,
+formamide–DMF 14.91):
+
+| comp | Spearman ρ(|E3|, dev) |
+|---|---:|
+| AAA | 0.0 |
+| AAB | −1.0 |
+| ABB | −0.8 |
+| BBB | −0.4 |
+| mean over compositions | **−1.0** |
+
+→ The system with the **largest** non-ideality (formamide–DMF, dev 14.91) has
+the **smallest** mean |E3| (−0.665); the most cooperative system is
+ethanol–formamide (−2.651), whose dev is the smallest (2.41). This is
+descriptive (3–4 systems, n=4 per composition) but it **does not support**
+"larger three-body non-additivity → larger non-ideality". H-U11-03 remains
+PENDING (and points opposite for this small set).
