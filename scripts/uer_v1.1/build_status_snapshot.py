@@ -82,16 +82,21 @@ def main() -> int:
          "total_core_hours_session": cost.get("total_core_hours_this_session") if cost else None,
          "mean_dimer_opt_core_hours": cost.get("mean_dimer_opt_core_hours") if cost else None,
       },
-      "three_body_E3": ([{k:r.get(k) for k in ("system","E3_kcal","all_terminated")} for r in e3["rows"]]
+      "three_body_E3": ([{k:r.get(k) for k in ("composition","system","E3_kcal")} for r in e3["rows"]]
                         if e3 else None),
+      "barrier_summary": (json.loads((E/"U11_S06_SCAN_BARRIER_SUMMARY.json").read_text(encoding="utf-8"))["rows"]
+                          if (E/"U11_S06_SCAN_BARRIER_SUMMARY.json").exists() else None),
+      "l3_ledger": (json.loads((E/"U11_L3_GK_LEDGER.json").read_text(encoding="utf-8"))["rows"]
+                    if (E/"U11_L3_GK_LEDGER.json").exists() else None),
       "panel24": {"n": panel.get("n_pairs") if panel else None,
                   "type": panel.get("panel_type") if panel else None},
       "open":[
-         "frequency verification still pending for some dimers (ethanolamine homodimer + newest AB)",
-         "trimer E(3) stage-1 jobs queued",
-         "DEC high-level Opt+AnFreq not yet submitted (needs 16-core slot)",
-         "independent experimental data not acquired",
-         "MD dielectric not converged (fixed-charge bias)",
+         "independent experimental data not acquired (L4 NOT_TESTED)",
+         "no frozen confirmation panel yet (24-pair discovery panel only)",
+         "DEC high-level Opt+AnFreq still not submitted (16-core slot)",
+         "MD dielectric not converged; fixed-charge model poor for H-bond donors",
+         "only 4 systems for E3-vs-dev and barrier analyses; n=4 descriptive",
+         "mixture MD pilots single 80 ps runs, eps far below experiment",
       ]
     }
     (E/"U11_STATUS_SNAPSHOT.json").write_text(json.dumps(snap,indent=2,ensure_ascii=False),encoding="utf-8")
