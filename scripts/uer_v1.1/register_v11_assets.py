@@ -139,7 +139,7 @@ def main() -> int:
          "information_value", "dataset", "QC-B", ["U11-F03", "U11-E06"]),
         ("ASSET-U11-S16",
          WS / "08_evidence/07_分子间相互作用/U11_S16_ENERGY_VS_RESPONSE.json",
-         "multibody", "dataset", "QC-B", ["U11-C09"]),
+         "intermolecular", "dataset", "QC-B", ["U11-C09"]),
         ("ASSET-U11-S22",
          WS / "08_evidence/07_分子间相互作用/U11_S22_SHAPE_SIZE.json",
          "collective_response", "dataset", "QC-B", ["U11-D04"]),
