@@ -67,3 +67,19 @@ Summary of |dalpha_iso| across the three compositions:
 Correlations (descriptive, n=4 per composition):
 - |dalpha| vs |E3|: AAB -0.8, AAA +0.2, ABB (to fill from JSON), pooled (12) see JSON.
 - all signs remain mixed -> no consistent relation between energy and response non-additivity.
+
+## BBB results (round 56) — 16/16 compositions COMPLETE
+
+BBB dalpha_iso (a.u.): dmso-water -0.117 (very small), formamide-DMF -1.184,
+ethanol-formamide -1.010, EG-formamide -1.029. All 16 compositions negative.
+
+Full table of dalpha_iso (a.u.):
+| system | AAB | AAA | ABB | BBB |
+|---|---:|---:|---:|---:|
+| dmso-water | -0.950 | -1.251 | -0.584 | -0.117 |
+| formamide-DMF | -1.205 | -1.007 | -1.078 | -1.184 |
+| ethanol-formamide | -0.829 | -0.687 | -0.741 | -1.010 |
+| EG-formamide | -0.629 | -1.164 | -0.908 | -1.029 |
+
+All 16 negative; dmso-water BBB is nearly zero (0.12). Correlations see
+U11_S12_S16_ANALYSIS.json.
