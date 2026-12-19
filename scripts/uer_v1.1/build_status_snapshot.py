@@ -84,6 +84,8 @@ def main() -> int:
       },
       "three_body_E3": ([{k:r.get(k) for k in ("composition","system","E3_kcal")} for r in e3["rows"]]
                         if e3 else None),
+      "three_body_polarizability": ([{k:r.get(k) for k in ("composition","system","dalpha_iso","dalpha_anisotropy")} for r in json.loads((E/"U11_S12_THREE_BODY_POLARIZABILITY.json").read_text(encoding="utf-8"))["rows"] if r.get("status")=="ok"]
+                                   if (E/"U11_S12_THREE_BODY_POLARIZABILITY.json").exists() else None),
       "barrier_summary": (json.loads((E/"U11_S06_SCAN_BARRIER_SUMMARY.json").read_text(encoding="utf-8"))["rows"]
                           if (E/"U11_S06_SCAN_BARRIER_SUMMARY.json").exists() else None),
       "l3_ledger": (json.loads((E/"U11_L3_GK_LEDGER.json").read_text(encoding="utf-8"))["rows"]
