@@ -84,3 +84,8 @@ New ABB results:
 All computed E(3) remain negative (cooperative): 4 AAA, 4 AAB, 2 ABB, 1 BBB.
 Remaining: EG–formamide ABB, formamide–DMF ABB, and BBB for dmso–water,
 ethanol–formamide, EG–formamide.
+
+## Update round 35: 12/16 compositions
+
+- **EG–formamide ABB: −4.797 kcal/mol** (pairwise sum −24.36, ratio 19.7%) — largest |E3| so far.
+- Remaining: formamide–DMF ABB; BBB for dmso–water, ethanol–formamide, EG–formamide.
