@@ -98,3 +98,9 @@ Distance scans (Δr relative to the optimised dimer):
 
 dmso–water is softer in both coordinates; both show steeper compression than
 extension. Still rigid scans only.
+
+## Round 41 update
+
+- dmso–water distance scan **complete 10/10** (last point +2.4 Å → +9.127 kcal/mol).
+- Ethanol–formamide and EG–formamide twist+distance scans generated (22 each),
+  uploaded; 21 twist jobs submitted (ethanol 12 + EG 9); queue full at 20.
