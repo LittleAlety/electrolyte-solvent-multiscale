@@ -16,9 +16,20 @@ G(r) = 1 + <Σ_i Σ_{j≠i} μ_i·μ_j 1(r_ij ≤ r)> / <Σ_i |μ_i|²>
 | 11.3 | 0.982 |
 | plateau | 0.946 |
 
-**Reading**: the first coordination shell contributes −0.43 to G (antiparallel
-dipoles), the second −0.34 more, then it recovers toward ~1. Acetonitrile
-shows **alternating (antiferroelectric-like) local orientational order in this
+**Reading (corrected S19 shell decomposition)**: the cumulative increments between
+successive minima are
+
+| interval | ΔG |
+|---|---:|
+| 0 → 4.90 Å (first shell) | **−0.4318** |
+| 4.90 → 8.70 Å (second shell) | **+0.0951** |
+| 8.70 → 11.90 Å (rest) | **+0.2823** |
+| sum = g − 1 | −0.0544 |
+
+i.e. the first shell is strongly antiparallel (−0.43); the second interval
+rebounds above 1 (peak 1.075 at 6.5 Å) then drops again to 0.663 at 8.7 Å, net
++0.095; the rest recovers +0.28 to the plateau 0.946. Acetonitrile shows
+**alternating (antiferroelectric-like) local orientational order in this
 120 ps run**, with g ≈ 0.95. NOTE: the earlier 300 ps run gave g = 1.675 ± 0.208
 → the run-to-run difference is large; the absolute g is NOT converged.
 
