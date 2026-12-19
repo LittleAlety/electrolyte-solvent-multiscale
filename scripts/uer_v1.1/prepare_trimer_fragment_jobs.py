@@ -47,7 +47,7 @@ rm -rf "$TMPDIR"
 def main() -> int:
     made=[]
     for t in MAN["trimers"]:
-        if t["composition"]!="AAB": continue
+        if t["composition"] not in ("AAB","ABB","AAA","BBB"): continue
         name=t["name"]; src=RES/f"tri_{name}"/"job.xyz"
         if not src.exists(): continue
         syms,xyz=read_xyz(src)
