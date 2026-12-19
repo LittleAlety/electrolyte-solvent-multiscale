@@ -26,7 +26,9 @@ def main() -> int:
         if not fin or "ORCA TERMINATED NORMALLY" not in t: continue
         e=float(fin[-1])
         if tag.startswith("twist_"): tw.append((int(tag.split("_")[1]),e))
-        elif tag.startswith("dist_"): ds.append((float(tag.split("_")[1]),e))
+        elif tag.startswith("dist_"):
+            v=tag.split("_")[1].replace("p","+")
+            ds.append((float(v),e))
     def pack(rows,keyname):
         if not rows: return []
         emin=min(e for _,e in rows)
