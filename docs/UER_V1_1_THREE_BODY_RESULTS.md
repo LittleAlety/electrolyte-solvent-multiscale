@@ -10,6 +10,7 @@ E(3) = E_ABC − E_AB − E_AC − E_BC + E_A + E_B + E_C
 
 | system (AAB) | E3 (kcal/mol) | pairwise sum | E3 / Σpairs |
 |---|---:|---:|---:|
+| **ethanol–formamide** | **−3.72** | −20.45 | 18.2 % |
 | ethylene glycol–formamide | **−2.48** | −23.97 | 10.3 % |
 | DMSO–water | **−0.93** | −19.33 | 4.8 % |
 | formamide–DMF | **−0.60** | −25.34 | 2.4 % |
@@ -28,6 +29,11 @@ claim.
 
 ## Status
 
-3 of 16 trimer compositions computed (one AAB per system). The full 16
+4 of 16 trimer compositions computed (one AAB per system). NOTE: the trimer
+geometries have not been frequency-verified yet; in particular
+ethanol–formamide's *dimer* was a saddle, so its trimer minimum status is open.
+All four E3 are negative; the order (ethanol-formamide 3.72 > EG-formamide 2.48
+> DMSO-water 0.93 > formamide-DMF 0.60) again does NOT match dielectric
+non-ideality order. The full 16
 (AAA/AAB/ABB/BBB × 4 systems) plus dipole/polarizability non-additivity are
 outstanding.
