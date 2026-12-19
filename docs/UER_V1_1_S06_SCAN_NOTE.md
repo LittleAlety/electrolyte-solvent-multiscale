@@ -121,3 +121,22 @@ extension. Still rigid scans only.
 - distance scans: ethanol–formamide 10/10 complete; EG–formamide 3/10 (running).
 
 All rigid scans (no relaxation).
+
+## Round 43: all four systems' distance scans complete (10/10 each)
+
+| Δr (Å) | formamide–formamide | dmso–water | ethanol–formamide | EG–formamide |
+|---:|---:|---:|---:|---:|
+| −0.4 | 8.032 | 3.875 | 5.071 | 8.004 |
+| −0.2 | 1.474 | 0.757 | 0.945 | 1.429 |
+| 0.0 | 0.000 | 0.000 | 0.000 | 0.000 |
+| +0.2 | 0.820 | 0.473 | 0.562 | 0.853 |
+| +0.4 | 2.551 | 1.502 | 1.731 | 2.569 |
+| +0.8 | 6.332 | 3.911 | 4.255 | 6.270 |
+| +1.2 | 9.305 | 5.975 | 6.180 | 9.118 |
+| +1.6 | 11.347 | 7.473 | 7.464 | 11.058 |
+| +2.0 | 12.726 | 8.481 | 8.301 | 12.330 |
+| +2.4 | 13.642 | 9.127 | 8.835 | 13.152 |
+
+All four are asymmetric (compression steeper than extension) and the two
+formamide-containing systems are the stiffest, dmso–water the softest.
+Rigid scans only.
