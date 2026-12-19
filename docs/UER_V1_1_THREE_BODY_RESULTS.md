@@ -1,0 +1,33 @@
+# U11-C09 — First three-body non-additivity results (AAB trimers)
+
+Level: r2SCAN-3c (ORCA 7.0.0, WHU HPC). The trimer is optimised; all fragments
+are **rigid cuts from the same optimised trimer geometry** (no relaxation mixed
+into the many-body term).
+
+```
+E(3) = E_ABC − E_AB − E_AC − E_BC + E_A + E_B + E_C
+```
+
+| system (AAB) | E3 (kcal/mol) | pairwise sum | E3 / Σpairs |
+|---|---:|---:|---:|
+| ethylene glycol–formamide | **−2.48** | −23.97 | 10.3 % |
+| DMSO–water | **−0.93** | −19.33 | 4.8 % |
+| formamide–DMF | **−0.60** | −25.34 | 2.4 % |
+
+All three are **negative (cooperative)**. Magnitudes are 2–10 % of the pairwise
+binding, i.e. not negligible but not dominant at the AAB composition.
+
+## Important negative observation
+
+The largest dielectric non-ideality pair (formamide–DMF, dev 14.91) has the
+**smallest** |E3| (0.60), while ethylene glycol–formamide (dev 3.57) has the
+largest (2.48). So **E3 does not simply track non-ideality** — a naive
+"three-body explains the residual" story is not supported by these three points.
+A larger, balanced set (all 16 compositions + more systems) is needed before any
+claim.
+
+## Status
+
+3 of 16 trimer compositions computed (one AAB per system). The full 16
+(AAA/AAB/ABB/BBB × 4 systems) plus dipole/polarizability non-additivity are
+outstanding.
