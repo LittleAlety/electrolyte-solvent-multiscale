@@ -96,3 +96,9 @@ ethanol–formamide, EG–formamide.
 - formamide–DMF is now complete across all four compositions:
   AAA −1.357, AAB −0.600, ABB −0.355, BBB −0.349 (all negative; decreasing with B).
 - Remaining: BBB for dmso–water, ethanol–formamide, EG–formamide.
+
+## Update round 37: 14/16 compositions
+
+- **dmso–water BBB: −1.758 kcal/mol** (pairwise sum −12.27, ratio 14.3%).
+- Remaining: ethanol–formamide BBB (5/6 fragments done at last check) and EG–formamide BBB.
+- dmso–water composition series: AAA −2.392, AAB −0.930, ABB −3.020, BBB −1.758.
