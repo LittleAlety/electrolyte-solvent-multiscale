@@ -53,3 +53,24 @@ outstanding.
 5/16 compositions now have E(3); all negative. For dmso–water the AAA cluster
 (three DMSO) is more cooperative than AAB (2.39 vs 0.93). Other compositions'
 fragment single points are running now.
+
+## Update 2026-12-20 (round 33): 9/16 compositions have E(3); 4/4 AAA complete
+
+| comp | dmso–water | ethanol–formamide | EG–formamide | formamide–DMF |
+|---|---:|---:|---:|---:|
+| AAA | −2.392 | −2.062 | −1.330 | −1.357 |
+| AAB | −0.930 | −3.716 | −2.477 | −0.600 |
+| ABB | pending | pending | pending | pending |
+| BBB | pending | pending | pending | −0.349 |
+
+(ratio to pairwise sum: AAA 13.5%, 12.0%, 4.9%, 5.2%; AAB 4.8%, 18.2%, 10.3%, 2.4%;
+BBB(DMF) 2.1%)
+
+Descriptive correlation |E3| vs system non-ideality (dev, n=4 systems):
+- AAB: Spearman rho = **−1.0** (p=0.0; perfect anti-correlation, n=4)
+- AAA: rho = 0.0 (p=1.0)
+→ With 4 systems this is only suggestive: no consistent monotone relation across
+compositions. The earlier "E3 does not track non-ideality" observation stands.
+
+All AAA E3 are negative (cooperative). For dmso–water AAA is 2.6x the AAB value;
+for formamide–DMF AAA is 2.3x the AAB value.
