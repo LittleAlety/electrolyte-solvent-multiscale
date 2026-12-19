@@ -168,6 +168,12 @@ def main() -> int:
                                "dev_mean": d[0] if d else None, "dev_n": d[1] if d else None})
     if corr_rows:
         cdf = pd.DataFrame(corr_rows)
+        # merge frequency-verification status if available
+        fv = EVID / "U11_C09_FREQUENCY_VERIFICATION.json"
+        if fv.exists():
+            fdoc = json.loads(fv.read_text(encoding="utf-8"))
+            vmap = {r["dimer"]: r["is_verified_minimum"] for r in fdoc["rows"]}
+            cdf["verified_minimum"] = cdf["pair"].str.replace("+", "__").map(vmap)
         cdf.to_csv(EVID / "U11_C10_SYNERGY_VS_NONIDEALITY.csv", index=False)
         sub = cdf.dropna(subset=["dev_mean"])
         if len(sub) >= 3:

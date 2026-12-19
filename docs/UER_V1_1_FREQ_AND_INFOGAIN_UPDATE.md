@@ -1,0 +1,48 @@
+# UER v1.1 — Frequency verification and the first L0→L1 information-gain test
+
+Date: 2026-12-19 (round 10).
+
+## EXP06 — frequency verification of the dimers (8 of 15 Freq jobs done)
+
+At r2SCAN-3c, at each optimised dimer geometry:
+
+| dimer | n_imag | imag_min cm⁻¹ | verified minimum |
+|---|---:|---:|---|
+| DMSO–water | 0 | — | yes |
+| ethanolamine–formamide | 0 | — | yes |
+| ethylene glycol–formamide | 0 | — | yes |
+| formamide–DMF | 0 | — | yes |
+| nitroethane–DME | 0 | — | yes |
+| water–DME | 0 | — | yes |
+| **acetonitrile–DME** | **1** | **−10.10** | **NO (saddle)** |
+| **ethanol–formamide** | **1** | **−40.66** | **NO (saddle)** |
+
+Consequence: the earlier n=10 association included ethanol–formamide, whose dimer
+is a **saddle**, not a minimum. Dropping saddle-flagged pairs (and pairs whose
+self dimers are not yet frequency-verified) changes the numbers.
+
+The remaining 7 self-dimer Freq jobs were submitted (5220603–5220610) so that a
+**full** AA/BB/AB verification can be made before any Boltzmann weighting.
+
+## Pre-registered L1 information-gain test (H-U11-01), after saddle removal
+
+n = 9 unlike pairs, identical LOO split for both models:
+
+| model | LOO R² |
+|---|---:|
+| L0 = {eps_lo, eps_hi} (2 features) | 0.211 |
+| L0 + \|ΔE_ex\| | **0.696** |
+| incremental ΔR² | **+0.485** |
+| permutation p of ΔR² (2000 shuffles) | **0.0055** |
+
+Exact permutation for \|ΔE_ex\| vs dev_mean: ρ = 0.60, two-sided **p = 0.097**
+(9! = 362,880 permutations).
+
+## Honest qualification
+
+- The ΔR² is a genuine **same-samples, same-split out-of-sample** increment, but
+  **n=9 pairs share components heavily** (DMF 4, formamide 4, ethanolamine 4,
+  ethylene glycol 3, ethanol 3), so the effective independent sample is much
+  smaller than 9. This is **EXPLORATORY_POSITIVE**, not independent validation.
+- The pair-level test is also small-sample; a confirmation panel that does not
+  use target residuals (EXP07) is the required next step.

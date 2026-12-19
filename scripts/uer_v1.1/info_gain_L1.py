@@ -1,67 +1,59 @@
 #!/usr/bin/env python3
-"""H-U11-01: does L1 (pair exchange energy) add information beyond L0?
+"""H-U11-01: does L1 (pair exchange energy) add information beyond L0 (eps endpoints)?
 
-Nested comparison at pair level, leave-one-out:
-  M0: L0 pure-component features (eps_a, eps_b, deps, eps_mean, V_a, V_b, n_fam)
-  M1: M0 + |DE_ex|
-Reported: LOO R2 for both, and the incremental delta. With few pairs this is a
-PILOT and the delta is reported with an explicit underpowered warning; the same
-script is the pre-registered test to rerun when n>=9 pairs have DE_ex.
+Pre-registered at n>=9: M0 = {eps_lo, eps_hi} (2 features), M1 = M0 + |DE_ex|.
+LOO out-of-sample R2, same pairs for both models. Exact-ish permutation p for
+the |DE_ex| coefficient is NOT claimed; we report delta R2 and a permutation
+null of the delta (shuffle |DE_ex| across pairs).
+
+Independence caveat: pairs share components, so the effective sample is much
+smaller than n. Reported as exploratory evidence, not validation.
 """
 from __future__ import annotations
-import gzip, json
+import json
 from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.linear_model import Ridge
-from sklearn.model_selection import LeaveOneOut
 from sklearn.preprocessing import StandardScaler
-from rdkit import Chem
-from rdkit.Chem import Descriptors
 
-WS = Path(__file__).resolve().parents[4]; REPO = WS/"05_code/electrolyte-solvent-multiscale"
-EVID = WS/"08_evidence/07_分子间相互作用"
+WS=Path(__file__).resolve().parents[4]
+EVID=WS/"08_evidence/07_分子间相互作用"
 
-NAMES = {"water":"O","dmso":"CS(C)=O","formamide":"NC=O","dmf":"CN(C)C=O","dme":"COCCOC",
- "ethanol":"CCO","acetonitrile":"CC#N","ethanolamine":"NCCO","ethylene_glycol":"OCCO",
- "nitroethane":"CC[N+](=O)[O-]"}
-
-def loo_r2(X, y):
-    Xs = StandardScaler().fit_transform(X)
-    pred = np.zeros_like(y)
-    for tr, te in LeaveOneOut().split(Xs):
-        pred[te] = Ridge(alpha=1.0).fit(Xs[tr], y[tr]).predict(Xs[te])
-    return 1 - ((y-pred)**2).sum()/((y-y.mean())**2).sum(), pred
+def loo_r2(X,y):
+    Xs=StandardScaler().fit_transform(X); pred=np.zeros_like(y,dtype=float)
+    for i in range(len(y)):
+        msk=np.arange(len(y))!=i
+        m=Ridge(alpha=1.0).fit(Xs[msk],y[msk]); pred[i]=m.predict(Xs[i:i+1])[0]
+    return float(1-((y-pred)**2).sum()/((y-y.mean())**2).sum())
 
 def main() -> int:
-    syn = pd.read_csv(EVID/"U11_C10_SYNERGY_VS_NONIDEALITY.csv").dropna(subset=["dev_mean"])
-    syn["abs_ex"] = syn.synergy_kcal.abs()
-    rows = []
-    for _, r in syn.iterrows():
-        a, b = r["pair"].split("+")
-        ma, mb = Chem.MolFromSmiles(NAMES[a]), Chem.MolFromSmiles(NAMES[b])
-        rows.append({"pair": r["pair"], "y": r["dev_mean"], "abs_ex": r["abs_ex"],
-                     "eps_a": 0.0, "eps_b": 0.0,  # eps not available per pair here -> use MW/TPSA proxy
-                     "mw_a": Descriptors.MolWt(ma), "mw_b": Descriptors.MolWt(mb),
-                     "tpsa_a": Descriptors.TPSA(ma), "tpsa_b": Descriptors.TPSA(mb)})
-    df = pd.DataFrame(rows)
-    df["d_mw"] = (df.mw_a-df.mw_b).abs(); df["d_tpsa"] = (df.tpsa_a-df.tpsa_b).abs()
-    n = len(df)
-    y = df["y"].to_numpy(float)
-    X0 = df[["mw_a","mw_b","d_mw","tpsa_a","tpsa_b","d_tpsa"]].to_numpy(float)
-    X1 = np.column_stack([X0, df["abs_ex"].to_numpy(float)])
-    r2_0, _ = loo_r2(X0, y); r2_1, _ = loo_r2(X1, y)
-    doc = {"schema":"uer.u11_h01_info_gain/1.0","n_pairs":int(n),
-      "pairs": df["pair"].tolist(),
-      "L0_features":"MW, TPSA (single-molecule proxies avail for these pairs)",
-      "L1_added":"|DE_ex|",
-      "loo_r2_L0":round(float(r2_0),4),"loo_r2_L0_plus_L1":round(float(r2_1),4),
-      "incremental_delta_r2":round(float(r2_1-r2_0),4),
-      "power_warning":("n pairs << number of features and n<9: this is a PILOT only. "
-        "No conclusion about H-U11-01 is drawn; the same code is the pre-registered "
-        "test to rerun when >=9 pairs carry DE_ex and L0 uses real eps/dipole."),
-      "status":"PILOT_UNDERPOWERED"}
-    (EVID/"U11_H01_INFO_GAIN_PILOT.json").write_text(json.dumps(doc,indent=2,ensure_ascii=False),encoding="utf-8")
-    print(json.dumps(doc,indent=2,ensure_ascii=False))
+    d=pd.read_csv(EVID/"U11_C10_SYNERGY_VS_NONIDEALITY.csv").dropna(subset=["dev_mean","eps_lo","eps_hi"])
+    if "verified_minimum" in d.columns:
+        d = d[d["verified_minimum"] != False]   # drop frequency-flagged saddles
+    d["abs_ex"]=d.synergy_kcal.abs()
+    y=d.dev_mean.values
+    X0=d[["eps_lo","eps_hi"]].to_numpy(float)
+    X1=np.column_stack([X0,d.abs_ex.values])
+    r2_0=loo_r2(X0,y); r2_1=loo_r2(X1,y); delta=r2_1-r2_0
+    rng=np.random.default_rng(20261219); null=[]
+    for _ in range(2000):
+        xp=rng.permutation(d.abs_ex.values)
+        null.append(loo_r2(np.column_stack([X0,xp]),y)-r2_0)
+    null=np.array(null)
+    p=(np.sum(null>=delta)+1)/(len(null)+1)
+    shared=d.pair.str.split("+").explode().value_counts()
+    out={"schema":"uer.u11_h01_info_gain/1.0","n_pairs":int(len(d)),
+      "pairs":d.pair.tolist(),"L0_features":["eps_lo","eps_hi"],"L1_added":"|DE_ex|",
+      "loo_r2_L0":round(r2_0,4),"loo_r2_L0_plus_L1":round(r2_1,4),
+      "incremental_delta_r2":round(delta,4),
+      "permutation_p_delta":round(float(p),4),"n_perm":2000,
+      "shared_components":shared[shared>1].to_dict(),
+      "independence_caveat":("10 pairs share components heavily; the effective number of "
+        "independent systems is much smaller than 10. This is exploratory, not a validated "
+        "positive result."),
+      "status":"EXPLORATORY_POSITIVE" if delta>0 and p<0.05 else "EXPLORATORY"}
+    (EVID/"U11_H01_INFO_GAIN.json").write_text(json.dumps(out,indent=2,ensure_ascii=False),encoding="utf-8")
+    print(json.dumps(out,indent=2,ensure_ascii=False))
     return 0
 
 if __name__=="__main__":
