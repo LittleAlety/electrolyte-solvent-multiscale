@@ -22,7 +22,8 @@ OUT = WS/"07_runs/07_液相MD/u11_dipole"
 OUT.mkdir(parents=True, exist_ok=True)
 FORCEFIELD="openff-2.1.0.offxml"; CHARGE_MODEL="openff-gnn-am1bcc-1.0.0.pt"
 DATA={"acetonitrile":("CC#N",0.786,41.05),"dmso":("CS(C)=O",1.100,78.13),
-      "dmf":("CN(C)C=O",0.944,73.09),"methanol":("CO",0.792,32.04)}
+      "dmf":("CN(C)C=O",0.944,73.09),"methanol":("CO",0.792,32.04),
+      "ethanol":("CCO",0.789,46.07),"ethylene_glycol":("OCCO",1.113,62.07),"formamide":("NC=O",1.133,45.04)}
 E=1.602176634e-19; EPS0=8.8541878128e-12; KB=1.380649e-23; NA=6.02214076e23
 
 
