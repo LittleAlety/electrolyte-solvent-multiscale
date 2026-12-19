@@ -50,3 +50,20 @@ Signs opposite and n=4 only -> suggestive at best, no claim.
 All negative. AAB vs AAA ordering differs (EG jumps from smallest |dalpha| to large).
 Correlations (descriptive): AAB |dalpha| vs |E3| rho=-0.8; AAA +0.2; pooled +0.5 (n=8).
 |dalpha| vs dev: AAB +0.8, AAA +0.4.
+
+## ABB results (round 55) — 12 compositions (AAB, AAA, ABB)
+
+ABB dalpha_iso (a.u.): dmso-water -0.584, formamide-DMF -1.078,
+ethanol-formamide -0.741, EG-formamide -0.908. All negative again.
+
+Summary of |dalpha_iso| across the three compositions:
+| system | AAB | AAA | ABB |
+|---|---:|---:|---:|
+| dmso-water | 0.950 | 1.251 | 0.584 |
+| formamide-DMF | 1.205 | 1.007 | 1.078 |
+| ethanol-formamide | 0.829 | 0.687 | 0.741 |
+| EG-formamide | 0.629 | 1.164 | 0.908 |
+
+Correlations (descriptive, n=4 per composition):
+- |dalpha| vs |E3|: AAB -0.8, AAA +0.2, ABB (to fill from JSON), pooled (12) see JSON.
+- all signs remain mixed -> no consistent relation between energy and response non-additivity.
