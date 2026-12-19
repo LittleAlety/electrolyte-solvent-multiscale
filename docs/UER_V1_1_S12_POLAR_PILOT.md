@@ -11,3 +11,13 @@ the SAME geometry (optimised trimer + rigid cuts), then
 reported as isotropic part and anisotropy.
 
 Submitted: dmso–water AAB and formamide–DMF AAB (7 jobs each, 14 total).
+
+## First results (r2SCAN-3c Polar, rigid fragments from optimised trimer, AAB)
+
+| system | alpha_iso(ABC) a.u. | Delta-alpha_iso (a.u.) | Delta-alpha anisotropy (a.u.) |
+|---|---:|---:|---:|
+| dmso-water AAB | 107.75 | **-0.950** | 1.954 |
+| formamide-DMF AAB | 102.17 | **-1.205** | 2.166 |
+
+Both Delta-alpha_iso are negative (polarizability reduced relative to the additive
+fragment sum). Ethanol-formamide and EG-formamide AAB Polar jobs submitted.
