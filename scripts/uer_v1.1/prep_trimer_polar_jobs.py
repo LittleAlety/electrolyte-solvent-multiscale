@@ -17,10 +17,11 @@ INP="! r2SCAN-3c TightSCF Polar\n%maxcore 2000\n%pal nprocs 4 end\n* xyzfile 0 1
 def main() -> int:
     systems=sys.argv[1:] or ["dmso__water","formamide__dmf"]
     made=0
-    for sysname in systems:
-        base=f"tri_{sysname}__AAB"
+    for arg in systems:
+        sysname, comp = (arg.split(":") + ["AAB"])[:2] if ":" in arg else (arg, "AAB")
+        base=f"tri_{sysname}__{comp}"
         for tag in ["", "f0","f1","f2","f0f1","f0f2","f1f2"]:
-            name=f"polar_{sysname}__AAB" + (f"__{tag}" if tag else "")
+            name=f"polar_{sysname}__{comp}" + (f"__{tag}" if tag else "")
             src=(RES/base/"job.xyz") if tag=="" else (JOBS/f"{base}__{tag}"/"job.xyz")
             d=JOBS/name; d.mkdir(parents=True,exist_ok=True)
             shutil.copy2(src,d/"job.xyz")
