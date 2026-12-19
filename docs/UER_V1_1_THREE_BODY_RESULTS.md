@@ -74,3 +74,13 @@ compositions. The earlier "E3 does not track non-ideality" observation stands.
 
 All AAA E3 are negative (cooperative). For dmso–water AAA is 2.6x the AAB value;
 for formamide–DMF AAA is 2.3x the AAB value.
+
+## Update 2026-12-20 (round 34): 11/16 compositions
+
+New ABB results:
+- **dmso–water ABB: −3.020 kcal/mol** (pairwise sum −17.02, ratio 17.7%)
+- **ethanol–formamide ABB: −3.460 kcal/mol** (pairwise sum −22.49, ratio 15.4%)
+
+All computed E(3) remain negative (cooperative): 4 AAA, 4 AAB, 2 ABB, 1 BBB.
+Remaining: EG–formamide ABB, formamide–DMF ABB, and BBB for dmso–water,
+ethanol–formamide, EG–formamide.
