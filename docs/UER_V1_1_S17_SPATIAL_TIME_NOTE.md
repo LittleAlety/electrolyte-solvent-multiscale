@@ -42,3 +42,22 @@ definition/integration window differs — report both, do not mix them.)
 Status: pilot only. S18 (cumulative Kirkwood factor) is directly the G(r)
 curve above; S19 shells = the increments at 4.9 Å / 8.7 Å; S21 H-bond lifetime
 not done; S22 shape/size not done.
+
+## DMSO (same protocol, 120 ps prod, 1500 frames)
+
+| r (Å) | G(r) |
+|---:|---:|
+| 4.1 | 1.012 |
+| 4.9 | 1.300 |
+| 5.7 | 1.693 |
+| **6.5 (peak)** | **1.884** |
+| 8.9 (dip) | 1.673 |
+| 11.3 | 1.966 |
+| plateau | 1.787 |
+
+- **no negative shell**: G stays ≥1 at all r → parallel (ferroelectric-like) local
+  orientational order, opposite to acetonitrile's antiparallel first shell.
+- shell increments: [0,3.7 Å] −0.001; [3.7,8.7 Å] +0.666; [8.7,11.9 Å] +0.244.
+- time: τ_self = **7.37 ps**, τ_coll = **9.05 ps** (acetonitrile: 3.73 / 2.63 ps).
+- ⚠ g run-to-run: 1.787 here (120 ps) vs **3.668 ± 1.039** (200 ps run) → not
+  converged; block SE of the long run was ±1.04.
