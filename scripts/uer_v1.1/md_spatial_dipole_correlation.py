@@ -53,7 +53,7 @@ def main() -> int:
     self_term=float((D**2).sum(axis=2).mean(axis=0).sum())
     mu2=self_term/N
     # ---- spatial G(r) ----
-    nbins=60; rmax=min(1.2e-9, L/2*0.999); edges=np.linspace(0,rmax,nbins+1); rc=(edges[:-1]+edges[1:])/2
+    nbins=100; rmax=0.8660254*L*0.999; edges=np.linspace(0,rmax,nbins+1); rc=(edges[:-1]+edges[1:])/2  # max minimum-image distance = sqrt(3)/2 L
     dot_sum=np.zeros(nbins); cnt=np.zeros(nbins)
     for s in range(S):
         x=COM[s]; d=x[:,None,:]-x[None,:,:]              # (N,N,3)

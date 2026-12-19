@@ -1,63 +1,75 @@
-# U11-S17/S18/S20 pilot — acetonitrile spatial and time dipole correlation
+# U11-S17/S18/S19/S20 pilot — spatial and time dipole correlation
 
-Run: 216 acetonitrile, openff-2.1.0 + NAGL AM1-BCC charges, NVT 298.15 K, 30 ps
-equil + 120 ps production, sampled every 80 fs → 1500 frames. Finite periodic
-box; minimum-image distances; G(r) is a finite-size diagnostic.
+Protocol (all solvents): 216 molecules, openff-2.1.0 + NAGL AM1-BCC charges,
+NVT 298.15 K, 30 ps equil + 120 ps production, sampled every 80 fs → 1500 frames.
 
 G(r) = 1 + <Σ_i Σ_{j≠i} μ_i·μ_j 1(r_ij ≤ r)> / <Σ_i |μ_i|²>
 
-| r (Å) | G(r) |
-|---:|---:|
-| 3.3 | 0.998 |
-| 4.1 | 0.735 |
-| **4.9 (first shell)** | **0.568** |
-| 6.5 (peak) | 1.075 |
-| **8.9 (second shell)** | **0.668** |
-| 11.3 | 0.982 |
-| plateau | 0.946 |
+**Correction**: an earlier version truncated the histogram at 12 Å, which is
+less than the maximum minimum-image distance (√3/2·L ≈ 0.87 L). That made
+G(rmax) ≠ g_K (e.g. DMSO 1.909 vs 1.787). The final data use rmax = 0.866·L and
+100 bins; now G(rmax) = g_K to within 0.002 for all three solvents. All numbers
+below are from the corrected runs (new independent 120 ps trajectories).
 
-**Reading (corrected S19 shell decomposition)**: the cumulative increments between
-successive minima are
+## G(r) shell structure
 
-| interval | ΔG |
-|---|---:|
-| 0 → 4.90 Å (first shell) | **−0.4318** |
-| 4.90 → 8.70 Å (second shell) | **+0.0951** |
-| 8.70 → 11.90 Å (rest) | **+0.2823** |
-| sum = g − 1 | −0.0544 |
+### Acetonitrile (L=2.656 nm, rmax=22.86 Å, g=1.121)
 
-i.e. the first shell is strongly antiparallel (−0.43); the second interval
-rebounds above 1 (peak 1.075 at 6.5 Å) then drops again to 0.663 at 8.7 Å, net
-+0.095; the rest recovers +0.28 to the plateau 0.946. Acetonitrile shows
-**alternating (antiferroelectric-like) local orientational order in this
-120 ps run**, with g ≈ 0.95. NOTE: the earlier 300 ps run gave g = 1.675 ± 0.208
-→ the run-to-run difference is large; the absolute g is NOT converged.
+| interval | ΔG | G end |
+|---|---:|---:|
+| 0 → 4.71 Å (first shell) | **−0.3905** | 0.610 |
+| 4.71 → 8.62 Å | +0.1363 | 0.746 |
+| 8.62 → 13.21 Å | +0.2097 | 0.956 |
+| 13.21 → 18.04 Å | +0.1422 | 1.098 |
+| rest | +0.0236 | 1.121 |
 
-Time correlation (FFT autocorrelation, same run):
-- C_self(t): τ_self ≈ 3.73 ps
-- C_coll(t): τ_coll ≈ 2.63 ps
-(these differ from an earlier single-exponential fit value 1.32 ps because the
-definition/integration window differs — report both, do not mix them.)
+### DMSO (rmax=25.33 Å, g=3.272)
 
-Status: pilot only. S18 (cumulative Kirkwood factor) is directly the G(r)
-curve above; S19 shells = the increments at 4.9 Å / 8.7 Å; S21 H-bond lifetime
-not done; S22 shape/size not done.
+| interval | ΔG | G end |
+|---|---:|---:|
+| 0 → 3.69 Å | −0.0006 | 0.999 |
+| 3.69 → 8.53 Å | **+0.7295** | 1.729 |
+| 8.53 → 12.86 Å | +0.4417 | 2.171 |
+| 12.86 → 23.55 Å | **+1.0936** | 3.264 |
+| rest | +0.0075 | 3.272 |
 
-## DMSO (same protocol, 120 ps prod, 1500 frames)
+### DMF (rmax=26.07 Å, g=2.572)
 
-| r (Å) | G(r) |
-|---:|---:|
-| 4.1 | 1.012 |
-| 4.9 | 1.300 |
-| 5.7 | 1.693 |
-| **6.5 (peak)** | **1.884** |
-| 8.9 (dip) | 1.673 |
-| 11.3 | 1.966 |
-| plateau | 1.787 |
+| interval | ΔG | G end |
+|---|---:|---:|
+| 0 → 5.37 Å | **−0.1812** | 0.819 |
+| 5.37 → 9.30 Å | +0.2761 | 1.095 |
+| 9.30 → 22.40 Å | **+1.4567** | 2.552 |
+| rest | +0.0206 | 2.572 |
 
-- **no negative shell**: G stays ≥1 at all r → parallel (ferroelectric-like) local
-  orientational order, opposite to acetonitrile's antiparallel first shell.
-- shell increments: [0,3.7 Å] −0.001; [3.7,8.7 Å] +0.666; [8.7,11.9 Å] +0.244.
-- time: τ_self = **7.37 ps**, τ_coll = **9.05 ps** (acetonitrile: 3.73 / 2.63 ps).
-- ⚠ g run-to-run: 1.787 here (120 ps) vs **3.668 ± 1.039** (200 ps run) → not
-  converged; block SE of the long run was ±1.04.
+**Reading**:
+- Acetonitrile: first shell **antiparallel** (G drops to 0.61), second shell
+  rebound, then a slow recovery to g≈1.12.
+- DMSO: **parallel everywhere** (G never below 1); G reaches 1.73 at 8.5 Å.
+- DMF: weak antiparallel first shell (0.82 at 5.4 Å), then a large parallel rise.
+- For DMSO and DMF the **largest contribution to g comes from r > 10 Å**
+  (+1.09 and +1.46), not from the first coordination shell → a short-range
+  "first-shell" descriptor alone cannot represent the collective response.
+
+## Time correlation (FFT autocorrelation, same runs)
+
+| solvent | τ_self (ps) | τ_coll (ps) |
+|---|---:|---:|
+| acetonitrile | 3.90 | 4.58 |
+| DMSO | 7.40 | 8.69 |
+| DMF | 7.90 | 9.04 |
+
+## Run-to-run variation of g (same protocol, independent velocity seeds)
+
+| solvent | 120 ps runs | 200–300 ps runs (earlier) |
+|---|---|---|
+| acetonitrile | 0.947, 1.258, 1.121 | 1.675 ± 0.208 (300 ps) |
+| DMSO | 1.787, 2.209, 3.272 | 3.668 ± 1.039 (200 ps) |
+| DMF | 1.775, 1.756, 2.572 | 1.252 ± 0.223 (200 ps) |
+
+⇒ **g is NOT converged** in any of these runs (spread comparable to the value).
+G(r) shape (sign of first shell, monotonic DMSO) is consistent across runs;
+absolute plateau is not. All interpretations are structural/qualitative.
+
+Status: S17/S18/S19/S20 pilot done for 3 solvents. S21 H-bond lifetime not done.
+S22 shape/size not done. Truncation issue fixed 2026-12-20.
