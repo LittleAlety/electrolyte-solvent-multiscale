@@ -74,7 +74,7 @@ def main() -> int:
         made.append(tag)
     # distance scan: move B along axis by delta (A)
     for dr in [-0.4,-0.2,0.0,0.2,0.4,0.8,1.2,1.6,2.0,2.4]:
-        xb2=xb+axis*(dr*1e-10)
+        xb2=xb+axis*dr   # coords are in Angstrom; dr in Angstrom
         tag=f"dist_{dr:+.1f}"
         jd=JOBS/f"scan_{name}__{tag}"; jd.mkdir(parents=True,exist_ok=True)
         write_xyz(jd/"job.xyz",syms,np.vstack([xa,xb2]))

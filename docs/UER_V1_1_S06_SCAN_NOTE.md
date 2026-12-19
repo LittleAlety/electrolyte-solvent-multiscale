@@ -2,23 +2,43 @@
 
 Protocol: optimised r2SCAN-3c dimer geometry, fragment B rigidly rotated
 (twist, about the COM(A)–COM(B) axis) or translated along that axis (distance);
-single points at r2SCAN-3c TightSCF. 22 jobs submitted to WHU HPC.
+single points at r2SCAN-3c TightSCF, 4 cores each.
 
-## Self-check (passed)
+## Twist scan — COMPLETE (12 points)
 
-twist 0° single point = −339.755756095835 Eh vs optimised dimer final energy
-−339.755756103623 Eh → agreement 8×10⁻⁹ Eh. The rigid transformation reproduces
-the optimised geometry.
+| theta (deg) | ΔE (kcal/mol) |
+|---:|---:|
+| 0 | 0.000 |
+| 30 | 2.868 |
+| 60 | 8.666 |
+| 90 | 14.896 |
+| 120 | 23.411 |
+| 150 | 37.659 |
+| **180** | **48.322** |
+| 210 | 37.665 |
+| 240 | 23.415 |
+| 270 | 14.893 |
+| 300 | 8.677 |
+| 330 | 2.874 |
 
-## First point
+- **Self-check**: θ=0 single point (−339.755756095835 Eh) equals the optimised
+  dimer final energy (−339.755756103623) to 8×10⁻⁹ Eh.
+- Symmetric: 30 ↔ 330 (2.868/2.874), 60 ↔ 300 (8.666/8.677), 90 ↔ 270 (14.896/14.893),
+  120 ↔ 240 (23.411/23.415), 150 ↔ 210 (37.659/37.665) → rigid rotation is exact.
+- **Barrier 48.3 kcal/mol at 180°**: rigidly rotating the H-bonded pair about the
+  COM–COM axis destroys the hydrogen bond / causes steric clash. This is the
+  orientation PES of the *rigid* dimer, not a relaxed scan and not a thermal average.
 
-| theta (deg) | E (Eh) | ΔE (kcal/mol) |
-|---:|---:|---:|
-| 0 | −339.755756 | 0.000 |
-| 30 | −339.751185 | **+2.868** |
+## Distance scan — first submission had a unit bug
 
-Remaining 10 twist angles (60…330) and the 10 distance points (−0.4 … +2.4 Å)
-submitted; results pending.
+The first 10 distance jobs all returned identical energies because the
+translation used `dr*1e-10` while coordinates are in Å (bug in
+`prep_dimer_orientation_scans.py`; fixed to `axis*dr`).  Depths re-generated
+(verified coordinate shifts 3.31 → 5.97 Å) and re-submitted (5226276–5226289).
+Those earlier "all-zero" results are invalid and are NOT used.
 
-Note: "+" in directory names was rejected by the HPC bridge path validator;
-those dirs were renamed dist_pX.Y (positive) and resubmitted.
+## Fragment bookkeeping (also fixed)
+
+Only 44 of the 96 trimer-fragment single points had actually been submitted
+(others were uploaded but never submitted while the queue was full). 13 of the
+52 missing were submitted; the rest will follow as slots free.
