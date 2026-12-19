@@ -63,3 +63,38 @@ Only 44 of the 96 trimer-fragment single points had actually been submitted
   extension costs +2.55; repulsion wall steeper than the attractive tail.
 - Rigid scan (no relaxation of internal geometry / no relaxation of the other
   DOF) → the true relaxed distance PEC would be lower, especially at short r.
+
+## Second system: dmso–water (13 atoms) — twist complete, distance 9/10 (last point submitted)
+
+Twist barrier and shape:
+
+| θ (deg) | formamide–formamide | dmso–water |
+|---:|---:|---:|
+| 0 | 0.000 | 0.000 |
+| 30 | 2.868 | 2.466 |
+| 60 | 8.666 | 8.132 |
+| 90 | 14.896 | 14.317 |
+| 120 | 23.411 | 19.716 |
+| 150 | 37.659 | 23.527 |
+| **180** | **48.322** | **24.914** |
+
+Both symmetric about 180°. The rigid twist barrier for dmso–water is about half
+of formamide–formamide (24.9 vs 48.3 kcal/mol), while the binding energies are
+10.2 vs 14.8 kcal/mol (ratio barrier/binding 2.44 vs 3.27).
+
+Distance scans (Δr relative to the optimised dimer):
+
+| Δr (Å) | formamide–formamide | dmso–water |
+|---:|---:|---:|
+| −0.4 | 8.032 | 3.875 |
+| −0.2 | 1.474 | 0.757 |
+| 0 | 0.000 | 0.000 |
+| +0.2 | 0.820 | 0.473 |
+| +0.4 | 2.551 | 1.502 |
+| +0.8 | 6.332 | 3.911 |
+| +1.2 | 9.305 | 5.975 |
+| +1.6 | 11.347 | 7.473 |
+| +2.0 | 12.726 | 8.481 |
+
+dmso–water is softer in both coordinates; both show steeper compression than
+extension. Still rigid scans only.
