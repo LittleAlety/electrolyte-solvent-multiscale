@@ -37,3 +37,16 @@ All four Delta-alpha_iso are negative. Descriptive correlations (n=4, AAB):
 - |Delta-alpha| vs dev: rho = +0.8 (p=0.2)
 - |E3| vs dev: rho = -1.0 (p=0.0)
 Signs opposite and n=4 only -> suggestive at best, no claim.
+
+## AAA results (round 54) — 8 compositions total (AAB + AAA)
+
+| system | AAB dalpha_iso | AAA dalpha_iso | AAB anisotropy | AAA anisotropy |
+|---|---:|---:|---:|---:|
+| dmso-water | -0.950 | -1.251 | 1.954 | 2.900 |
+| formamide-DMF | -1.205 | -1.007 | 2.166 | 1.774 |
+| ethanol-formamide | -0.829 | -0.687 | 1.761 | 1.443 |
+| ethylene_glycol-formamide | -0.629 | -1.164 | 1.678 | 2.441 |
+
+All negative. AAB vs AAA ordering differs (EG jumps from smallest |dalpha| to large).
+Correlations (descriptive): AAB |dalpha| vs |E3| rho=-0.8; AAA +0.2; pooled +0.5 (n=8).
+|dalpha| vs dev: AAB +0.8, AAA +0.4.

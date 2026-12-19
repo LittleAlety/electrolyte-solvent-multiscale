@@ -30,17 +30,18 @@ def parse(path: Path):
 def main() -> int:
     systems=sys.argv[1:] or ["dmso__water"]
     rows=[]
-    for s in systems:
-        base=f"polar_{s}__AAB"
+    for arg in systems:
+        s, comp = (arg.split(":") + ["AAB"])[:2] if ":" in arg else (arg, "AAB")
+        base=f"polar_{s}__{comp}"
         t=parse(RES/base/"job.out")
         fr={tag:parse(RES/f"{base}__{tag}"/"job.out") for tag in ["f0","f1","f2","f0f1","f0f2","f1f2"]}
         if t is None or any(v is None for v in fr.values()):
-            rows.append({"system":s,"status":"missing"}); continue
+            rows.append({"system":s,"composition":comp,"status":"missing"}); continue
         T,iso,aniso=t
         D=T-(fr["f0f1"][0]+fr["f0f2"][0]+fr["f1f2"][0])+(fr["f0"][0]+fr["f1"][0]+fr["f2"][0])
         isoD=float(np.trace(D)/3); evD=np.linalg.eigvalsh((D+D.T)/2)
         anisoD=float(np.sqrt(0.5*((evD[0]-evD[1])**2+(evD[1]-evD[2])**2+(evD[2]-evD[0])**2)))
-        rows.append({"system":s,"status":"ok",
+        rows.append({"system":s,"composition":comp,"status":"ok",
             "alpha_iso_ABC":round(iso,3),"alpha_iso_sum_fragments_naive":round(sum(fr[k][1] for k in ["f0","f1","f2"]),3),
             "dalpha_iso":round(isoD,4),"dalpha_anisotropy":round(anisoD,4),
             "dalpha_tensor":[[round(float(x),3) for x in row] for row in D],
