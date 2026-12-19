@@ -21,3 +21,19 @@ Submitted: dmso–water AAB and formamide–DMF AAB (7 jobs each, 14 total).
 
 Both Delta-alpha_iso are negative (polarizability reduced relative to the additive
 fragment sum). Ethanol-formamide and EG-formamide AAB Polar jobs submitted.
+
+## ALL FOUR AAB (round 52)
+
+| system | dalpha_iso (a.u.) | anisotropy (a.u.) | E3 (kcal/mol) | dev |
+|---|---:|---:|---:|---:|
+| formamide-DMF | **-1.205** | 2.166 | -0.600 | 14.91 |
+| dmso-water | -0.950 | 1.954 | -0.930 | 6.56 |
+| ethanol-formamide | -0.829 | 1.761 | -3.716 | 2.41 |
+| ethylene_glycol-formamide | -0.629 | 1.678 | -2.477 | 3.57 |
+
+All four Delta-alpha_iso are negative. Descriptive correlations (n=4, AAB):
+- |Delta-alpha| vs |E3|: Spearman rho = **-0.8** (p=0.2) -> energy and response
+  non-additivity are NOT the same quantity (H-U11-10 direction).
+- |Delta-alpha| vs dev: rho = +0.8 (p=0.2)
+- |E3| vs dev: rho = -1.0 (p=0.0)
+Signs opposite and n=4 only -> suggestive at best, no claim.
