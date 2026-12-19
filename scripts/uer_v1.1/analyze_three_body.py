@@ -27,13 +27,14 @@ def energy(d: Path):
 
 def main() -> int:
     rows=[]; missing=[]
-    for d in sorted(RES.glob("tri_*__AAB")):
-        name=d.name[len("tri_"):-len("__AAB")]  # e.g. dmso__water
-        base=RES/f"tri_{name}__AAB"
+    jobs=[(c,d) for c in ["AAA","AAB","ABB","BBB"] for d in sorted(RES.glob(f"tri_*__{c}"))]
+    for comp,d in jobs:
+        name=d.name[len("tri_"):-len(f"__{comp}")]  # e.g. dmso__water
+        base=RES/f"tri_{name}__{comp}"
         tr=energy(base)
         if not tr or not tr["terminated"]: missing.append(str(base)); continue
-        frags={tag:energy(RES/f"tri_{name}__AAB__{tag}") for tag in ["f0f1","f0f2","f1f2","f0","f1","f2"]}
-        if any(v is None for v in frags.values()): missing.append(name); continue
+        frags={tag:energy(RES/f"tri_{name}__{comp}__{tag}") for tag in ["f0f1","f0f2","f1f2","f0","f1","f2"]}
+        if any(v is None for v in frags.values()): missing.append(name+"__"+comp); continue
         e3=tr["E"] - (frags["f0f1"]["E"]+frags["f0f2"]["E"]+frags["f1f2"]["E"]) + (frags["f0"]["E"]+frags["f1"]["E"]+frags["f2"]["E"])
         de01=frags["f0f1"]["E"]-frags["f0"]["E"]-frags["f1"]["E"]
         de02=frags["f0f2"]["E"]-frags["f0"]["E"]-frags["f2"]["E"]
@@ -41,7 +42,7 @@ def main() -> int:
         rows.append({"dE_f0f1_kcal":de01*H2K,"dE_f0f2_kcal":de02*H2K,"dE_f1f2_kcal":de12*H2K,
                      "sum_pairs_kcal":(de01+de02+de12)*H2K,
                      "ratio_E3_over_pairs": e3/(de01+de02+de12) if (de01+de02+de12)!=0 else None,
-                     "system":name,"E_ABC_Eh":tr["E"],"E_f0f1":frags["f0f1"]["E"],"E_f0f2":frags["f0f2"]["E"],
+                     "composition":comp,"system":name,"E_ABC_Eh":tr["E"],"E_f0f1":frags["f0f1"]["E"],"E_f0f2":frags["f0f2"]["E"],
                      "E_f1f2":frags["f1f2"]["E"],"E_f0":frags["f0"]["E"],"E_f1":frags["f1"]["E"],"E_f2":frags["f2"]["E"],
                      "E3_Eh":e3,"E3_kcal":e3*H2K,"E3_kJ":e3*H2K*4.184,
                      "all_terminated":all(v["terminated"] for v in [tr]+list(frags.values()))})

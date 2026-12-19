@@ -37,3 +37,19 @@ All four E3 are negative; the order (ethanol-formamide 3.72 > EG-formamide 2.48
 non-ideality order. The full 16
 (AAA/AAB/ABB/BBB × 4 systems) plus dipole/polarizability non-additivity are
 outstanding.
+
+## Update 2026-12-20: first AAA result (all 16 trimer geometries now optimised)
+
+`tri_dmso__water__AAA` (30 atoms) rigid fragments:
+
+| composition | E3 (kcal/mol) | pairwise sum | ratio |
+|---|---:|---:|---:|
+| **dmso–water AAA** | **−2.392** | −17.75 | 13.5 % |
+| dmso–water AAB | −0.930 | −19.33 | 4.8 % |
+| ethanol–formamide AAB | −3.716 | −20.45 | 18.2 % |
+| EG–formamide AAB | −2.477 | −23.97 | 10.3 % |
+| formamide–DMF AAB | −0.600 | −25.34 | 2.4 % |
+
+5/16 compositions now have E(3); all negative. For dmso–water the AAA cluster
+(three DMSO) is more cooperative than AAB (2.39 vs 0.93). Other compositions'
+fragment single points are running now.
