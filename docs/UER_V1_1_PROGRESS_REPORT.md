@@ -1,0 +1,76 @@
+# UER v1.1 — Progress Report (round 58 snapshot)
+
+Status: living document. It summarises what has actually been computed and what
+is still open; the evidence JSON files remain the source of truth.
+
+## 1. Register state
+
+- 64 WPs (8 done, 56 partial), 40 review subtasks U11-S01..S40 (16 partial, 24 pending)
+- 16 hypotheses H-U11-01..16: 1 EXPLORATORY_POSITIVE (H01), 1
+  CONDITIONALLY_SUPPORTED (H02), 1 EXPLORATORY (H10), 1 EXPLORATORY_NEGATIVE
+  (H12), rest NOT_TESTED/PENDING
+- 134 registered assets, 89 WP-asset links, 42 evidence files (sha256 in
+  EVIDENCE_REGISTER_v1.1.csv), 153 tests pass
+
+## 2. Level-by-level results (measured)
+
+### L0 (single-molecule / pure-liquid endpoints)
+- 118-pair design06: L0c+absolute target+Ridge LOO R2 = 0.532; relative target
+  0.108; GPR 0.735; LOSO mean -0.32; family-grouped -4.26; L0a RDKit -0.056
+- No universal L0 ceiling (H02 conditionally supported)
+
+### L1 (two-body)
+- r2SCAN-3c dimer binding energies + DeltaE_ex for 11 pairs, 10 fully
+  frequency-verified minima (1 saddle: ethanol-formamide)
+- n=9 verified pairs: Spearman rho(|DeltaE_ex|, dev) = 0.60 exact p=0.097;
+  L0 {eps_lo,eps_hi} LOO R2 0.211 -> +|DeltaE_ex| 0.696, delta R2 +0.485,
+  permutation p=0.0055; robust across 6 richer L0 feature sets
+- rigid orientation/distance scans for 4 systems: formamide-formamide,
+  dmso-water, ethanol-formamide, EG-formamide (12 twist + 10 distance each)
+  - twist barriers 48.3 / 24.9 / 27.0 / 28.3 kcal/mol; barrier vs |dE| rho +0.8
+  - distance curves asymmetric; compression steeper
+
+### L2 (many-body: 16/16 compositions)
+- E(3) all negative: AAA -1.33..-2.39, AAB -0.60..-3.72, ABB -0.36..-4.80,
+  BBB -0.35..-1.76 kcal/mol
+- mean |E3| per system: dmso-water 2.03, ethanol-formamide 2.65,
+  EG-formamide 2.49, formamide-DMF 0.67; Spearman mean |E3| vs dev = -1.0 (n=4)
+- trimer dipole non-additivity |Delta-mu| 0.054-0.112 D (4 AAB)
+- trimer polarizability non-additivity Delta-alpha_iso (16/16): -0.117 ..
+  -1.251 a.u., all negative; pooled |Delta-alpha| vs |E3| rho = -0.606
+  (p=0.013), system-mean rho = -0.4 (n=4)
+  -> energy and response non-additivity are not the same quantity
+
+### L3 (liquid collective)
+- acetonitrile MD 3 seeds 1 ns: eps mean 20.83, seed sd 1.29, vs exp 35.9
+  (-42%) NOT_CONVERGED; fixed-charge model
+- single-run g_K ledger 7 solvents: acetonitrile 1.68, DMSO 3.67, DMF 1.25,
+  methanol 2.95, ethanol 3.53, EG 1.54, formamide 2.09 (not converged)
+- eps(MD) vs exp: -27% (acn 300ps run), +26% DMSO, -56% DMF, -54% methanol,
+  -81% ethanol, -81% EG, -57% formamide -> fixed-charge model very poor for
+  H-bond donors
+- G(r) finite-box (216 mol, 120 ps): acetonitrile first shell 0.61 (anti-parallel);
+  DMSO G>=1 monotonic (parallel); DMF weak anti then parallel rise;
+  for DMSO/DMF most of g comes from r > 10 A
+- tau_self/tau_coll: acetonitrile 3.90/4.58 ps, DMSO 7.40/8.69, DMF 7.90/9.04
+- mixture MD (S23/S24): DMSO-water composition series AB share
+  0.371/0.273/0.038 (x=0.25/0.5/0.75); 4 systems at x=0.5 AB 0.273/0.269/0.351/0.158
+  (no monotone link with dev, rho +0.2, n=4); eps ~14-15 far below experiment
+
+### L4 (independent experimental validation)
+- NOT TESTED. No independent dataset acquired yet.
+
+## 3. Main honest caveats
+
+- n=9 pairs (L1) share components -> exploratory, not independent validation
+- n=4 systems for E3/Delta-alpha/dev relations -> descriptive only
+- MD not converged; single short runs for most solvents; fixed-charge model
+- all scans are rigid (no relaxation)
+- nothing is independently validated; no frozen confirmation panel analyzed
+
+## 4. Highest-value next steps
+
+1. acquire independent experimental data and freeze a confirmation panel
+2. longer / replicated MD (esp. H-bond donors)
+3. S13 conformational sensitivity; S14 four-body pilot
+4. DEC high-level job (16-core slot unavailable while u405 runs)
