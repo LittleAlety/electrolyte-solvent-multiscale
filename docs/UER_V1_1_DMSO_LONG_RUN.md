@@ -61,3 +61,25 @@ sampling, part model.
 | **600 ps** | **3.591** | 0.71 | **15.28** | **−58.7 %** |
 
 Length helps a lot (7.2 -> 15.3) but remains far below experiment.
+
+## Acetonitrile 600 ps (round 109) and 7-solvent 600 ps ledger
+
+| prod length | g_K | block SE | eps |
+|---|---:|---:|---:|
+| 200 ps | 1.675 | 0.21 | 26.24 |
+| **600 ps** | **1.418** | 0.149 | **22.97** |
+
+All seven solvents at 600 ps (single run each, 216 mol, same protocol):
+
+| solvent | g_K(600) | eps(600) | eps exp | dev |
+|---|---:|---:|---:|---:|
+| DMSO | 2.795 | 49.46 | 46.7 | **+5.9 %** |
+| acetonitrile | 1.418 | 22.97 | 35.9 | −36.0 % |
+| DMF | 1.758 | 21.92 | 36.7 | −40.3 % |
+| methanol | 2.513 | 14.81 | 32.7 | −54.7 % |
+| formamide | 1.842 | 46.52 | 109.5 | −57.5 % |
+| ethylene glycol | 3.591 | 15.28 | 37.0 | −58.7 % |
+| ethanol | 2.939 | 9.51 | 24.3 | −60.8 % |
+
+=> with 600 ps the fixed-charge model gets DMSO right and the rest low;
+the H-bond donor solvents stay far below experiment.
