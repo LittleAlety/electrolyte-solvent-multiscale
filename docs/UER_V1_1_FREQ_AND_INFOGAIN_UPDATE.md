@@ -80,3 +80,15 @@ Clean subset (n=7 with dev data):
 
 Still **EXPLORATORY_POSITIVE** (pairs share components). The earlier AB-only
 n=9 (ΔR²=+0.485, p=0.0055) and this fully verified n=7 give the same direction.
+
+## Bootstrap uncertainty of the n=9 L1 result (round 71)
+
+Pair bootstrap (2000 resamples with replacement, same LOO Ridge protocol):
+
+| statistic | observed | bootstrap mean | 95% CI | fraction > 0 |
+|---|---:|---:|---|---:|
+| delta R2 (L0 -> L0+|DE_ex|) | +0.485 | +0.352 | [−0.126, +0.901] | 89.1% |
+| Spearman rho | 0.60 | — | [−0.263, 1.0] | — |
+
+So the positive increment is supported in ~89% of resamples but the interval
+includes zero: the effect is real-looking but small-sample uncertain.
