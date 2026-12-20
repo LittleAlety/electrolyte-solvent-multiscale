@@ -45,3 +45,18 @@ All kcal/mol, r2SCAN-3c, BSSE corrected (gCP). In every case the binding is a
 balance of strong electrostatic attraction (and XC) against Pauli repulsion;
 dispersion is small (−0.15 to −0.89 kcal/mol). No dimer is dispersion-bound in
 this set — all are H-bonded/polar. Pilot: five dimers, rigid fragment geometries.
+
+## Round 88: add formamide–DMF (6 dimers) and compare with non-ideality
+
+| dimer | dev | Bond | Electrostatic | Pauli | ΔE⁰(XC) | Orbital | Dispersion |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ethanol–formamide | 2.41 | −9.57 | −15.66 | +22.63 | −10.43 | −6.84 | −0.53 |
+| EG–formamide | 3.57 | −14.18 | −21.45 | +31.76 | −14.56 | −10.50 | −0.89 |
+| dmso–water | 6.56 | −9.84 | −15.51 | +23.12 | −11.09 | −6.95 | −0.52 |
+| **formamide–DMF** | **14.91** | **−7.60** | **−9.18** | +12.81 | −7.25 | −3.64 | −0.90 |
+
+Spearman against dev (n=4, descriptive): |Electrostatic| rho = −0.8 (p=0.2);
+Pauli / XC / Orbital / Bond rho = −0.4; Dispersion +0.4.
+The largest-dev pair (formamide–DMF) has the smallest electrostatic term —
+consistent with the earlier finding that its E(3) is smallest. No strong
+systematic relation (n=4).
