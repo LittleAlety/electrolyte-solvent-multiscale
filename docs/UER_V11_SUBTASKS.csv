@@ -25,7 +25,7 @@ U11-S23,binary-mixture component-resolved dipole fluctuation AA/AB/BB,S-E,U11-D0
 U11-S24,mixture composition dependence of mechanism,S-E,U11-D08,4,yes,partial,U11_S24_MIXTURE_COMPOSITION.json (dmso-water x=0.25/0.5/0.75)
 U11-S25,hydrogen-bond network and cluster distribution in mixture,S-E,U11-D08,4,yes,pending,
 U11-S26,excess volume and mixing enthalpy association,S-E,U11-D08,4,no,pending,
-U11-S27,dielectric vs viscosity non-ideality (shared mechanism?),S-E,U11-D08,4,no,pending,
+U11-S27,dielectric vs viscosity non-ideality (shared mechanism?),S-E,U11-D08,4,no,partial,"U11_S27_DIELECTRIC_VS_VISCOSITY.json (13 pairs, rho=-0.12)"
 U11-S28,local coordination structure and electronic response,S-F,U11-C04,5,yes,pending,
 U11-S29,ionization energy vs solvation shell,S-F,U11-C07,5,yes,partial,U11_S29_IONIZATION_PILOT.json (water VIE 12.47/10.98/10.19 eV monomer/dimer/tetramer)
 U11-S30,representative clusters from liquid MD,S-F,U11-D02,5,yes,pending,
