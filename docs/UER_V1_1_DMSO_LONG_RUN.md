@@ -52,3 +52,12 @@ Again length does NOT fix it: model limitation for the O-H donor solvent.
 
 Length helps (16.4 -> 21.9) but a large deviation remains (-40 %): part
 sampling, part model.
+
+## Ethylene glycol 600 ps (round 108)
+
+| prod length | g_K | block SE | eps | dev vs exp 37.0 |
+|---|---:|---:|---:|---:|
+| 200 ps | 1.543 | 0.28 | 7.21 | −80.5 % |
+| **600 ps** | **3.591** | 0.71 | **15.28** | **−58.7 %** |
+
+Length helps a lot (7.2 -> 15.3) but remains far below experiment.
