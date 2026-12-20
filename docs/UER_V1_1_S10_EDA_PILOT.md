@@ -73,3 +73,15 @@ systematic relation (n=4).
 The rigid twist barrier orders exactly like the magnitude of the electrostatic
 term: the deeper the electrostatic well, the harder it is to twist the dimer.
 Descriptive, n=4, but mechanistically suggestive.
+
+## Round 91: EDA-NOCV for all 11 dimers (9 verified pairs + formamide–formamide + water–water)
+
+New dimers (Bond, Electrostatic, Pauli, all kcal/mol):
+ethanolamine–formamide (−11.25, −15.97, +23.46); EG–DMF (−12.33, −16.69, +25.58);
+ethanolamine–EG (−10.55, −14.95, +22.80); ethanolamine–ethanol (−6.29, −9.34, +14.39);
+ethanolamine–DMF (−7.21, −8.15, +13.39); ethanol–DMF (−7.12, −11.06, +16.70).
+
+Correlation of EDA terms with |DeltaE_ex| across the 9 verified pairs (n=9, descriptive):
+Electrostatic rho −0.38 (p=0.31); Pauli −0.43; XC −0.55 (p=0.13); Orbital −0.38;
+Dispersion −0.30; Bond −0.25. None significant -> the two-body energy-decomposition
+terms do NOT strongly predict the exchange energy either.
