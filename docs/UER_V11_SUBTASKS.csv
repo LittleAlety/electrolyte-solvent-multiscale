@@ -8,7 +8,7 @@ U11-S06,dimer relative-orientation scan,S-B,U11-C09,2,yes,partial,U11_S06_SCAN_{
 U11-S07,dimer distance scan (potential energy curve),S-B,U11-C09,2,yes,partial,U11_S06_SCAN_{4 systems}.json; distance 10 pts each
 U11-S08,parallel vs antiparallel dimer competition,S-B,U11-C09,2,yes,partial,twist curves: parallel vs antiparallel (theta=0 vs 180)
 U11-S09,hydrogen-bonded vs non-H-bonded conformer comparison,S-B,U11-C09,2,yes,pending,
-U11-S10,SAPT or other energy decomposition pilot,S-B,U11-C09,3,yes,pending,
+U11-S10,SAPT or other energy decomposition pilot,S-B,U11-C09,3,yes,partial,"U11_S10_EDA_WATER_DIMER.json (EDA-NOCV water dimer: E_el -10.27, Pauli +17.57, XC -7.26, orb -4.75, bond -3.96 kcal/mol)"
 U11-S11,two-body thermal orientational average C_AB(T),S-B,U11-C09,2,yes,partial,U11_S11_BOLTZMANN_1D.json (1-D toy only)
 U11-S12,three-body polarizability non-additivity tensor,S-C,U11-C09,3,yes,partial,U11_S12_THREE_BODY_POLARIZABILITY.json (16/16 compositions)
 U11-S13,conformational sensitivity of three-body energy,S-C,U11-C09,3,yes,partial,"U11_S13_CONFORMER_PILOT.json (5 twisted conformers, 4 systems)"
