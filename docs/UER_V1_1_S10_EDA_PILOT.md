@@ -30,3 +30,18 @@ Reading: water dimer binding is a balance of electrostatic attraction (−10.3)
 against Pauli repulsion (+17.6), with XC (−7.3) and orbital relaxation (−4.8)
 contributing. Pilot only: one dimer, rigid fragment geometry, no frequency
 verification; EDA-NOCV is not SAPT (different partition).
+
+## EDA-NOCV for four more optimised dimers (round 87)
+
+| dimer | Bond | Electrostatic | Pauli | ΔE⁰(XC) | Orbital | Dispersion | gCP |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| water–water | −3.96 | −10.27 | +17.57 | −7.26 | −4.75 | −0.15 | +0.89 |
+| dmso–water | −9.84 | −15.51 | +23.12 | −11.09 | −6.95 | −0.52 | +1.10 |
+| ethanol–formamide | −9.57 | −15.66 | +22.63 | −10.43 | −6.84 | −0.53 | +1.25 |
+| EG–formamide | −14.18 | −21.45 | +31.76 | −14.56 | −10.50 | −0.89 | +1.45 |
+| formamide–formamide | −15.37 | −24.43 | +35.13 | −14.16 | −12.73 | −0.65 | +1.48 |
+
+All kcal/mol, r2SCAN-3c, BSSE corrected (gCP). In every case the binding is a
+balance of strong electrostatic attraction (and XC) against Pauli repulsion;
+dispersion is small (−0.15 to −0.89 kcal/mol). No dimer is dispersion-bound in
+this set — all are H-bonded/polar. Pilot: five dimers, rigid fragment geometries.
