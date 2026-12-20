@@ -23,3 +23,13 @@ run-to-run spread at shorter lengths was ~0.9. Pilot.
 So for formamide the −57 % error persists with a 3x longer run: it is a model
 limitation (g too low: 1.84, needed ~4.5 for eps 109.5), not a sampling artifact.
 Contrast DMSO where 600 ps mostly fixed the error.
+
+## Ethanol 600 ps (round 105)
+
+| prod length | g_K | block SE | eps | dev vs exp 24.3 |
+|---|---:|---:|---:|---:|
+| 200 ps | 3.528 | 0.56 | 4.53 | −81 % |
+| **600 ps** | **2.939** | 0.549 | **9.51** | **−61 %** |
+
+Length helps (4.5 -> 9.5) but the deviation remains large (-61 %): partly
+sampling, partly model (H-bond donor solvent, g not high enough).
