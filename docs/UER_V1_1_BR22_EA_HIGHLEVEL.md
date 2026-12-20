@@ -14,3 +14,21 @@ physical result. Together with the earlier DMC anion SCF divergence (U11_C07), t
 that isolated-anion SCF in SMD(acetonitrile) is numerically fragile at this level for these
 carbonate/ether solvents; a bound EC anion could neither be confirmed nor excluded here.
 This will be recorded as a NEGATIVE/inconclusive technical outcome, not as an EA value.
+
+## Single-point (vertical) EA at the r2SCAN-3c geometries (high level, 4 cores)
+
+| solvent | E(neutral) Eh | E(anion) Eh | vertical EA (eV) | valid? |
+|---|---:|---:|---:|---|
+| DME | -309.103582 | -309.135630 | **-0.872** | yes (sign agrees with r2SCAN-3c -0.435) |
+| EC | -342.647490 | -362.321844 | (-535.4) | **NO - variational collapse** |
+
+EC single point: the SCF energy fell from -342.55 to -362.32 Eh across iterations
+(~20 Eh) - the excess electron collapsed into the diffuse basis/SMD cavity. This is a
+numerical artifact, not a physical anion state.
+
+**BR22 high-level conclusion**
+- DME: **no bound anion** at the high level (vertical EA -0.87 eV), consistent with the
+  r2SCAN-3c result (-0.44 eV).
+- EC: **inconclusive** — Opt+Freq aborted in LEANSCF, SP collapsed variationally. The
+  r2SCAN-3c value (-0.99 eV, unbound) remains a lower-level indication only. A stabilized
+  SCF protocol or a different functional would be required.
