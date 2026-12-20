@@ -23,3 +23,14 @@ Reading: for this cyclic water tetramer the many-body series is converging:
 each higher order is ~27% (3/2) then ~11% (4/3) of the previous. The four-body
 term is not negligible at this accuracy. Pilot only: one water cluster, rigid
 fragments, no frequency verification, no other systems.
+
+## S15 truncation-error view (same tetramer)
+
+| truncation | approx binding (kcal/mol) | error (kcal/mol) | relative error |
+|---|---:|---:|---:|
+| 2-body only | −20.329 | −6.474 | 24.2 % |
+| 2+3 body | −26.176 | −0.627 | 2.3 % |
+| full 2+3+4 | −26.803 | 0 | 0 |
+
+So on this water tetramer: 2-body truncation misses ~24% of the binding energy
+and the 2+3 truncation misses ~2.3%. One system only.

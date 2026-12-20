@@ -144,3 +144,4 @@ ASSET-U11-S21-TAU,dataset,collective_response,08_evidence/07_分子间相互作�
 ASSET-U11-H01-BOOTSTRAP,dataset,information_value,08_evidence/07_分子间相互作用/U11_H01_BOOTSTRAP.json,external,47a17fbda35bac8e3e3a1e20cf2251ba0dadafd211282994fb2b8b6f4edd11e6,1.0,,,,,2026-12-20T00:43:33Z,passed,QC-B,present,see source,
 ASSET-U11-H01-JACK,dataset,information_value,08_evidence/07_分子间相互作用/U11_H01_JACKKNIFE.json,external,0e23b8e86155a1a0469eb9f7a09d9df6bfbae8f5670daaa5377bf32faf872aa7,1.0,,,,,2026-12-20T00:44:17Z,passed,QC-B,present,see source,
 ASSET-U11-S14,dataset,intermolecular,08_evidence/07_分子间相互作用/U11_S14_FOUR_BODY_PILOT.json,external,603f0c183706ee7f1f69236018f991966b0f4c9a18f8f8a63e5e25629e127b9b,1.0,,,,,2026-12-20T01:00:30Z,passed,QC-B,present,see source,
+ASSET-U11-S15,dataset,intermolecular,08_evidence/07_分子间相互作用/U11_S14_S15_TRUNCATION.json,external,2d6c1537374716e1222ead1167bfd060e110dcbd9394f607e4a51ad798ea8d38,1.0,,,,,2026-12-20T01:01:09Z,passed,QC-B,present,see source,
