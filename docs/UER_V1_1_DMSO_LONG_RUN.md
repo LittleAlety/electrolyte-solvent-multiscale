@@ -33,3 +33,12 @@ Contrast DMSO where 600 ps mostly fixed the error.
 
 Length helps (4.5 -> 9.5) but the deviation remains large (-61 %): partly
 sampling, partly model (H-bond donor solvent, g not high enough).
+
+## Methanol 600 ps (round 106)
+
+| prod length | g_K | block SE | eps | dev vs exp 32.7 |
+|---|---:|---:|---:|---:|
+| 200 ps | 2.946 | 0.53 | 15.21 | −53.5 % |
+| **600 ps** | **2.513** | 0.233 | **14.81** | **−54.7 %** |
+
+Again length does NOT fix it: model limitation for the O-H donor solvent.
