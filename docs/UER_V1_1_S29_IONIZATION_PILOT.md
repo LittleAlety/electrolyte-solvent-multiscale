@@ -9,6 +9,7 @@ no relaxation of the cation.
 |---|---:|---:|---:|
 | water monomer | −76.418499 | −75.960262 | **12.469** |
 | water dimer | −152.843729 | −152.440245 | **10.979** |
+| water trimer | — | — | **10.362** |
 | water tetramer | −305.716706 | −305.342350 | **10.187** |
 
 Reading: the vertical ionization energy drops by 1.49 eV from monomer to dimer
@@ -20,3 +21,6 @@ consistent with that.
 
 Caveats: pilot, water clusters only, vertical (not adiabatic) IE, rigid cuts,
 no ZPE, no liquid sampling.
+
+
+Round 117: added the water trimer (rigid cut of the tetramer) -> 10.362 eV. Series: 12.469, 10.979, 10.362, 10.187 eV (monomer->tetramer), monotonic.
