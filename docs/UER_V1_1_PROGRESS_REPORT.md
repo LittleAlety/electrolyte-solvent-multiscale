@@ -149,3 +149,22 @@ below experiment (model limitation: g too low).
 - S21 pure-water baseline 0.187 H-bond/molecule -> FF under-structured caveat.
 - Subtask register: 35/40 partial; assets 172, links 127; 75 evidence files;
   153 tests.
+
+
+## Round 158 update (BREAKTHROUGH P0/P1 progress)
+
+- DEC high-level: candidate 5230277 converges at -739.17551784 Eh with 1 imaginary mode -50.72 cm-1
+  (saddle); historical-saddle geometry 5230278 converges at -739.17550908 Eh with only -7.85 cm-1
+  (near-minimum, small negative) -> both NOT strict minima; energies degenerate (0.0055 kcal/mol).
+  Cost 102.4+16.6=119.0 core-h.
+- BR02 QC: point-level dev 0..+20.27 (mean 11.569), system-level 11.569 within training 0.007-17.604.
+- Frozen L0 (Ridge/GPR trained on design06 only): retrospective MAE 12.62/11.57 -> fails on new pair.
+- S26: volume contraction explains only 13.9% of the dielectric non-ideality (|VE| vs |dev| rho +0.82, n=11).
+- BR14/BR15: E3 and d-alpha definitions consistent (recompute err 0 / 0.0024; 16/16 negative each).
+- BR23: ionization hole localised on O in water monomer (1.06 e) but delocalised in tetramer (0.27x4).
+- BR19: DMSO eps agreement partly error-cancellation (mu 4.52 vs ~3.96 D; g too low) -> not validated mechanism.
+- BR20: acetonitrile 216 vs 512 mol: finite size NOT separable from sampling variance.
+- BR13: grouped LOSO mean MAE 1.14; strong non-ideal solvents extrapolate poorly; L1 LOSO NOT_ESTIMABLE.
+- P1: propanol monomer true minimum; dE(PP)=-6.509, dE(PF)=-10.496 kcal/mol; synergy +0.142;
+  adding L1 WORSENS the new-pair prediction (7.21->3.28) -> supports H18 (family/mechanism dependence).
+- Assets 187, links 144, 153 tests; session core-h 172.99.
