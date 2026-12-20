@@ -57,7 +57,7 @@ U11-BR15,"audit 16/16 negative d-alpha: definition, coordinates, tensor consiste
 U11-BR16,finite-field independent polarizability reference implementation (few clusters),S-H,U11-S12,breakthrough,True,pending,
 U11-BR17,recover S26: excess molar volume from new mixture densities,S-H,U11-S26,breakthrough,False,partial,U11_S26_VOLUME_VS_DIELECTRIC.json + U11_BR02_QC_AUDIT.json (VE from measured densities; paper Table4 inconsistent)
 U11-BR18,S26: mixing enthalpy separately (not inferred from density),S-H,U11-S26,breakthrough,False,pending,blocked by design: mixing enthalpy not inferable from density (no enthalpy data)
-U11-BR19,"liquid mechanism: DMSO error-cancellation check (density, dipole, g, sampling length)",S-H,U11-D04,breakthrough,False,pending,
+U11-BR19,"liquid mechanism: DMSO error-cancellation check (density, dipole, g, sampling length)",S-H,U11-D04,breakthrough,False,partial,"U11_BR19_DMSO_CANCELLATION.json + docs/UER_V1_1_BR19_DMSO_CANCELLATION.md (eps agreement partly compensated: mu too high, g too low)"
 U11-BR20,"liquid mechanism: acetonitrile + one H-bond donor (electronic polarization, finite size)",S-H,U11-D04,breakthrough,False,pending,
 U11-BR21,pre-registered convergence protocol for longer trajectories,S-H,U11-D04,breakthrough,False,pending,
 U11-BR22,verify HPC jobs 5230277/5230278 real state; DME/EC EA when quota allows,S-H,U11-C07,breakthrough,True,pending,
