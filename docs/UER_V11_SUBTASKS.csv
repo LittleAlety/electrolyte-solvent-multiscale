@@ -13,7 +13,7 @@ U11-S11,two-body thermal orientational average C_AB(T),S-B,U11-C09,2,yes,partial
 U11-S12,three-body polarizability non-additivity tensor,S-C,U11-C09,3,yes,partial,U11_S12_THREE_BODY_POLARIZABILITY.json (16/16 compositions)
 U11-S13,conformational sensitivity of three-body energy,S-C,U11-C09,3,yes,partial,"U11_S13_CONFORMER_PILOT.json (5 twisted conformers, 4 systems)"
 U11-S14,four-body non-additivity pilot,S-C,U11-C09,3,yes,partial,U11_S14_FOUR_BODY_PILOT.json (cyclic water tetramer E4=-0.627 kcal/mol)
-U11-S15,many-body expansion reconstruction error vs truncation order,S-C,U11-C09,3,yes,pending,
+U11-S15,many-body expansion reconstruction error vs truncation order,S-C,U11-C09,3,yes,partial,"U11_S14_S15_TRUNCATION.json (2-body error 24.2%, 2+3 error 2.3%; water tetramer)"
 U11-S16,relation between energy non-additivity and response non-additivity,S-C,U11-C09,3,no,partial,U11_S16_ENERGY_VS_RESPONSE.json (n=4)
 U11-S17,distance-resolved dipole correlation G(r),S-D,U11-D04,1,yes,partial,"U11_S17_{acetonitrile,dmso,dmf}_spatial_time_dipole.json"
 U11-S18,cumulative Kirkwood-type correlation factor,S-D,U11-D04,1,yes,partial,G(r) cumulative in U11_S17_*.json
@@ -27,7 +27,7 @@ U11-S25,hydrogen-bond network and cluster distribution in mixture,S-E,U11-D08,4,
 U11-S26,excess volume and mixing enthalpy association,S-E,U11-D08,4,no,pending,
 U11-S27,dielectric vs viscosity non-ideality (shared mechanism?),S-E,U11-D08,4,no,pending,
 U11-S28,local coordination structure and electronic response,S-F,U11-C04,5,yes,pending,
-U11-S29,ionization energy vs solvation shell,S-F,U11-C07,5,yes,pending,
+U11-S29,ionization energy vs solvation shell,S-F,U11-C07,5,yes,partial,U11_S29_IONIZATION_PILOT.json (water VIE 12.47/10.98/10.19 eV monomer/dimer/tetramer)
 U11-S30,representative clusters from liquid MD,S-F,U11-D02,5,yes,pending,
 U11-S31,environment distribution of redox energies,S-F,U11-C07,5,yes,pending,
 U11-S32,stability ranking vs liquid information sufficiency,S-F,U11-C07,5,no,pending,
