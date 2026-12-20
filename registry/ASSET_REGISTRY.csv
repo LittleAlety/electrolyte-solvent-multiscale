@@ -153,3 +153,4 @@ ASSET-U11-S05,dataset,electronic_structure,08_evidence/07_分子间相互作用/
 ASSET-U11-S10,dataset,intermolecular,08_evidence/07_分子间相互作用/U11_S10_EDA_WATER_DIMER.json,external,d109e5f8f686137aa6c607fd963dda6cfc34097c5dcc881bb19685b73fa2f49d,1.0,,,,,2026-12-20T01:35:23Z,passed,QC-B,present,see source,
 ASSET-U11-S10-SET,dataset,intermolecular,08_evidence/07_分子间相互作用/U11_S10_EDA_DIMERS.json,external,4c12186917f56e2a22157affd05456db14e34c9489812b48e42d9be217a908da,1.0,,,,,2026-12-20T01:41:19Z,passed,QC-B,present,see source,
 ASSET-U11-S10-VSDEV,dataset,intermolecular,08_evidence/07_分子间相互作用/U11_S10_EDA_VS_DEV.json,external,0a9517a61cf98c1724639f178eb0ba63f8ad3a1a8b8a3cf2227f0ae1b8da6780,1.0,,,,,2026-12-20T01:45:10Z,passed,QC-B,present,see source,
+ASSET-U11-S10-BAR,dataset,intermolecular,08_evidence/07_分子间相互作用/U11_S10_EDA_VS_BARRIER.json,external,b7906d927f92144cb1b528ef480039251465878480ce1bb2585d03583d773b57,1.0,,,,,2026-12-20T01:45:47Z,passed,QC-B,present,see source,

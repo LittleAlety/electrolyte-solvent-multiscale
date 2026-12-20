@@ -60,3 +60,16 @@ Pauli / XC / Orbital / Bond rho = −0.4; Dispersion +0.4.
 The largest-dev pair (formamide–DMF) has the smallest electrostatic term —
 consistent with the earlier finding that its E(3) is smallest. No strong
 systematic relation (n=4).
+
+## Round 89: EDA terms vs twist barrier (4 systems with both)
+
+| term (|value|) | Spearman rho vs twist barrier | p |
+|---|---:|---:|
+| **Electrostatic** | **+1.0** | — |
+| Pauli, Orbital, Dispersion, Bond | +0.8 | 0.2 |
+| ΔE⁰(XC) | +0.6 | 0.4 |
+
+(n=4: dmso–water, formamide–formamide, ethanol–formamide, EG–formamide.)
+The rigid twist barrier orders exactly like the magnitude of the electrostatic
+term: the deeper the electrostatic well, the harder it is to twist the dimer.
+Descriptive, n=4, but mechanistically suggestive.
