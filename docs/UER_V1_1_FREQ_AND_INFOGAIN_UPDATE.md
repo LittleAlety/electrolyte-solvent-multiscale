@@ -92,3 +92,10 @@ Pair bootstrap (2000 resamples with replacement, same LOO Ridge protocol):
 
 So the positive increment is supported in ~89% of resamples but the interval
 includes zero: the effect is real-looking but small-sample uncertain.
+
+## Jackknife influence of the n=9 L1 result (round 72)
+
+Leave-one-pair-out delta R2: full 0.485; range 0.265–0.619 (all positive).
+Most influential: dropping dmf+formamide -> 0.265; dropping
+ethanolamine+formamide -> 0.619. So the sign is robust to dropping any single
+pair, but the magnitude depends strongly on the highest-dev pair.
