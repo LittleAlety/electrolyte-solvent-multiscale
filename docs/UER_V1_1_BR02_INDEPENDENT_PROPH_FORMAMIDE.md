@@ -1,0 +1,34 @@
+# BR02 — first independent binary-mixture dataset acquired (n-propanol + formamide)
+
+Source: A. V. Navarkhele & V. V. Navarkhele, J. Turkish Chem. Soc. A **2024**,
+11(3), 1017–1024, DOI 10.18596/jotcsa.1349140 (gold OA, CC-BY-NC-ND).
+Obtained from the ITU-hosted issue PDF (the Dergipark site was unreachable from
+this machine and Sci-Hub mirrors showed a captcha).
+
+## Independence checks
+- DOI not in the ThermoML-2020 training file (0 rows).
+- pair n-propanol+formamide not in design06 (124 pairs, 0 points for this pair);
+  both species appear in other pairs.
+- So: a NEW pair (unseen specific pair) though both solvents are individually seen.
+  This is retrospective external validation, NOT a strict blind test.
+
+## Tables extracted (11 mole fractions x_formamide = 0…1)
+- Table 1: static permittivity at 293.15 / 298.15 / 303.15 K (wet sensor, FDR;
+  manufacturer uncertainty ~ ±3 %; temperature ±1 °C; atmospheric pressure).
+- Table 2: density (g/cm3) and refractive index nD at 293.15 K.
+- Table 4: excess molar volume V^E (cm3/mol) at 293.15 K (paper: negative over
+  entire range, min −2.99 at x=0.41).
+
+## Derived quantities (293.15 K)
+- mole-fraction excess permittivity ε^E = ε − [x ε_f + (1−x) ε_p]: positive,
+  max +6.06 at x≈0.62.
+- our volume-fraction definition dev = ε − [φ ε_f + (1−φ) ε_p] with
+  φ = x V_f/(x V_f+(1−x) V_p), V from density: **positive, max +20.3** at x≈0.62.
+- V^E recomputed from reported densities: min −4.73; the paper's tabulated V^E
+  is min −2.99 -> max |difference| 1.8 cm3/mol. Also the paper's Table 3 pure
+  V_m(n-propanol)=77.29 does not match M/ρ=74.82 (Table 2 density 0.8032).
+  => internal inconsistencies in the source's derived quantities; flag before
+  using its V^E. Raw ε, ρ, nD are internally consistent (monotone, standard).
+
+Files: U11_BR02_PROPANOL_FORMAMIDE_EPS.csv, U11_BR02_PROPANOL_FORMAMIDE_DERIVED.csv,
+U11_BR02_PROPANOL_FORMAMIDE.json.  Frozen model not yet run on it (next step).
