@@ -1,0 +1,30 @@
+# P1 — n-propanol microphysics: computed results
+
+ORCA r2SCAN-3c TightSCF, 4 cores; all ORCA TERMINATED NORMALLY and converged.
+
+| job | JobID | atoms | elapsed | result |
+|---|---|---:|---|---|
+| propanol monomer Opt+Freq | 5244864 | 12 | 2m24s | E=-194.302275914530 Eh; 36 freqs, **no imaginary** -> true minimum |
+| propanol-propanol dimer Opt | 5244865 | 24 | 10m41s | E=-388.614924813299 Eh |
+| propanol-formamide dimer Opt | 5244866 | 18 | 8m47s | E=-364.185114901908 Eh |
+
+Pair interaction energies (r2SCAN-3c):
+- dE(propanol-propanol) = **-6.509 kcal/mol**
+- dE(propanol-formamide) = **-10.496 kcal/mol**
+(consistent with siblings: ethanol-ethanol -6.43, ethanol-formamide -9.68, formamide-formamide -14.77)
+
+Many-body exchange (synergy = dE_AB - 0.5(dE_AA+dE_BB)):
+**synergy(propanol+formamide) = -10.496 - 0.5(-6.509 + -14.765) = +0.142 kcal/mol** (small).
+
+## Does L1 improve the L0 failure on this pair? (retrospective)
+Fit on the 9 verified pairs (L0 = eps endpoints; L1 = +|synergy|):
+- L0 prediction of dev_mean: **7.214** (obs 11.569, error -4.36)
+- L1 prediction: **3.276** (error **-8.29**)
+- **L1 makes it WORSE** (+|synergy|=0.142 is near the low end of the 9-pair range 0.085-3.995).
+
+=> Direct evidence for H-U11-18: on this family (alcohol + amide) the pair exchange/synergy
+is SMALL while the dielectric non-ideality is LARGE (11.6), so the L1 term is uninformative
+and even harmful. The L0 failure is NOT rescued by adding the pair exchange energy here:
+the non-ideality of this pair is not carried by its two-body exchange term.
+Caveat: retrospective (label seen); one new pair; dimer geometries are MMFF starting points
+relaxed at r2SCAN-3c (not frequency-verified for the dimers).
