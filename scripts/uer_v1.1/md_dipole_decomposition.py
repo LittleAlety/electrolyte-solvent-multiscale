@@ -90,9 +90,13 @@ def main() -> int:
     ap.add_argument("--equil-ps",type=float,default=50.0)
     ap.add_argument("--prod-ps",type=float,default=300.0)
     ap.add_argument("--platform",default="CPU")
+    ap.add_argument("--seed",type=int,default=0)
     a=ap.parse_args()
     smi,rho,mw=DATA[a.solvent]
     t0=time.time(); sim,mol,edge=build(smi,a.n_mol,rho,mw,a.temperature,a.platform)
+    if getattr(a,"seed",0):
+        import openmm.unit as _u
+        sim.context.setVelocitiesToTemperature(a.temperature*_u.kelvin, int(a.seed))
     nap=mol.n_atoms; q=np.array(mol.partial_charges.m_as("elementary_charge"))
     q=np.tile(q,a.n_mol)
     sim.step(int(a.equil_ps*500)); te=time.time()-t0
