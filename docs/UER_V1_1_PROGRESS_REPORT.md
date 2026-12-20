@@ -117,3 +117,14 @@ ORCA 7 EDA-NOCV works with r2SCAN-3c (inline O(1)/O(2) fragment labels +
 water-water). All are electrostatically bound H-bonded dimers with small
 dispersion (-0.15 to -0.9 kcal/mol). |Electrostatic| vs twist barrier rho=+1.0
 (n=4); EDA terms vs |DeltaE_ex| n=9 not significant (rho -0.25..-0.55).
+
+
+## Round 97 update (S25, S27, S37)
+
+- S27: dielectric vs viscosity non-ideality: 13 overlapping pairs, rho=-0.12 (p=0.69).
+- S25: DMSO-water mixture H-bond network pilot: x=0.5 -> water-water 0.531/water,
+  water->DMSO 0.501/water, clusters up to ~30; CAVEAT pure-water baseline with
+  same force field gives only ~0.19-0.66 H-bond/water (expected ~1.8) -> model
+  under-structured, qualitative only.
+- S37: draft next-acquisition decision rule from measured eta.
+- Subtask register: 32/40 partial; assets 159, links 114; 153 tests.
