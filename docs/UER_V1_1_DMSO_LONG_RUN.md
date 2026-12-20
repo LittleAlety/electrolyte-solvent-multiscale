@@ -83,3 +83,10 @@ All seven solvents at 600 ps (single run each, 216 mol, same protocol):
 
 => with 600 ps the fixed-charge model gets DMSO right and the rest low;
 the H-bond donor solvents stay far below experiment.
+
+## Descriptor correlations with the 600 ps values (round 111)
+
+Spearman over n=7 solvents:
+- g_K(600) vs HBD +0.69 (p=0.08), HBA +0.61, mu_rms −0.32, TPSA −0.22, rotB +0.16 (was −0.79 with the short runs — not robust).
+- |eps deviation| vs HBD **+0.85 (p=0.016)**: the more H-bond donors, the larger the
+  underestimation (DMSO HBD=0 is the only well-behaved one).
