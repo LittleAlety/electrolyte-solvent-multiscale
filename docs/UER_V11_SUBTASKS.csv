@@ -3,7 +3,7 @@ U11-S01,polarizability tensor principal values (anisotropy),S-A,U11-C05,2,yes,pa
 U11-S02,dipole direction vs polarizability principal axes,S-A,U11-C05,2,yes,partial,"U11_S01_S02_MONOMER_RESPONSE.json (6 monomers: principal values, anisotropy, dipole-axis angles)"
 U11-S03,molecular electrostatic potential / surface charge distribution,S-A,U11-C09,3,yes,partial,U11_S03_CHELPG.json (CHELPG charges 6 monomers; dipole check)
 U11-S04,molecular quadrupole and higher multipoles,S-A,U11-C05,3,yes,partial,"U11_S04_QUADRUPOLE_MONOMERS.json (6 monomers, principal Q a.u.)"
-U11-S05,response change with conformation,S-A,U11-C01,2,yes,pending,
+U11-S05,response change with conformation,S-A,U11-C01,2,yes,partial,"U11_S05_CONFORMER_RESPONSE.json (EG 5 conformers; alpha_iso 0.13% spread, anisotropy 3.6-6.4)"
 U11-S06,dimer relative-orientation scan,S-B,U11-C09,2,yes,partial,U11_S06_SCAN_{4 systems}.json; twist 12 pts each
 U11-S07,dimer distance scan (potential energy curve),S-B,U11-C09,2,yes,partial,U11_S06_SCAN_{4 systems}.json; distance 10 pts each
 U11-S08,parallel vs antiparallel dimer competition,S-B,U11-C09,2,yes,partial,twist curves: parallel vs antiparallel (theta=0 vs 180)
