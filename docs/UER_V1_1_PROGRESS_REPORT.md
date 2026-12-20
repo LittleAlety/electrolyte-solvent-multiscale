@@ -138,3 +138,14 @@ acetonitrile 1.42/22.97 (-36%); DMF 1.76/21.92 (-40%); methanol 2.51/14.81 (-55%
 formamide 1.84/46.52 (-57.5%); EG 3.59/15.28 (-59%); ethanol 2.94/9.51 (-61%).
 => 600 ps fixes DMSO (sampling artifact) but the H-bond donor solvents stay far
 below experiment (model limitation: g too low).
+
+
+## Round 120 update
+
+- S29 water cluster VIE series complete: monomer 12.469, dimer 10.979,
+  trimer 10.362, tetramer 10.187 eV (monotonic, -2.28 eV).
+- S30: representative 52-atom DMSO-water solvation cluster extracted
+  (4 DMSO + 4 water around a DMSO with 2 water H-bonds) - candidate only.
+- S21 pure-water baseline 0.187 H-bond/molecule -> FF under-structured caveat.
+- Subtask register: 35/40 partial; assets 172, links 127; 75 evidence files;
+  153 tests.
