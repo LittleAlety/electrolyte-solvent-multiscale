@@ -30,15 +30,16 @@ def main() -> int:
     smi,rho,mw=mdd.DATA[a.solvent]
     sim,mol,edge=mdd.build(smi,a.n_mol,rho,mw,298.15,a.platform)
     nap=mol.n_atoms
-    # locate O and its hydroxyl H in the OpenFF molecule atom ordering
+    # donors: O-H or N-H hydrogens; acceptors: O atoms (amide/amine N is not an acceptor)
     syms=[at.symbol for at in mol.atoms]
-    oidx=[i for i,x in enumerate(syms) if x=="O"][0]
-    hidx=None
+    hidx_of={}
     for b in mol.bonds:
         i1,i2=b.atom1_index,b.atom2_index
-        if i1==oidx and syms[i2]=="H": hidx=i2
-        if i2==oidx and syms[i1]=="H": hidx=i1
-    assert hidx is not None, syms
+        if syms[i1] in ("O","N") and syms[i2]=="H": hidx_of.setdefault(i1,[]).append(i2)
+        if syms[i2] in ("O","N") and syms[i1]=="H": hidx_of.setdefault(i2,[]).append(i1)
+    donors=[(d,h) for d,hs in hidx_of.items() for h in hs]
+    acc=[i for i,x in enumerate(syms) if x=="O"]
+    assert donors and acc, syms
     sim.step(int(a.equil_ps*500))
     n_prod=int(a.prod_ps*500); stride=a.sample_every
     import openmm.unit as u
@@ -49,17 +50,17 @@ def main() -> int:
             st=sim.context.getState(getPositions=True)
             xyz=np.array(st.getPositions(asNumpy=True).value_in_unit(u.nanometer))*1e-9
             xyz=xyz.reshape(a.n_mol,nap,3)
-            O=xyz[:,oidx,:]; H=xyz[:,hidx,:]
-            # donor i -> acceptor j
-            do=O[:,None,:]-O[None,:,:]
-            dOO=np.sqrt((do**2).sum(axis=2))
-            dh=H[:,None,:]-O[None,:,:]
-            dHO=np.sqrt((dh**2).sum(axis=2))
-            v1=O[:,None,:]-H[:,None,:]     # H -> O_donor
-            v2=O[None,:,:]-H[:,None,:]     # H -> O_acceptor
-            cos=((v1*v2).sum(axis=2))/(np.linalg.norm(v1,axis=2)*np.linalg.norm(v2,axis=2)+1e-30)
-            ang=np.degrees(np.arccos(np.clip(cos,-1,1)))
-            hb=(dOO<3.6e-10)&(dHO<2.5e-10)&(ang>150)&(~np.eye(a.n_mol,dtype=bool))
+            hb=np.zeros((a.n_mol,a.n_mol),dtype=bool)
+            for d,h in donors:
+                D=xyz[:,d,:]; H=xyz[:,h,:]
+                for ai in acc:
+                    A=xyz[:,ai,:]
+                    dDA=np.sqrt(((D[:,None,:]-A[None,:,:])**2).sum(axis=2))
+                    dHA=np.sqrt(((H[:,None,:]-A[None,:,:])**2).sum(axis=2))
+                    v1=D[:,None,:]-H[:,None,:]; v2=A[None,:,:]-H[:,None,:]
+                    cos=(v1*v2).sum(axis=2)/(np.linalg.norm(v1,axis=2)*np.linalg.norm(v2,axis=2)+1e-30)
+                    ang=np.degrees(np.arccos(np.clip(cos,-1,1)))
+                    hb |= (dDA<3.6e-10)&(dHA<2.5e-10)&(ang>150)&(~np.eye(a.n_mol,dtype=bool))
             Hbond.append(hb)
     tp=time.time()-t1
     Hb=np.array(Hbond)   # (S,N,N) bool
