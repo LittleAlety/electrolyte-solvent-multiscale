@@ -43,3 +43,14 @@ i.e. stronger positive non-ideality than 95 % of training points and above the
 training maximum. The new pair is thus an extrapolative, strongly positive case:
 any frozen L0 model trained on the 118-pair panel would be tested outside its
 observed range here.
+
+
+## Retrospective L0 prediction on the new pair (round 133, NOT blind)
+
+Ridge(alpha=1) on standardized (eps_a, eps_b) fit on design06 points (n=? is in JSON) to predict dev.
+Because (eps_a, eps_b) are fixed for a pair, the model predicts a **constant**
+dev = -1.05 for all 11 compositions, whereas the observed dev runs
+0 -> +20.27 (mean 11.57). MAE = 12.62.
+=> the L0 endpoint-only baseline fails on this independent, strongly
+non-ideal pair; adding a real composition-dependent descriptor (or L1 pair
+exchange energy) is needed. Retrospective only (target already seen).
