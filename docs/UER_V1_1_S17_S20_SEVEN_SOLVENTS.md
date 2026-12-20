@@ -18,3 +18,17 @@ Shell increments: ethanol +0.85 (0-7.3 A) then +0.88; EG +0.79 then -0.72
 Caveats: one 120 ps run per solvent, g not converged (run-to-run spread
 comparable to the mean), tau from FFT autocorrelation with zero-crossing
 integration window; descriptive only.
+
+## tau correlations (round 69, descriptive)
+
+| correlation | Spearman rho | p | n |
+|---|---:|---:|---:|
+| g_K vs tau_coll | **+0.857** | 0.014 | 7 |
+| g_K vs tau_self | +0.321 | 0.48 | 7 |
+| H-bond lifetime vs tau_coll | **+1.0** | 0 | 4 |
+| H-bond lifetime vs tau_self | 0.0 | 1.0 | 4 |
+
+The collective dipole time scale (tau_coll) co-varies with g_K (larger
+orientational correlation -> slower collective decay) while tau_self does not.
+H-bond continuous lifetime orders the four H-bonding solvents exactly like
+tau_coll. All single 120 ps runs, n=7/4, descriptive only.
