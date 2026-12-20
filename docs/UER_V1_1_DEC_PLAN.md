@@ -31,3 +31,11 @@ SMD(acetonitrile)`, 16 cores, 24 h walltime, charge +1:
   evidence, appended.
 
 Status: SUBMITTED (results pending).
+
+
+## Round 100 resubmission
+
+Both 16-core DEC jobs were resubmitted to the WHU queue:
+`dec_candidate_high` = JobID 5230277, `dec_saddle_high` = JobID 5230278.
+Both PENDING (Priority) because u405_mseed_r2 (8 cores) is still running;
+they will start once it ends (~17:44). Acceptance criteria unchanged.
