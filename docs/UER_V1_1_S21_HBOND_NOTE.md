@@ -17,3 +17,11 @@ methanol/ethanol/formamide (≈1–2 H-bonds per molecule) → the fixed-charge
 model and/or the strict angle cutoff underestimate H-bonding; lifetimes are
 continuous (uninterrupted) run lengths and do not separate recrossing or
 hydrogen exchange. Pilot/qualitative only.
+
+## Pure-water baseline (added round 96/115)
+
+Same criterion, 216 water molecules (md_hbond_lifetime.py --solvent water, 100 ps):
+mean **0.187 H-bonds per molecule** (n_hbonds/frame 20.1), mean continuous lifetime
+0.28 ps. Expected for real water ~1.8 per molecule → the fixed-charge water model
+is strongly under-structured under this criterion. Caveat applies to all S21
+numbers (qualitative only).
