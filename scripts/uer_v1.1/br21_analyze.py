@@ -6,7 +6,7 @@ from pathlib import Path
 D=Path(__file__).resolve().parents[4]/"07_runs/07_液相MD/u11_dipole"
 EV=Path(__file__).resolve().parents[4]/"08_evidence/07_分子间相互作用"
 runs=[]
-for s in [1,2,3]:
+for s in [1,2,3,4,5]:
     f=D/f"U11_BR21_dmso_seed{s}_600ps.json"
     if f.exists():
         d=json.loads(f.read_text(encoding="utf-8"))
@@ -21,9 +21,10 @@ out={"schema":"uer.u11_br21_result/1.0","solvent":"dmso","n_mol":216,"prod_ps":6
  "eps_mean":round(float(e.mean()),2),"eps_sd_seed":round(float(e.std(ddof=1)),2),
  "eps_range":[round(float(e.min()),2),round(float(e.max()),2)],"eps_exp":46.7,
  "seed_sd_over_abs_deviation":round(float(e.std(ddof=1)/abs(e.mean()-46.7)),2),
- "convergence_verdict":("FAILED the pre-registered criterion: the seed sd (%.1f) is comparable to the "
-   "mean deviation from experiment (%.1f vs 46.7). 600 ps at 216 molecules does NOT converge DMSO eps. "
-   "The earlier single-run +5.9%% agreement is at the high end of this scatter -> accidental." % (e.std(ddof=1), e.mean())),
+ "convergence_verdict":("FAILED the pre-registered criterion: the seed sd (%.1f) is LARGER than the "
+   "|mean - experiment| (%.1f vs 46.7). 600 ps at 216 molecules does NOT converge DMSO eps. "
+   "The ENSEMBLE mean may be close to experiment (-3%%), but the single-run scatter is ~20%% of the "
+   "value, so any single-run agreement (e.g. the earlier +5.9%%) is not evidence of accuracy." % (e.std(ddof=1), e.mean())),
  "note":"3 seeds (velocities reseeded) + 1 earlier run; same protocol otherwise."}
 (EV/"U11_BR21_DMSO_SEEDS.json").write_text(json.dumps(out,indent=2,ensure_ascii=False),encoding="utf-8")
 print(json.dumps({k:out[k] for k in ("runs","g_mean","g_sd_seed","eps_mean","eps_sd_seed","eps_range","seed_sd_over_abs_deviation")},indent=1))
