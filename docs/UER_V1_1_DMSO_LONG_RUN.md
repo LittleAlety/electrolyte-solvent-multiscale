@@ -12,3 +12,14 @@ from 1.04 to 0.36) and epsilon to 49.5, within 6 % of experiment. So the earlier
 +26 % error was largely a finite-time sampling artifact for this solvent
 (long orientational-correlation tail). Still a single run per length; the
 run-to-run spread at shorter lengths was ~0.9. Pilot.
+
+## Formamide 600 ps (round 104) — length does NOT fix it
+
+| prod length | g_K | block SE | eps | dev vs exp 109.5 |
+|---|---:|---:|---:|---:|
+| 200 ps | 2.085 | — | 47.47 | −56.6 % |
+| **600 ps** | **1.842** | 0.219 | **46.52** | **−57.5 %** |
+
+So for formamide the −57 % error persists with a 3x longer run: it is a model
+limitation (g too low: 1.84, needed ~4.5 for eps 109.5), not a sampling artifact.
+Contrast DMSO where 600 ps mostly fixed the error.
