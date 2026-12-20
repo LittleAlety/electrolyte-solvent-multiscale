@@ -168,3 +168,10 @@ below experiment (model limitation: g too low).
 - P1: propanol monomer true minimum; dE(PP)=-6.509, dE(PF)=-10.496 kcal/mol; synergy +0.142;
   adding L1 WORSENS the new-pair prediction (7.21->3.28) -> supports H18 (family/mechanism dependence).
 - Assets 187, links 144, 153 tests; session core-h 172.99.
+
+
+## DMSO non-convergence correction (BR21, round 158)
+
+3 independent seeds at 600 ps (216 molecules) give eps = 32.5 / 37.0 / 47.6, plus an earlier
+run 49.5 -> mean 41.6 +/- 8.2 vs experiment 46.7; seed sd / |mean-exp| = 1.6. **Convergence
+FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-run coincidence.**
