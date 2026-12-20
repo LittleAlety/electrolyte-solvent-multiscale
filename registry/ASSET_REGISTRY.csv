@@ -178,3 +178,4 @@ ASSET-U11-BR02-DERIVED,dataset,mixtures,08_evidence/07_分子间相互作用/U11
 ASSET-U11-BR02-L0,dataset,mixtures,08_evidence/07_分子间相互作用/U11_BR02_L0_RETROSPECTIVE.json,external,a7f55784d55aed539fab4c082d7b7b5152bde123405566cc226f7e949f12fd60,1.0,,,,,2026-12-20T07:34:49Z,passed,QC-B,present,see source,
 ASSET-U11-BR02-QC,dataset,mixtures,08_evidence/07_分子间相互作用/U11_BR02_QC_AUDIT.json,external,8cc5df2d1dbdc84b101541a32dc4f129629cc86f611ea45db9c3de6004ba417b,1.0,,,,,2026-12-20T08:40:17Z,passed,QC-B,present,see source,
 ASSET-U11-BR02-FROZENL0,dataset,mixtures,08_evidence/07_分子间相互作用/U11_BR02_FROZEN_L0_MODELS.json,external,bad8b71f16ae71dc17f98e577b22f4c47f8197244ae1d82337ed054c0e1b531b,1.0,,,,,2026-12-20T08:40:17Z,passed,QC-B,present,see source,
+ASSET-U11-C07-DECHIGH,dataset,electronic_structure,08_evidence/07_分子间相互作用/U11_C07_DEC_HIGH_LEVEL.json,external,de17e6a285e5312fd8e0acd84eedf7b62eb49ea9e0f2d4410a3b0c59f2edf11f,1.0,,,,,2026-12-20T16:47:47Z,passed,QC-B,present,see source,
