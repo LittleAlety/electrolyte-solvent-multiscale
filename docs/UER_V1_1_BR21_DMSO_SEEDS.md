@@ -26,3 +26,14 @@ Two separate statements must be kept apart:
    accuracy, and no quantitative per-run dielectric prediction is defensible.
 Reaching the pre-registered criterion (SE < 0.15 g and run-to-run convergence) would need
 much longer trajectories and/or more seeds than run here.
+
+## Longer trajectory test (seed 6, 1200 ps)
+
+| run | prod_ps | g_K | eps |
+|---|---:|---:|---:|
+| seed 6 | 1200 | 3.412 | 57.97 |
+
+A 1200 ps single run does **not** approach the experimental 46.7; it sits near the TOP of the
+600 ps scatter band (32.5–60.6). Conclusion: neither 600 ps nor 1200 ps gives a converged
+single-trajectory estimate; only an ensemble average over seeds lands near experiment
+(45.3 ± 9.9 vs 46.7, −3 %).
