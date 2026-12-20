@@ -54,3 +54,11 @@ dev = -1.05 for all 11 compositions, whereas the observed dev runs
 => the L0 endpoint-only baseline fails on this independent, strongly
 non-ideal pair; adding a real composition-dependent descriptor (or L1 pair
 exchange energy) is needed. Retrospective only (target already seen).
+
+## Pure-component consistency with training data (round 136)
+
+- 1-propanol: training 293.15 K = 21.15–21.23 (3 DOIs), new 21.55 (+1.9 %);
+  training 298.15 K = 20.45, new 19.88 (−2.8 %).
+- formamide: training 303.15 K = 106.14 (4 DOIs), new 107.35 (+1.1 %).
+=> new pure endpoints agree with training within the stated ±3 % sensor
+uncertainty — acceptable data quality at the pure-component level.
