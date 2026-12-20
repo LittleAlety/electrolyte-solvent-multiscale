@@ -108,3 +108,12 @@ is still open; the evidence JSON files remain the source of truth.
 - S19/S21: H-bond lifetimes 4 solvents (methanol 0.47, ethanol 0.65,
   formamide 0.21, EG 0.44 ps).
 - Subtask register: 28/40 partial; assets 151, links 106; 153 tests.
+
+
+## Round 92 update — S10 EDA-NOCV (11 dimers)
+
+ORCA 7 EDA-NOCV works with r2SCAN-3c (inline O(1)/O(2) fragment labels +
+%eda FRAG1/FRAG2 methods). 11 dimers done (9 verified pairs + formamide-formamide +
+water-water). All are electrostatically bound H-bonded dimers with small
+dispersion (-0.15 to -0.9 kcal/mol). |Electrostatic| vs twist barrier rho=+1.0
+(n=4); EDA terms vs |DeltaE_ex| n=9 not significant (rho -0.25..-0.55).
