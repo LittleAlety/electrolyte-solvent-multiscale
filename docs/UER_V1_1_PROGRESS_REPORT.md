@@ -128,3 +128,13 @@ dispersion (-0.15 to -0.9 kcal/mol). |Electrostatic| vs twist barrier rho=+1.0
   under-structured, qualitative only.
 - S37: draft next-acquisition decision rule from measured eta.
 - Subtask register: 32/40 partial; assets 159, links 114; 153 tests.
+
+
+## Round 110 update — L3 600 ps length-convergence (7 solvents)
+
+Single 600 ps runs (50 ps equil, same protocol) vs previous 200-300 ps:
+DMSO g=2.80, eps 49.46 (+5.9% vs exp 46.7; was +26%);
+acetonitrile 1.42/22.97 (-36%); DMF 1.76/21.92 (-40%); methanol 2.51/14.81 (-55%);
+formamide 1.84/46.52 (-57.5%); EG 3.59/15.28 (-59%); ethanol 2.94/9.51 (-61%).
+=> 600 ps fixes DMSO (sampling artifact) but the H-bond donor solvents stay far
+below experiment (model limitation: g too low).
