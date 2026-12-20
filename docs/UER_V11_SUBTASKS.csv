@@ -24,7 +24,7 @@ U11-S22,molecular size/shape vs orientational correlation,S-D,U11-D04,1,no,parti
 U11-S23,binary-mixture component-resolved dipole fluctuation AA/AB/BB,S-E,U11-D08,4,yes,partial,U11_S23_dmso_water_x0.25/0.50/0.75.json + 3 more systems x=0.5
 U11-S24,mixture composition dependence of mechanism,S-E,U11-D08,4,yes,partial,U11_S24_MIXTURE_COMPOSITION.json (dmso-water x=0.25/0.5/0.75)
 U11-S25,hydrogen-bond network and cluster distribution in mixture,S-E,U11-D08,4,yes,partial,U11_S25_dmso_water_x0.5_hbond.json (+x0.05); FF water under-structured (caveat)
-U11-S26,excess volume and mixing enthalpy association,S-E,U11-D08,4,no,pending,
+U11-S26,excess volume and mixing enthalpy association,S-E,U11-D08,4,no,partial,"U11_S26_VOLUME_VS_DIELECTRIC.json (volume explains 13.9% of dev; |VE| vs |dev| rho +0.82, n=11)"
 U11-S27,dielectric vs viscosity non-ideality (shared mechanism?),S-E,U11-D08,4,no,partial,"U11_S27_DIELECTRIC_VS_VISCOSITY.json (13 pairs, rho=-0.12)"
 U11-S28,local coordination structure and electronic response,S-F,U11-C04,5,yes,partial,"docs/UER_V1_1_S28_ENVIRONMENT_RESPONSE.md (synthesis: Δα 16/16, Δμ, VIE, anisotropy)"
 U11-S29,ionization energy vs solvation shell,S-F,U11-C07,5,yes,partial,U11_S29_IONIZATION_PILOT.json (water VIE 12.47/10.98/10.19 eV monomer/dimer/tetramer)
@@ -55,8 +55,8 @@ U11-BR13,shared-solvent dependence + clustered bootstrap/permutation sensitivity
 U11-BR14,"audit 16/16 negative E(3): definition, geometry, fragments, method consistency",S-H,U11-C09,breakthrough,False,pending,
 U11-BR15,"audit 16/16 negative d-alpha: definition, coordinates, tensor consistency",S-H,U11-S12,breakthrough,False,pending,
 U11-BR16,finite-field independent polarizability reference implementation (few clusters),S-H,U11-S12,breakthrough,True,pending,
-U11-BR17,recover S26: excess molar volume from new mixture densities,S-H,U11-S26,breakthrough,False,partial,U11_BR02_PROPANOL_FORMAMIDE_DERIVED.json (VE from new densities: min -4.73 vs paper table -2.99; inconsistency flagged)
-U11-BR18,S26: mixing enthalpy separately (not inferred from density),S-H,U11-S26,breakthrough,False,pending,
+U11-BR17,recover S26: excess molar volume from new mixture densities,S-H,U11-S26,breakthrough,False,partial,U11_S26_VOLUME_VS_DIELECTRIC.json + U11_BR02_QC_AUDIT.json (VE from measured densities; paper Table4 inconsistent)
+U11-BR18,S26: mixing enthalpy separately (not inferred from density),S-H,U11-S26,breakthrough,False,pending,blocked by design: mixing enthalpy not inferable from density (no enthalpy data)
 U11-BR19,"liquid mechanism: DMSO error-cancellation check (density, dipole, g, sampling length)",S-H,U11-D04,breakthrough,False,pending,
 U11-BR20,"liquid mechanism: acetonitrile + one H-bond donor (electronic polarization, finite size)",S-H,U11-D04,breakthrough,False,pending,
 U11-BR21,pre-registered convergence protocol for longer trajectories,S-H,U11-D04,breakthrough,False,pending,
