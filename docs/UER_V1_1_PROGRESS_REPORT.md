@@ -74,3 +74,17 @@ is still open; the evidence JSON files remain the source of truth.
 2. longer / replicated MD (esp. H-bond donors)
 3. S13 conformational sensitivity; S14 four-body pilot
 4. DEC high-level job (16-core slot unavailable while u405 runs)
+
+
+## Round 65 update (post-report additions)
+
+- S13 conformational sensitivity: 8 twisted conformers, 4 systems
+  (30/60 deg): ethanol-formamide E3 -44%/-78%, EG-formamide -12%/-44%,
+  dmso-water -9%/-32%, formamide-DMF +10%/+3% (insensitive).
+  |E3|opt vs |relative change at 30 deg| Spearman rho = +0.8 (n=4). 
+- S12 polarizability non-additivity 16/16 compositions completed; pooled
+  |dalpha| vs |E3| rho = -0.606 (p=0.013), system-mean rho -0.4 (n=4).
+- Mixture MD: 4 systems at x=0.5 + DMSO-water x=0.25/0.75; AB share vs dev rho +0.2.
+- g_K run-to-run variance: acetonitrile 1.25+-0.31, DMSO 2.73+-0.88, DMF 1.84+-0.55.
+- Subtask register: 20 of 40 partial (S06-S08, S11-S13, S16-S24, S33-S36, S38).
+- Assets 137, links 92, evidence files 45; 153 tests pass.
