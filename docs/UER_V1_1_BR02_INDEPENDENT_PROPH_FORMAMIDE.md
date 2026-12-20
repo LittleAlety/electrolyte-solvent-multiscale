@@ -32,3 +32,14 @@ this machine and Sci-Hub mirrors showed a captcha).
 
 Files: U11_BR02_PROPANOL_FORMAMIDE_EPS.csv, U11_BR02_PROPANOL_FORMAMIDE_DERIVED.csv,
 U11_BR02_PROPANOL_FORMAMIDE.json.  Frozen model not yet run on it (next step).
+
+## Comparison with the training dev distribution (descriptive, not blind)
+
+design06 points (n=5066 valid): dev mean 0.0, sd 2.72, 5/50/95 % = −2.40 / −0.10 / +3.84,
+max +15.49 (|dev|>20 in 0.34 % of points).
+
+New pair (n-propanol + formamide, 293.15 K): **dev = 0 … +20.27 (all non-negative)**,
+i.e. stronger positive non-ideality than 95 % of training points and above the
+training maximum. The new pair is thus an extrapolative, strongly positive case:
+any frozen L0 model trained on the 118-pair panel would be tested outside its
+observed range here.
