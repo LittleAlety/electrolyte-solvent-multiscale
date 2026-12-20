@@ -88,3 +88,23 @@ is still open; the evidence JSON files remain the source of truth.
 - g_K run-to-run variance: acetonitrile 1.25+-0.31, DMSO 2.73+-0.88, DMF 1.84+-0.55.
 - Subtask register: 20 of 40 partial (S06-S08, S11-S13, S16-S24, S33-S36, S38).
 - Assets 137, links 92, evidence files 45; 153 tests pass.
+
+
+## Round 83 update (additional pilots)
+
+- S01/S02: monomer polarizability tensors (6 solvents): anisotropy water 1.57 ->
+  DMF 20.8 a.u.; dipole aligned with a principal axis for water/DMSO (3-7 deg),
+  formamide/DMF (8-11 deg), NOT for ethanol/EG (~50-70 deg).
+- S03: CHELPG charges 6 monomers; dipole from CHELPG matches QM dipole within 0.09 D.
+- S04: quadrupole principal values (6 monomers): water smallest (~-5.6,-4.5,-3.2),
+  DMF largest (~-27.0,-23.0,-20.2 a.u.).
+- S05: EG 5 conformers: alpha_iso invariant (0.13% spread), anisotropy 3.6 vs 6.4.
+- S14/S15: cyclic water tetramer E4=-0.627 kcal/mol; 2-body truncation misses
+  24.2%, 2+3 truncation misses 2.3%.
+- S29: vertical IE water monomer 12.47 eV -> dimer 10.98 -> tetramer 10.19 eV.
+- S10: ORCA 7 rejects the SAPT keyword (negative tool check; Psi4/LED alternatives).
+- S17-S20: 7-solvent G(r)/tau ledger; tau_coll vs g_K rho +0.86 (n=7); H-bond
+  lifetime vs tau_coll rho 1.0 (n=4).
+- S19/S21: H-bond lifetimes 4 solvents (methanol 0.47, ethanol 0.65,
+  formamide 0.21, EG 0.44 ps).
+- Subtask register: 28/40 partial; assets 151, links 106; 153 tests.
