@@ -52,8 +52,8 @@ U11-BR10,"normalise+register independent mixture dataset (sha256, DOI not in tra
 U11-BR11,run frozen model unchanged on independent data (retrospective),S-H,U11-E03,breakthrough,False,pending,
 U11-BR12,"audit n=9 delta R2 +0.485 exact permutation p=0.0055 (exchangeability, model selection, panel selection)",S-H,U11-E05,breakthrough,False,partial,U11_H01_EXCHANGEABILITY_AUDIT.json (9 pairs share 7 components; permutation p nominal)
 U11-BR13,shared-solvent dependence + clustered bootstrap/permutation sensitivity,S-H,U11-E05,breakthrough,False,partial,U11_H01_EXCHANGEABILITY_AUDIT.json (component-deletion: drop formamide flips deltaR2 to -0.192)
-U11-BR14,"audit 16/16 negative E(3): definition, geometry, fragments, method consistency",S-H,U11-C09,breakthrough,False,pending,
-U11-BR15,"audit 16/16 negative d-alpha: definition, coordinates, tensor consistency",S-H,U11-S12,breakthrough,False,pending,
+U11-BR14,"audit 16/16 negative E(3): definition, geometry, fragments, method consistency",S-H,U11-C09,breakthrough,False,partial,U11_E3_ALPHA_CONSISTENCY_AUDIT.json (E3 16/16 recompute err 0; all terminated; all negative)
+U11-BR15,"audit 16/16 negative d-alpha: definition, coordinates, tensor consistency",S-H,U11-S12,breakthrough,False,partial,U11_E3_ALPHA_CONSISTENCY_AUDIT.json (dalpha 16/16 recompute err 0.0024; symmetric; field-name issue flagged)
 U11-BR16,finite-field independent polarizability reference implementation (few clusters),S-H,U11-S12,breakthrough,True,pending,
 U11-BR17,recover S26: excess molar volume from new mixture densities,S-H,U11-S26,breakthrough,False,partial,U11_S26_VOLUME_VS_DIELECTRIC.json + U11_BR02_QC_AUDIT.json (VE from measured densities; paper Table4 inconsistent)
 U11-BR18,S26: mixing enthalpy separately (not inferred from density),S-H,U11-S26,breakthrough,False,pending,blocked by design: mixing enthalpy not inferable from density (no enthalpy data)
