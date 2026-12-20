@@ -92,6 +92,7 @@ def main() -> int:
                     if (E/"U11_L3_GK_LEDGER.json").exists() else None),
       "panel24": {"n": panel.get("n_pairs") if panel else None,
                   "type": panel.get("panel_type") if panel else None},
+      "eda_dimers": (json.loads((E/"U11_S10_EDA_DIMERS.json").read_text(encoding="utf-8"))["rows"] if (E/"U11_S10_EDA_DIMERS.json").exists() else None),
       "four_body_pilot": (json.loads((E/"U11_S14_FOUR_BODY_PILOT.json").read_text(encoding="utf-8")) if (E/"U11_S14_FOUR_BODY_PILOT.json").exists() else None),
       "truncation_pilot": (json.loads((E/"U11_S14_S15_TRUNCATION.json").read_text(encoding="utf-8")) if (E/"U11_S14_S15_TRUNCATION.json").exists() else None),
       "s17_s20_ledger": (json.loads((E/"U11_S17_S20_LEDGER.json").read_text(encoding="utf-8"))["rows"] if (E/"U11_S17_S20_LEDGER.json").exists() else None),
