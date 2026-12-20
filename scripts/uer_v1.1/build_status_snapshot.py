@@ -92,6 +92,8 @@ def main() -> int:
                     if (E/"U11_L3_GK_LEDGER.json").exists() else None),
       "panel24": {"n": panel.get("n_pairs") if panel else None,
                   "type": panel.get("panel_type") if panel else None},
+      "four_body_pilot": (json.loads((E/"U11_S14_FOUR_BODY_PILOT.json").read_text(encoding="utf-8")) if (E/"U11_S14_FOUR_BODY_PILOT.json").exists() else None),
+      "truncation_pilot": (json.loads((E/"U11_S14_S15_TRUNCATION.json").read_text(encoding="utf-8")) if (E/"U11_S14_S15_TRUNCATION.json").exists() else None),
       "s17_s20_ledger": (json.loads((E/"U11_S17_S20_LEDGER.json").read_text(encoding="utf-8"))["rows"] if (E/"U11_S17_S20_LEDGER.json").exists() else None),
       "tau_analysis": (json.loads((E/"U11_S21_TAU_VS_COLL.json").read_text(encoding="utf-8")) if (E/"U11_S21_TAU_VS_COLL.json").exists() else None),
       "hbond_lifetime": ({d.name.replace("U11_S21_","").replace("_hbond.json",""): {k: json.loads(d.read_text(encoding="utf-8")).get(k) for k in ("mean_hbonds_per_molecule","mean_continuous_lifetime_ps","median_continuous_lifetime_ps")}
