@@ -35,7 +35,7 @@ U11-S33,conditional information gain theory (does L1 add beyond L0),S-G,U11-E05,
 U11-S34,information redundancy and complementarity,S-G,U11-E05,1,no,partial,U11_S34_FEATURE_CORRELATION.json
 U11-S35,local sufficiency of information levels,S-G,U11-E05,1,no,partial,U11_S35_LOCAL_SUFFICIENCY.json
 U11-S36,accuracy-cost Pareto frontier,S-G,U11-F03,1,no,partial,U11_S36_COST_RISK_PARETO.json
-U11-S37,optimal next-information acquisition,S-G,U11-F06,1,no,pending,
+U11-S37,optimal next-information acquisition,S-G,U11-F06,1,no,partial,docs/UER_V1_1_S37_NEXT_ACQUISITION.md (draft decision rule from measured eta)
 U11-S38,counterexample library for information-level failure,S-G,U11-E09,1,no,partial,U11_S38_COUNTEREXAMPLE_LIBRARY.json (8 items)
 U11-S39,independent validation on a new chemical family,S-H,U11-E03,1,no,pending,
 U11-S40,competitive-theory blind prediction,S-H,U11-E04,1,no,pending,
