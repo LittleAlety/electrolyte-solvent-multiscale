@@ -42,3 +42,13 @@ sampling, partly model (H-bond donor solvent, g not high enough).
 | **600 ps** | **2.513** | 0.233 | **14.81** | **−54.7 %** |
 
 Again length does NOT fix it: model limitation for the O-H donor solvent.
+
+## DMF 600 ps (round 107)
+
+| prod length | g_K | block SE | eps | dev vs exp 36.7 |
+|---|---:|---:|---:|---:|
+| 200 ps | 1.252 | 0.22 | 16.35 | −55.4 % |
+| **600 ps** | **1.758** | 0.137 | **21.92** | **−40.3 %** |
+
+Length helps (16.4 -> 21.9) but a large deviation remains (-40 %): part
+sampling, part model.
