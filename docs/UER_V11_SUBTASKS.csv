@@ -61,5 +61,5 @@ U11-BR19,"liquid mechanism: DMSO error-cancellation check (density, dipole, g, s
 U11-BR20,"liquid mechanism: acetonitrile + one H-bond donor (electronic polarization, finite size)",S-H,U11-D04,breakthrough,False,pending,
 U11-BR21,pre-registered convergence protocol for longer trajectories,S-H,U11-D04,breakthrough,False,pending,
 U11-BR22,verify HPC jobs 5230277/5230278 real state; DME/EC EA when quota allows,S-H,U11-C07,breakthrough,True,pending,
-U11-BR23,"water cluster ionization: spin density, electron-removal site, state continuity",S-H,U11-C07,breakthrough,True,pending,
+U11-BR23,"water cluster ionization: spin density, electron-removal site, state continuity",S-H,U11-C07,breakthrough,True,partial,U11_BR23_IONIZATION_SITE.json (spin/O: monomer 1.06 -> tetramer 0.27x4 delocalised)
 U11-BR24,"asset lineage update: parent-child, production commit, calc id, sha256, model, source",S-H,U11-E04,breakthrough,False,pending,
