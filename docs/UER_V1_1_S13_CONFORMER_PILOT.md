@@ -19,3 +19,17 @@ nearly insensitive (+9.6%). dmso-water shows a monotone increase of |delta E3|
 from 30 deg to 60 deg (0.08 -> 0.30 kcal/mol, 9% -> 32%).
 
 Caveats: rigid twist of one fragment only, not relaxed; one axis; pilot.
+
+
+## Extended to 60 degrees for all four systems (round 64)
+
+| system | twist 30 deg rel change | twist 60 deg rel change | E3(60 deg) kcal/mol |
+|---|---:|---:|---:|
+| dmso-water | -8.8% | -32.0% | -0.633 |
+| ethanol-formamide | -44.1% | **-77.9%** | -0.822 |
+| formamide-DMF | +9.6% | +2.9% | -0.618 |
+| EG-formamide | -11.5% | -44.3% | -1.380 |
+
+At 60 deg the ordering of sensitivity is ethanol-formamide >> EG-formamide >
+dmso-water >> formamide-DMF (nearly insensitive even at 60 deg).
+Still rigid twists, no relaxation; 8 conformers total.

@@ -10,8 +10,8 @@ U11-S08,parallel vs antiparallel dimer competition,S-B,U11-C09,2,yes,partial,twi
 U11-S09,hydrogen-bonded vs non-H-bonded conformer comparison,S-B,U11-C09,2,yes,pending,
 U11-S10,SAPT or other energy decomposition pilot,S-B,U11-C09,3,yes,pending,
 U11-S11,two-body thermal orientational average C_AB(T),S-B,U11-C09,2,yes,partial,U11_S11_BOLTZMANN_1D.json (1-D toy only)
-U11-S12,three-body polarizability non-additivity tensor,S-C,U11-C09,3,yes,pending,
-U11-S13,conformational sensitivity of three-body energy,S-C,U11-C09,3,yes,partial,"U11_S13_CONFORMER_PILOT.json (1 system, twist 30 deg: E3 -0.930 -> -0.848)"
+U11-S12,three-body polarizability non-additivity tensor,S-C,U11-C09,3,yes,partial,U11_S12_THREE_BODY_POLARIZABILITY.json (16/16 compositions)
+U11-S13,conformational sensitivity of three-body energy,S-C,U11-C09,3,yes,partial,"U11_S13_CONFORMER_PILOT.json (5 twisted conformers, 4 systems)"
 U11-S14,four-body non-additivity pilot,S-C,U11-C09,3,yes,pending,
 U11-S15,many-body expansion reconstruction error vs truncation order,S-C,U11-C09,3,yes,pending,
 U11-S16,relation between energy non-additivity and response non-additivity,S-C,U11-C09,3,no,partial,U11_S16_ENERGY_VS_RESPONSE.json (n=4)
@@ -21,8 +21,8 @@ U11-S19,first/second solvation-shell contributions,S-D,U11-D04,1,yes,partial,"U1
 U11-S20,self vs collective dipole time correlation,S-D,U11-D04,1,yes,partial,time C_self/C_coll in U11_S17_*.json
 U11-S21,hydrogen-bond lifetime and orientational lifetime,S-D,U11-D04,1,yes,partial,U11_S21_methanol_hbond.json
 U11-S22,molecular size/shape vs orientational correlation,S-D,U11-D04,1,no,partial,U11_S22_SHAPE_SIZE.json (n=3)
-U11-S23,binary-mixture component-resolved dipole fluctuation AA/AB/BB,S-E,U11-D08,4,yes,pending,
-U11-S24,mixture composition dependence of mechanism,S-E,U11-D08,4,yes,pending,
+U11-S23,binary-mixture component-resolved dipole fluctuation AA/AB/BB,S-E,U11-D08,4,yes,partial,U11_S23_dmso_water_x0.25/0.50/0.75.json + 3 more systems x=0.5
+U11-S24,mixture composition dependence of mechanism,S-E,U11-D08,4,yes,partial,U11_S24_MIXTURE_COMPOSITION.json (dmso-water x=0.25/0.5/0.75)
 U11-S25,hydrogen-bond network and cluster distribution in mixture,S-E,U11-D08,4,yes,pending,
 U11-S26,excess volume and mixing enthalpy association,S-E,U11-D08,4,no,pending,
 U11-S27,dielectric vs viscosity non-ideality (shared mechanism?),S-E,U11-D08,4,no,pending,
