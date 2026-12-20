@@ -12,3 +12,14 @@
 
 NIST current ThermoML archive (BR08): not yet re-checked this round (previous
 checks only looked at the 2020-09-30 snapshot); needs https access.
+
+## BR08 — NIST ThermoML current archive check (round 133-134)
+
+- Official page https://www.nist.gov/mml/acmd/trc/thermoml/thermoml-archive
+  ("Updated May 29, 2026") states the archive cooperates with only 5 journals:
+  J. Chem. Eng. Data, J. Chem. Thermodyn., Fluid Phase Equilib., Thermochimica Acta,
+  Int. J. Thermophys. Browse at https://trc.nist.gov/ThermoML/ , bulk at
+  data.nist.gov/od/id/mds2-2422.
+- J. Mol. Liq. (5 of the 7 target sources), J. Turkish Chem. Soc. A and Int. J.
+  Thermodyn. are NOT participating journals -> post-2020 target papers will not
+  be in ThermoML even in the current archive. Bulk archive not downloaded.
