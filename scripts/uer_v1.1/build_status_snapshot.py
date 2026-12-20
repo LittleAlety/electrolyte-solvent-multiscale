@@ -92,6 +92,8 @@ def main() -> int:
                     if (E/"U11_L3_GK_LEDGER.json").exists() else None),
       "panel24": {"n": panel.get("n_pairs") if panel else None,
                   "type": panel.get("panel_type") if panel else None},
+      "hbond_lifetime": ({d.name.replace("U11_S21_","").replace("_hbond.json",""): {k: json.loads(d.read_text(encoding="utf-8")).get(k) for k in ("mean_hbonds_per_molecule","mean_continuous_lifetime_ps","median_continuous_lifetime_ps")}
+                              for d in sorted((WS/"07_runs/07_液相MD/u11_dipole").glob("U11_S21_*_hbond.json"))}),
       "open":[
          "independent experimental data not acquired (L4 NOT_TESTED)",
          "no frozen confirmation panel yet (24-pair discovery panel only)",
