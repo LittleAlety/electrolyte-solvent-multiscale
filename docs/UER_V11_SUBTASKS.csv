@@ -1,6 +1,6 @@
 subtask_id,title,group,main_wp,batch,needs_new_compute,status,evidence
-U11-S01,polarizability tensor principal values (anisotropy),S-A,U11-C05,2,yes,pending,
-U11-S02,dipole direction vs polarizability principal axes,S-A,U11-C05,2,yes,pending,
+U11-S01,polarizability tensor principal values (anisotropy),S-A,U11-C05,2,yes,partial,"U11_S01_S02_MONOMER_RESPONSE.json (6 monomers: principal values, anisotropy, dipole-axis angles)"
+U11-S02,dipole direction vs polarizability principal axes,S-A,U11-C05,2,yes,partial,"U11_S01_S02_MONOMER_RESPONSE.json (6 monomers: principal values, anisotropy, dipole-axis angles)"
 U11-S03,molecular electrostatic potential / surface charge distribution,S-A,U11-C09,3,yes,pending,
 U11-S04,molecular quadrupole and higher multipoles,S-A,U11-C05,3,yes,pending,
 U11-S05,response change with conformation,S-A,U11-C01,2,yes,pending,
