@@ -30,7 +30,7 @@ U11-S28,local coordination structure and electronic response,S-F,U11-C04,5,yes,p
 U11-S29,ionization energy vs solvation shell,S-F,U11-C07,5,yes,partial,U11_S29_IONIZATION_PILOT.json (water VIE 12.47/10.98/10.19 eV monomer/dimer/tetramer)
 U11-S30,representative clusters from liquid MD,S-F,U11-D02,5,yes,partial,U11_S30_CLUSTER_dmso_water_x0.5.xyz/.json (52-atom cluster: 4 DMSO + 4 water)
 U11-S31,environment distribution of redox energies,S-F,U11-C07,5,yes,partial,docs/UER_V1_1_S31_VIE_ENVIRONMENT_NOTE.md (water cluster VIE ladder 12.47->10.19 eV)
-U11-S32,stability ranking vs liquid information sufficiency,S-F,U11-C07,5,no,partial,"U11_BR22_EA_DME_EC_R2SC.json + U11_BR22_EA_HIGHLEVEL.json (EA>0 = bound: ACN +1.18, EC +0.90, DME +0.89 eV high level; sign corrected)"
+U11-S32,stability ranking vs liquid information sufficiency,S-F,U11-C07,5,no,partial,U11_S32_STABILITY_RANKING.json (all bound: ACN +1.18 > EC +0.90 ~ DME +0.89 > DMC +0.76 eV; mixed basis)
 U11-S33,conditional information gain theory (does L1 add beyond L0),S-G,U11-E05,1,no,partial,U11_H01_INFO_GAIN.json + framework doc
 U11-S34,information redundancy and complementarity,S-G,U11-E05,1,no,partial,U11_S34_FEATURE_CORRELATION.json
 U11-S35,local sufficiency of information levels,S-G,U11-E05,1,no,partial,U11_S35_LOCAL_SUFFICIENCY.json
@@ -60,6 +60,6 @@ U11-BR18,S26: mixing enthalpy separately (not inferred from density),S-H,U11-S26
 U11-BR19,"liquid mechanism: DMSO error-cancellation check (density, dipole, g, sampling length)",S-H,U11-D04,breakthrough,False,partial,"U11_BR19_DMSO_CANCELLATION.json + docs/UER_V1_1_BR19_DMSO_CANCELLATION.md (eps agreement partly compensated: mu too high, g too low)"
 U11-BR20,"liquid mechanism: acetonitrile + one H-bond donor (electronic polarization, finite size)",S-H,U11-D04,breakthrough,False,partial,U11_BR20_FINITE_SIZE.json + docs (216 vs 512 mol; NOT separable from sampling/run variance)
 U11-BR21,pre-registered convergence protocol for longer trajectories,S-H,U11-D04,breakthrough,False,partial,docs/UER_V1_1_BR21_CONVERGENCE_PROTOCOL.md (pre-registered protocol; not yet executed end-to-end)
-U11-BR22,verify HPC jobs 5230277/5230278 real state; DME/EC EA when quota allows,S-H,U11-C07,breakthrough,True,partial,"U11_BR22_EA_HIGHLEVEL.json (DME +0.89, EC +0.90 eV; both bound; EC needed def2-TZVP; earlier sign error corrected)"
+U11-BR22,verify HPC jobs 5230277/5230278 real state; DME/EC EA when quota allows,S-H,U11-C07,breakthrough,True,partial,U11_S32_STABILITY_RANKING.json + U11_BR22_EA_HIGHLEVEL.json (DME/EC/DMC all bound at high level; sign corrected)
 U11-BR23,"water cluster ionization: spin density, electron-removal site, state continuity",S-H,U11-C07,breakthrough,True,partial,U11_BR23_IONIZATION_SITE.json (spin/O: monomer 1.06 -> tetramer 0.27x4 delocalised)
 U11-BR24,"asset lineage update: parent-child, production commit, calc id, sha256, model, source",S-H,U11-E04,breakthrough,False,partial,registry/DATA_LINEAGE.csv (+8 edges) + ASSET_REGISTRY producer_commit/calculation_id; docs/UER_V1_1_BR24_LINEAGE.md
