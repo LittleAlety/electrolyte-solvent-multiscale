@@ -66,3 +66,8 @@
 2. **“计算完成”不等于“科学验收”。** Round 173 原文以“8 个作业正常终止 + 自旋在 Li 上”给出 LI_CENTERED 结论；EA13 重审后的准确表述应为：四个垂直记录 `scientific_verdict=LI_CENTERED_NO_FREQUENCY_VERIFICATION`、`target_state_eligible=False`；汇总为 `PROVISIONAL_UNIFIED_LI_CENTERED:MISSING_frequency_verified+wavefunction_stable`。Round 174–175 的弛豫络合物频率（0 虚频）只补上了频率验证，STAB 仍未评估（`wavefunction_stable=False/NOT_ASSESSED`）。
 3. **裸溶剂参考版本受冻结保护。** `U11_EA_UNIFIED_R2SCAN3C.json` 的基线 sha256 登记在 `U11_EA_BARE_REFERENCE_FREEZE.json`（首个基线为 8e5ee2438dd21aaf…完整值见文件）；若未来该文件被修改，验收器将输出 REFERENCE_VERSION_MISMATCH_BLOCKED，直到人工复核。
 4. Round 174–175 的 `U11_EA_R3_LI_RADOPT.json` 中“还原络合物为真极小、自旋仍集中在 Li”仍然是该组计算的事实描述；其科学验收同样应按 EA13 位逐项报告（频率通过；STAB 未做；配位模式单一；基组/方法单一）。
+
+## 追加更新（Round 179）
+
+- 上表第 2 节写于弛豫络合物 STAB 之前。Round 179 已对四个 r2SCAN-3c/SMD 弛豫还原络合物完成 STAB（jobs 5261467–5261470），4/4 `stable`（最低本征值 +0.01248/+0.01803/+0.01559/+0.02427），与 Opt 终能量一致（<2e-7 Eh）。因此 **弛豫组**记录现在满足全部验收位：`target_state_eligible=True`、`scientific_verdict=LI_CENTERED_ACCEPTED`、汇总 `UNIFIED_LI_CENTERED_ACCEPTED`（范围限定见 `EA_SCIENTIFIC_CONCLUSIONS.md` Round 179 更新）。垂直 SP 组仍 PROVISIONAL（无频率/STAB）。全部数值仍由 `ea_r3_li.py` 动态解析，无手写 verdict。
+- EA15 两初猜（A 默认、D-变体阳离子轨道 MOREAD）在固定阳离子几何上收敛到同一 Li 中心解；B/C/E 未运行，NOT_LOCATED。

@@ -419,3 +419,11 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - **EA23 预注册**：新增 H-U11-21..25（对应 H-A..H-E），状态 NOT_TESTED，详表 `docs/EA_PREREGISTERED_HYPOTHESES.csv`；主假说表由 19 行增至 24 行。
 - **R3 补充气相 Li(0) 结合能**（9 个气相 r2SCAN-3c SP 作业：5261262–5261265 adduct、5261266/68/69/70 solvent、5261284 Li atom）：在 SMD 优化还原络合物几何上 D_e = E(Li)+E(溶剂片段)−E(加合物) = +0.4507 (AN)、+0.5004 (DME)、+0.5842 (EC)、+0.5809 eV (DMC)，表明 Li(0)–溶剂加合物在气相也结合约 0.45–0.58 eV（仅电子能、无 BSSE/ZPE、未气相重优化）。证据 `U11_EA_R3_GAS_BINDING.json`。
 - **其他交付**：`docs/EA_UNCERTAINTY_BUDGET.csv`（27 项来源/量级/状态）、`EA_LOCALIZATION_ANALYSIS.csv`（仅两种布居判据+阈值敏感性，真实数据）、`EA_RELAXATION_PATHWAYS.csv`（R3/R2 真实数据）、`EA_MULTIGUESS_RESULTS.csv`/`EA_METHOD_SENSITIVITY.csv`/`EA_COORDINATION_BOUNDARY.csv`/`EA_CHANNEL_COMPETITION.csv`（未完成项显式 NOT_RUN/NOT_IDENTIFIABLE 模板）、`EA_SCIENTIFIC_CONCLUSIONS.md`（六问回答、未完成清单）。科研图尚未生成（数据不足项按规则 NOT_ESTIMABLE）。成本台账将补记 9 个气相 SP 作业约 0.232 core-h。
+
+## Round 179 — EA18 STAB 4/4 stable → 弛豫组 UNIFIED_LI_CENTERED_ACCEPTED；EA15 两初猜同解
+
+- 4 个 r2SCAN-3c/SMD(乙腈) STAB 作业（还原络合物电荷 0 二重态，在其 Opt 极小几何上）全部正常终止且 stable：AN 5261467 最低本征值 +1.248e-02（35 s）；DME 5261468 +1.803e-02（41 s）；EC 5261469 +1.559e-02（35 s）；DMC 5261470 +2.427e-02（41 s）。能量与各自 Opt 终能量一致（<2e-7 Eh）。
+- `ea_r3_li.py` 扩展为同时验收"垂直 SP"与"弛豫+STAB"两组：弛豫组 4 记录全部 `target_state_eligible=True`、`scientific_verdict=LI_CENTERED_ACCEPTED`，汇总 **`UNIFIED_LI_CENTERED_ACCEPTED`**（范围：r2SCAN-3c/SMD(乙腈)、n=1 单齿单构象、电子能、该验收器定义的全部门）；垂直 SP 组仍 `PROVISIONAL_UNIFIED_LI_CENTERED:MISSING_frequency_verified+wavefunction_stable`。`U11_EA_R3_LI_ACCEPTANCE.json` 与 `EA_STATE_ACCEPTANCE.csv` 已刷新。
+- EA15 第一步：4 个 `! MOREAD` 阳离子轨道初猜 SP 作业（5261502–5261505，30/38/58/51 s，全部正常终止）与默认初猜在固定阳离子几何上收敛到同一 Li 中心解（|ΔE| ≤1e-7 Eh；Mulliken on Li 0.996–0.999；Loewdin 0.957–0.986）。新增 `scripts/uer_v1.1/ea_multiguess.py`、`U11_EA_MULTIGUESS.json`、`docs/EA_MULTIGUESS_RESULTS.csv`（含 B/C/E NOT_RUN 行）。ORCA 版本确认 7.0.0 RELEASE；`orca_mergefrag` 工具存在但 B/C 片段初猜尚未运行 → 溶剂中心解 NOT_LOCATED（不是不存在）。
+- 成本：STAB 4 作业 152 s×4/3600=0.169 core-h；guess 4 作业 177 s×4/3600=0.197 core-h；合计 +0.366 core-h，台账将更新为 265.53 core-h（177 条）。
+- 仍需：EA15 的 B/C/E 初猜与轨道组成/密度差分；EA16 高阶定位判据；EA17 方法/基组敏感性；EA19/EA20 配位构象与配位数；EA21 通道竞争；EA24 历史高层级补证；六图未生成。

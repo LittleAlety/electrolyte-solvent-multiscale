@@ -98,6 +98,21 @@ def parse_out(path: Path, is_opt: bool) -> dict:
     return rec
 
 
+def parse_stab(path: Path) -> dict:
+    rec = {"exists": path.exists(), "stable": None, "converged": False, "lowest_eigenvalue": None, "reason": None}
+    if not rec["exists"]:
+        rec["reason"] = "STAB_OUTPUT_MISSING"
+        return rec
+    t = path.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"lowest eigenvalue of the stability matrix of\s+([0-9.eE+\-]+)\s+indicates that the wavefunction is\s+(stable|unstable)", t)
+    if m and ("did not converge" not in t.lower()):
+        rec.update({"stable": m.group(2) == "stable", "converged": True, "lowest_eigenvalue": float(m.group(1)),
+                    "job_terminated": "ORCA TERMINATED NORMALLY" in t})
+    else:
+        rec["reason"] = "STAB_NOT_CONVERGED"
+    return rec
+
+
 def load_bare_reference() -> dict:
     if not BARE_REF.exists():
         return {"ok": False, "reason": "REFERENCE_FILE_MISSING", "path": str(BARE_REF)}
@@ -166,35 +181,75 @@ def main() -> None:
         rows.append({**rec, "assessment": a, "raw_cation_out": str((RES / sp["cation_job"] / "job.out").relative_to(WS)),
                      "raw_radical_out": str((RES / sp["radical_dir"] / "job.out").relative_to(WS))})
     agg = acc.aggregate_verdict(assessed, expected_n=4, reference_ok=bool(bare["ok"]))
+
+    # ---- relaxed one-electron-reduced complexes (charge 0, mult 2, Opt AnFreq) + STAB ----
+    relaxed_assessed = []
+    for sol, sp in SPECS.items():
+        cat = parse_out(RES / sp["cation_job"] / "job.out", is_opt=True)
+        rad = parse_out(RES / f"ea_r3_li_{sol}_radical_opt" / "job.out", is_opt=True)
+        stab = parse_stab(RES / f"ea_r3_li_{sol}_radical_stab" / "job.out")
+        g_cat = RES / sp["cation_job"] / "job.xyz"
+        g_rad_in = JOBS / f"ea_r3_li_{sol}_radical_opt" / "job.xyz"
+        gm = acc.compare_geometries(read_xyz(g_cat) if g_cat.exists() else [], read_xyz(g_rad_in) if g_rad_in.exists() else [])
+        ea = None
+        if cat.get("E_Eh") is not None and rad.get("E_Eh") is not None:
+            ea = (cat["E_Eh"] - rad["E_Eh"]) * H
+        mull = rad.get("mulliken") or {}
+        loew = rad.get("loewdin") or {}
+        stable_val = stab.get("stable") if stab.get("converged") else None
+        rec = {
+            "solvent": sol,
+            "cation": {"job_terminated": bool(cat.get("job_terminated")), "scf_converged": bool(cat.get("scf_converged")),
+                       "geometry_converged": bool(cat.get("opt_converged")), "E_Eh": cat.get("E_Eh"), "job_id": sp["cation_id"]},
+            "radical": {"job_terminated": bool(rad.get("job_terminated")), "scf_converged": bool(rad.get("scf_converged")),
+                        "geometry_converged": bool(rad.get("opt_converged")), "frequency_verified": bool(rad.get("frequency_verified")),
+                        "stable": stable_val, "stab_lowest_eigenvalue": stab.get("lowest_eigenvalue"), "stab_converged": stab.get("converged"),
+                        "E_Eh": rad.get("E_Eh"), "S2_last": rad.get("S2_last"), "n_imaginary": rad.get("n_imaginary"),
+                        "mulliken_spin_li": mull.get("spin_li"), "mulliken_spin_solvent": mull.get("spin_solvent"),
+                        "mulliken_sum_spin": mull.get("sum_spin"), "mulliken_charge_li": mull.get("charge_li"),
+                        "loewdin_spin_li": loew.get("spin_li"), "loewdin_spin_solvent": loew.get("spin_solvent"),
+                        "loewdin_sum_spin": loew.get("sum_spin")},
+            "geometry_match": gm,
+            "EA_eV": round(ea, 4) if ea is not None else None,
+            "reference_ok": bool(bare["ok"]),
+        }
+        a = acc.assess_record(rec)
+        a["state_type"] = "relaxed_reduced_complex_Opt_AnFreq_with_STAB"
+        a["stab_lowest_eigenvalue"] = stab.get("lowest_eigenvalue")
+        a["geometry_match"] = gm
+        relaxed_assessed.append(a)
+    agg_relaxed = acc.aggregate_verdict(relaxed_assessed, expected_n=4, reference_ok=bool(bare["ok"]))
     out = {"schema": "uer.u11_ea_r3_li_acceptance/1.0",
-           "purpose": "EA13 repaired dynamic acceptance for the vertical Li+-solvent complex records (Round 173 data, re-audited; original U11_EA_R3_LI.json retained unchanged)",
-           "bare_reference": bare, "rows": assessed, "aggregate": agg,
-           "note": "top-level conclusion is produced by aggregate_verdict from the parsed gates; no outcome is hard-coded. Wavefunction STAB of the reduced Li complexes has NOT been run -> wavefunction_stable=false/stab_status=NOT_ASSESSED; therefore target_state_eligible=false and the aggregate can at most be PROVISIONAL.",
+           "purpose": "EA13 repaired dynamic acceptance for the vertical Li+-solvent complex records and the relaxed one-electron-reduced complexes (Round 173 data re-audited; original U11_EA_R3_LI.json retained unchanged)",
+           "bare_reference": bare, "rows": assessed, "aggregate": agg, "relaxed_rows": relaxed_assessed, "relaxed_aggregate": agg_relaxed,
+           "note": "top-level conclusions are produced by aggregate_verdict from the parsed gates; no outcome is hard-coded. Vertical SP records: no frequency verification and STAB was not run on the unrelaxed geometry -> PROVISIONAL. Relaxed records: frequency verification (0 imaginary) and STAB at the relaxed minimum were both parsed from job.out.",
            "corrigendum": "Round 173 U11_EA_R3_LI.json 'delta_vs_bare_eV' compared a vertical complex EA with an adiabatic bare-solvent EA and must not be interpreted as a coordination gain; EA14 definition audit supersedes that interpretation. Original numbers and verdict text retained for history."}
     (EV / "U11_EA_R3_LI_ACCEPTANCE.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    # CSV deliverable
-    cols = ["solvent", "job_terminated", "scf_converged", "geometry_converged", "frequency_verified", "wavefunction_stable",
+    # CSV deliverable: both vertical SP and relaxed reduced-complex records
+    cols = ["state_type", "solvent", "job_terminated", "scf_converged", "geometry_converged", "frequency_verified", "wavefunction_stable",
             "spin_purity", "population_available", "electron_localization", "target_state_eligible", "scientific_verdict",
             "calculation_complete", "EA_eV", "S2_last", "geometry_match_max_displacement_A", "geometry_hash_equal",
-            "mulliken_li_fraction", "loewdin_li_fraction", "stab_status"]
+            "mulliken_li_fraction", "loewdin_li_fraction", "stab_status", "stab_lowest_eigenvalue"]
     with open(DOCS / "EA_STATE_ACCEPTANCE.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
-        for a in assessed:
-            pd = a["population_diagnostics"]
-            w.writerow({"solvent": a["solvent"], "job_terminated": a["job_terminated"], "scf_converged": a["scf_converged"],
-                        "geometry_converged": a["geometry_converged"], "frequency_verified": a["frequency_verified"],
-                        "wavefunction_stable": a["wavefunction_stable"], "spin_purity": a["spin_purity"],
-                        "population_available": a["population_available"], "electron_localization": a["electron_localization"],
-                        "target_state_eligible": a["target_state_eligible"], "scientific_verdict": a["scientific_verdict"],
-                        "calculation_complete": a["calculation_complete"], "EA_eV": a["EA_eV"], "S2_last": a["S2_last"],
-                        "geometry_match_max_displacement_A": a["geometry_match"].get("max_displacement_A"),
-                        "geometry_hash_equal": a["geometry_match"].get("hash_equal"),
-                        "mulliken_li_fraction": pd.get("mulliken_li_fraction"), "loewdin_li_fraction": pd.get("loewdin_li_fraction"),
-                        "stab_status": a["stab_status"]})
-    for a in assessed:
-        print(a["solvent"], a["scientific_verdict"], "| eligible", a["target_state_eligible"], "| loc", a["electron_localization"], "| EA", a["EA_eV"], "| gm max", round(a["geometry_match"].get("max_displacement_A") or -1, 8))
-    print("AGGREGATE:", agg["scientific_conclusion"])
+        for stype, group in (("vertical_radical_SP_at_cation_geometry", assessed), ("relaxed_reduced_complex_Opt_AnFreq_STAB", relaxed_assessed)):
+            for a in group:
+                pd = a["population_diagnostics"]
+                w.writerow({"state_type": stype, "solvent": a["solvent"], "job_terminated": a["job_terminated"], "scf_converged": a["scf_converged"],
+                            "geometry_converged": a["geometry_converged"], "frequency_verified": a["frequency_verified"],
+                            "wavefunction_stable": a["wavefunction_stable"], "spin_purity": a["spin_purity"],
+                            "population_available": a["population_available"], "electron_localization": a["electron_localization"],
+                            "target_state_eligible": a["target_state_eligible"], "scientific_verdict": a["scientific_verdict"],
+                            "calculation_complete": a["calculation_complete"], "EA_eV": a["EA_eV"], "S2_last": a["S2_last"],
+                            "geometry_match_max_displacement_A": a["geometry_match"].get("max_displacement_A"),
+                            "geometry_hash_equal": a["geometry_match"].get("hash_equal"),
+                            "mulliken_li_fraction": pd.get("mulliken_li_fraction"), "loewdin_li_fraction": pd.get("loewdin_li_fraction"),
+                            "stab_status": a["stab_status"], "stab_lowest_eigenvalue": a.get("stab_lowest_eigenvalue")})
+    for label, group, aggregate in (("VERTICAL", assessed, agg), ("RELAXED", relaxed_assessed, agg_relaxed)):
+        for a in group:
+            print(label, a["solvent"], a["scientific_verdict"], "| eligible", a["target_state_eligible"], "| loc", a["electron_localization"], "| EA", a["EA_eV"])
+        print(label, "AGGREGATE:", aggregate["scientific_conclusion"])
     print("bare ref:", bare["reason"], bare["sha256"][:16] if bare.get("sha256") else None)
 
 

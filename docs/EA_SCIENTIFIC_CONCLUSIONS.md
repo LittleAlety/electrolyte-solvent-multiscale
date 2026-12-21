@@ -72,3 +72,20 @@
 - 本轮零新增 HPC 计算（EA13/EA14/EA22/EA23 审计与定义统一为纯数据复算）；上一轮末尾 9 个气相 Li(0) 结合能 SP 作业（4 核，累计 +0.33 core-h 待写入台账更新）已完成；HPC 队列为空。
 - 原始 Round 173–175 证据文件全部保留；新增验收/定义/压缩/结合能证据为追加文件，未覆盖历史。
 - 目标保持 active，不标 complete；若轮次不足，按上表恢复 EA15→EA17→EA18(STAB)→EA19/EA20→EA21 的未完成工作。
+
+---
+
+## Round 179 更新（EA18 STAB 完成；EA13 重审升级；EA15 第一步两初猜）
+
+1. **弛豫后还原络合物的 STAB 已完成（r2SCAN-3c/SMD(乙腈)，在各自 r2SCAN-3c/SMD Opt 极小几何上，电荷 0、二重态），4/4 稳定：**
+   - 乙腈 job 5261467：最低稳定性本征值 **+1.248×10⁻²**，stable，`<S**2>` 0.750054，E −140.224499084430 Eh，正常终止（35 s）。
+   - DME job 5261468：**+1.803×10⁻²**，stable，`<S**2>` 0.750132，E −316.286367724200 Eh，正常终止（41 s）。
+   - EC job 5261469：**+1.559×10⁻²**，stable，`<S**2>` 0.750079，E −349.868190818765 Eh，正常终止（35 s）。
+   - DMC job 5261470：**+2.427×10⁻²**，stable，`<S**2>` 0.750109，E −351.060311390451 Eh，正常终止（41 s）。
+   这些能量与对应 Opt 终能量相差 <2×10⁻⁷ Eh（同一解）。
+2. **EA13 验收升级：** `ea_r3_li.py` 已把"弛豫还原络合物 + STAB"与"垂直 SP"两组分别送进同一动态验收器。结果（`U11_EA_R3_LI_ACCEPTANCE.json`、`docs/EA_STATE_ACCEPTANCE.csv` 第二组行）：
+   - **弛豫组**：job_terminated=True、scf_converged=True、geometry_converged=True、frequency_verified=True（0 虚频）、wavefunction_stable=True（STAB stable）、spin_purity=True、population_available=True、electron_localization=LI_CENTERED（Mulliken 0.991–0.999；Loewdin 0.958–0.986，阈值 0.60/0.70/0.75/0.80/0.90 下均一致）、target_state_eligible=True → 逐记录 `LI_CENTERED_ACCEPTED`；汇总 **`UNIFIED_LI_CENTERED_ACCEPTED`**（范围严格限定：r2SCAN-3c/SMD(乙腈)、n=1 单齿单构象、电子能、该套验收位；不含 EA16 更高阶定位/EA17 方法基组/EA19–EA20 构象与配位数检验）。
+   - **垂直 SP 组**：仍为 `PROVISIONAL_UNIFIED_LI_CENTERED:MISSING_frequency_verified+wavefunction_stable`（SP 本身无频率验证，且未对垂直几何单独做 STAB；垂直组只作参考，不单独宣称已验收）。
+3. **EA15 多初猜第一步（`U11_EA_MULTIGUESS.json`、`docs/EA_MULTIGUESS_RESULTS.csv`）：**
+   - A 默认初猜（PModel）与 D-变体（`! MOREAD` 读取收敛的闭壳层阳离子 `job.gbw`，额外电子初始放在阳离子 LUMO，即偏溶剂的轨道）在固定阳离子几何上均收敛，且四个溶剂都收敛到**同一电子解**：能量差 |ΔE| ≤1×10⁻⁷ Eh（AN 9×10⁻¹⁰、DME 2×10⁻⁹、EC −1×10⁻⁷、DMC −6×10⁻⁹ Eh），Mulliken 自旋 on Li 0.996–0.999，Loewdin 0.957–0.986，均为 LI_CENTERED。两初猜吸引域相同。
+   - **未找到溶剂中心解**（当前仅试了 A 与 D-变体；B="Li 原子+中性溶剂片段"、C="Li⁺+溶剂阴离子片段"、E=约束电子态 **NOT_RUN**，因此只标记 NOT_LOCATED，不解释为该态不存在）。ORCA 版本经 job.out 确认是 **7.0.0 RELEASE**；已核实远程 `~/project/soft/orca7` 存在 `orca_mergefrag` 工具，但尚未使用/验证其接口，B/C 仍未运行。STAB 未在固定几何垂直态上跑。
