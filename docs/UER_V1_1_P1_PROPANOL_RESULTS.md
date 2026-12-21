@@ -59,3 +59,12 @@ ZPE corrections weaken binding by ~1.1-1.8 kcal/mol; the synergy stays small and
 - Planned: once converged, cut rigid fragments (f0 propanol [0:12], f1 formamide [12:18],
   f2 formamide [18:24]) and run 6 SP jobs (script prep_p1_trimer_fragments.py) to get
   E(3) = E_ABC - (E_AB+E_AC+E_BC) + (E_A+E_B+E_C) for this new-family trimer.
+
+## ABB trimer optimization converged (round 166-167)
+
+- Restart job 5250710 (MaxIter 200) converged: **HURRAY**, 99 cycles, E = **-534.064072366026 Eh**,
+  ORCA TERMINATED NORMALLY. (First attempt 5249933 hit 72-cycle MaxIter without convergence.)
+- Geometry downloaded; rigid fragments cut from the SAME converged trimer:
+  f0 = propanol [0:12], f1 = formamide [12:18], f2 = formamide [18:24].
+- 6 fragment SP jobs submitted at r2SCAN-3c: f0 5251547, f1 5251549, f2 5251550,
+  f0f1 5251551, f0f2 5251552, f1f2 5251554. E(3) will be computed by analyze_p1_trimer_e3.py.
