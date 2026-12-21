@@ -507,3 +507,10 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 
 - `ea20_binding_cycle.py` 扩展为同时计算 CN=2、CN=3、CN=4 三个 n=2 候选相对同一双齿 n=1 C1 的循环（及 CN=3 vs 单齿 O1 次要参考）；全部能量从冻结证据 JSON 动态读取，B₀ 直接由原始总能量复算。结果：CN=2 B₊=−0.0785、B₀=+0.4413、EA 下降 −0.5198 eV；CN=3 B₊=−0.6734、B₀=−0.1630、EA 下降 −0.5103 eV；CN=4 B₊=−1.2140、B₀=−0.1855、EA 下降 −1.0285 eV；闭合误差全部 ≈0（≤2.2e-16 eV）。→ CN=2 与 CN=3 的 EA 接近只是数值巧合，其 B₊/B₀ 完全不同；CN=4 低 EA 的直接来源是第二 DME 对阳离子异常强稳定化（−1.214 eV）而垂直还原态仅 −0.186 eV。更新 `U11_EA20_DME_BINDING_CYCLE.json`、`EA20_BINDING_CYCLE.md`、`EA_SCIENTIFIC_CONCLUSIONS.md`（Round 193）。
 - CN=4 两个双齿还原态 r2SCAN Opt AnFreq（job 5268157）截至 00:50 仍运行（约 22 循环，E≈-625.107225 Eh，未收敛，未到频率阶段）；本轮无新增 HPC 成本，台账保持 279.60 core-h（212 条）。
+
+## Round 194 — EA16 轨道角动量分解扩展到 n=2 DME 状态（零新增计算）：CN=4 溶剂 Loewdin 自旋 s/p/d 成分上升且 s>p；分区/方法敏感
+
+- 扩展 `ea_orbital_character.py` 的 states 列表，纳入 n=2 CN=2 两个单齿（垂直 SP）、CN=3 双齿+单齿（垂直 SP 与弛豫 Opt）、CN=4 两个双齿（垂直 SP）以及 wB97X-D4/def2-TZVP 的 CN=3/CN=4 垂直 SP；重生成 `U11_EA_ORBITAL_CHARACTER.json`（refreshed）与 `EA_ORBITAL_CHARACTER.csv`（45 行含表头/44 条记录）。
+- 关键真实数值：CN=4 r2SCAN 垂直：Mulliken Li s 1.1895/p 0.0091（总 1.1987，s 占 99.2%）；Loewdin Li s 0.6605/p 0.0018（总 0.6623，s 占 99.7%）；溶剂 Loewdin s/p/d=0.1238/0.1792/0.0347（总 0.3377，s>p）。CN=3 垂直（Loewdin）：Li s 0.5377/p 0.2511（总 0.7888，s 占 0.6817）；溶剂 s/p/d=0.0633/0.1177/0.0302（p>s）。CN=2 垂直（Loewdin）：Li 0.6261/0.1303（总 0.7563，s 占 0.8278）；溶剂 0.0716/0.1428/0.0293。wB97X-D4/TZVP：CN=3 Li 0.3961/0.4102（总 0.8063，s 占 0.4912），CN=4 Li 0.3565/0.1621（总 0.5186，s 占 0.6874）、溶剂 0.2659/0.1869/0.0272（总 0.4814）。CN=3 弛豫 Opt（r2SCAN）：Li 0.5291/0.3388（总 0.8679，s 占 0.6096），溶剂 0.0335/0.0805/0.0181（总 0.1321）。
+- 解读：s/p 分解是总自旋密度的第三类证据但同样分区敏感（Mulliken/Loewdin Li 总量差异大）；CN=4 溶剂 Loewdin 自旋 s 成分显著上升且 s>p，与 wB97X 下溶剂份额约 0.48 一致，提示 CN=4 的电子空间扩展/溶剂参与增强；但无单 SOMO 等值面/Δρ(r) 格点，不能作为电子中心转换的独立认证。
+- 更新 `EA_SCIENTIFIC_CONCLUSIONS.md` Round 194；CN=4 还原态 Opt AnFreq（5268157）仍运行（00:51，23 循环，E=-625.107262278 Eh，未收敛）；本轮零新增 HPC 成本，台账保持 279.60 core-h（212 条）。

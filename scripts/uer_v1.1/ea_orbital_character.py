@@ -62,6 +62,13 @@ def main() -> None:
     for sol in ("ec", "dme", "acetonitrile", "dmc"):
         for basis in ("def2-tzvp", "def2-tzvpd"):
             states.append((sol, f"wB97X-D4/{basis}", "vertical_radical_SP_fixed_r2scan_geometry", f"ea17_{sol}_{basis}_radical_sp"))
+    # EA20 n=2 DME candidates (CN=2/3/4) and wB97X-D4/def2-TZVP sensitivity states
+    states += [("dme", "r2SCAN-3c/SMD", "n2_CN3_bidentate_monodentate_vertical_radical_SP", "ea20_li_dme2_radical_sp"),
+               ("dme", "r2SCAN-3c/SMD", "n2_CN3_bidentate_monodentate_relaxed_radical_opt", "ea20_li_dme2_radical_opt"),
+               ("dme", "r2SCAN-3c/SMD", "n2_CN2_two_monodentate_vertical_radical_SP", "ea20_li_dme2_2mono_radical_sp"),
+               ("dme", "r2SCAN-3c/SMD", "n2_CN4_two_bidentate_vertical_radical_SP", "ea20_li_dme2_2bi_radical_sp"),
+               ("dme", "wB97X-D4/def2-TZVP", "n2_CN3_bidentate_monodentate_vertical_radical_SP_fixed_r2scan_geom", "ea20_li_dme2_wb97x_tzvp_radical_sp"),
+               ("dme", "wB97X-D4/def2-TZVP", "n2_CN4_two_bidentate_vertical_radical_SP_fixed_r2scan_geom", "ea20_li_dme2_2bi_wb97x_tzvp_radical_sp")]
     rows = []; ev = {"schema": "uer.u11_ea_orbital_character/1.0",
                      "purpose": "EA16 complementary criterion: total spin density decomposed into atomic s/p/d contributions (Mulliken and Loewdin reduced orbital spin populations)",
                      "note": "This is orbital-angular-momentum decomposition of the total spin density; not a single-SOMO isosurface or attachment-density calculation. Values parsed from job.out.", "rows": []}
