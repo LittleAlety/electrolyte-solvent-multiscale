@@ -37,7 +37,7 @@ U11-S35,local sufficiency of information levels,S-G,U11-E05,1,no,partial,U11_S35
 U11-S36,accuracy-cost Pareto frontier,S-G,U11-F03,1,no,partial,U11_S36_COST_RISK_PARETO.json
 U11-S37,optimal next-information acquisition,S-G,U11-F06,1,no,partial,docs/UER_V1_1_S37_NEXT_ACQUISITION.md (draft decision rule from measured eta)
 U11-S38,counterexample library for information-level failure,S-G,U11-E09,1,no,partial,U11_S38_COUNTEREXAMPLE_LIBRARY.json (8 items)
-U11-S39,independent validation on a new chemical family,S-H,U11-E03,1,no,pending,
+U11-S39,independent validation on a new chemical family,S-H,U11-E03,1,no,partial,"U11_BR02_* + U11_BR02_FROZEN_L0_MODELS.json (one new chemical pair, n-propanol+formamide; retrospective external check only, NOT blind; single pair)"
 U11-S40,competitive-theory blind prediction,S-H,U11-E04,1,no,pending,
 U11-BR01,"retrieve 10.1016/j.molliq.2023.121916 ketone-glycol Table 3 (8 systems,298.15K)",S-H,U11-E01,breakthrough,True,pending,
 U11-BR02,retrieve 10.18596/jotcsa.1349140 n-propanol-formamide static eps table,S-H,U11-E01,breakthrough,False,partial,"U11_BR02_PROPANOL_FORMAMIDE.json (11 comp x 3T eps, rho, nD, VE; DOI not in training; new pair)"
@@ -48,8 +48,8 @@ U11-BR06,retrieve 10.1016/j.matpr.2023.04.300 glycerol-DMAc,S-H,U11-E01,breakthr
 U11-BR07,retrieve 10.1016/j.molliq.2022.118755 carboxylic acid-ethanol,S-H,U11-E01,breakthrough,True,pending,
 U11-BR08,check NIST current ThermoML archive beyond 2020 snapshot,S-H,U11-E01,breakthrough,False,partial,docs/UER_V1_1_BR_SOURCE_ACCESS_LOG.md (ThermoML archive covers only 5 journals; JML/JOTCSA/IJT not included)
 U11-BR09,legally obtain full texts via author/repository routes; record obstacles,S-H,U11-E01,breakthrough,False,partial,attempts: scihub 4 mirrors captcha; dergipark unreachable; 5 Elsevier closed (OpenAlex); ITU mirror PDF used for BR02
-U11-BR10,"normalise+register independent mixture dataset (sha256, DOI not in training)",S-H,U11-E02,breakthrough,False,pending,
-U11-BR11,run frozen model unchanged on independent data (retrospective),S-H,U11-E03,breakthrough,False,pending,
+U11-BR10,"normalise+register independent mixture dataset (sha256, DOI not in training)",S-H,U11-E02,breakthrough,False,partial,"U11_BR02_PROPANOL_FORMAMIDE.json + registry entries (1 new pair normalised, DOI not in training, sha256 registered); other 6 sources closed access"
+U11-BR11,run frozen model unchanged on independent data (retrospective),S-H,U11-E03,breakthrough,False,partial,"U11_BR02_FROZEN_L0_MODELS.json + U11_BR02_L0_RETROSPECTIVE.json (frozen Ridge/GPR trained on design06 only, run retrospectively on the new pair)"
 U11-BR12,"audit n=9 delta R2 +0.485 exact permutation p=0.0055 (exchangeability, model selection, panel selection)",S-H,U11-E05,breakthrough,False,partial,U11_H01_EXCHANGEABILITY_AUDIT.json (9 pairs share 7 components; permutation p nominal)
 U11-BR13,shared-solvent dependence + clustered bootstrap/permutation sensitivity,S-H,U11-E05,breakthrough,False,partial,U11_H01_EXCHANGEABILITY_AUDIT.json + U11_BR13_LOSO.json (grouped LOSO mean MAE 1.14; strong non-ideal solvents extrapolate poorly; L1 LOSO NOT_ESTIMABLE)
 U11-BR14,"audit 16/16 negative E(3): definition, geometry, fragments, method consistency",S-H,U11-C09,breakthrough,False,partial,U11_E3_ALPHA_CONSISTENCY_AUDIT.json (E3 16/16 recompute err 0; all terminated; all negative)
