@@ -327,3 +327,28 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
     added verdict POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL, per-solvent verdicts
     (AN CONDITIONALLY_SUPPORTED; EC/DME/DMC PROVISIONAL), `legal_bound_anion=false` for all
     four, gas-phase counter-values; `U11_STATUS_SNAPSHOT.json` marked HISTORICAL (2026-12-19).
+
+## Rounds 171–172 — EA12 R2 full step 1: anion-relaxed gas-phase dimers (r2SCAN-3c Opt AnFreq)
+
+- Three anion optimisation + analytic frequency jobs at r2SCAN-3c gas phase (no SMD), starting
+  from neutral r2SCAN-3c gas-optimised dimers, 4 cores each, all COMPLETED normally
+  (`U11_EA_R2_ANIONOPT.json`; scripts `prep_ea_r2_anion_opt.py`, `ea_r2_anionopt.py`):
+  - **(AN)2**, job 5255766: 98 Opt cycles, 38:58, E(anion) -265.402610994 Eh, adiabatic gas
+    **EA −1.0640 eV**, vertical −2.6659 → relaxation gain +1.6019 eV; 30 modes, **0 imaginary**
+    (lowest 25.95 cm⁻¹) → true minimum at this level; `<S**2>` 0.7536; ZPE 0.08648176 Eh;
+    connectivity unchanged (10 bonds).
+  - **AN–DME**, job 5255762: 229 Opt cycles, 2:21:42, E(anion) -441.460793851 Eh, adiabatic gas
+    **EA −1.1393 eV**, vertical −2.6449 → gain +1.5056 eV; 60 modes, **0 imaginary** (lowest
+    14.92 cm⁻¹) → true minimum; `<S**2>` 0.7545; ZPE 0.18245955 Eh; 20 bonds unchanged.
+  - **(DME)2**, job 5255761: 41 Opt cycles, 56:26, E(anion) -617.468598606 Eh, adiabatic gas
+    **EA −2.6672 eV**, vertical −2.8562 → gain +0.189 eV; 90 modes, **2 imaginary**
+    (−60.64, −20.27 cm⁻¹; lowest real 27.04) → saddle, not a verified minimum; `<S**2>` 0.7509;
+    ZPE 0.26793809 Eh; 30 bonds unchanged.
+- **Conclusion:** one explicit partner plus full anion relaxation still does not bind the excess
+  electron in the gas phase at r2SCAN-3c; relaxation recovers 1.5–1.6 eV (AN-containing dimers)
+  or 0.19 eV (DME dimer), far short of the 2.46–2.84 eV SMD stabilisation. Two relaxed anions
+  are verified minima; (DME)2 remains a saddle. Caveats: single conformer, gas only, no diffuse
+  augmentation, neutral dimers without ZPE. EA12 stays **partial** (n≥3/other conformers,
+  SMD+explicit, R3 Li⁺ not done). H19 evidence updated; DME stays PROVISIONAL.
+- Cost: 3 jobs × 4 cores: 5255761 0.94 h → 3.764 core-h; 5255762 2.361 h → 9.446 core-h;
+  5255766 0.649 h → 2.598 core-h; **+15.81 core-h**, ledger total to be updated below.

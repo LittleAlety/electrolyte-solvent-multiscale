@@ -287,3 +287,30 @@ Verdict: **POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL**.
 - Ranking descriptive only: AN > {EC, DME} > DMC; EC vs DME not orderable.
 - EA12 stays partial: R0, R0-HL complete; R2 preliminary (n=2 neutral dimers, vertical) done;
   R2 full (anion-relaxed/larger clusters) and R3 Li⁺ coordination NOT run.
+
+## EA12 (R2 full, step 1) — anion-relaxed gas-phase dimers at r2SCAN-3c (rounds 171–172)
+
+Scripts `prep_ea_r2_anion_opt.py`, `ea_r2_anionopt.py`; evidence `U11_EA_R2_ANIONOPT.json`;
+doc `UER_V1_1_EA_R2_MICROSOLVATION.md`. Each anion (charge −1, mult 2) was re-optimised in the
+gas phase at r2SCAN-3c from the neutral r2SCAN-3c gas-optimised dimer geometry, with analytic
+frequencies (`Opt AnFreq`, 4 cores). EA_adiabatic = E(neutral dimer Opt) − E(anion dimer Opt).
+
+| system | job | Opt cycles / elapsed | E(anion Opt) Eh | EA_adiabatic gas (eV) | vertical EA (eV) | relaxation gain (eV) | `<S**2>` | modes / imaginary | ZPE Eh |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|
+| (AN)2 | 5255766 | 98 / 38:58 | -265.402610994 | **−1.0640** | −2.6659 | +1.6019 | 0.753592 | 30 / **0** (lowest 25.95) | 0.08648176 |
+| AN–DME | 5255762 | 229 / 2:21:42 | -441.460793851 | **−1.1393** | −2.6449 | +1.5056 | 0.754465 | 60 / **0** (lowest 14.92) | 0.18245955 |
+| (DME)2 | 5255761 | 41 / 56:26 | -617.468598606 | **−2.6672** | −2.8562 | +0.189 | 0.750891 | 90 / **2** (−60.64, −20.27) | 0.26793809 |
+
+All three completed normally (HURRAY + ORCA TERMINATED NORMALLY). All three adiabatic
+gas-phase EAs are **negative**. (AN)2 and AN–DME relaxed anions are **verified minima** at this
+level (0 imaginary modes); (DME)2 is still a **saddle** (2 imaginary modes). No bonds formed or
+broken; Mulliken/geometries remain non-dissociated dimers. Relaxation recovers 1.5–1.6 eV for
+AN-containing dimers and only 0.19 eV for (DME)2 — far less than the 2.46–2.84 eV SMD
+stabilisation of the monomer anion. One explicit solvent molecule, even with full relaxation,
+does not bind the electron in the gas phase at r2SCAN-3c. Caveats: single conformer per
+composition; gas phase only; no diffuse augmentation; neutral dimers lack frequencies (only
+electronic adiabatic EA reported; anion ZPE raw, not used to correct EA).
+
+**EA12 remains partial:** R0 and R0-HL complete; R2 preliminary (vertical) and R2 step 1
+(anion-relaxed n=2) complete; still NOT run: larger clusters (n≥3) / other conformers, SMD +
+explicit combined treatment, and R3 Li⁺ coordination.
