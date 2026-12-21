@@ -13,3 +13,5 @@
 | 补充 | 自旋密度 vs 电子附着密度（EA16） | 已生成（r2SCAN-3c/SMD 与 wB97X-D4/def2-TZVP：Li 上 Mulliken 自旋分数、Mulliken/Loewdin 电荷变化给出的附着分数；两者均 ≈1，阈值 0.75 虚线） | `figures/EA_fig_extra_spin_vs_attachment.png`；`EA_ATTACHMENT_DENSITY.csv` |
 
 说明：所有图由 `matplotlib` 直接从证据 JSON/CSV 读数绘制；图中文字/数值均为解析所得，没有手工填数或概念示意图冒充计算结果。图 1、6 因数据缺失保留 NOT_ESTIMABLE，待 EA15/EA16/EA21 完成后补图。
+
+**Round 190 更新：** 图 3 已用真实数据重绘为双面板——左：垂直 EA vs CN（n=1: CN1=1.4874, CN2=1.3253；n=2: CN2=0.8056, CN3=0.8150, CN4=0.2968 eV）；右：Loewdin Li 自旋分数 vs CN（n=2 CN4 0.6623 落在 MIXED 区，而 Mulliken 1.1987 判 LI → 标注 UNRESOLVED）。每个 (n,CN) 仅一个候选构象，为探索性图，不代表系综/临界配位数曲线。图 1、图 6 仍 NOT_ESTIMABLE。

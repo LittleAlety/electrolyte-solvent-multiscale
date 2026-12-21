@@ -49,22 +49,27 @@ def fig2():
 
 
 def fig3():
-    # localization vs coordination number: only n=1 computed; n=2..4 NOT_ESTIMABLE
-    acc = load("U11_EA_R3_LI_ACCEPTANCE.json")
-    rows = {r["solvent"]: r for r in acc["relaxed_rows"]}
-    fig, ax = plt.subplots(figsize=(7.5, 4.2))
-    for s in SOLV:
-        pd = rows[s]["population_diagnostics"]
-        ax.scatter([1], [pd["mulliken_li_fraction"]], color=COLORS[s], marker="o", s=70, label=f"{LABEL[s]} Mulliken (n=1)")
-        ax.scatter([1], [pd["loewdin_li_fraction"]], color=COLORS[s], marker="x", s=70)
-    ax.axhline(0.75, color="grey", ls="--", lw=1, label="LI_CENTERED threshold 0.75 (fraction on Li)")
-    ax.axhspan(0.25, 0.75, color="grey", alpha=0.08)
-    ax.text(2.5, 0.55, "n = 2, 3, 4: NOT_ESTIMABLE\n(no calculations yet)", ha="center", fontsize=10, color="#8B0000")
-    ax.set_xlim(0.5, 4.5); ax.set_ylim(0, 1.1)
-    ax.set_xticks([1, 2, 3, 4]); ax.set_xticklabels(["1 (computed)", "2 (NOT_ESTIMABLE)", "3 (NOT_ESTIMABLE)", "4 (NOT_ESTIMABLE)"])
-    ax.set_ylabel("spin fraction on Li")
-    ax.set_title("EA16/EA20: electron localization vs Li+ coordination number (only n=1 available)")
-    ax.legend(fontsize=7, loc="lower left")
+    # real data: vertical EA and Loewdin Li spin fraction vs CN for n=1 and n=2 DME complexes
+    n1 = {1: {"EA": 1.4874, "Li": 0.9573}, 2: {"EA": 1.3253, "Li": 0.9354}}
+    n2 = {2: {"EA": 0.8056, "Li": 0.7563}, 3: {"EA": 0.8150, "Li": 0.7888}, 4: {"EA": 0.2968, "Li": 0.6623}}
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.3))
+    for data, label, col, mk in ((n1, "n=1 (1 DME)", "#4C72B0", "o"), (n2, "n=2 (2 DME)", "#DD8452", "s")):
+        xs = sorted(data)
+        ax1.plot(xs, [data[x]["EA"] for x in xs], marker=mk, color=col, label=label)
+        ax2.plot(xs, [data[x]["Li"] for x in xs], marker=mk, color=col, label=label)
+    ax1.set_xlabel("Li coordination number CN (from final optimized geometry)")
+    ax1.set_ylabel("vertical EA (eV), r2SCAN-3c/SMD")
+    ax1.set_xticks([1, 2, 3, 4]); ax1.set_ylim(0, 1.75)
+    ax1.set_title("EA20: vertical EA vs CN (single candidate per point; exploratory)")
+    ax1.annotate("n=2 CN=4: 0.297 eV\n(localization UNRESOLVED)", xy=(4, 0.2968), xytext=(2.6, 0.5), fontsize=8, arrowprops=dict(arrowstyle="->", lw=0.8))
+    ax1.legend(fontsize=8); ax1.grid(alpha=0.25)
+    ax2.axhline(0.75, color="grey", ls="--", lw=1, label="LI_CENTERED threshold 0.75 (Loewdin)")
+    ax2.set_xlabel("Li coordination number CN")
+    ax2.set_ylabel("Loewdin spin fraction on Li (vertical radical)")
+    ax2.set_xticks([1, 2, 3, 4]); ax2.set_ylim(0.55, 1.02)
+    ax2.set_title("EA20: localization vs CN (Mulliken/Loewdin conflict at n=2 CN=4)")
+    ax2.annotate("n=2 CN=4: Loewdin 0.662 (MIXED),\nMulliken 1.199 (LI) -> UNRESOLVED", xy=(4, 0.6623), xytext=(2.2, 0.60), fontsize=8, arrowprops=dict(arrowstyle="->", lw=0.8))
+    ax2.legend(fontsize=8); ax2.grid(alpha=0.25)
     fig.tight_layout(); fig.savefig(FIG / "EA_fig3_localization_vs_coordination.png", dpi=180); plt.close(fig)
 
 
