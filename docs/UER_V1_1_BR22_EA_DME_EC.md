@@ -1,5 +1,7 @@
 # BR22 — DME and EC electron affinities (CORRECTED sign convention)
 
+> **Verdict (revised round 166): POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL.** All four solvents give a positive EA under their own protocol, but a positive EA is not yet proof of a physically bound anion; see docs/UER_V1_1_EA_ACCEPTANCE_AUDIT.md. Ranking: AN > {EC, DME} > DMC (descriptive point estimates; EC-DME 0.002 eV not certifiable).
+
 **Sign convention (project): EA = E(neutral) − E(anion); EA > 0 = the anion is LOWER in
 energy = BOUND. Calibration: acetonitrile +1.176 eV (U11-C07).**
 > CORRECTION (2026-12-21): an earlier version of this record reported negative EA and

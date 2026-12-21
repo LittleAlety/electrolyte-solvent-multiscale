@@ -189,3 +189,18 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
   dE(PP) -5.384, dE(PF) -8.711, dE(BB) -12.573, synergy +0.266 kcal/mol -> still small synergy
   against a large dielectric non-ideality (11.57) -> supports H18.
 - BR subtask statuses: 16 partial / 8 pending; S: 38 partial / 2 pending.
+
+
+## Round 166 EA acceptance revision (per reviewer)
+
+- S32/BR22 verdict changed to **POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL**: positive EA under each
+  solvent's own protocol is NOT yet a confirmed bound anion. Per-solvent: acetonitrile
+  CONDITIONALLY_SUPPORTED; EC/DME/DMC PROVISIONAL.
+- Ranking corrected to AN > {EC, DME} > DMC (descriptive only); EC-DME gap 0.002 eV not certifiable.
+- EA01-EA07 audit (U11_EA_AUDIT.json, docs/UER_V1_1_EA_ACCEPTANCE_AUDIT.md): raw-energy recompute
+  matches; neutral/anion methods identical; ALL jobs are SMD(acetonitrile) implicit-solvent EAs
+  (none gas-phase); anion connectivity intact; <S**2> 0.750-0.758 for valid anions; EC TZVPD SP
+  collapse has <S**2>=2.56 and spin sum 3.16 (invalid).
+- New hypotheses H-U11-19, H-U11-20 (NOT_TESTED). New subtasks U11-EA01..EA12 (supplemental
+  acceptance for S32/BR22). STAB (EA05), diffuse sensitivity, DME NumFreq, unified protocol and
+  gas-phase R0 computations remain to be run.

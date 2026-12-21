@@ -1,0 +1,83 @@
+# EA01–EA07 acceptance audit (reduction-axis), round 166
+
+Verdict adopted (per reviewer): **POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL**.
+Under each solvent's own protocol all four give a positive EA, but a positive EA, SCF
+convergence, a geometric minimum and true electronic binding are DIFFERENT levels of
+evidence. No solvent is yet declared a confirmed physically bound anion.
+
+## EA01 — independent recomputation of total energies and EA sign (raw job.out)
+Recomputed from raw `FINAL SINGLE POINT ENERGY` (EA = E(neutral) − E(anion), eV):
+
+| system | protocol | E(neutral) Eh | E(anion) Eh | EA (eV) |
+|---|---|---:|---:|---:|
+| acetonitrile | wB97X-D4/def2-TZVPD SMD(MeCN) Opt AnFreq | -132.867294080594 | -132.910502859861 | **+1.1758** |
+| DME | wB97X-D4/def2-TZVPD SMD Opt (anion opt converged; freq crash) | -309.103787593468 | -309.136632475075 | **+0.8938** |
+| EC | wB97X-D4/def2-TZVP SMD Opt | -342.649891390833 | -342.682823394780 | **+0.8961** |
+| DMC | wB97X-D4/def2-TZVP SMD Opt | -343.854752193302 | -343.882689853525 | **+0.7602** |
+| DME (r2SCAN-3c) | r2SCAN-3c SMD Opt AnFreq | -308.786706453441 | -308.802690763963 | +0.4350 |
+| EC (r2SCAN-3c) | r2SCAN-3c SMD Opt AnFreq | -342.369126704441 | -342.405622984037 | +0.9931 |
+| DME vertical SP | wB97X-D4/def2-TZVPD SMD at r2SCAN geometry | -309.103582382586 | -309.13562983381 | +0.8721 |
+
+All signs positive; values match the earlier JSON records (max difference < 0.001 eV).
+
+## EA02 — method consistency neutral vs anion
+Every neutral/anion pair uses the identical method line (same functional, basis, SMD,
+charge/multiplicity 0/1 vs -1/2). Verified from `input_method_line` and from q/mult in
+job.out. No mismatch found.
+
+## EA03 — environment audit (gas phase vs SMD)
+**Every job has the SMD solvation module active** ("SMD solvation module" present in all
+job.out; q=0/1, mult=1; anion q=-1, mult=2). So **all reported EA values are
+SMD(acetonitrile) implicit-solvent EAs — none is gas-phase.**
+Consequence: +1.176 eV for acetonitrile is NOT a gas-phase valence EA; literature
+dipole-bound states and negative gas-phase EC EA refer to different physical situations.
+Gas-phase R0 calculations have NOT been run yet (EA12 / R0-R5 plan).
+
+## EA04 — anion geometry and connectivity
+Connectivity (covalent bond graph, 1.3× radii sum) identical neutral vs anion for all
+checked pairs; no bond breaking / ring opening:
+- acetonitrile: 5 bonds both; max bond-length change **0.076 Å** (C≡N elongation -> π* occupancy)
+- DME (high level): 15 bonds both; max change **0.008 Å** (very small)
+- EC (def2-TZVP): 10 bonds both; max change **0.133 Å**
+- DMC (def2-TZVP): 11 bonds both; max change **0.107 Å**
+=> anions are intact molecules (no dissociative/open-ring stabilization). Geometric
+minimum: acetonitrile, r2SCAN-3c DME/EC anions have no imaginary frequencies (verified);
+high-level DME anion frequencies missing; EC/DMC high-level frequency verification not run.
+
+## EA05 — wavefunction stability (STAB): **PENDING new compute**
+Not yet performed. Must be run for all four anions (and the collapsed EC SP state).
+
+## EA06 — SOMO / spin density
+From Mulliken spin populations in the raw outputs:
+- acetonitrile anion: spin on C 0.295, C 0.316, N 0.476 (delocalised over the C≡N π* orbital; H ≈ -0.03) -> consistent with a valence π* anion, not a dipole-bound state.
+- (other anions: spin sum = 1.000; full per-atom table in U11_EA_AUDIT.json)
+- The collapsed EC single point (def2-TZVPD SP) has spin sum **3.16** and `<S**2>` **2.56** -> not a doublet, broken state.
+
+## EA07 — spin contamination
+`<S**2>` (last value, UKS):
+| anion | <S**2> | ideal 0.75 | assessment |
+|---|---:|---|---|
+| acetonitrile (TZVPD) | 0.7548 | 0.75 | negligible contamination |
+| DME r2SCAN-3c | 0.7580 | 0.75 | negligible |
+| EC r2SCAN-3c | 0.7537 | 0.75 | negligible |
+| DME high level | 0.7502 | 0.75 | negligible |
+| EC def2-TZVP | 0.7537 | 0.75 | negligible |
+| DMC def2-TZVP | 0.7535 | 0.75 | negligible |
+| **EC def2-TZVPD single point (collapsed)** | **2.562** | 0.75 | **broken / invalid state** |
+
+## Key conclusions
+1. Four solvents give positive EA under their protocols -> record as POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL.
+2. **EC vs DME gap = 0.002 eV (0.19 kJ/mol)** is far below protocol uncertainty (different basis
+   TZVP vs TZVPD; functional; conformer) -> **not certifiable**; ranking is AN > {EC, DME} > DMC,
+   a descriptive ordering of point estimates only.
+3. The EC +535 eV single-point is a variational collapse (SCF fell ~20 Eh; `<S**2>`=2.56,
+   spin sum 3.16) -> invalid, not a physical state; it does not affect the def2-TZVP result
+   (+0.896 eV, `<S**2>`=0.754, connectivity intact).
+4. Acetonitrile +1.176 eV is an SMD implicit-solvent adiabatic EA (not gas phase); spin density
+   on C≡N π* suggests a valence-type solvated anion — needs STAB and gas-phase comparison.
+5. DMC def2-TZVP anion: connectivity intact, bond change 0.107 Å, `<S**2>`=0.754; whether
+   the TZVP retreat artificially localises the electron remains open (EA08/EA09/STAB).
+6. DME high-level anion: opt converged, `<S**2>`=0.750, but frequencies missing (CP-SCF crash);
+   numerical frequency recomputation pending (EA10).
+
+Files: U11_EA_AUDIT.json (per-pair raw parse, Mulliken spin per atom, geometry checks).

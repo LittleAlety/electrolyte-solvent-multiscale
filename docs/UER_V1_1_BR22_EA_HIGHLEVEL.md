@@ -1,5 +1,7 @@
 # BR22 — high-level (wB97X-D4/def2-TZVPD SMD acetonitrile) EA for DME / EC
 
+> **Verdict (revised round 166): POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL.** See docs/UER_V1_1_EA_ACCEPTANCE_AUDIT.md; "bound" below means positive EA under the stated protocol only.
+
 **EA = E(neutral) − E(anion); positive = bound anion. CORRECTED SIGN (see correction note).**
 
 | job | JobID | state | value |
