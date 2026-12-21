@@ -204,6 +204,33 @@ same geometry E = -309.136632475075 Eh) with STABNRoots 1, STABMaxDim 25, STABMa
 STABDTol/STABRTol 1e-4. SCF converged in 3 cycles (to a solution at -309.117776 Eh, which is
 0.019 Eh ABOVE the Opt final energy — a different/metastable SCF solution), then the Davidson
 stability iterations again show a diverging residual (lowest energy ~ -6e8, max residual norm
-~ 22.9 at iteration 6, expansion-space rebuilds). At the time of writing the job is still
-RUNNING; unless it recovers, the high-level DME anion STAB remains **INCONCLUSIVE** and DME
-stays PROVISIONAL. No positive stability claim is made from this run.
+~ 22.9 at iteration 6, expansion-space rebuilds). **Final outcome (sacct): COMPLETED slab
+00:11:07, but ORCA error termination `ORCA_LEANSCF: Convergence failure`; no stability
+eigenvalue was produced.** The parsed output (`U11_EA_STAB.json` → dme.high_level.retry2)
+shows 35 "Lowest Energy" lines: each Davidson restart begins at a small positive value
+(~+0.0686 Eh) and then diverges to ~−6×10⁸ (minimum −6.329×10⁸); first attempt 5251061 had
+the same pattern (first +0.051, then divergence, "stability analysis did not converge");
+retry 5251369 also ended in LEANSCF failure after 128 Davidson lines. **High-level
+(wB97X-D4/def2-TZVPD) DME anion STAB remains INCONCLUSIVE after three attempts**; the only
+converged positive stability evidence for DME is r2SCAN-3c (+0.0040, small). DME stays
+PROVISIONAL; no positive stability claim is made from any of these runs.
+
+## EA12 (R2 preliminary) — explicit microsolvation with neutral dimers (round 169)
+
+Full details: `docs/UER_V1_1_EA_R2_MICROSOLVATION.md`; evidence `U11_EA_R2_MICRO.json`.
+r2SCAN-3c gas-phase SP (no SMD) at neutral r2SCAN-3c gas-optimised dimer geometries, neutral
+vs anion at the same geometry (vertical attachment):
+
+| system | E(neutral) Eh | E(anion) Eh | `<S**2>` | EA_vertical (eV) | shift vs monomer (eV) | spin by fragment |
+|---|---:|---:|---:|---:|---|---|
+| (DME)2 | -617.566616539 | -617.461654789 | 0.7509 | **−2.8562** | +0.487 vs DME | 0.500 / 0.500 |
+| AN–DME | -441.502664173 | -441.405464862 | 0.7517 | **−2.6449** | +0.698 vs DME; −1.040 vs AN | 0.480 AN / 0.520 DME |
+| (AN)2 | -265.441713581 | -265.343744980 | 0.7523 | **−2.6659** | −1.060 vs AN | 0.500 / 0.500 |
+
+All three neutral dimers give strongly negative vertical gas-phase EAs. Adding one DME lowers
+the anion by +0.487 eV relative to the DME monomer; adding AN to DME lowers it by +0.698 eV
+relative to DME; adding a second AN makes the EA 1.060 eV more negative than the AN monomer.
+The spin is delocalised over both molecules (0.500/0.500 in the symmetric dimers; 0.480 AN /
+0.520 DME in AN–DME). One explicit solvent molecule does not bind the electron. This is a
+preliminary R2 probe (vertical, neutral geometry, no anion relaxation/frequencies, only one
+pose per composition, n=2 only); R3 Li⁺ coordination not run. EA12 remains **partial**.

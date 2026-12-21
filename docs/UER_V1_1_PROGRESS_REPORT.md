@@ -241,3 +241,43 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
   metastable solution (-309.117776 Eh, 0.019 Eh above the Opt final), Davidson residual again
   diverging (lowest energy ~ -6e8, residual norm ~22.9 at iter 6). High-level DME STAB remains
   INCONCLUSIVE unless it recovers; DME stays PROVISIONAL.
+
+## Round 169 — EA05 DME high-level STAB final (inconclusive); EA12 R2 preliminary explicit microsolvation
+
+- **EA05 DME high-level STAB retry 2 final:** job 5252156 ended after 11:07 with ORCA
+  `LEANSCF: Convergence failure` (no stability eigenvalue). It started from converged
+  high-level SMD-Opt orbitals (`MOREAD`), SCF converged in 3 cycles to a metastable solution
+  (-309.117776 Eh, 0.019 Eh above the Opt final). 35 Davidson "Lowest Energy" lines: each
+  restart began near +0.0686 then diverged to ~−6×10⁸ (min −6.329×10⁸). Retry 5251369 also
+  ended in LEANSCF failure (128 Davidson lines); first attempt 5251061 diverged after iter 0
+  (+0.051). **High-level DME anion STAB remains INCONCLUSIVE after three attempts**; only
+  r2SCAN-3c STAB (+0.0040) converged. DME stays PROVISIONAL. `U11_EA_STAB.json` now records
+  both retries (`dme.high_level.retry`, `.retry2`); outputs of 5251369/5252156 fetched.
+- **EA12 R2 preliminary — explicit microsolvation** (`U11_EA_R2_MICRO.json`, doc
+  `docs/UER_V1_1_EA_R2_MICROSOLVATION.md`, scripts `prep_ea_r2_micro.py`, `ea_r2_micro.py`):
+  vertical attachment to neutral r2SCAN-3c gas-phase dimers, no SMD, at the neutral-optimised
+  geometry (neutral vs anion SP, charge 0/1 vs −1/2):
+
+  | system | jobs | EA_vertical gas (eV) | shift vs monomer(s) (eV) | Mulliken spin |
+  |---|---|---:|---|---|
+  | (DME)2 | 5252361/5252362 | **−2.8562** | +0.487 vs DME | 0.500 / 0.500 |
+  | AN–DME | 5252363/5252364 | **−2.6449** | +0.698 vs DME; −1.040 vs AN | 0.480 AN / 0.520 DME |
+  | (AN)2 | 5252571/5252573 | **−2.6659** | −1.060 vs AN | 0.500 / 0.500 |
+
+  All six SP terminated normally, SCF 15–29 cycles, anion `<S**2>` 0.7509–0.7523, spin sums
+  1.0000. (AN)2 neutral geometry from new r2SCAN-3c gas Opt 5252365 (19 cycles, 5:14,
+  E = -265.441713578026 Eh; converged). Neutral SPs reproduce the Opt energies to <2×10⁻⁸ Eh.
+  **Reading:** one explicit solvent molecule lowers the anion by only ~0.49–0.70 eV (DME
+  addition) and does not bind the electron; (AN)2 is even 1.06 eV less favourable than the AN
+  monomer at the neutral-dimer geometry; spin is delocalised over both molecules. Explicit
+  microsolvation at n=2 is far from the 2.46–2.84 eV SMD stabilisation → consistent with the
+  bulk reaction field being needed; SMD sign flip not reproduced by one explicit partner.
+  Caveats: vertical at neutral geometry, no anion relaxation/frequencies, one pose per
+  composition, n=2 only, no diffuse augmentation. EA12 stays **partial** (R3 Li⁺ coordination
+  and anion-relaxed/larger clusters NOT run).
+- H-U11-19 `current_evidence` updated with R2 preliminary (status still NOT_TESTED for full
+  R0–R3). Cost ledger: +8 jobs (STAB retry2 0.741 core-h; R2 micro 7 jobs 0.589 core-h),
+  NumFreq elapsed refreshed to 01:03:56 (4.262 core-h so far); total **238.68 core-h**,
+  145 job entries.
+- **EA10 DME high-level NumFreq 5251191** still RUNNING: 32/96 displaced geometries at
+  ~1 h 04 min (~2.0 min per displacement), ETA ~14:55–15:05. Not yet parsed.
