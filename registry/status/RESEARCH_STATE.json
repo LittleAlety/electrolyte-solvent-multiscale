@@ -2,34 +2,43 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "329c2c3b",
-  "last_sync": "2026-12-19",
+  "head": "869a4189cdca501e441874fb8e2d732cc11f94c4",
+  "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
-    "unified": 153,
+    "unified": 166,
     "contract": 26,
-    "total": 153
+    "total": 166,
+    "verified_at": "2026-12-22",
+    "command": "pytest tests/unified -q -p no:cacheprovider",
+    "note": "unified 166 passed; legacy contract count 26 retained as metadata and not re-run in this audit"
   },
   "assets": {
-    "registered": 79,
+    "registered": 218,
+    "wp_links": 201,
     "canonical_errors": 0,
-    "hash_mismatches": 0
+    "hash_mismatches": 0,
+    "verified_at": "2026-12-22",
+    "note": "register_v11_assets.py refreshed 139 assets; 0 new; counts from registry CSV files"
   },
   "wp_register": {
     "v1_0_total": 130,
     "v1_0_done": 108,
     "v1_0_blocked": 22,
     "v1_1_total": 64,
-    "v1_1_phase": "infrastructure_fixes_and_force_field_verification",
+    "v1_1_phase": "CONFIRMATION_OPEN_AFTER_EA_STAGE_FREEZE",
     "total": 130,
     "done": 108,
     "partial": 0,
     "blocked_resource": 22,
     "pending": 0,
     "in_progress": 0,
-    "v1_1_done": 0,
-    "v1_1_in_progress": 1,
-    "v1_1_partial": 63
+    "v1_1_done": 8,
+    "v1_1_in_progress": 0,
+    "v1_1_partial": 56,
+    "v1_1_pending": 0,
+    "v1_1_blocked": 0,
+    "v1_1_source": "docs/WORK_PACKAGE_REGISTER_v1.1.csv (status column counted 2026-12-22: done 8, partial 56)"
   },
   "v1_0_findings": {
     "completion": "CONDITIONAL_ACCEPTANCE",
@@ -109,5 +118,167 @@
     "n_solvents_ok": 11,
     "n_solvents_tested": 11,
     "note": "historical B100 protocol reproduced; no AmberTools/OpenEye required"
+  },
+  "stage_acceptance_2026_12_22": {
+    "round_200_execution": "FINISHED",
+    "ea_exploration": "CONDITIONALLY_ACCEPTED",
+    "ea_scientific_confirmation": "OPEN",
+    "uer_v1_1_overall": "ACTIVE",
+    "next_phase_execution": "READY_FOR_CONFIRMATION",
+    "unified_theory": "NOT_ESTABLISHED",
+    "acceptance_basis": "User audit of readable evidence and remote documents at commit 869a4189; not an independent rerun of all 214 jobs or 166 tests.",
+    "ea_checks": {
+      "stage_freeze_and_recovery": "CONDITIONAL_PASS",
+      "dynamic_state_acceptance": "CONDITIONAL_PASS",
+      "stepwise_binding_cycle": "PASS_ALGEBRAIC",
+      "dme_coordination_environment_response": "CONDITIONAL_SUPPORT",
+      "electron_accepting_center_switch": "NOT_ESTABLISHED",
+      "critical_coordination_number": "NOT_IDENTIFIABLE",
+      "solvent_reduction_stability_ranking": "NO_VALID_SOLVENT_RANKING",
+      "physical_information_sufficiency_theory": "NOT_ESTABLISHED",
+      "uer_v1_1_scientific_closure": "NOT_ACCEPTED"
+    },
+    "resource_balance_percent_recommended": {
+      "Q1_electronic_structure_legitimacy": 15,
+      "Q2_chemical_environment_response": 20,
+      "Q3_liquid_phase_and_mixtures": 25,
+      "Q4_physical_information_value": 25,
+      "Q5_trustworthy_decision_and_theory": 15,
+      "note": "recommended allocation only; not an authorized or spent budget"
+    }
+  },
+  "scientific_status_round200": {
+    "round_200_stage": "FINISHED",
+    "ea_stage": "CONDITIONALLY_ACCEPTED",
+    "ea_confirmation": "OPEN",
+    "uer_v1_1_overall": "ACTIVE",
+    "next_phase": "READY_FOR_CONFIRMATION",
+    "unified_theory": "NOT_ESTABLISHED",
+    "stepwise_binding_cycle": "PASS_ALGEBRAIC",
+    "dme_coordination_environment_response": "CONDITIONAL_SUPPORT",
+    "electron_accepting_center_switch": "NOT_ESTABLISHED",
+    "critical_coordination_number": "NOT_IDENTIFIABLE",
+    "solvent_reduction_stability_ranking": "NO_VALID_SOLVENT_RANKING",
+    "physical_information_sufficiency_theory": "NOT_ESTABLISHED",
+    "uer_v1_1_scientific_closure": "NOT_ACCEPTED"
+  },
+  "ea_stage_200_key_metrics": {
+    "method_scope": "r2SCAN-3c/SMD(acetonitrile) electronic energies, single conformers; wB97X-D4/def2-TZVP fixed-geometry vertical SP for n=2 CN=3/CN=4",
+    "vertical_EA_eV": {
+      "n1_CN1_monodentate": 1.4874,
+      "n1_CN2_bidentate": 1.3253,
+      "n2_CN2_two_monodentate": 0.8056,
+      "n2_CN3_bidentate_plus_monodentate": 0.815,
+      "n2_CN4_two_bidentate": 0.2968,
+      "n2_CN3_wB97X_fixed_geom": 0.7435,
+      "n2_CN4_wB97X_fixed_geom": -0.0428
+    },
+    "adiabatic_EA_eV": {
+      "n2_CN3": 1.0202,
+      "n2_CN4": 0.6248
+    },
+    "loewdin_Li_spin_fraction_vertical": {
+      "n2_CN2": 0.7563,
+      "n2_CN3": 0.7888,
+      "n2_CN4": 0.6623,
+      "n2_CN3_wB97X_fixed_geom": 0.8063,
+      "n2_CN4_wB97X_fixed_geom": 0.5186
+    },
+    "loewdin_Li_spin_fraction_relaxed": {
+      "n2_CN3": 0.8679,
+      "n2_CN4": 0.8297
+    },
+    "loewdin_attachment_fraction_Li_relaxed": {
+      "n2_CN3": 0.7978,
+      "n2_CN4": 0.7152,
+      "note": "CN=4 relaxed: spin says LI_CENTERED but attachment-change says MIXED at 0.75 threshold; not a probability"
+    },
+    "n2_relative_cation_electronic_energy_eV_same_composition": {
+      "CN=4_two_bidentate": 0.0,
+      "CN=3_bidentate_plus_monodentate": 0.5406,
+      "CN=2_two_monodentate": 1.1355,
+      "note": "relative electronic energies of cation conformers in the searched set; not thermodynamic populations; no conformational free energies/Boltzmann weights"
+    },
+    "n2_CN4_minus_CN3_cation_delta_eV": -0.5406,
+    "n2_CN4_minus_CN3_adiabatic_reduced_delta_eV": -0.1452,
+    "note": "Reduction (relaxation) shrinks CN=4 vs CN=3 electronic advantage from 0.5406 to 0.1452 eV; a hypothesis for mechanism/configurational competition, not a population prediction. Binding cycle closure is algebraic consistency, not independent mechanism validation."
+  },
+  "independent_experimental_data": {
+    "status": "ONE_NEW_SYSTEM_OBTAINED",
+    "note": "Per round-200 acceptance summary; one new system's independent experimental data was obtained. This does not constitute full independent validation of EA electronic states or Q1-Q5. L1-L3 information-gain confirmation and additional independent dielectric datasets remain open."
+  },
+  "next_phase": {
+    "name": "UER v1.1 — CONFIRMATION",
+    "version_policy": "confirmation phase within UER v1.1; not a new research version",
+    "status": "READY_FOR_CONFIRMATION",
+    "housekeeping_completed_at_entry": [
+      "CFM01 regenerate SHA256 manifest after all report edits",
+      "CFM02 synchronize global RESEARCH_STATE.json"
+    ],
+    "work_packages": [
+      "CFM01",
+      "CFM02",
+      "CFM03",
+      "CFM04",
+      "CFM05",
+      "CFM06",
+      "CFM07",
+      "CFM08",
+      "CFM09",
+      "CFM10",
+      "CFM11",
+      "CFM12",
+      "CFM13",
+      "CFM14",
+      "CFM15",
+      "CFM16",
+      "CFM17",
+      "CFM18",
+      "CFM19",
+      "CFM20",
+      "CFM21",
+      "CFM22",
+      "CFM23",
+      "CFM24",
+      "CFM25",
+      "CFM26",
+      "CFM27",
+      "CFM28",
+      "CFM29",
+      "CFM30"
+    ],
+    "priority_first": [
+      "CFM04 real-space spin density for CN=4",
+      "CFM05 same-geometry electron density difference (distinguish from cross-geometry charge change)",
+      "CFM06 SOMO spatial distribution",
+      "CFM07 real-space electron localization cross-validation"
+    ],
+    "notes": [
+      "CFM04-CFM07 before massive new cluster calculations",
+      "CFM05 must not be confused with cross-geometry charge change",
+      "Restore second-repository macroscopic properties and ML mainline; avoid concentrating the unified repository only on EA",
+      "Promotion criterion is evidence sufficiency for key scientific questions, not mechanically hitting 200 or 400 rounds"
+    ]
+  },
+  "ledger": {
+    "total_core_hours": 284.37,
+    "job_records": 214,
+    "hpc_queue": "empty",
+    "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
+    "verified_at": "2026-12-22"
+  },
+  "freeze_manifest": {
+    "path": "docs/EA_EVIDENCE_MANIFEST_SHA256.csv",
+    "regenerated": "2026-12-22",
+    "note": "Regenerated after all Round 200 report edits and after syncing state files; release commit and manifest sha256 are recorded in docs/FREEZE_RELEASE_RECORD_20261222.md (post-manifest release record, not covered by the manifest to avoid recursion)."
+  },
+  "post_freeze_maintenance": {
+    "date": "2026-12-22",
+    "new_compute": false,
+    "actions": [
+      "regenerated SHA256 manifest after appending Round 200 record (fixes stale EA_FINAL_AUDIT_R195.md size/hash entry)",
+      "synced RESEARCH_STATE.json in registry/status and workspace 00_project_management/releases",
+      "recorded release commit and manifest hash in docs/FREEZE_RELEASE_RECORD_20261222.md"
+    ]
   }
 }

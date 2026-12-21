@@ -545,3 +545,9 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 
 ## Round 200/200 — 最终阶段审计节点记录：目标保持 active（revision 44；roundsStarted=200/max=200）；本地/远端 HEAD 同步（05055dd2 基线 + 本次提交）；218 资产/201 WP 关联；166 passed；284.37 core-h/214 条；HPC 队列为空；阶段冻结、非结题
 - 第 200 轮仅作最终核验与冻结记录：`EA_FINAL_AUDIT_R195.md` 追加 Round 200 节点记录（目标状态 active 不标 complete/blocked；交付物清单；最终科学陈述；恢复步骤与下一优先级）；`EA_EVIDENCE_MANIFEST_SHA256.csv` 60 条记录保留；无新增计算；历史证据/负结果/更正保留在文档与 Git 历史。
+
+## Post-200 冻结维护（2026-12-22）— 用户验收后修复清单一致性 + 同步全局 RESEARCH_STATE；零新增计算
+- 用户接受 200 轮阶段性冻结但拒绝 UER v1.1 整体科学结题；状态层次记录为：200轮执行 FINISHED；EA专项探索 CONDITIONALLY_ACCEPTED；EA科学确认 OPEN；UER v1.1整体 ACTIVE；下一阶段 READY_FOR_CONFIRMATION；统一理论 NOT_ESTABLISHED。
+- 修复 SHA256 清单滞后：在所有 Round 200 报告编辑完成后重新生成 `EA_EVIDENCE_MANIFEST_SHA256.csv`（包含两份同步后的 RESEARCH_STATE.json，新增 state 类别）；发布提交与清单 sha256 记录于 `docs/FREEZE_RELEASE_RECORD_20261222.md`（清单外，避免递归）。
+- 修复 RESEARCH_STATE.json 滞后：repo `registry/status/RESEARCH_STATE.json` 与 `00_project_management/releases/RESEARCH_STATE.json` 同步更新为 head 869a4189、tests 166、assets 218、wp_links 201、ledger 284.37 core-h/214 jobs、queue empty、WP v1_1 done 8/partial 56、independence status ONE_NEW_SYSTEM_OBTAINED（非完整独立验证）及 stage_acceptance/scientific_status_round200/ea_stage_200_key_metrics/next_phase（CFM01–CFM30，资源再平衡建议 Q1 15/Q2 20/Q3 25/Q4 25/Q5 15，优先 CFM04–07）。
+- 记录用户洞察：n=2 阳离子相对电子能 CN4 0 / CN3 +0.5406 / CN2 +1.1355 eV；CN4−CN3 绝热还原态能量优势由 0.5406 缩至 0.1452 eV（非液相构象占比）。本轮零新增计算；HPC 队列为空；不启动 CFM 新计算、不新建版本。
