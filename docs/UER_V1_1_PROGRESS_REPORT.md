@@ -352,3 +352,31 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
   SMD+explicit, R3 Li⁺ not done). H19 evidence updated; DME stays PROVISIONAL.
 - Cost: 3 jobs × 4 cores: 5255761 0.94 h → 3.764 core-h; 5255762 2.361 h → 9.446 core-h;
   5255766 0.649 h → 2.598 core-h; **+15.81 core-h**, ledger total to be updated below.
+
+## Round 173 — EA12 R3 preliminary: Li⁺ coordination raises EA but the electron goes to Li⁺
+
+- 8 jobs at r2SCAN-3c/SMD(acetonitrile), all COMPLETED normally (`U11_EA_R3_LI.json`; scripts
+  `prep_ea_r3_li.py`, `ea_r3_li.py`; doc `UER_V1_1_EA_R3_LI_COORDINATION.md`): Li⁺–solvent
+  cation Opt (+1,1) then neutral radical SP (0,2) at the cation geometry.
+  - acetonitrile: cation 5259783 (3 cycles, 1:00) E -140.172240871; radical 5259956 E
+    -140.224427138, `<S**2>` 0.750056 → **EA_vert +1.4201 eV** (bare SMD adiabatic +1.113, Δ +0.307).
+  - DME: cation 5259787 (9 cycles, 3:44) E -316.231601291; radical 5259957 E -316.286263703,
+    `<S**2>` 0.750137 → **+1.4874 eV** (bare +0.435, Δ +1.052).
+  - EC: cation 5259791 (23 cycles, 8:06) E -349.814120244; radical 5260043 E -349.868114252,
+    `<S**2>` 0.750082 → **+1.4693 eV** (bare +0.993, Δ +0.476).
+  - DMC: cation 5259796 (22 cycles, 8:06) E -351.005977197; radical 5260044 E -351.060219099,
+    `<S**2>` 0.750112 → **+1.4760 eV** (bare +0.832, Δ +0.644).
+  - Cations stayed monodentate (Li–N 1.950 Å; Li–O 1.873/1.850/1.834 Å); no conformational search.
+- **Key finding:** in the one-electron-reduced neutral complexes the spin is on **Li**, not on
+  the solvent: Mulliken spin on Li 0.9988/0.9904/0.9962/0.9994; Loewdin 0.9864/0.9573/0.9808/
+  0.9762 (solvent ≤0.043); Mulliken charge on Li −0.048 to −0.065. The reduced complex is a
+  nearly neutral Li(0)–solvent adduct. Li⁺ coordination therefore opens a **Li-centred reduction
+  channel**; the +1.42 to +1.49 eV EAs are NOT a measure of solvent-bound anion stability. Note
+  the solvent differences nearly vanish (+1.42 to +1.49 eV) once Li⁺ is present.
+- Caveats: vertical EA only (radical not re-optimised, no frequencies/ZPE), one Li⁺ + one
+  solvent, SMD continuum, one hand-built monodentate pose, population analysis basis-dependent,
+  not a reduction potential. EA12 stays **partial** (R3 relaxed/frequency-verified complexes and
+  n≥3 clusters not done). H19 evidence updated (environment changes both magnitude and site).
+- Cost: 8 jobs × 4 cores: 5259783 0.067, 5259787 0.249, 5259791 0.540, 5259796 0.540,
+  5259956 0.032, 5259957 0.039, 5260043 0.036, 5260044 0.041 core-h → **+1.543 core-h**;
+  ledger total **263.18 core-h** (156 job entries).

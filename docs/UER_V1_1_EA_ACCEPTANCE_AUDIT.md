@@ -314,3 +314,32 @@ electronic adiabatic EA reported; anion ZPE raw, not used to correct EA).
 **EA12 remains partial:** R0 and R0-HL complete; R2 preliminary (vertical) and R2 step 1
 (anion-relaxed n=2) complete; still NOT run: larger clusters (n≥3) / other conformers, SMD +
 explicit combined treatment, and R3 Li⁺ coordination.
+
+## EA12 (R3 preliminary) — Li⁺ coordination: positive EA but Li-centred reduction (round 173)
+
+Full details `docs/UER_V1_1_EA_R3_LI_COORDINATION.md`; evidence `U11_EA_R3_LI.json`; scripts
+`prep_ea_r3_li.py`, `ea_r3_li.py`. r2SCAN-3c/SMD(acetonitrile): Li⁺–solvent cation optimised
+(charge +1, mult 1), then neutral radical SP at the cation geometry (charge 0, mult 2);
+EA_vertical = E(cation) − E(radical).
+
+| solvent | cation job | E(cation) Eh | radical job | E(radical) Eh | `<S**2>` | EA_vert (eV) | bare SMD EA (eV) | Δ (eV) |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| acetonitrile | 5259783 | -140.172240871 | 5259956 | -140.224427138 | 0.750056 | **+1.4201** | +1.113 | +0.307 |
+| DME | 5259787 | -316.231601291 | 5259957 | -316.286263703 | 0.750137 | **+1.4874** | +0.435 | +1.052 |
+| EC | 5259791 | -349.814120244 | 5260043 | -349.868114252 | 0.750082 | **+1.4693** | +0.993 | +0.476 |
+| DMC | 5259796 | -351.005977197 | 5260044 | -351.060219099 | 0.750112 | **+1.4760** | +0.832 | +0.644 |
+
+All 8 jobs completed normally. The cation optimisations stayed monodentate at the starting site
+(Li–N 1.950 Å in AN; Li–O 1.873/1.850/1.834 Å in DME/EC/DMC). **Spin of the reduced complexes is
+on Li, not on the solvent**: Mulliken spin on Li 0.9988/0.9904/0.9962/0.9994, Loewdin
+0.9864/0.9573/0.9808/0.9762 (solvent ≤0.043); Mulliken charge on Li −0.048 to −0.065. The reduced
+complex is a nearly neutral Li(0)–solvent adduct, not a solvent π* radical anion.
+
+**Interpretation:** Li⁺ coordination raises the vertical EA of the complex to +1.42 to +1.49 eV
+(versus +0.435 to +1.113 eV bare) but the extra electron reduces Li⁺ toward Li(0). This is a
+Li-centred reduction channel, not enhanced solvent electron binding. Caveats: vertical EA only
+(radical not re-optimised, no frequencies/ZPE), one Li⁺ + one solvent, SMD continuum, single
+monodentate starting pose, population analysis basis-dependent, not a reduction potential.
+EA12 remains **partial**: R0, R0-HL, R2 preliminary, R2 step 1 (anion-relaxed dimers) and R3
+preliminary (Li⁺ complexes, vertical) done; R3 with relaxed reduced complexes/frequencies and
+n≥3 clusters not done.
