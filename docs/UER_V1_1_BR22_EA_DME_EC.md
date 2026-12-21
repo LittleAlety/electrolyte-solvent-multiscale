@@ -1,19 +1,23 @@
-# BR22 — DME and EC electron affinities at r2SCAN-3c / SMD(acetonitrile)
+# BR22 — DME and EC electron affinities (CORRECTED sign convention)
 
-Level: r2SCAN-3c TightSCF SlowConv Opt AnFreq SMD(acetonitrile), 4 cores (first pass;
-the high-level wB97X-D4 level remains definitive).
+**Sign convention (project): EA = E(neutral) − E(anion); EA > 0 = the anion is LOWER in
+energy = BOUND. Calibration: acetonitrile +1.176 eV (U11-C07).**
+> CORRECTION (2026-12-21): an earlier version of this record reported negative EA and
+> "no bound anion" for DME/EC. That was a sign inversion and is corrected here.
 
-| solvent | EA electronic (eV) | EA with ZPE (eV) | anion imaginary modes | bound anion? |
-|---|---:|---:|---|---|
-| DME | -0.435 | -0.716 | none | **NO** |
-| EC  | -0.993 | -1.105 | none | **NO** |
+| solvent | r2SCAN-3c EA (eV) | high-level EA (eV) | anion bound? |
+|---|---:|---:|---|
+| DME | **+0.435** | +0.872 (vertical SP), **+0.894** (adiabatic, def2-TZVPD) | **YES** |
+| EC | **+0.993** | **+0.896** (adiabatic, def2-TZVP retry) | **YES** |
 
-Both anions converge to geometries with no imaginary frequencies, but the anion is HIGHER
-in energy than the neutral (negative EA) -> no bound isolated anion for DME or EC in
-SMD(acetonitrile) at r2SCAN-3c.
+- DME high level: neutral −309.10378759, anion −309.13663248 Eh -> EA +0.894 eV. The anion
+  optimization CONVERGED (HURRAY); only the numerical-frequency step crashed (SCF RESPONSE),
+  so no ZPE and no frequency-verified minimum.
+- EC high level: the def2-**TZVPD** attempt failed twice (Opt aborted in LEANSCF; the SP at the
+  r2SCAN geometry collapsed variationally — an absurd EA of +535 eV, invalid). A retry with
+  **def2-TZVP** (less diffuse) converged: neutral −342.64989139, anion −342.68282339 -> **EA +0.896 eV**.
+- Both anions are geometrically stable (no imaginary modes at r2SCAN-3c).
 
-Contrast (S32/U11-C07): acetonitrile has EA = +1.176 eV (bound anion) at the wB97X-D4 level.
-So the stability ranking so far: acetonitrile bound (high level); DME and EC unbound
-(r2SCAN-3c). CAVEAT: EA sign and magnitude are level-sensitive (meta-GGA hybrid vs
-range-separated wB97X-D4); the r2SCAN-3c signs should be re-checked at the high level
-before any firm ranking claim.
+Stability ranking context (S32): acetonitrile +1.18 eV (high level) > EC +0.90 ≈ DME +0.89
+(high level) > DMC (diverged, unresolved). All bound; the ranking is about magnitude.
+Caveat: EA magnitudes are level-sensitive (meta-GGA vs range-separated hybrid; TZVP vs TZVPD).
