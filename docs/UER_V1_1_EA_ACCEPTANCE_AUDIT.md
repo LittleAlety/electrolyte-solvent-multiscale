@@ -119,3 +119,23 @@ Single points at the existing def2-TZVP geometries with **ma-def2-TZVP** (minima
 - => **H-U11-20 (basis/stability uncertainty can exceed inter-solvent EA differences) is supported descriptively.**
 - => EC and DME cannot be ordered; ranking remains AN > {EC, DME} > DMC (descriptive only).
 - Note: EC/DMC ma-def2-TZVP values were computed at the def2-TZVP geometries (single points, no re-optimization).
+
+## EA11 — unified r2SCAN-3c protocol comparison (all four solvents, same level)
+
+r2SCAN-3c TightSCF SlowConv Opt SMD(acetonitrile), adiabatic EA = E(neutral) − E(anion):
+
+| solvent | E(neutral) Eh | E(anion) Eh | EA (eV) | <S**2> anion |
+|---|---:|---:|---:|---:|
+| acetonitrile | -132.727230306 | -132.768136098 | **+1.113** | 0.7545 |
+| EC | -342.369126704 | -342.405622984 | **+0.993** | 0.7537 |
+| DMC | -343.560480124 | -343.591071926 | **+0.832** | 0.7536 |
+| DME | -308.786706453 | -308.802690764 | **+0.435** | 0.7580 |
+
+Unified r2SCAN-3c ranking: **AN (1.113) > EC (0.993) > DMC (0.832) > DME (0.435)**.
+High-level mixed-basis ranking: AN (1.176) > EC (0.896) ≈ DME (0.894) > DMC (0.760).
+
+**Method dependence:** DME vs DMC order FLIPS between the two levels (r2SCAN-3c: DME lowest
+0.435, DMC 0.832; high level: DME 0.894, DMC 0.760). EC vs DME: 0.56 eV gap at r2SCAN-3c vs
+0.002 eV at high level. => The solvent ranking is NOT robust across protocols (supports
+H-U11-19/H-U11-20). Positive EA is not proof of binding; verdict stays
+POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL.
