@@ -28,3 +28,9 @@ and even harmful. The L0 failure is NOT rescued by adding the pair exchange ener
 the non-ideality of this pair is not carried by its two-body exchange term.
 Caveat: retrospective (label seen); one new pair; dimer geometries are MMFF starting points
 relaxed at r2SCAN-3c (not frequency-verified for the dimers).
+
+## Frequency verification (round 161)
+- propanol-propanol dimer (5248192): 72 freqs, **no imaginary** (lowest real 24.8 cm-1), ZPE 0.2178141 Eh, E=-388.614924819081 -> **legal minimum**
+- propanol-formamide dimer (5248193): 54 freqs, **no imaginary** (lowest real 33.59 cm-1), ZPE 0.15593338 Eh, E=-364.185114901573 -> **legal minimum**
+- ZPE-corrected dE(PP) = -5.384 kcal/mol (electronic -6.509; ZPE raises it by +1.13)
+- formamide monomer ZPE: job 5248656 submitted to complete the ZPE-corrected dE(PF)
