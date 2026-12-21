@@ -502,3 +502,8 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - 新增 `scripts/uer_v1.1/ea20_wb97x_sensitivity.py`、`docs/EA20_WB97X_SENSITIVITY.md`、`U11_EA20_WB97X_SENSITIVITY.json`；更新 `EA20_COORDINATION_BOUNDARY.md`（Round 192）、`EA_SCIENTIFIC_CONCLUSIONS.md`（Round 192）、`EA_COORDINATION_BOUNDARY.csv`（新增 wB97X 4 列并填 CN3/CN4）。
 - 成本：4 个 wB97X 作业 5268320 0.348 + 5268323 0.838 + 5268325 0.313 + 5268333 0.466 = **+1.965 core-h**；累计 279.60 core-h（212 条）。
 - CN=4 r2SCAN 还原自由基 Opt AnFreq job 5268157 仍运行（00:47 约 19 循环，E≈-625.107056 Eh，仍降）；完成后解析绝热 EA、频率/虚频、最终几何 CN 与定位并提交 STAB。
+
+## Round 193 — 逐级结合能循环扩展到三个 n=2 对照（零新增计算）：CN2/CN3/CN4 的 EA 下降均被 B₊−B₀ 精确闭合，但来源不同
+
+- `ea20_binding_cycle.py` 扩展为同时计算 CN=2、CN=3、CN=4 三个 n=2 候选相对同一双齿 n=1 C1 的循环（及 CN=3 vs 单齿 O1 次要参考）；全部能量从冻结证据 JSON 动态读取，B₀ 直接由原始总能量复算。结果：CN=2 B₊=−0.0785、B₀=+0.4413、EA 下降 −0.5198 eV；CN=3 B₊=−0.6734、B₀=−0.1630、EA 下降 −0.5103 eV；CN=4 B₊=−1.2140、B₀=−0.1855、EA 下降 −1.0285 eV；闭合误差全部 ≈0（≤2.2e-16 eV）。→ CN=2 与 CN=3 的 EA 接近只是数值巧合，其 B₊/B₀ 完全不同；CN=4 低 EA 的直接来源是第二 DME 对阳离子异常强稳定化（−1.214 eV）而垂直还原态仅 −0.186 eV。更新 `U11_EA20_DME_BINDING_CYCLE.json`、`EA20_BINDING_CYCLE.md`、`EA_SCIENTIFIC_CONCLUSIONS.md`（Round 193）。
+- CN=4 两个双齿还原态 r2SCAN Opt AnFreq（job 5268157）截至 00:50 仍运行（约 22 循环，E≈-625.107225 Eh，未收敛，未到频率阶段）；本轮无新增 HPC 成本，台账保持 279.60 core-h（212 条）。
