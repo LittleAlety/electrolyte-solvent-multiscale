@@ -437,3 +437,10 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - 新增/更新交付：`docs/EA_METHOD_SENSITIVITY.md`、`docs/EA_METHOD_SENSITIVITY_EA17.csv`、`docs/EA_METHOD_SENSITIVITY.csv`（追加）`U11_EA_METHOD_SENSITIVITY.json`；`scripts/uer_v1.1/prep_ea17_method_sens.py`、`ea_method_sensitivity.py`、`ea_orbital_character.py`。
 - EA16 补充判据：解析 ORCA Mulliken reduced orbital spin：r2SCAN 弛豫态 Li s 0.769–0.810、p 0.186–0.234（s 占 Li 自旋 0.770–0.813）；wB97X-D4/TZVP EC Li s 0.733/p 0.254（s 占 0.743），DME Li s 0.695/p 0.293（s 占 0.704）；TZVPD EC Li s 0.862/p 0.251，DME Li s 0.965/p 0.269。证据 `U11_EA_ORBITAL_CHARACTER.json`、`EA_ORBITAL_CHARACTER.csv`。仍非单 SOMO/密度差分/实空间扩展；DIFFUSE 类别仍待 EA16 完成。
 - 成本：8 个 EA17 作业共 0.984 core-h（用时 1:04–3:10 各 4 核），台账更新至 266.51 core-h（185 条）。
+
+## Round 181 — EA17 四溶剂全部完成（补 AN、DMC 的 wB97X-D4/TZVP 与 TZVPD 固定几何单点）
+
+- 8 个作业 5261706–5261717（AN、DMC × def2-TZVP/TZVPD × 阳离子/自由基，固定 r2SCAN-3c/SMD 阳离子几何，SMD(乙腈)）全部 SCF 收敛+正常终止。AN：r2SCAN-3c 1.4201 → TZVP 1.5504 → TZVPD 1.5640 eV（TZVPD Li M 1.0482、L 0.9616，阈值不敏感）；DMC：1.4760 → 1.5834 → 1.6004 eV（TZVPD Li M 1.2097、L 0.8465，阈值 0.90 时 L→MIXED）。
+- 四溶剂方法位移（r2SCAN→TZVP）+0.1000～+0.1303 eV，基组位移（TZVP→TZVPD）+0.0136～+0.0179 eV；默认阈值下全部 LI_CENTERED，未观察到中心转向溶剂。TZVPD 四溶剂均出现 Mulliken 自旋 on Li >1 与负溶剂 Mulliken 自旋（弥散基组划分伪影/极化尾）→ 标记阈值敏感 LI_CENTERED（含弥散警示），不宣称 DIFFUSE，需 EA16 密度类指标。
+- `EA_METHOD_SENSITIVITY.csv` 重建为统一列（避免与旧历史表混列），`EA_METHOD_SENSITIVITY.md` 写入四溶剂完整表与结论；`EA_ORBITAL_CHARACTER.csv`/`U11_EA_ORBITAL_CHARACTER.json` 补全 AN/DMC s/p 分解；`U11_EA_METHOD_SENSITIVITY.json` 已刷新。
+- 成本：8 作业共 0.618 core-h（各 4 核，用时 0:30–2:31），台账更新至 267.13 core-h（193 条）。

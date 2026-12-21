@@ -100,3 +100,15 @@
    - **科学判断：** 方法/基组改变使 EA 上升约 0.10–0.14 eV，但**未改变电子定位的定性结论**——在 EC、DME 两体系中额外电子仍主要位于 Li；仅有 TZVPD 的 Mulliken 自旋 >1 / 负溶剂自旋提示自旋密度尾部更弥散、布居划分对基组敏感，尚不能断言为 DIFFUSE（需 EA16 密度差分/实空间扩展指标）。所有 EA17 记录是固定几何 SP，未做 STAB/频率，故为 PROVISIONAL 证据。
 2. **EA16 补充判据（轨道角动量分解）**：`U11_EA_ORBITAL_CHARACTER.json` / `EA_ORBITAL_CHARACTER.csv`。由 ORCA Mulliken reduced orbital spin 表解析：r2SCAN 弛豫态 Li 自旋的 s 成分 0.769–0.810、p 0.186–0.234（s 占 Li 自旋 0.770–0.813），溶剂总自旋 0.0002–0.0088；wB97X-D4/TZVP EC Li s 0.733、p 0.254（s 占 0.743），DME Li s 0.695、p 0.293（s 占 0.704）；TZVPD EC Li s 0.862、p 0.251（s 占 0.775），DME Li s 0.965、p 0.269（s 占 0.782）。即自旋密度具有 Li 的 s/p 混合原子轨道特征（约 70–81% s、19–29% p），仍以 Li 为中心；这是总自旋密度的角动量分解，不是单 SOMO 等值面，也不是附着密度。
 3. **未完成：** EA15 的 B/C/E 初猜、轨道组成/密度差分与 DIFFUSE 判定、EA17 的 AN/DMC 扩展与关键体系重优化、EA19 DME 构象、EA20 配位数边界、EA21 通道竞争、EA24 历史高层级补证、六图生成均仍待做（详见上节清单）。
+
+---
+
+## Round 181 更新（EA17 四溶剂全部完成：AN、DMC 固定几何 TZVP/TZVPD）
+
+- 补完乙腈、DMC 在冻结 r2SCAN-3c/SMD 阳离子几何上的 wB97X-D4/def2-TZVP 与 wB97X-D4/def2-TZVPD 阳离子/自由基 SP（8 个作业 5261706–5261717，全部 SCF 收敛+正常终止），EA17 第一阶段四溶剂 × 三方法/基组共 12 条真实记录齐全（`EA_METHOD_SENSITIVITY.csv`、`EA_METHOD_SENSITIVITY.md`、`U11_EA_METHOD_SENSITIVITY.json`）：
+  - 乙腈垂直 EA：r2SCAN-3c 1.4201 → TZVP **1.5504** → TZVPD **1.5640 eV**（Li M/L：TZVP 0.9953/0.9877；TZVPD 1.0482/0.9616；默认阈值 LI_CENTERED，阈值不敏感）。
+  - DMC 垂直 EA：r2SCAN-3c 1.4760 → TZVP **1.5834** → TZVPD **1.6004 eV**（Li M/L：TZVP 0.9940/0.9792；TZVPD 1.2097/0.8465；TZVPD 阈值敏感，0.90 时 Loewdin→MIXED）。
+  - 方法位移（r2SCAN→wB97X-D4/TZVP）：乙腈 +0.1303、DME +0.1000、EC +0.1254、DMC +0.1074 eV；基组位移（TZVP→TZVPD）：+0.0136/+0.0179/+0.0141/+0.0170 eV。四种溶剂一致：**方法/基组使垂直 EA 升高约 0.09–0.15 eV，但默认阈值下全部仍为 LI_CENTERED，未观察到电子中心转向溶剂**。
+  - TZVPD 在四溶剂上均出现 Mulliken 自旋 on Li >1（1.0482–1.2336）、溶剂 Mulliken 自旋为负（−0.0482～−0.2336），Loewdin Li 分数 0.8361–0.9616；DME/EC/DMC 阈值 0.90 时 Loewdin→MIXED（乙腈 Loewdin 0.9616 仍 LI，不敏感）。这是弥散基组下 Mulliken 划分的伪影/极化尾信号，表明**仅靠布居阈值无法在强 Li 中心与弥散尾之间作最终区分**，需 EA16 密度差分/实空间电子扩展指标；目前标记为阈值敏感的 LI_CENTERED（含弥散警示），不宣称 DIFFUSE。
+  - 轨道 s/p 分解（`EA_ORBITAL_CHARACTER.csv`）补充了乙腈/DMC：TZVP 下乙腈 Li s 0.7173/p 0.2780（s 占 0.7207、溶剂 +0.0046），DMC Li s 0.7198/p 0.2742（s 占 0.7242、溶剂 +0.0060）；TZVPD 下乙腈 Li s 0.7624/p 0.2858（溶剂 −0.0482），DMC Li s 0.9439/p 0.2659（溶剂 −0.2097）。四种溶剂均 Li s/p 混合（约 70–81% s）。
+  - 限制：全部 EA17 为固定几何 SP，无 STAB/频率/ZPE/热修正，是 PROVISIONAL 方法敏感性证据；关键体系在 wB97X-D4/TZVP 或 TZVPD 下重优化与频率/STAB 未做；增广基组（ma-def2-TZVP）Li 络合物未做；其它未完成项见上。

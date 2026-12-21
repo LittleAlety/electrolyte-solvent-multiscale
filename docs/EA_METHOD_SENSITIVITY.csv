@@ -1,47 +1,13 @@
-solvent,quantity,method_basis,solvent_model,EA_or_value_eV,status,source
-acetonitrile,bare_solvent_adiabatic_SMD,r2SCAN-3c,SMD(acetonitrile),1.113,AVAILABLE,U11_EA_UNIFIED_R2SCAN3C.json
-acetonitrile,bare_solvent_adiabatic_SMD,wB97X-D4/def2-TZVPD,SMD(acetonitrile),1.1758,AVAILABLE,U11_EA_GAS_HL.json
-acetonitrile,bare_solvent_vertical_GAS,r2SCAN-3c,gas,-1.6054,AVAILABLE,U11_EA_GAS_R0.json
-acetonitrile,bare_solvent_vertical_GAS,wB97X-D4/def2-TZVPD or TZVP,gas,-1.3615,AVAILABLE,U11_EA_GAS_HL.json
-acetonitrile,Li_complex_fixed_cation_geometry,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-acetonitrile,Li_complex_fixed_cation_geometry_radical_vertical,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-acetonitrile,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-acetonitrile,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-acetonitrile,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-acetonitrile,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dme,bare_solvent_adiabatic_SMD,r2SCAN-3c,SMD(acetonitrile),0.435,AVAILABLE,U11_EA_UNIFIED_R2SCAN3C.json
-dme,bare_solvent_adiabatic_SMD,wB97X-D4/def2-TZVPD,SMD(acetonitrile),0.8938,AVAILABLE,U11_EA_GAS_HL.json
-dme,bare_solvent_vertical_GAS,r2SCAN-3c,gas,-3.3432,AVAILABLE,U11_EA_GAS_R0.json
-dme,bare_solvent_vertical_GAS,wB97X-D4/def2-TZVPD or TZVP,gas,-1.3815,AVAILABLE,U11_EA_GAS_HL.json
-dme,Li_complex_fixed_cation_geometry,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dme,Li_complex_fixed_cation_geometry_radical_vertical,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dme,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dme,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dme,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dme,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-ec,bare_solvent_adiabatic_SMD,r2SCAN-3c,SMD(acetonitrile),0.993,AVAILABLE,U11_EA_UNIFIED_R2SCAN3C.json
-ec,bare_solvent_adiabatic_SMD,wB97X-D4/def2-TZVP,SMD(acetonitrile),0.8961,AVAILABLE,U11_EA_GAS_HL.json
-ec,bare_solvent_vertical_GAS,r2SCAN-3c,gas,-1.2446,AVAILABLE,U11_EA_GAS_R0.json
-ec,bare_solvent_vertical_GAS,wB97X-D4/def2-TZVPD or TZVP,gas,-1.319,AVAILABLE,U11_EA_GAS_HL.json
-ec,Li_complex_fixed_cation_geometry,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-ec,Li_complex_fixed_cation_geometry_radical_vertical,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-ec,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-ec,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-ec,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-ec,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dmc,bare_solvent_adiabatic_SMD,r2SCAN-3c,SMD(acetonitrile),0.832,AVAILABLE,U11_EA_UNIFIED_R2SCAN3C.json
-dmc,bare_solvent_adiabatic_SMD,wB97X-D4/def2-TZVP,SMD(acetonitrile),0.7602,AVAILABLE,U11_EA_GAS_HL.json
-dmc,bare_solvent_vertical_GAS,r2SCAN-3c,gas,-1.4893,AVAILABLE,U11_EA_GAS_R0.json
-dmc,bare_solvent_vertical_GAS,wB97X-D4/def2-TZVPD or TZVP,gas,-1.5248,AVAILABLE,U11_EA_GAS_HL.json
-dmc,Li_complex_fixed_cation_geometry,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dmc,Li_complex_fixed_cation_geometry_radical_vertical,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dmc,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dmc,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dmc,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
-dmc,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+system,method,basis,state_type,EA_vertical_eV,S2_radical,li_spin_mulliken,li_spin_loewdin,solvent_spin_mulliken,solvent_spin_loewdin,li_charge_mulliken,li_charge_loewdin,electron_localization,population_reason,threshold_sensitive,threshold_labels,status,note
 ec,r2SCAN-3c,def2-mTZVPP (r2SCAN-3c),vertical_SP_at_cation_geometry,1.4693,0.750082,0.9962,0.9808,,,,,LI_CENTERED,,,mulliken:0.6:LI_CENTERED;0.7:LI_CENTERED;0.75:LI_CENTERED;0.8:LI_CENTERED;0.9:LI_CENTERED,REFERENCE_AVAILABLE,LI_CENTERED_NO_FREQUENCY_VERIFICATION
 ec,wB97X-D4,def2-tzvp,vertical_SP_at_frozen_r2scan_geometry,1.5947,0.750063,0.987,0.987,0.013,0.013,-0.0488,-0.1608,LI_CENTERED,,False,0.6:LI_CENTERED/LI_CENTERED;0.7:LI_CENTERED/LI_CENTERED;0.75:LI_CENTERED/LI_CENTERED;0.8:LI_CENTERED/LI_CENTERED;0.9:LI_CENTERED/LI_CENTERED,COMPLETE_PROVISIONAL,fixed geometry SP; no STAB/frequency; localization from Mulliken+Loewdin populations with threshold sensitivity
 ec,wB97X-D4,def2-tzvpd,vertical_SP_at_frozen_r2scan_geometry,1.6088,0.750049,1.1127,0.8546,-0.1127,0.1454,-0.1459,0.0612,LI_CENTERED,,True,0.6:LI_CENTERED/LI_CENTERED;0.7:LI_CENTERED/LI_CENTERED;0.75:LI_CENTERED/LI_CENTERED;0.8:LI_CENTERED/LI_CENTERED;0.9:LI_CENTERED/MIXED,COMPLETE_PROVISIONAL,fixed geometry SP; no STAB/frequency; localization from Mulliken+Loewdin populations with threshold sensitivity
 dme,r2SCAN-3c,def2-mTZVPP (r2SCAN-3c),vertical_SP_at_cation_geometry,1.4874,0.750137,0.9904,0.9573,,,,,LI_CENTERED,,,mulliken:0.6:LI_CENTERED;0.7:LI_CENTERED;0.75:LI_CENTERED;0.8:LI_CENTERED;0.9:LI_CENTERED,REFERENCE_AVAILABLE,LI_CENTERED_NO_FREQUENCY_VERIFICATION
 dme,wB97X-D4,def2-tzvp,vertical_SP_at_frozen_r2scan_geometry,1.5874,0.750077,0.9874,0.9669,0.0126,0.0331,-0.0503,-0.162,LI_CENTERED,,False,0.6:LI_CENTERED/LI_CENTERED;0.7:LI_CENTERED/LI_CENTERED;0.75:LI_CENTERED/LI_CENTERED;0.8:LI_CENTERED/LI_CENTERED;0.9:LI_CENTERED/LI_CENTERED,COMPLETE_PROVISIONAL,fixed geometry SP; no STAB/frequency; localization from Mulliken+Loewdin populations with threshold sensitivity
 dme,wB97X-D4,def2-tzvpd,vertical_SP_at_frozen_r2scan_geometry,1.6053,0.750063,1.2336,0.8361,-0.2336,0.1639,-0.3031,0.0568,LI_CENTERED,,True,0.6:LI_CENTERED/LI_CENTERED;0.7:LI_CENTERED/LI_CENTERED;0.75:LI_CENTERED/LI_CENTERED;0.8:LI_CENTERED/LI_CENTERED;0.9:LI_CENTERED/MIXED,COMPLETE_PROVISIONAL,fixed geometry SP; no STAB/frequency; localization from Mulliken+Loewdin populations with threshold sensitivity
+acetonitrile,r2SCAN-3c,def2-mTZVPP (r2SCAN-3c),vertical_SP_at_cation_geometry,1.4201,0.750056,0.9988,0.9864,,,,,LI_CENTERED,,,mulliken:0.6:LI_CENTERED;0.7:LI_CENTERED;0.75:LI_CENTERED;0.8:LI_CENTERED;0.9:LI_CENTERED,REFERENCE_AVAILABLE,LI_CENTERED_NO_FREQUENCY_VERIFICATION
+acetonitrile,wB97X-D4,def2-tzvp,vertical_SP_at_frozen_r2scan_geometry,1.5504,0.750039,0.9953,0.9877,0.0047,0.0123,-0.0415,-0.1767,LI_CENTERED,,False,0.6:LI_CENTERED/LI_CENTERED;0.7:LI_CENTERED/LI_CENTERED;0.75:LI_CENTERED/LI_CENTERED;0.8:LI_CENTERED/LI_CENTERED;0.9:LI_CENTERED/LI_CENTERED,COMPLETE_PROVISIONAL,fixed geometry SP; no STAB/frequency; localization from Mulliken+Loewdin populations with threshold sensitivity
+acetonitrile,wB97X-D4,def2-tzvpd,vertical_SP_at_frozen_r2scan_geometry,1.564,0.750034,1.0482,0.9616,-0.0482,0.0384,-0.0718,-0.0875,LI_CENTERED,,False,0.6:LI_CENTERED/LI_CENTERED;0.7:LI_CENTERED/LI_CENTERED;0.75:LI_CENTERED/LI_CENTERED;0.8:LI_CENTERED/LI_CENTERED;0.9:LI_CENTERED/LI_CENTERED,COMPLETE_PROVISIONAL,fixed geometry SP; no STAB/frequency; localization from Mulliken+Loewdin populations with threshold sensitivity
+dmc,r2SCAN-3c,def2-mTZVPP (r2SCAN-3c),vertical_SP_at_cation_geometry,1.476,0.750112,0.9994,0.9762,,,,,LI_CENTERED,,,mulliken:0.6:LI_CENTERED;0.7:LI_CENTERED;0.75:LI_CENTERED;0.8:LI_CENTERED;0.9:LI_CENTERED,REFERENCE_AVAILABLE,LI_CENTERED_NO_FREQUENCY_VERIFICATION
+dmc,wB97X-D4,def2-tzvp,vertical_SP_at_frozen_r2scan_geometry,1.5834,0.750064,0.994,0.9792,0.006,0.0208,-0.0495,-0.1722,LI_CENTERED,,False,0.6:LI_CENTERED/LI_CENTERED;0.7:LI_CENTERED/LI_CENTERED;0.75:LI_CENTERED/LI_CENTERED;0.8:LI_CENTERED/LI_CENTERED;0.9:LI_CENTERED/LI_CENTERED,COMPLETE_PROVISIONAL,fixed geometry SP; no STAB/frequency; localization from Mulliken+Loewdin populations with threshold sensitivity
+dmc,wB97X-D4,def2-tzvpd,vertical_SP_at_frozen_r2scan_geometry,1.6004,0.750053,1.2097,0.8465,-0.2097,0.1535,-0.2487,0.0534,LI_CENTERED,,True,0.6:LI_CENTERED/LI_CENTERED;0.7:LI_CENTERED/LI_CENTERED;0.75:LI_CENTERED/LI_CENTERED;0.8:LI_CENTERED/LI_CENTERED;0.9:LI_CENTERED/MIXED,COMPLETE_PROVISIONAL,fixed geometry SP; no STAB/frequency; localization from Mulliken+Loewdin populations with threshold sensitivity

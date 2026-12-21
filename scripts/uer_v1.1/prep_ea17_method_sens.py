@@ -38,7 +38,7 @@ INP = """! wB97X-D4 {basis} TightSCF SlowConv SMD(acetonitrile)
 
 
 def main() -> None:
-    for sol in ("ec", "dme"):
+    for sol in ("ec", "dme", "acetonitrile", "dmc"):
         g = JOBS / f"ea_r3_li_{sol}_radical_sp" / "job.xyz"
         assert g.exists(), g
         lines = g.read_text(encoding="utf-8", errors="replace").splitlines()

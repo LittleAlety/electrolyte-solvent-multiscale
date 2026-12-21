@@ -59,7 +59,7 @@ def main() -> None:
     for sol in ("acetonitrile", "dme", "ec", "dmc"):
         states.append((sol, "r2SCAN-3c/SMD", "vertical_radical_SP_at_cation_geometry", f"ea_r3_li_{sol}_radical_sp"))
         states.append((sol, "r2SCAN-3c/SMD", "relaxed_reduced_complex_Opt", f"ea_r3_li_{sol}_radical_opt"))
-    for sol in ("ec", "dme"):
+    for sol in ("ec", "dme", "acetonitrile", "dmc"):
         for basis in ("def2-tzvp", "def2-tzvpd"):
             states.append((sol, f"wB97X-D4/{basis}", "vertical_radical_SP_fixed_r2scan_geometry", f"ea17_{sol}_{basis}_radical_sp"))
     rows = []; ev = {"schema": "uer.u11_ea_orbital_character/1.0",

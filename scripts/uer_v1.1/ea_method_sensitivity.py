@@ -51,7 +51,7 @@ def main() -> None:
     rows = []; out = {"schema": "uer.u11_ea_method_sensitivity/1.0",
                       "purpose": "EA17 frozen-geometry method/basis sensitivity for EC and DME: wB97X-D4/def2-TZVP and wB97X-D4/def2-TZVPD vs r2SCAN-3c, all SMD(acetonitrile), same r2SCAN-3c/SMD-optimized cation geometry",
                       "rows": []}
-    for sol in ("ec", "dme"):
+    for sol in ("ec", "dme", "acetonitrile", "dmc"):
         r3 = ref_rows[sol]
         mull = r3["population_diagnostics"]
         # reference r2SCAN-3c vertical at fixed geometry (from accepted vertical-SP assessment)
@@ -90,11 +90,12 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         for r in rows:
             w.writerow(r)
-    # also keep a dedicated full table for the new rows
-    with open(DOCS / "EA_METHOD_SENSITIVITY_EA17.csv", "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader()
-        for r in rows:
-            w.writerow(r)
+    # clean, self-consistent EA17 table (same columns) written both to the canonical deliverable and the EA17 copy
+    for fname in ("EA_METHOD_SENSITIVITY.csv", "EA_METHOD_SENSITIVITY_EA17.csv"):
+        with open(DOCS / fname, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader()
+            for r in rows:
+                w.writerow(r)
     for r in rows:
         print(r["system"], r["method"], r["basis"], "EA", r.get("EA_vertical_eV"), "S2", r.get("S2_radical"), "Li M/L", r.get("li_spin_mulliken"), r.get("li_spin_loewdin"), "solv M/L", r.get("solvent_spin_mulliken"), r.get("solvent_spin_loewdin"), "loc", r.get("electron_localization"), r.get("status"))
 
