@@ -526,3 +526,7 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - 绝热 EA = +0.6248 eV（垂直 0.2968，弛豫增益 +0.3280 eV；CN=3→4 绝热差 −0.3954 eV，垂直差 −0.5182 eV）。弛豫后 Li 自旋 M 1.0880/L 0.8297（溶剂 L 0.1703）→ 默认 0.75/0.80 LI_CENTERED，仅 0.90 Loewdin→MIXED；相比垂直态 Loewdin Li 0.6623/溶剂 0.3377（UNRESOLVED），弛豫使自旋回流 Li。但附着分数（电荷变化）Li M 1.1921/L **0.7152**（溶剂 L **0.2848**）→ 按 0.75 阈值仍 MIXED（自旋 LI vs 附着 MIXED 的判据张力保留）；CN=4 仍有明显溶剂电子重排/离域记忆，不能称为纯 Li 中心。
 - `ea20_li_dme2_controls.py` 扩展解析 radical Opt/频率/STAB/弛豫 CN/定位；修正几何匹配为阳离子终几何 vs 自由基 Opt 输入几何（match true, max disp 0.0 Å）。更新 `U11_EA20_LI_DME2_CONTROLS.json`、`EA20_COORDINATION_BOUNDARY.md`（Round 196）、`EA_COORDINATION_BOUNDARY.csv`（CN=4 行完整）、`EA_SCIENTIFIC_CONCLUSIONS.md`（Round 196）。
 - 成本：5268157 4.629 core-h + 5269333 0.140 core-h = +4.769 core-h → 台账 **284.37 core-h（214 条）**。HPC 队列为空。git 提交与最终审计将在 Round 197–200 完成。
+
+## Round 197 — 图 3 加入 n=2 弛豫态真实数据点（零新增计算）；远端推送已恢复同步
+- 更新 `ea_figures.py` 的图 3：左图 EA vs CN（n=1 垂直 CN1/2；n=2 垂直 CN2/3/4 实心；n=2 弛豫绝热 CN3=1.0202、CN4=0.6248 eV 空心虚线）；右图 Loewdin Li 自旋 vs CN（垂直 + 弛豫 CN3=0.8679、CN4=0.8297；注释保留垂直 CN=4 Loewdin 0.662/Mulliken 1.199 → UNRESOLVED，弛豫自旋回到 LI）。图标题/坐标标签已修正避免截断；`EA_FIGURES.md` 已更新说明。图为探索性单候选点，不代表系综或临界配位数曲线。
+- 推送：重试后 `d67127f0..fea02fae` 成功，`f167c54b`（Round 195 审计）与 `fea02fae`（Round 196 CN=4 完成）均已到远端；本轮提交图 3 更新并继续核验同步。HPC 队列为空；台账保持 284.37 core-h（214 条）。
