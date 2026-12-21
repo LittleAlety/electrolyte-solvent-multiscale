@@ -175,3 +175,17 @@ below experiment (model limitation: g too low).
 3 independent seeds at 600 ps (216 molecules) give eps = 32.5 / 37.0 / 47.6, plus an earlier
 run 49.5 -> mean 41.6 +/- 8.2 vs experiment 46.7; seed sd / |mean-exp| = 1.6. **Convergence
 FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-run coincidence.**
+
+
+## Round 162 update (EA sign correction; P1 ZPE; BR statuses)
+
+- **EA SIGN CORRECTION**: project convention is EA = E(neutral) - E(anion) (EA>0 = bound anion;
+  calibration acetonitrile +1.176 eV). An earlier BR22 draft inverted it. Corrected values:
+  DME +0.435 (r2SCAN-3c) / +0.872 vertical / +0.894 adiabatic (high level); EC +0.993 / +0.896
+  (def2-TZVP retry; def2-TZVPD failed with LEANSCF abort and a +535 eV variational collapse).
+  **Both DME and EC have BOUND anions**; the S32 "which solvent stabilises an electron" question
+  becomes one of magnitude (ACN +1.18 > EC +0.90 ~ DME +0.89), not presence. DMC retry running.
+- P1 propanol: both dimers frequency-verified as minima (no imaginary modes); ZPE-corrected
+  dE(PP) -5.384, dE(PF) -8.711, dE(BB) -12.573, synergy +0.266 kcal/mol -> still small synergy
+  against a large dielectric non-ideality (11.57) -> supports H18.
+- BR subtask statuses: 16 partial / 8 pending; S: 38 partial / 2 pending.
