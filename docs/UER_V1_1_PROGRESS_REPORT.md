@@ -451,3 +451,11 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
   - r2SCAN-3c/SMD：ΔN_Li Mulliken 1.004–1.014，Loewdin 0.953–0.989；EA17 TZVP Mulliken 0.979–0.988、Loewdin 0.961–0.982；TZVPD Mulliken 1.039–1.224、Loewdin 0.831–0.957（Mulliken>1/负溶剂为划分伪影）。全部 16 条默认阈值定位 LI_CENTERED，且与自旋判据默认结论一致；TZVPD 下 DME/EC/DMC 阈值敏感（0.90 Loewdin→MIXED），AN 不敏感。→ 自旋密度与电子附着密度两种独立判据均指向 Li 获得约 0.95–1.01 个电子；仍缺 SOMO/密度差分等值面与实空间分区。
 - 新增 `scripts/uer_v1.1/ea_figures.py` 生成 5 张真实数据图（`docs/figures/`）：图 2 裸/络合物同定义 EA、图 3 定位-配位数（仅 n=1，n≥2 NOT_ESTIMABLE）、图 4 方法/基组敏感性（4 溶剂 × 3 层级）、图 5 筛选前后排序（NO_VALID_SOLVENT_RANKING）、补充图自旋 vs 附着密度。`docs/EA_FIGURES.md` 列明图 1、图 6 因数据缺失保持 NOT_ESTIMABLE（不伪造示意图）。修复了图 4 方法/基组键映射错误（tzvpd 曾被误归入 tzvp）。
 - 更新 `EA_SCIENTIFIC_CONCLUSIONS.md` Round 182–183 段；注册新证据 `U11_EA_ATTACHMENT_DENSITY.json`。本轮零新增 HPC 计算，台账保持 267.13 core-h（193 条）。
+
+## Rounds 184–186 — 按用户指示 sleep 3h（19:04–22:05）后：EA19 DME 双齿螯合构象完成
+
+- 19:05–22:05 按用户要求后台 sleep 3h，无新计算、无仓库改动；sleep 于 22:05:08 正常结束。
+- EA19 第一组（r2SCAN-3c/SMD(乙腈)，4 核）：构建 gauche DME 双齿螯合 Li⁺–(DME) 构象（C2–C3 旋转 180°，O1···O4 2.368 Å；Li 置于两 O 中垂线；初始 Li–O 1.95 Å）。作业：阳离子 Opt 5265337（33 循环，13:25，E=-316.253032218 Eh，Li–O 1.913/1.917 Å，CN=2）；还原自由基垂直 SP 5265561（36 s，E=-316.301737615 Eh，S2 0.750130，Li M/L 0.9913/0.9354）；还原自由基 Opt AnFreq 5265618（7 循环收敛，9:19，E=-316.302059901 Eh，45 实频 0 虚频，最低 75.15 cm⁻¹，ZPE 0.14281954 Eh，S2 0.750127，Li M/L 0.9930/0.9391）；STAB 5265941（43 s，最低本征值 +3.792e-02，stable）。全部正常终止。
+- 结果：双齿阳离子比单齿 O1 阳离子低 0.5832 eV；但垂直 EA +1.3253 vs 单齿 +1.4874 eV、绝热 EA +1.3341 vs +1.4903 eV（双齿反而低约 0.16 eV）；弛豫增益 +0.0088 eV。**电子中心仍为 LI_CENTERED（双齿还原络合物 Mulliken 0.9930/Loewdin 0.9391；溶剂 0.0070/0.0609），满足 EA13 全门（r2SCAN-3c/SMD、电子能、单构象）**。说明配位模式改变 EA 数值但在此例中不改变电子落点；更稳定配位 ≠ 更高 EA。
+- 新增 `scripts/uer_v1.1/prep_ea19_dme_bidentate.py`、`ea19_dme_bidentate.py`、证据 `U11_EA19_DME_BIDENTATE.json`、文档 `EA19_DME_CONFORMERS.md`；更新 `EA_SCIENTIFIC_CONCLUSIONS.md` Round 186 段。EA19 仍 partial：单齿 O2、其他二面角/螯合构象、构象自由能与更高层级均未做。
+- 成本：4 作业共 1.603 core-h（5265337 0.894；5265561 0.040；5265618 0.621；5265941 0.048），台账更新至 268.73 core-h（197 条）。
