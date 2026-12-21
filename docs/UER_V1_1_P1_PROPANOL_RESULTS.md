@@ -34,3 +34,17 @@ relaxed at r2SCAN-3c (not frequency-verified for the dimers).
 - propanol-formamide dimer (5248193): 54 freqs, **no imaginary** (lowest real 33.59 cm-1), ZPE 0.15593338 Eh, E=-364.185114901573 -> **legal minimum**
 - ZPE-corrected dE(PP) = -5.384 kcal/mol (electronic -6.509; ZPE raises it by +1.13)
 - formamide monomer ZPE: job 5248656 submitted to complete the ZPE-corrected dE(PF)
+
+## ZPE-corrected energetics (round 161)
+
+Monomer/dimer ZPEs (r2SCAN-3c, all frequency-verified, no imaginary modes):
+propanol 0.10801074, formamide 0.04507919, PP dimer 0.2178141, PF dimer 0.15593338, FF dimer 0.09365690 Eh.
+
+| quantity | electronic | ZPE-corrected |
+|---|---:|---:|
+| dE(propanol-propanol) | -6.509 | **-5.384** |
+| dE(propanol-formamide) | -10.496 | **-8.711** |
+| dE(formamide-formamide) | -14.765 | **-12.573** |
+| **synergy(propanol+formamide)** | +0.142 | **+0.268** |
+
+ZPE corrections weaken binding by ~1.1-1.8 kcal/mol; the synergy stays small and positive.
