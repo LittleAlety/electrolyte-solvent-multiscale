@@ -98,6 +98,8 @@ def main():
     ropt = parse_out(RES / "ea20_li_dme2_radical_opt/job.out", opt=True) if (RES / "ea20_li_dme2_radical_opt/job.out").exists() else {"exists": False}
     stab_path = RES / "ea20_li_dme2_radical_stab/job.out"
     stab = parse_out(stab_path) if stab_path.exists() else {"exists": False}
+    stab_v_path = RES / "ea20_li_dme2_radical_sp_stab/job.out"
+    stab_v = parse_out(stab_v_path) if stab_v_path.exists() else {"exists": False}
     # geometry of radical Opt input vs cation final geometry
     g_ropt_in = JOBS / "ea20_li_dme2_radical_opt/job.xyz"
     gm_ropt = acc.compare_geometries(read_xyz(RES / "ea20_li_dme2_cation_opt/job.xyz"), read_xyz(g_ropt_in)) if g_ropt_in.exists() else None
@@ -137,7 +139,11 @@ def main():
                 "stab_exists": bool(stab.get("exists")), "stab_terminated": stab.get("terminated"), "stab_converged": "lowest_eigenvalue" in stab if isinstance(stab, dict) else False,
                 "wavefunction_stable": stab.get("wavefunction_stable"), "stab_lowest_eigenvalue": stab.get("stab_lowest_eigenvalue"), "stab_E_Eh": stab.get("E_Eh"),
                 "geometry_match_cation_final_vs_radical_opt_input": gm_ropt,
-                "radical_opt_qc_pass": r_opt_qc}
+                "radical_opt_qc_pass": r_opt_qc,
+                "vertical_sp_stab_exists": bool(stab_v.get("exists")), "vertical_sp_stab_terminated": stab_v.get("terminated"),
+                "vertical_sp_wavefunction_stable": stab_v.get("wavefunction_stable"), "vertical_sp_stab_lowest_eigenvalue": stab_v.get("stab_lowest_eigenvalue"),
+                "vertical_sp_stab_E_Eh": stab_v.get("E_Eh"),
+                "vertical_sp_stab_energy_matches_sp": bool(stab_v.get("E_Eh") is not None and rad.get("E_Eh") is not None and abs(stab_v["E_Eh"] - rad["E_Eh"]) < 1e-4)}
     qc = {
         "atom_count_equal_cation_vs_radical_sp": bool(cat.get("mulliken") and m and cat["mulliken"]["n_atoms"] == m["n_atoms"]),
         "n_atoms": m.get("n_atoms"),
@@ -167,7 +173,7 @@ def main():
            "frozen_references": {"neutral_DME_E_Eh": e_m, "source_neutral": "U11_EA_UNIFIED_R2SCAN3C.json (dme E_neutral_Eh)",
                                  "monodentate_n1": {"cation_E_Eh": e_c1_mono, "radical_vertical_E_Eh": e_r1_mono, "EA_vertical_eV": ea1_mono, "source": "U11_EA_R3_LI.json"},
                                  "bidentate_n1": {"cation_E_Eh": e_c1_bi, "radical_vertical_E_Eh": e_r1_bi, "EA_vertical_eV": ea1_bi, "source": "U11_EA19_DME_BIDENTATE.json"}},
-           "cation_opt": cat, "radical_vertical_sp": rad, "radical_opt": ropt, "radical_stab": stab, "qc": qc,
+           "cation_opt": cat, "radical_vertical_sp": rad, "radical_vertical_sp_stab": stab_v, "radical_opt": ropt, "radical_stab": stab, "qc": qc,
            "EA_adiabatic_eV": round(ea_ad, 4) if ea_ad is not None else None,
            "relaxation_gain_eV": round(ea_ad - ea, 4) if (ea_ad is not None and ea is not None) else None,
            "relaxed_spin_fraction_on_Li_mulliken": loc_r.get("mulliken_li_fraction"), "relaxed_spin_fraction_on_Li_loewdin": loc_r.get("loewdin_li_fraction"),

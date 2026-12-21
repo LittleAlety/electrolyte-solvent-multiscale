@@ -488,3 +488,10 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - 固定 n=2 三对照：CN=2 两个单齿 EA 0.8056、Li L 0.7563、溶剂 L 0.2436；CN=3 双齿+单齿 EA 0.8150、Li L 0.7888、溶剂 L 0.2112；CN=4 两个双齿 EA 0.2968、Li L 0.6623、溶剂 L 0.3377。CN 2→3 影响很小，但 CN 3→4 使 EA 下降 0.5182 eV、定位从 LI_CENTERED 转为 UNRESOLVED → **修正上一轮“n 单独主导”的初步判断；n 与 CN 都重要、效应非单调，CN 与 n 在现有样本中高度共变；临界配位数仍 NOT_IDENTIFIABLE**。
 - 已提交 CN=4 还原自由基 Opt AnFreq job 5268157（r2SCAN-3c/SMD，4 核，01:30 限时）用于检查弛豫后绝热 EA、频率与定位是否改变；待完成后需再提交 STAB。
 - 更新 `EA20_COORDINATION_BOUNDARY.md`（Round 190、表 E 三 CN 汇总）、`EA_COORDINATION_BOUNDARY.csv`（CN=4 行填真实数据）、`EA_SCIENTIFIC_CONCLUSIONS.md`（Round 190）；成本：5267662 2.056 + 5268150 0.097 = +2.153 core-h，台账 277.21 core-h（205 条）；5268157 运行中未计。Git 本地提交将在本轮结束前完成并重试推送（前一轮因网络问题曾本地领先）。
+
+## Round 191 — 补齐 n=2 三个候选垂直态自由基 STAB（全部 stable）；CN=4 还原态 Opt AnFreq 运行中
+
+- 提交并完成三个垂直态 STAB：CN=2 两个单齿 job 5268236（2:10，+1.891e-02 stable）；CN=3 双齿+单齿 job 5268235（2:11，+5.291e-02 stable）；CN=4 两个双齿 job 5268237（1:56，+2.072e-02 stable）。全部终止正常、STAB 能量与垂直 SP 一致（<1e-4 Eh）；三个垂直还原态波函数均稳定 → CN=4 的定位冲突（Mulliken LI vs Loewdin MIXED → UNRESOLVED）不是 SCF/波函数不稳定造成。
+- 更新 `ea20_li_dme2.py`（解析 `radical_vertical_sp_stab` 并写入 QC）与 `ea20_li_dme2_controls.py`（解析 A/B 的垂直态 STAB 及 QC；修复 STAB 解析），重生成 `U11_EA20_LI_DME2.json`、`U11_EA20_LI_DME2_CONTROLS.json`；更新 `EA20_COORDINATION_BOUNDARY.md`、`EA_SCIENTIFIC_CONCLUSIONS.md`（Round 191）。
+- 成本：三 STAB +0.419 core-h（5268235 0.146 + 5268236 0.144 + 5268237 0.129）→ 277.63 core-h（208 条）。
+- CN=4 两个双齿还原自由基 Opt AnFreq job 5268157 运行中（00:29 时约 5 循环，E=-625.096694215 Eh，初始 -625.095261855 Eh）；完成后再解析绝热 EA/频率并提交 STAB。其余缺口同 Round 190。

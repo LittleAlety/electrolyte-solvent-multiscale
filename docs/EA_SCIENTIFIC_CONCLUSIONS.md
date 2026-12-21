@@ -180,3 +180,11 @@
 - **定位冲突：** Li Mulliken 自旋 1.1987（>1 带符号分区值），**Loewdin 0.6623**（溶剂 Loewdin 0.3377）；附着分数 Li Mulliken 1.2590、**Loewdin 0.6719**（溶剂 Loewdin 0.3281）。默认阈值 0.75 下 Mulliken 判 LI_CENTERED、Loewdin 判 MIXED → **method conflict → electron_localization=UNRESOLVED**；阈值 0.80/0.90 同样冲突。不可宣称仍为纯 Li 中心，也不能直接宣称已转为 MIXED/溶剂中心——只能说两套布居方案已不一致，存在明显的溶剂参与/离域信号；需 CN=4 还原态 Opt AnFreq+STAB（job 5268157 运行中）、密度差分/实空间分区与多初猜确认。
 - **对上一轮判断的修正：** 仅 CN=2 vs CN=3（固定 n=2）时 EA 差 0.0094 eV、定位几乎不变；但加入 CN=4 后，固定 n=2 下 CN 3→4 使 EA 下降 0.5182 eV、Li Loewdin 分数 0.789→0.662、溶剂 Loewdin 自旋 0.211→0.338、定位从 LI_CENTERED 变为 UNRESOLVED。→ **不是 n_solvent 单独主导；配位数/配位几何在 CN=4 区域影响很大；效应非单调，且 CN 与 n 在现样本中高度共变（n=1 仅 CN1/2；CN4 仅 n=2 一个候选）**。临界配位数仍 NOT_IDENTIFIABLE；每个 (n,CN) 仅一个候选构象，无构象系综/自由能/更高层级验证。
 - 状态：CN=4 对照目前为 PROVISIONAL_SP_ONLY_QC_PASS（仅阳离子 Opt + 自由基垂直 SP）；自由基 Opt AnFreq job 5268157 运行中。三个固定 n=2 对照（CN2 0.8056、CN3 0.8150、CN4 0.2968 eV；Li Loewdin 0.7563、0.7888、0.6623；溶剂 Loewdin 0.2436、0.2112、0.3377）已写入 `EA20_COORDINATION_BOUNDARY.md` 表 E 与 `EA_COORDINATION_BOUNDARY.csv`。
+
+---
+
+## Round 191 更新（垂直态 STAB 补齐：n=2 CN=2/3/4 波函数均稳定；CN=4 定位冲突非 SCF 不稳定）
+
+- 对三个 n=2 候选在其阳离子最终几何上的还原自由基垂直 SP 做 STAB：CN=2（job 5268236，最低本征值 **+1.891e-02** stable）、CN=3（job 5268235，**+5.291e-02** stable）、CN=4（job 5268237，**+2.072e-02** stable）；均正常终止，STAB 能量与垂直 SP 一致（<1e-4 Eh）。→ 三个垂直还原态波函数均稳定；CN=4 的 Mulliken LI_CENTERED vs Loewdin MIXED 冲突（UNRESOLVED）不是 SCF/波函数不稳定所致，而是分区依赖的电子空间分布信号；尚需真实空间密度差分/实空间分区确认。
+- 证据 JSON 更新：`U11_EA20_LI_DME2.json`、`U11_EA20_LI_DME2_CONTROLS.json`（新增 `radical_vertical_sp_stab` 与 QC 项）。CN=4 自由基 Opt AnFreq（job 5268157）截至 00:29 运行中（约 5 循环，E 已从 -625.095261855 降至 -625.096694215 Eh）。
+- 成本：三 STAB +0.419 core-h，累计 277.63 core-h（208 条）。其余科学判断与 Round 190 相同：固定 n=2 下 CN 2→3 影响小、CN 3→4 使 EA 下降 0.5182 eV 且定位变为 UNRESOLVED；n 与 CN 都重要、非单调，临界配位数 NOT_IDENTIFIABLE。

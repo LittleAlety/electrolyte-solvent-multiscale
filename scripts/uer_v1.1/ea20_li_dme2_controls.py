@@ -56,6 +56,9 @@ def parse(path, opt=False):
         c = re.findall(r"GEOMETRY OPTIMIZATION CYCLE\s+(\d+)", t); rec["opt_cycles"] = max(int(x) for x in c) if c else None
     m = re.search(r"TOTAL RUN TIME:\s*(\d+) days (\d+) hours (\d+) minutes (\d+) seconds", t)
     rec["runtime_s"] = (int(m.group(1)) * 86400 + int(m.group(2)) * 3600 + int(m.group(3)) * 60 + int(m.group(4))) if m else None
+    ms = re.search(r"lowest eigenvalue of the stability matrix of\s+([0-9.eE+\-]+)\s+indicates that the wavefunction is\s+(stable|unstable)", t)
+    if ms:
+        rec["stab_lowest_eigenvalue"] = float(ms.group(1)); rec["wavefunction_stable"] = (ms.group(2) == "stable")
     return rec
 
 
@@ -73,7 +76,8 @@ def main():
     for key, sp in CONTROLS.items():
         cat = parse(RES / sp["cation_job"] / "job.out", opt=True)
         rad = parse(RES / sp["radical_job"] / "job.out") if (RES / sp["radical_job"] / "job.out").exists() else {"exists": False}
-        row = {"control": key, "label": sp["label"], "job_ids": {"cation_opt": sp["cation_id"], "radical_vertical_sp": sp["radical_id"]}, "cation_opt": cat, "radical_vertical_sp": rad}
+        stab_v = parse(RES / (sp["radical_job"] + "_stab") / "job.out") if (RES / (sp["radical_job"] + "_stab") / "job.out").exists() else {"exists": False}
+        row = {"control": key, "label": sp["label"], "job_ids": {"cation_opt": sp["cation_id"], "radical_vertical_sp": sp["radical_id"]}, "cation_opt": cat, "radical_vertical_sp": rad, "radical_vertical_sp_stab": stab_v}
         g = RES / sp["cation_job"] / "job.xyz"
         if g.exists():
             atoms = read_xyz(g); li = [a for a in atoms if a[0] == "Li"][0]
@@ -100,7 +104,10 @@ def main():
                                "S2_doublet_ok": bool(rad.get("S2_last") is not None and abs(rad["S2_last"] - 0.75) <= 0.05),
                                "cation_terminated": cat.get("terminated"), "cation_opt_converged": cat.get("opt_converged"), "cation_scf_converged": cat.get("scf_converged"),
                                "radical_terminated": rad.get("terminated"), "radical_scf_converged": rad.get("scf_converged"),
-                               "geometry_match": bool(row.get("geometry_match_cation_final_vs_radical_SP_input") and row["geometry_match_cation_final_vs_radical_SP_input"].get("match"))},
+                               "geometry_match": bool(row.get("geometry_match_cation_final_vs_radical_SP_input") and row["geometry_match_cation_final_vs_radical_SP_input"].get("match")),
+                               "vertical_sp_wavefunction_stable": stab_v.get("wavefunction_stable"), "vertical_sp_stab_terminated": stab_v.get("terminated"),
+                               "vertical_sp_stab_lowest_eigenvalue": stab_v.get("stab_lowest_eigenvalue"),
+                               "vertical_sp_stab_energy_matches": bool(stab_v.get("E_Eh") is not None and rad.get("E_Eh") is not None and abs(stab_v["E_Eh"] - rad["E_Eh"]) < 1e-4)},
                         "status": "PROVISIONAL_SP_ONLY" if (rad.get("terminated") and rad.get("scf_converged")) else "INCOMPLETE"})
             q = row["QC"]; row["status"] = "PROVISIONAL_SP_ONLY_QC_PASS" if all(q.values()) else "QC_FAIL_REVIEW"
         else:
