@@ -59,6 +59,18 @@ def parse(path, opt=False):
     ms = re.search(r"lowest eigenvalue of the stability matrix of\s+([0-9.eE+\-]+)\s+indicates that the wavefunction is\s+(stable|unstable)", t)
     if ms:
         rec["stab_lowest_eigenvalue"] = float(ms.group(1)); rec["wavefunction_stable"] = (ms.group(2) == "stable")
+    bl = list(re.finditer(r"VIBRATIONAL FREQUENCIES\s*\n-+\s*\n(.*?)\n\s*\n\s*\n", t, flags=re.S))
+    if bl:
+        fr = []
+        for line in bl[-1].group(1).splitlines():
+            mm = re.match(r"\s*\d+:\s+(-?\d+\.\d+)\s+cm\*\*-1", line)
+            if mm:
+                fr.append(float(mm.group(1)))
+        vib = fr[6:]; n_imag = sum(1 for f in vib if f < -0.5)
+        rec.update({"n_vibrational_modes": len(vib), "n_imaginary": n_imag, "lowest_five_vibrations_cm-1": vib[:5],
+                    "frequency_verified": bool(rec["terminated"] and rec.get("opt_converged") and n_imag == 0)})
+        mz = re.search(r"Zero point energy\s+\.\.\.\s+([0-9.]+)\s+Eh", t)
+        rec["ZPE_Eh"] = float(mz.group(1)) if mz else None
     return rec
 
 
@@ -77,7 +89,10 @@ def main():
         cat = parse(RES / sp["cation_job"] / "job.out", opt=True)
         rad = parse(RES / sp["radical_job"] / "job.out") if (RES / sp["radical_job"] / "job.out").exists() else {"exists": False}
         stab_v = parse(RES / (sp["radical_job"] + "_stab") / "job.out") if (RES / (sp["radical_job"] + "_stab") / "job.out").exists() else {"exists": False}
-        row = {"control": key, "label": sp["label"], "job_ids": {"cation_opt": sp["cation_id"], "radical_vertical_sp": sp["radical_id"]}, "cation_opt": cat, "radical_vertical_sp": rad, "radical_vertical_sp_stab": stab_v}
+        ropt = parse(RES / (sp["radical_job"].replace("_radical_sp", "_radical_opt")) / "job.out", opt=True) if (RES / (sp["radical_job"].replace("_radical_sp", "_radical_opt")) / "job.out").exists() else {"exists": False}
+        ropt_job = sp["radical_job"].replace("_radical_sp", "_radical_opt")
+        rstab = parse(RES / (sp["radical_job"].replace("_radical_sp", "_radical_stab")) / "job.out") if (RES / (sp["radical_job"].replace("_radical_sp", "_radical_stab")) / "job.out").exists() else {"exists": False}
+        row = {"control": key, "label": sp["label"], "job_ids": {"cation_opt": sp["cation_id"], "radical_vertical_sp": sp["radical_id"]}, "cation_opt": cat, "radical_vertical_sp": rad, "radical_vertical_sp_stab": stab_v, "radical_opt": ropt, "radical_relaxed_stab": rstab}
         g = RES / sp["cation_job"] / "job.xyz"
         if g.exists():
             atoms = read_xyz(g); li = [a for a in atoms if a[0] == "Li"][0]
@@ -110,6 +125,37 @@ def main():
                                "vertical_sp_stab_energy_matches": bool(stab_v.get("E_Eh") is not None and rad.get("E_Eh") is not None and abs(stab_v["E_Eh"] - rad["E_Eh"]) < 1e-4)},
                         "status": "PROVISIONAL_SP_ONLY" if (rad.get("terminated") and rad.get("scf_converged")) else "INCOMPLETE"})
             q = row["QC"]; row["status"] = "PROVISIONAL_SP_ONLY_QC_PASS" if all(q.values()) else "QC_FAIL_REVIEW"
+            if ropt.get("exists") and ropt.get("E_Eh") is not None:
+                mr, lr = ropt.get("mulliken") or {}, ropt.get("loewdin") or {}
+                locr = acc.classify_localization(mr.get("spin_li"), lr.get("spin_li"), mr.get("sum_spin"), lr.get("sum_spin"))
+                row.update({"EA_adiabatic_eV": round((cat["E_Eh"] - ropt["E_Eh"]) * H, 4), "relaxation_gain_vs_vertical_eV": round((cat["E_Eh"] - ropt["E_Eh"]) * H - row["EA_vertical_eV"], 4) if row.get("EA_vertical_eV") is not None else None,
+                            "radical_opt_E_Eh": ropt.get("E_Eh"), "radical_opt_S2": ropt.get("S2_last"), "radical_opt_opt_converged": ropt.get("opt_converged"), "radical_opt_opt_cycles": ropt.get("opt_cycles"),
+                            "radical_opt_terminated": ropt.get("terminated"), "radical_opt_n_imaginary": ropt.get("n_imaginary"), "radical_opt_n_vibrational_modes": ropt.get("n_vibrational_modes"),
+                            "radical_opt_frequency_verified": ropt.get("frequency_verified"), "radical_opt_ZPE_Eh": ropt.get("ZPE_Eh"), "radical_opt_lowest_five_vibrations_cm-1": ropt.get("lowest_five_vibrations_cm-1"),
+                            "relaxed_spin_fraction_on_Li_mulliken": locr.get("mulliken_li_fraction"), "relaxed_spin_fraction_on_Li_loewdin": locr.get("loewdin_li_fraction"),
+                            "relaxed_spin_on_solvent_mulliken": round(mr.get("spin_solv"), 4) if mr.get("spin_solv") is not None else None,
+                            "relaxed_spin_on_solvent_loewdin": round(lr.get("spin_solv"), 4) if lr.get("spin_solv") is not None else None,
+                            "relaxed_electron_localization_default": locr["electron_localization"], "relaxed_threshold_sensitive": locr.get("threshold_sensitive"), "relaxed_labels_by_threshold": locr.get("labels_by_threshold"),
+                            "relaxed_attachment_fraction_on_Li_mulliken": round(cat["mulliken"]["q_li"] - mr.get("q_li"), 4) if cat.get("mulliken") and mr else None,
+                            "relaxed_attachment_fraction_on_Li_loewdin": round(cat["loewdin"]["q_li"] - lr.get("q_li"), 4) if cat.get("loewdin") and lr else None,
+                            "radical_relaxed_stab_exists": bool(rstab.get("exists")), "radical_relaxed_stab_terminated": rstab.get("terminated"), "radical_relaxed_wavefunction_stable": rstab.get("wavefunction_stable"),
+                            "radical_relaxed_stab_lowest_eigenvalue": rstab.get("stab_lowest_eigenvalue"), "radical_relaxed_stab_energy_matches": bool(rstab.get("E_Eh") is not None and ropt.get("E_Eh") is not None and abs(rstab["E_Eh"] - ropt["E_Eh"]) < 1e-4)})
+                gopt = RES / ropt_job / "job.xyz"
+                if gopt.exists():
+                    atoms_o = read_xyz(gopt); lio = [a for a in atoms_o if a[0] == "Li"][0]
+                    dso = sorted((math.dist(lio[1:], a[1:]), a[0], i) for i, a in enumerate(atoms_o) if a[0] != "Li")
+                    row["relaxed_geometry_O_contacts_within_2.3A"] = [(round(d, 3), i) for d, el, i in dso if el == "O" and d <= 2.3]
+                    row["relaxed_geometry_CN"] = len(row["relaxed_geometry_O_contacts_within_2.3A"])
+                    row["relaxed_geometry_Li_nearest"] = [{"element": el, "index": i, "distance_A": round(d, 3)} for d, el, i in dso[:6]]
+                g_in_opt = JOBS / ropt_job / "job.xyz"
+                gam = acc.compare_geometries(read_xyz(g), read_xyz(g_in_opt)) if g.exists() and g_in_opt.exists() else None
+                row["geometry_match_cation_final_vs_radical_opt_input"] = gam
+                rqc = bool(ropt.get("opt_converged") and ropt.get("terminated") and ropt.get("frequency_verified") and rstab.get("terminated") and rstab.get("wavefunction_stable") and rstab.get("E_Eh") is not None and ropt.get("E_Eh") is not None and abs(rstab["E_Eh"] - ropt["E_Eh"]) < 1e-4 and gam and gam.get("match"))
+                row["radical_opt_all_qc_pass"] = rqc
+                if rqc:
+                    row["status"] = "ACCEPTED_UNDER_EA13_GATES_FOR_RELAXED_REDUCED_COMPLEX_AND_QC_PASS"
+                elif ropt.get("opt_converged") and not ropt.get("terminated"):
+                    row["status"] = "RADICAL_OPT_CONVERGED_FREQUENCY_RUNNING_OR_INCOMPLETE"
         else:
             row["status"] = "CATION_OPT_RUNNING_OR_NOT_FETCHED; RADICAL_SP_NOT_YET"
         out["rows"].append(row)
