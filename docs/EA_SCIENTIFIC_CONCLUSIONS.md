@@ -89,3 +89,14 @@
 3. **EA15 多初猜第一步（`U11_EA_MULTIGUESS.json`、`docs/EA_MULTIGUESS_RESULTS.csv`）：**
    - A 默认初猜（PModel）与 D-变体（`! MOREAD` 读取收敛的闭壳层阳离子 `job.gbw`，额外电子初始放在阳离子 LUMO，即偏溶剂的轨道）在固定阳离子几何上均收敛，且四个溶剂都收敛到**同一电子解**：能量差 |ΔE| ≤1×10⁻⁷ Eh（AN 9×10⁻¹⁰、DME 2×10⁻⁹、EC −1×10⁻⁷、DMC −6×10⁻⁹ Eh），Mulliken 自旋 on Li 0.996–0.999，Loewdin 0.957–0.986，均为 LI_CENTERED。两初猜吸引域相同。
    - **未找到溶剂中心解**（当前仅试了 A 与 D-变体；B="Li 原子+中性溶剂片段"、C="Li⁺+溶剂阴离子片段"、E=约束电子态 **NOT_RUN**，因此只标记 NOT_LOCATED，不解释为该态不存在）。ORCA 版本经 job.out 确认是 **7.0.0 RELEASE**；已核实远程 `~/project/soft/orca7` 存在 `orca_mergefrag` 工具，但尚未使用/验证其接口，B/C 仍未运行。STAB 未在固定几何垂直态上跑。
+
+---
+
+## Round 180 更新（EA17 固定几何方法与基组敏感性；EA16 轨道 s/p 自旋分解）
+
+1. **EA17（EC、DME 固定 r2SCAN-3c/SMD 阳离子几何，全部 SMD(乙腈)，仅电子能）**：详表 `EA_METHOD_SENSITIVITY.md` / `EA_METHOD_SENSITIVITY_EA17.csv` / `U11_EA_METHOD_SENSITIVITY.json`。
+   - EC：垂直 EA r2SCAN-3c 1.4693 → wB97X-D4/def2-TZVP **1.5947** → wB97X-D4/def2-TZVPD **1.6088 eV**；方法位移 +0.125 eV，基组位移 +0.014 eV。电子定位：TZVP 下 LI_CENTERED（Li Mulliken/Loewdin 均 0.987，溶剂 0.013）；TZVPD 下默认阈值仍 LI_CENTERED，但 Li Mulliken 1.1127 (>1)、Loewdin 0.8546、溶剂 Mulliken −0.1127、Loewdin +0.1454，阈值 0.90 时 Loewdin→MIXED → 标记为阈值敏感的 LI_CENTERED，含弥散/布居划分警示。
+   - DME：垂直 EA r2SCAN-3c 1.4874 → TZVP **1.5874** → TZVPD **1.6053 eV**；方法位移 +0.100 eV，基组位移 +0.018 eV。TZVP 下 LI_CENTERED（Li M/L 0.9874/0.9669，溶剂 0.0126/0.0331）；TZVPD 下 Li M 1.2336、Loewdin 0.8361、溶剂 M −0.2336/Loewdin +0.1639，阈值 0.90 时 Loewdin→MIXED → 阈值敏感的 LI_CENTERED，含弥散警示。
+   - **科学判断：** 方法/基组改变使 EA 上升约 0.10–0.14 eV，但**未改变电子定位的定性结论**——在 EC、DME 两体系中额外电子仍主要位于 Li；仅有 TZVPD 的 Mulliken 自旋 >1 / 负溶剂自旋提示自旋密度尾部更弥散、布居划分对基组敏感，尚不能断言为 DIFFUSE（需 EA16 密度差分/实空间扩展指标）。所有 EA17 记录是固定几何 SP，未做 STAB/频率，故为 PROVISIONAL 证据。
+2. **EA16 补充判据（轨道角动量分解）**：`U11_EA_ORBITAL_CHARACTER.json` / `EA_ORBITAL_CHARACTER.csv`。由 ORCA Mulliken reduced orbital spin 表解析：r2SCAN 弛豫态 Li 自旋的 s 成分 0.769–0.810、p 0.186–0.234（s 占 Li 自旋 0.770–0.813），溶剂总自旋 0.0002–0.0088；wB97X-D4/TZVP EC Li s 0.733、p 0.254（s 占 0.743），DME Li s 0.695、p 0.293（s 占 0.704）；TZVPD EC Li s 0.862、p 0.251（s 占 0.775），DME Li s 0.965、p 0.269（s 占 0.782）。即自旋密度具有 Li 的 s/p 混合原子轨道特征（约 70–81% s、19–29% p），仍以 Li 为中心；这是总自旋密度的角动量分解，不是单 SOMO 等值面，也不是附着密度。
+3. **未完成：** EA15 的 B/C/E 初猜、轨道组成/密度差分与 DIFFUSE 判定、EA17 的 AN/DMC 扩展与关键体系重优化、EA19 DME 构象、EA20 配位数边界、EA21 通道竞争、EA24 历史高层级补证、六图生成均仍待做（详见上节清单）。

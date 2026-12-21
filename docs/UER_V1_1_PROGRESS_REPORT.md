@@ -427,3 +427,13 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - EA15 第一步：4 个 `! MOREAD` 阳离子轨道初猜 SP 作业（5261502–5261505，30/38/58/51 s，全部正常终止）与默认初猜在固定阳离子几何上收敛到同一 Li 中心解（|ΔE| ≤1e-7 Eh；Mulliken on Li 0.996–0.999；Loewdin 0.957–0.986）。新增 `scripts/uer_v1.1/ea_multiguess.py`、`U11_EA_MULTIGUESS.json`、`docs/EA_MULTIGUESS_RESULTS.csv`（含 B/C/E NOT_RUN 行）。ORCA 版本确认 7.0.0 RELEASE；`orca_mergefrag` 工具存在但 B/C 片段初猜尚未运行 → 溶剂中心解 NOT_LOCATED（不是不存在）。
 - 成本：STAB 4 作业 152 s×4/3600=0.169 core-h；guess 4 作业 177 s×4/3600=0.197 core-h；合计 +0.366 core-h，台账将更新为 265.53 core-h（177 条）。
 - 仍需：EA15 的 B/C/E 初猜与轨道组成/密度差分；EA16 高阶定位判据；EA17 方法/基组敏感性；EA19/EA20 配位构象与配位数；EA21 通道竞争；EA24 历史高层级补证；六图未生成。
+
+## Round 180 — EA17 固定几何方法与基组敏感性（EC、DME）+ EA16 轨道 s/p 自旋分解
+
+- 8 个固定 r2SCAN-3c/SMD 阳离子几何的 SP 作业完成（SMD(乙腈)，EC/DME × def2-TZVP/def2-TZVPD × 阳离子/自由基；jobs 5261546–5261554 中 8 个，全部 SCF 收敛+正常终止）。
+  - EC：r2SCAN-3c 垂直 EA +1.4693；wB97X-D4/def2-TZVP +1.5947（Li M/L 0.987/0.987，溶剂 0.013/0.013，LI_CENTERED）；wB97X-D4/def2-TZVPD +1.6088（Li M 1.1127>1、L 0.8546；溶剂 M −0.1127、L 0.1454；默认阈值 LI_CENTERED，阈值 0.90 时 L→MIXED，阈值敏感=是）。
+  - DME：r2SCAN-3c +1.4874；TZVP +1.5874（Li M/L 0.9874/0.9669，溶剂 0.0126/0.0331，LI_CENTERED）；TZVPD +1.6053（Li M 1.2336、L 0.8361；溶剂 M −0.2336、L 0.1639；阈值敏感=是）。
+  - 方法位移（r2SCAN→wB97X-D4/TZVP）：EC +0.125 eV、DME +0.100 eV；基组位移（TZVP→TZVPD）：EC +0.014 eV、DME +0.018 eV。**两者均未使电子转到溶剂；但 TZVPD 出现 Mulliken 自旋 on Li >1、溶剂自旋为负的弥散/划分伪影，提示需 EA16 密度类指标判断 DIFFUSE。** 全部 EA17 记录为固定几何 SP、无 STAB/频率 → PROVISIONAL。
+- 新增/更新交付：`docs/EA_METHOD_SENSITIVITY.md`、`docs/EA_METHOD_SENSITIVITY_EA17.csv`、`docs/EA_METHOD_SENSITIVITY.csv`（追加）`U11_EA_METHOD_SENSITIVITY.json`；`scripts/uer_v1.1/prep_ea17_method_sens.py`、`ea_method_sensitivity.py`、`ea_orbital_character.py`。
+- EA16 补充判据：解析 ORCA Mulliken reduced orbital spin：r2SCAN 弛豫态 Li s 0.769–0.810、p 0.186–0.234（s 占 Li 自旋 0.770–0.813）；wB97X-D4/TZVP EC Li s 0.733/p 0.254（s 占 0.743），DME Li s 0.695/p 0.293（s 占 0.704）；TZVPD EC Li s 0.862/p 0.251，DME Li s 0.965/p 0.269。证据 `U11_EA_ORBITAL_CHARACTER.json`、`EA_ORBITAL_CHARACTER.csv`。仍非单 SOMO/密度差分/实空间扩展；DIFFUSE 类别仍待 EA16 完成。
+- 成本：8 个 EA17 作业共 0.984 core-h（用时 1:04–3:10 各 4 核），台账更新至 266.51 core-h（185 条）。
