@@ -196,3 +196,14 @@ is def2-TZVP because def2-TZVPD collapsed for these anions.
 SMD protocol; in the gas phase at the same high-level method the anion lies 1.36 eV above the
 neutral. EA12 stays **partial** (R0/R0-HL only; explicit solvation R2 and Li⁺ coordination R3
 not run). Verdict remains POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL.
+
+## EA05 update 3 (round 168, DME high-level STAB retry 2 — running)
+Third attempt `ea_stab_dme_anion_retry2` (job 5252156, 4 cores, 40 min limit) starts from the
+converged high-level SMD-optimized orbitals (`! MOREAD`, `%moinp "../ea_dme_anion/job.gbw"`,
+same geometry E = -309.136632475075 Eh) with STABNRoots 1, STABMaxDim 25, STABMaxIter 300,
+STABDTol/STABRTol 1e-4. SCF converged in 3 cycles (to a solution at -309.117776 Eh, which is
+0.019 Eh ABOVE the Opt final energy — a different/metastable SCF solution), then the Davidson
+stability iterations again show a diverging residual (lowest energy ~ -6e8, max residual norm
+~ 22.9 at iteration 6, expansion-space rebuilds). At the time of writing the job is still
+RUNNING; unless it recovers, the high-level DME anion STAB remains **INCONCLUSIVE** and DME
+stays PROVISIONAL. No positive stability claim is made from this run.

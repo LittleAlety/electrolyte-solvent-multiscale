@@ -236,3 +236,8 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - Cost ledger refreshed: previously uncounted EA/P1 jobs added from sacct; total
   **236.15 core-h** (ea 59.46, ea_stab 2.47, ea_numfreq 3.06 counted so far, ea_gas_r2sc 0.195,
   ea_gas_hl 0.754, p1_propanol 2.02, dec_high_level 119.0).
+- EA05 DME high-level STAB: third attempt `ea_stab_dme_anion_retry2` (job 5252156, MOREAD from
+  the converged SMD-Opt orbitals) submitted and RUNNING; SCF converged in 3 cycles to a
+  metastable solution (-309.117776 Eh, 0.019 Eh above the Opt final), Davidson residual again
+  diverging (lowest energy ~ -6e8, residual norm ~22.9 at iter 6). High-level DME STAB remains
+  INCONCLUSIVE unless it recovers; DME stays PROVISIONAL.
