@@ -149,3 +149,17 @@
 - **定位出现弥散/混合信号但仍未跨默认阈值：** Mulliken Li 自旋 1.1533（>1 划分伪影），Loewdin Li 自旋 **0.7888**、溶剂 Loewdin 自旋 **0.2112**（n=1 双齿为 0.9354 / 0.0646）；默认阈值 0.75 仍 LI_CENTERED，但阈值 0.80/0.90 时 Loewdin 变为 MIXED（Mulliken 仍 LI）→ **阈值敏感的 LI_CENTERED**；附着分数 Li Mulliken 1.2036、Loewdin 0.7935（溶剂 Loewdin 0.2065），与自旋一致显示约 21% 电子密度分配到溶剂（n=1 仅约 1–6%）。n=2 仅垂直 SP（无 Opt/频率/STAB）→ **PROVISIONAL**。
 - **解读：** 随 DME 配位环境增加（n=1→n=2，且 CN 1/2→3），EA 明显下降、溶剂自旋/附着份额上升，与 H-U11-22 方向一致；但只一个 n=2 候选且 n 与 CN 同时改变、n=2 其他候选与 n≥3 全未做，**临界配位数当前 NOT_IDENTIFIABLE**，不能声称已发生 Li→溶剂转换，也不能声称始终纯 Li 中心。
 - EA20 仍 partial：EC n=1–4 全未做，DME n=2 其他候选/n=3/n=4 未做，AN/DMC 未做；n=2 自由基需 Opt AnFreq + STAB。
+
+---
+
+## Round 188 审计更正与 EA20 逐级结合能循环
+
+- **更正 1（循环数）：** `[Li(DME)2]+` 阳离子 Opt 实际为 **36 个几何循环**（由 `ea20_li_dme2_cation_opt/job.out` 重新统计 `GEOMETRY OPTIMIZATION CYCLE` 得 36；前文误写 33，系循环编号从 0 开始或提前读取所致）。更新后的 `ea20_li_dme2.py` 从输出动态读取并输出 `cation_opt_cycles=36`；`EA20_COORDINATION_BOUNDARY.md` 与 `U11_EA20_LI_DME2.json` 已同步。
+- **更正 2（EC n=1 覆盖范围）：** 之前文档称“EC n=1–4 全未做”不准确：**EC n=1 已存在**（单齿羰基 O，Li–O 1.850 Å，CN=1；垂直 EA +1.4693 eV、绝热 +1.4713 eV；弛豫 Opt AnFreq+STAB 通过 EA13 全门）。EC n=2–4 仍未做。`EA_COORDINATION_BOUNDARY.csv` 与 `EA20_COORDINATION_BOUNDARY.md` 已按真实覆盖范围修正。
+- **更正 3（CSV 模式与逐构象登记）：** `EA_COORDINATION_BOUNDARY.csv` 升级为 v2.0：`n_Li` 更名为 **`n_solvent`**（旧列名含义易误解为 Li 原子数；v1 保留在 git 历史中）；每个候选构象独立一行：EC n=1 单齿、DME n=1 单齿 O1、DME n=1 双齿 gauche、DME n=2 双齿+单齿（CN=3）、AN/DMC n=1 单齿，以及 EC n=2–4、DME n=2 CN=2/CN=4 候选、DME n=3–4 等 NOT_RUN 行。所有 CN 由最终优化几何（Li–O ≤2.3 Å）确定。
+- **更正 4（去除硬编码）：** `ea20_li_dme2.py` 已改为从冻结证据动态读取 n=1 参考（单齿 `U11_EA_R3_LI.json`、双齿 `U11_EA19_DME_BIDENTATE.json`、中性 DME `U11_EA_UNIFIED_R2SCAN3C.json`）；状态字符串由实际 QC 动态生成（不再写死“收敛”描述）；新增 QC：原子数相等、阳离子 Mulliken 总电荷 +1、自由基总电荷 0、总自旋守恒、`<S**2>` 二重态、输入方法/电荷多重度核对、阳离子终几何 vs 自由基 SP 输入几何的坐标哈希与最大位移（实测 hash 相同、max displacement 0.0 Å，`all_qc_pass=true`）。
+- **逐级结合电子能循环（`EA20_BINDING_CYCLE.md`、`U11_EA20_DME_BINDING_CYCLE.json`、`ea20_binding_cycle.py`）：** 直接由原始总能量复算（B_zero 非代数反推）：
+  - 以双齿 n=1 为 C1：`B_plus = E(C2+)−E(C1+)−E(M) = −0.6734 eV`（精确 −0.673387）；`B_zero = E(C2^0)−E(C1^0)−E(M) = −0.1630 eV`（−0.163040）；`EA2−EA1 = −0.5103 eV`；`B_plus−B_zero = −0.5103 eV`；闭合误差 0.0 eV。→ 第二个 DME 对阳离子态的稳定化比当前垂直还原态强约 0.510 eV，完全解释 EA 从 1.3253 降至 0.8150 eV。
+  - 以单齿 O1 n=1 为 C1（次要参考）：`B_plus = −1.2566 eV`，`B_zero = −0.5841 eV`，`EA2−EA1 = −0.6724 eV`，闭合误差 0.0。
+  - 该循环是固定阳离子几何的**电子能循环**，非弛豫结合自由能；无 ZPE/热/熵/BSSE/构象系综/玻尔兹曼，且只针对一个 n=2 候选；n 与 CN 同时改变，不能当作 CN 分辨效应。
+- **自旋布居表述修正：** 不再把 Mulliken 自旋 >1 简单称为“数值伪影”或概率；它是带符号密度分区值，可含真实反向自旋极化及基组/分区影响，不截断不归一化。当前 n=2 CN=3 的约 20.65% 溶剂贡献应表述为 **Loewdin 片段净电子数变化（电荷变化法）**，不是“额外电子有 20.65% 概率位于溶剂”。

@@ -466,3 +466,11 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - 定位：默认阈值 0.75 下 Mulliken Li 1.1533（>1 伪影）/Loewdin Li 0.7888，归 LI_CENTERED；但阈值 0.80/0.90 时 Loewdin→MIXED（Mulliken 仍 LI）→阈值敏感；溶剂 Loewdin 自旋升至 0.2112（n=1 双齿 0.0646），附着分数 Li Loewdin 0.7935（溶剂 0.2065）。n=2 自由基仅垂直 SP、无 Opt/频率/STAB → PROVISIONAL。仅一个 n=2 候选（另一个 DME 双齿/单齿等其他候选与 n=3,4 未做，EC 全未做），**临界配位数 NOT_IDENTIFIABLE**。
 - 新增 `scripts/uer_v1.1/prep_ea20_li_dme2.py`、`ea20_li_dme2.py`、证据 `U11_EA20_LI_DME2.json`、文档 `EA20_COORDINATION_BOUNDARY.md`；更新 `EA_COORDINATION_BOUNDARY.csv`（DME n=2 行）、`EA_SCIENTIFIC_CONCLUSIONS.md` Round 187 段。
 - 成本：5265998 27:51×4/3600=1.857 core-h；5266748 1:34×4/3600=0.104 core-h；合计 +1.961 core-h，台账更新至 270.69 core-h（199 条）。
+
+## Round 188 — 审计更正（EA20）+ DME 逐级结合能循环 + 分析器去硬编码
+
+- 审计更正：`[Li(DME)2]+` 阳离子 Opt 实际 36 个几何循环（前文 33 误报已改）；EC n=1 实际已算（单齿羰基 O，CN=1，垂直 1.4693、绝热 1.4713 eV，EA13 全门通过），修正“EC n=1–4 全未做”的错误；`EA_COORDINATION_BOUNDARY.csv` 升级 v2.0：`n_Li`→`n_solvent`，每构象独立行（EC n=1、DME n=1 单齿/双齿、DME n=2 CN=3、AN/DMC n=1 等）。
+- `ea20_li_dme2.py` 重写：移除所有硬编码参考能量/EA/自旋/状态；从冻结证据读取 n=1 参考；新增 QC（原子数、电荷和 +1/0、自旋守恒、S2、方法/电荷多重度输入、阳离子终几何与自由基 SP 输入几何哈希/最大位移 0.0 Å，`all_qc_pass=true`）；状态动态生成。
+- 新增 `ea20_binding_cycle.py` → `EA20_BINDING_CYCLE.md`、`U11_EA20_DME_BINDING_CYCLE.json`：双齿 n=1 为 C1 时 B_plus=−0.6734 eV、B_zero=−0.1630 eV（直接由原始总能量复算）、EA2−EA1=−0.5103 eV、B_plus−B_zero=−0.5103 eV，闭合误差 0.0；单齿 C1 时 B_plus=−1.2566、B_zero=−0.5841 eV，同样闭合。明确为固定阳离子几何电子能循环而非结合自由能。
+- 自旋表述更正：Mulliken 自旋 >1 不称概率/不简单当伪影（带符号分区值）；n=2 CN=3 的约 20.65% 溶剂贡献表述为 Loewdin 片段净电子数变化（电荷变化法），不是单电子位于溶剂的概率。
+- 仍在运行：`[Li(DME)2]+` 还原自由基 Opt AnFreq（job 5266820）：36? 不，该自由基 Opt 已 HURRAY（20 cycles）在跑频率；待完成后解析绝热 EA/频率并提交 STAB。
