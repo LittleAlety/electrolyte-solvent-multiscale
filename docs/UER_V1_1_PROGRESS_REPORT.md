@@ -539,3 +539,6 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 
 ## Round 198（补充）— 生成 SHA256 证据清单 `EA_EVIDENCE_MANIFEST_SHA256.csv`
 - 新增 `docs/EA_EVIDENCE_MANIFEST_SHA256.csv`：记录关键证据 JSON（15 个，含 EA20 主/对照/结合能循环/wB97X/轨道/附着/验收/统一参考/台账等）、全部 `EA*` 文档、5 张 PNG 图、14 个 EA 相关脚本、注册表 CSV 与反事实测试文件的字节数与 sha256，便于最终审计与恢复核验。零新增计算；台账保持 284.37 core-h（214 条），HPC 队列为空。
+
+## Round 199 — 最终冻结记录写入 `EA_FINAL_AUDIT_R195.md`：HEAD 60a9bbbb 同步；SHA256 清单 60 条；218 资产/201 关联；166 passed；284.37 core-h/214 条；HPC 队列为空；目标保持 active、200 轮为阶段冻结非结题
+- 核验并记录：本地与远端 HEAD 均为 `60a9bbbb4e16f1712eda56838fdf47c871275f06`；`EA_EVIDENCE_MANIFEST_SHA256.csv` 含 60 条记录（清单自身 sha256 前 16 位 72a433ac9f3a215e）；无未提交更改；HPC 队列为空。本阶段冻结真实计算证据与缺失清单，不把探索性/固定几何单点/单候选构象结果追认为独立验证或系综结论；目标保持 active，未标 complete。
