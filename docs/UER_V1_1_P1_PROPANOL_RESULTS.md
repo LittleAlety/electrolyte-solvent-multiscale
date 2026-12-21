@@ -68,3 +68,22 @@ ZPE corrections weaken binding by ~1.1-1.8 kcal/mol; the synergy stays small and
   f0 = propanol [0:12], f1 = formamide [12:18], f2 = formamide [18:24].
 - 6 fragment SP jobs submitted at r2SCAN-3c: f0 5251547, f1 5251549, f2 5251550,
   f0f1 5251551, f0f2 5251552, f1f2 5251554. E(3) will be computed by analyze_p1_trimer_e3.py.
+
+## E(3) of the propanol + 2 formamide (ABB) trimer (round 167)
+
+Rigid fragments from the converged trimer (5250710, E=-534.064072366026 Eh), r2SCAN-3c SP:
+
+| quantity | kcal/mol |
+|---|---:|
+| dE(f0f1) propanol–formamide | **+0.114** (essentially non-interacting) |
+| dE(f0f2) propanol–formamide | **-4.176** |
+| dE(f1f2) formamide–formamide | **-16.131** (strong H-bond) |
+| sum of pair terms | -20.193 |
+| **E(3) = E_ABC - Σpairs + Σmonomers** | **+0.153** |
+
+=> **positive E(3)** for this ABB trimer, in contrast to the 16/16 negative E(3) of the
+earlier four systems (-0.35..-4.80 kcal/mol). The three-body term is small and positive.
+
+Caveats: single MMFF-derived starting geometry; trimer r2SCAN-3c Opt only (no frequency
+verification -> not confirmed as a minimum); E3 small so conformer-dependent (cf. S13).
+The strong H-bond is f1–f2; propanol–f1 is essentially non-interacting.
