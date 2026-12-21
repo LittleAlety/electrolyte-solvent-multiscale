@@ -474,3 +474,10 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - 新增 `ea20_binding_cycle.py` → `EA20_BINDING_CYCLE.md`、`U11_EA20_DME_BINDING_CYCLE.json`：双齿 n=1 为 C1 时 B_plus=−0.6734 eV、B_zero=−0.1630 eV（直接由原始总能量复算）、EA2−EA1=−0.5103 eV、B_plus−B_zero=−0.5103 eV，闭合误差 0.0；单齿 C1 时 B_plus=−1.2566、B_zero=−0.5841 eV，同样闭合。明确为固定阳离子几何电子能循环而非结合自由能。
 - 自旋表述更正：Mulliken 自旋 >1 不称概率/不简单当伪影（带符号分区值）；n=2 CN=3 的约 20.65% 溶剂贡献表述为 Loewdin 片段净电子数变化（电荷变化法），不是单电子位于溶剂的概率。
 - 仍在运行：`[Li(DME)2]+` 还原自由基 Opt AnFreq（job 5266820）：36? 不，该自由基 Opt 已 HURRAY（20 cycles）在跑频率；待完成后解析绝热 EA/频率并提交 STAB。
+
+## Round 189 — DME n=2 CN=3 还原态 Opt AnFreq+STAB（绝热 EA 1.0202 eV）；n=2 CN=2 对照（垂直 EA 0.8056 eV）；CN 2→3 影响很小
+
+- n=2 CN=3 还原自由基 Opt AnFreq job 5266820（52:45，20 循环收敛，E=-625.101977039783 Eh，93 实频 0 虚频，最低 19.10 cm⁻¹，ZPE 0.28435218 Eh，S2 0.750238，弛豫几何 Li–O 1.996/2.002/2.009 Å）完成；STAB job 5267987（1:57，+3.794e-02 stable）完成。绝热 EA +1.0202 eV（垂直 0.8150，增益 +0.2052 eV）；弛豫后 Li 自旋 M 1.0752/L 0.8679（溶剂 L 0.1321），附着分数 Li M 1.1099/L 0.7978；通过 EA13 全门（限 r2SCAN-3c/SMD、电子能、单候选）。`ea20_li_dme2.py` 已扩展解析 radical_opt/STAB/adiabatic EA/QC 并修复 n_imaginary 引用 bug。
+- 对照 A（n=2 两个单齿 DME，目标 CN=2）：`prep_ea20_li_dme2_controls.py` 构建（第一单齿阳离子 + 第二 trans DME，最小片段距 3.629 Å）；阳离子 Opt job 5267647（12 循环，9:10，E=-625.042624139084 Eh，Li–O 1.872/1.874 Å，最终 CN=2）；还原自由基 SP job 5267924（1:37，E=-625.072227820057 Eh，S2 0.750533）→ 垂直 EA +0.8056 eV，Li 自旋 M 1.1242/L 0.7563（溶剂 L 0.2436），附着分数 Li M 1.1675/L 0.7669；默认 0.75 勉强 LI_CENTERED，0.80/0.90 Loewdin→MIXED；PROVISIONAL_SP_ONLY_QC_PASS。新脚本 `ea20_li_dme2_controls.py`、证据 `U11_EA20_LI_DME2_CONTROLS.json`。
+- 固定 n=2：CN2→CN3 垂直 EA 仅 +0.0094 eV（0.8056→0.8150），Li Loewdin +0.0325，溶剂 Loewdin 0.2436→0.2112；对比 n=1→n=2 的 EA −0.51~−0.68 eV 与溶剂自旋 +0.17~0.20 → 初步表明 n_solvent（第二 DME）主导，CN 2→3 影响小。对照 B（n=2 两个双齿，目标 CN=4）阳离子 Opt job 5267662 仍在运行（将独立判断 CN 的作用）。临界配位数仍 NOT_IDENTIFIABLE。
+- 更新 `EA20_COORDINATION_BOUNDARY.md`、`EA_COORDINATION_BOUNDARY.csv`（CN=3 行补绝热 EA/接受状态；CN=2 行填真实数据）；成本：5266820 3.517 + 5267987 0.130 + 5267647 0.611 + 5267924 0.108 = +4.366 core-h，台账 275.06 core-h（203 条）。对照 B 作业待完成后补记。

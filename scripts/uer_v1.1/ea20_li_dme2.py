@@ -67,8 +67,9 @@ def parse_out(path, opt=False):
             if mm:
                 fr.append(float(mm.group(1)))
         vib = fr[6:]
-        rec.update({"n_vibrational_modes": len(vib), "n_imaginary": sum(1 for f in vib if f < -0.5), "lowest_five_vibrations_cm-1": vib[:5],
-                    "frequency_verified": bool(rec["terminated"] and rec.get("opt_converged") and rec["n_imaginary"] == 0)})
+        n_imag = sum(1 for f in vib if f < -0.5)
+        rec.update({"n_vibrational_modes": len(vib), "n_imaginary": n_imag, "lowest_five_vibrations_cm-1": vib[:5],
+                    "frequency_verified": bool(rec["terminated"] and rec.get("opt_converged") and n_imag == 0)})
         mz = re.search(r"Zero point energy\s+\.\.\.\s+([0-9.]+)\s+Eh", t)
         rec["ZPE_Eh"] = float(mz.group(1)) if mz else None
     ms = re.search(r"lowest eigenvalue of the stability matrix of\s+([0-9.eE+\-]+)\s+indicates that the wavefunction is\s+(stable|unstable)", t)
@@ -95,6 +96,11 @@ def main():
     cat = parse_out(RES / "ea20_li_dme2_cation_opt/job.out", opt=True)
     rad = parse_out(RES / "ea20_li_dme2_radical_sp/job.out")
     ropt = parse_out(RES / "ea20_li_dme2_radical_opt/job.out", opt=True) if (RES / "ea20_li_dme2_radical_opt/job.out").exists() else {"exists": False}
+    stab_path = RES / "ea20_li_dme2_radical_stab/job.out"
+    stab = parse_out(stab_path) if stab_path.exists() else {"exists": False}
+    # geometry of radical Opt input vs cation final geometry
+    g_ropt_in = JOBS / "ea20_li_dme2_radical_opt/job.xyz"
+    gm_ropt = acc.compare_geometries(read_xyz(RES / "ea20_li_dme2_cation_opt/job.xyz"), read_xyz(g_ropt_in)) if g_ropt_in.exists() else None
     # QC: geometry consistency cation final vs radical SP input
     g_cat = RES / "ea20_li_dme2_cation_opt/job.xyz"; g_rad_in = JOBS / "ea20_li_dme2_radical_sp/job.xyz"
     gm = acc.compare_geometries(read_xyz(g_cat), read_xyz(g_rad_in)) if g_cat.exists() and g_rad_in.exists() else None
@@ -116,6 +122,22 @@ def main():
     ea = (cat["E_Eh"] - rad["E_Eh"]) * H if cat.get("E_Eh") is not None and rad.get("E_Eh") is not None else None
     dn_li_m = (cat["mulliken"]["q_li"] - m["q_li"]) if cat.get("mulliken") and m else None
     dn_li_l = (cat["loewdin"]["q_li"] - l["q_li"]) if cat.get("loewdin") and l else None
+    # relaxed reduced-complex diagnostics
+    ea_ad = (cat["E_Eh"] - ropt["E_Eh"]) * H if (ropt.get("exists") and ropt.get("E_Eh") is not None and cat.get("E_Eh") is not None) else None
+    mr, lr = ropt.get("mulliken") or {}, ropt.get("loewdin") or {}
+    loc_r = acc.classify_localization(mr.get("spin_li"), lr.get("spin_li"), mr.get("sum_spin"), lr.get("sum_spin")) if mr and lr else {"electron_localization": "UNRESOLVED"}
+    dn_li_rm = (cat["mulliken"]["q_li"] - mr["q_li"]) if cat.get("mulliken") and mr else None
+    dn_li_rl = (cat["loewdin"]["q_li"] - lr["q_li"]) if cat.get("loewdin") and lr else None
+    r_opt_qc = bool(ropt.get("exists") and ropt.get("opt_converged") and ropt.get("terminated") and ropt.get("frequency_verified") and stab.get("terminated") and stab.get("wavefunction_stable")
+                    and stab.get("E_Eh") is not None and ropt.get("E_Eh") is not None and abs(stab["E_Eh"] - ropt["E_Eh"]) < 1e-4 and gm_ropt and gm_ropt.get("match"))
+    qc_extra = {"radical_opt_exists": bool(ropt.get("exists")), "radical_opt_converged": ropt.get("opt_converged"), "radical_opt_terminated": ropt.get("terminated"),
+                "radical_opt_frequency_verified": ropt.get("frequency_verified"), "radical_opt_n_imaginary": ropt.get("n_imaginary"),
+                "radical_opt_n_vibrational_modes": ropt.get("n_vibrational_modes"), "radical_opt_S2": ropt.get("S2_last"),
+                "radical_opt_E_Eh": ropt.get("E_Eh"), "radical_opt_ZPE_Eh": ropt.get("ZPE_Eh"),
+                "stab_exists": bool(stab.get("exists")), "stab_terminated": stab.get("terminated"), "stab_converged": "lowest_eigenvalue" in stab if isinstance(stab, dict) else False,
+                "wavefunction_stable": stab.get("wavefunction_stable"), "stab_lowest_eigenvalue": stab.get("stab_lowest_eigenvalue"), "stab_E_Eh": stab.get("E_Eh"),
+                "geometry_match_cation_final_vs_radical_opt_input": gm_ropt,
+                "radical_opt_qc_pass": r_opt_qc}
     qc = {
         "atom_count_equal_cation_vs_radical_sp": bool(cat.get("mulliken") and m and cat["mulliken"]["n_atoms"] == m["n_atoms"]),
         "n_atoms": m.get("n_atoms"),
@@ -138,13 +160,24 @@ def main():
                             and qc["method_contains_r2SCAN3c_and_SMD_MeCN"] and qc["charge_mult_cation_inp"] and qc["charge_mult_radical_inp"]
                             and qc["cation_scf_converged"] and qc["radical_scf_converged"] and qc["cation_terminated"] and qc["radical_terminated"]
                             and qc["cation_opt_converged"] and bool(gm and gm.get("match")))
+    qc["radical_opt"] = qc_extra
     out = {"schema": "uer.u11_ea20_li_dme2/1.1",
            "purpose": "EA20 coordination-environment candidate [Li(DME)2]+: two DME molecules; CN determined from final optimized geometry; r2SCAN-3c/SMD(acetonitrile)",
            "job_ids": {"cation_opt": 5265998, "radical_vertical_sp": 5266748},
            "frozen_references": {"neutral_DME_E_Eh": e_m, "source_neutral": "U11_EA_UNIFIED_R2SCAN3C.json (dme E_neutral_Eh)",
                                  "monodentate_n1": {"cation_E_Eh": e_c1_mono, "radical_vertical_E_Eh": e_r1_mono, "EA_vertical_eV": ea1_mono, "source": "U11_EA_R3_LI.json"},
                                  "bidentate_n1": {"cation_E_Eh": e_c1_bi, "radical_vertical_E_Eh": e_r1_bi, "EA_vertical_eV": ea1_bi, "source": "U11_EA19_DME_BIDENTATE.json"}},
-           "cation_opt": cat, "radical_vertical_sp": rad, "radical_opt": ropt, "qc": qc,
+           "cation_opt": cat, "radical_vertical_sp": rad, "radical_opt": ropt, "radical_stab": stab, "qc": qc,
+           "EA_adiabatic_eV": round(ea_ad, 4) if ea_ad is not None else None,
+           "relaxation_gain_eV": round(ea_ad - ea, 4) if (ea_ad is not None and ea is not None) else None,
+           "relaxed_spin_fraction_on_Li_mulliken": loc_r.get("mulliken_li_fraction"), "relaxed_spin_fraction_on_Li_loewdin": loc_r.get("loewdin_li_fraction"),
+           "relaxed_spin_on_solvent_mulliken": round(mr.get("spin_solv"), 4) if mr.get("spin_solv") is not None else None,
+           "relaxed_spin_on_solvent_loewdin": round(lr.get("spin_solv"), 4) if lr.get("spin_solv") is not None else None,
+           "electron_localization_default_relaxed": loc_r.get("electron_localization"), "threshold_sensitive_relaxed": loc_r.get("threshold_sensitive"),
+           "labels_by_threshold_relaxed": loc_r.get("labels_by_threshold"),
+           "relaxed_attachment_fraction_on_Li_mulliken": round(dn_li_rm, 4) if dn_li_rm is not None else None,
+           "relaxed_attachment_fraction_on_Li_loewdin": round(dn_li_rl, 4) if dn_li_rl is not None else None,
+           "relaxed_coordination_Li_O_contacts": (lambda ds2: [(round(d, 3), i) for d, el, i in ds2 if el == "O" and d <= 2.3])(sorted((math.dist([a for a in read_xyz(RES / "ea20_li_dme2_radical_opt/job.xyz") if a[0] == "Li"][0][1:], a[1:]), a[0], i) for i, a in enumerate(read_xyz(RES / "ea20_li_dme2_radical_opt/job.xyz")) if a[0] != "Li")) if (RES / "ea20_li_dme2_radical_opt/job.xyz").exists() else None,
            "composition": {"n_solvent": 2, "n_DME_molecules": 2, "O_contacts_within_2.3A": o_contacts, "Li_coordination_number_from_final_geometry": len(o_contacts),
                            "Li_nearest": [{"element": el, "index": i, "distance_A": round(d, 3)} for d, el, i in ds[:6]],
                            "candidate_label": "two DME molecules; first DME bidentate + second DME monodentate (starting guess); final CN from geometry"},
@@ -161,7 +194,7 @@ def main():
                                   "delta_vs_bidentate_n1_eV": round(ea - ea1_bi, 4) if ea is not None else None,
                                   "delta_vs_monodentate_n1_eV": round(ea - ea1_mono, 4) if ea is not None else None},
            "second_DME_binding_electronic_eV_vs_bidentate": round((cat["E_Eh"] - (e_c1_bi + e_m)) * H, 4) if cat.get("E_Eh") is not None else None,
-           "status": ("PROVISIONAL_SP_ONLY_QC_PASS" if qc["all_qc_pass"] and not ropt.get("exists") else ("QC_FAIL_REVIEW" if not qc["all_qc_pass"] else "RADICAL_OPT_PRESENT_PENDING_ANALYSIS")),
+           "status": ("QC_FAIL_REVIEW" if not qc["all_qc_pass"] else ("ACCEPTED_UNDER_EA13_GATES_FOR_RELAXED_REDUCED_COMPLEX_AND_QC_PASS" if r_opt_qc else ("PROVISIONAL_SP_ONLY_QC_PASS" if not ropt.get("exists") else "RADICAL_OPT_PRESENT_PENDING_QC_OR_STAB"))),
            "caveats": ["Only ONE n=2 candidate (two DME molecules; final CN read from geometry; starting guess bidentate+monodentate). Other n=2 candidates (CN=2, CN=4) and n=3,4 NOT computed.",
                        "Reduced radical currently vertical SP only (no radical Opt/frequency/STAB) -> PROVISIONAL; charge-change attachment fractions are NOT probabilities of the excess electron (contain density rearrangement).",
                        "r2SCAN-3c/SMD(acetonitrile), electronic energies only; no conformer/Boltzmann/free-energy weighting; no counter-anion/second shell.",
