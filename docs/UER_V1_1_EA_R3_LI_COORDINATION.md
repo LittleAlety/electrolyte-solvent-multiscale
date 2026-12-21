@@ -103,3 +103,11 @@ Caveats: r2SCAN-3c/SMD continuum only; one Li⁺ + one solvent, single monodenta
 populations basis-dependent (Mulliken and Loewdin both reported); raw ORCA ZPE not used to
 correct the EA (neutral solvent ZPE at the same level not computed in R3); EA of a cation
 complex, not a reduction potential; gas-phase fate of the adduct not tested.
+
+---
+
+## 追加勘误（Round 178，EA13/EA14 审计；不改动上文原值）
+
+1. 上文及 `U11_EA_R3_LI.json` 中的 `delta_vs_bare_eV`（+0.3071 / +1.0524 / +0.4763 / +0.6440 eV）是把**阳离子几何上的垂直 Li 络合物 EA** 与**裸溶剂绝热 SMD EA** 相减。按 `EA_DEFINITION_AUDIT.md`，两者定义不同、还原目标身份不同，**撤回其"配位增益"解释**；原数值保留为历史记录。
+2. 上文以"8 个作业正常终止 + 自旋在 Li 上"给出的 LI_CENTERED 结论，经 `ea_r3_li.py`（EA13 修复版）动态重审：四个垂直记录 `target_state_eligible=False`，`scientific_verdict=LI_CENTERED_NO_FREQUENCY_VERIFICATION`；汇总 `PROVISIONAL_UNIFIED_LI_CENTERED:MISSING_frequency_verified+wavefunction_stable`。原因是垂直 SP 无频率验证，且四个 Li 络合物还原态均未做波函数 STAB（`wavefunction_stable=False/NOT_ASSESSED`）。"计算完成"不等于"科学验收"。
+3. Round 174–175 弛豫络合物的频率（0 虚频）只补上频率验证；STAB 仍未评估，仍为 PROVISIONAL。全部详情见 `EA_COUNTEREXAMPLES.md`、`EA_SCIENTIFIC_CONCLUSIONS.md`。

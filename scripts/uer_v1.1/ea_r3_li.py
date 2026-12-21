@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""EA12 R3 (preliminary): Li+ coordination — vertical electron affinity of Li+–solvent complexes at r2SCAN-3c/SMD.
-
-For each solvent (AN, DME, EC, DMC):
-  1) Li+–solvent cation (charge +1, mult 1) optimised at r2SCAN-3c TightSCF SlowConv Opt SMD(acetonitrile), 4 cores;
-  2) single point of the one-electron-reduced complex (charge 0, mult 2) at the cation geometry, same level and SMD.
-EA_vertical(Li+ complex) = E(cation) - E(neutral radical). Mulliken spin populations tell where the
-added electron sits (Li vs solvent). Bare-monomer SMD adiabatic EA from U11_EA_UNIFIED_R2SCAN3C.json.
+"""EA12 R3 (preliminary, repaired in EA13): Li+ coordination vertical electron affinity and
+dynamic state acceptance. Round 173 original output (U11_EA_R3_LI.json) is retained; this
+script writes a separate acceptance record U11_EA_R3_LI_ACCEPTANCE.json and
+docs/EA_STATE_ACCEPTANCE.csv. No verdict/EA/spin number is hard-coded: every label is computed
+from parsed ORCA outputs and from the frozen bare-solvent reference file.
 """
 from __future__ import annotations
-import json, math, re
+import csv, importlib.util, json, math, re
 from pathlib import Path
 
 WS = Path(__file__).resolve().parents[4]
@@ -16,134 +14,188 @@ RUN = WS / "07_runs/06_分子间相互作用/u11_interaction_energies"
 JOBS = RUN / "orca_jobs"
 RES = RUN / "results/orca_jobs"
 EV = WS / "08_evidence/07_分子间相互作用"
+DOCS = WS / "05_code/electrolyte-solvent-multiscale/docs"
 H = 27.211386245988
 
-BARE = {"acetonitrile": 1.113, "dme": 0.435, "ec": 0.993, "dmc": 0.832}
+# load pure acceptance module from same directory
+_spec = importlib.util.spec_from_file_location("ea_state_acceptance", Path(__file__).with_name("ea_state_acceptance.py"))
+acc = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(acc)
+
+BARE_REF = EV / "U11_EA_UNIFIED_R2SCAN3C.json"
+FREEZE = EV / "U11_EA_BARE_REFERENCE_FREEZE.json"
 SPECS = {
-    "acetonitrile": {"cation_job": "ea_r3_li_acetonitrile_cation_opt", "cation_id": 5259783, "radical_id": 5259956, "coord_atoms": ["N"]},
-    "dme": {"cation_job": "ea_r3_li_dme_cation_opt", "cation_id": 5259787, "radical_id": 5259957, "coord_atoms": ["O"]},
-    "ec": {"cation_job": "ea_r3_li_ec_cation_opt", "cation_id": 5259791, "radical_id": 5260043, "coord_atoms": ["O"]},
-    "dmc": {"cation_job": "ea_r3_li_dmc_cation_opt", "cation_id": 5259796, "radical_id": 5260044, "coord_atoms": ["O"]},
+    "acetonitrile": {"cation_job": "ea_r3_li_acetonitrile_cation_opt", "cation_id": 5259783, "radical_dir": "ea_r3_li_acetonitrile_radical_sp", "radical_id": 5259956},
+    "dme": {"cation_job": "ea_r3_li_dme_cation_opt", "cation_id": 5259787, "radical_dir": "ea_r3_li_dme_radical_sp", "radical_id": 5259957},
+    "ec": {"cation_job": "ea_r3_li_ec_cation_opt", "cation_id": 5259791, "radical_dir": "ea_r3_li_ec_radical_sp", "radical_id": 5260043},
+    "dmc": {"cation_job": "ea_r3_li_dmc_cation_opt", "cation_id": 5259796, "radical_dir": "ea_r3_li_dmc_radical_sp", "radical_id": 5260044},
 }
 
 
-def parse_energy(path: Path, opt: bool) -> dict:
+def read_xyz(path: Path):
+    L = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    n = int(L[0].strip())
+    atoms = []
+    for l in L[2:2 + n]:
+        t = l.split()
+        atoms.append((t[0], float(t[1]), float(t[2]), float(t[3])))
+    return atoms
+
+
+def parse_population(t: str, header: str):
+    idx = t.rfind(header)
+    if idx < 0:
+        return None
+    atoms = []
+    for line in t[idx + len(header):].splitlines()[:200]:
+        if line.strip().startswith("Sum of atomic charges"):
+            break
+        mm = re.match(r"\s*(\d+)\s+([A-Z][a-z]?)\s*:\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)", line)
+        if mm:
+            atoms.append({"index": int(mm.group(1)), "element": mm.group(2), "charge": float(mm.group(3)), "spin": float(mm.group(4))})
+    if not atoms:
+        return None
+    li = [a for a in atoms if a["element"] == "Li"]
+    return {"spin_li": sum(a["spin"] for a in li), "spin_solvent": sum(a["spin"] for a in atoms if a["element"] != "Li"),
+            "sum_spin": sum(a["spin"] for a in atoms), "charge_li": sum(a["charge"] for a in li), "n_atoms": len(atoms)}
+
+
+def parse_out(path: Path, is_opt: bool) -> dict:
     rec = {"exists": path.exists()}
     if not rec["exists"]:
         return rec
     t = path.read_text(encoding="utf-8", errors="replace")
     e = re.findall(r"FINAL SINGLE POINT ENERGY\s+(-?\d+\.\d+)", t)
     s2 = re.findall(r"Expectation value of <S\*\*2>\s*:\s*([0-9.]+)", t)
-    m = re.search(r"SCF CONVERGED AFTER\s+(\d+)\s+CYCLES", t)
+    scf_ok = ("SCF CONVERGED AFTER" in t)
+    # if the very last SCF status is a failure, or there is no convergence marker, treat as not converged
+    last_fail = t.rfind("SCF NOT CONVERGED")
+    last_ok = t.rfind("SCF CONVERGED AFTER")
+    scf_converged = bool(scf_ok and last_ok > last_fail)
     rec.update({"E_Eh": float(e[-1]) if e else None, "S2_last": float(s2[-1]) if s2 else None,
-                "scf_cycles_last": int(m.group(1)) if m else None,
-                "terminated_normally": "ORCA TERMINATED NORMALLY" in t})
-    if opt:
-        rec["opt_converged"] = "THE OPTIMIZATION HAS CONVERGED" in t
-        c = re.findall(r"GEOMETRY OPTIMIZATION CYCLE\s+(\d+)", t)
-        rec["opt_cycles"] = max(int(x) for x in c) if c else None
+                "job_terminated": "ORCA TERMINATED NORMALLY" in t, "scf_converged": scf_converged,
+                "opt_converged": ("THE OPTIMIZATION HAS CONVERGED" in t) if is_opt else None})
     m = re.search(r"TOTAL RUN TIME:\s*(\d+) days (\d+) hours (\d+) minutes (\d+) seconds", t)
     rec["runtime_s"] = (int(m.group(1)) * 86400 + int(m.group(2)) * 3600 + int(m.group(3)) * 60 + int(m.group(4))) if m else None
-    # population analyses: parse MULLIKEN and LOEWDIN tables separately
-    for label, header in (("mulliken", "MULLIKEN ATOMIC CHARGES AND SPIN POPULATIONS"),
-                          ("loewdin", "LOEWDIN ATOMIC CHARGES AND SPIN POPULATIONS")):
-        idx = t.rfind(header)
-        if idx < 0:
-            continue
-        atoms = []
-        for line in t[idx + len(header):].splitlines()[:200]:
-            if line.strip().startswith("Sum of atomic charges"):
-                break
-            mm = re.match(r"\s*(\d+)\s+([A-Z][a-z]?)\s*:\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)", line)
+    # frequencies: present only if a VIBRATIONAL FREQUENCIES block exists
+    blocks = list(re.finditer(r"VIBRATIONAL FREQUENCIES\s*\n-+\s*\n(.*?)\n\s*\n\s*\n", t, flags=re.S))
+    if blocks:
+        freqs = []
+        for line in blocks[-1].group(1).splitlines():
+            mm = re.match(r"\s*(\d+):\s+(-?\d+\.\d+)\s+cm\*\*-1", line)
             if mm:
-                atoms.append({"index": int(mm.group(1)), "element": mm.group(2), "charge": float(mm.group(3)), "spin": float(mm.group(4))})
-        if atoms:
-            rec[f"{label}_atoms"] = atoms
+                freqs.append(float(mm.group(2)))
+        vib = freqs[6:]
+        rec["n_vibrational_modes"] = len(vib)
+        rec["n_imaginary"] = sum(1 for f in vib if f < -0.5)
+        rec["frequency_verified"] = bool(rec["job_terminated"] and rec["opt_converged"] and rec["n_imaginary"] == 0 and len(vib) > 0)
+        m = re.search(r"Zero point energy\s+\.\.\.\s+([0-9.]+)\s+Eh", t)
+        rec["ZPE_Eh"] = float(m.group(1)) if m else None
+    else:
+        rec["frequency_verified"] = False
+    rec["mulliken"] = parse_population(t, "MULLIKEN ATOMIC CHARGES AND SPIN POPULATIONS")
+    rec["loewdin"] = parse_population(t, "LOEWDIN ATOMIC CHARGES AND SPIN POPULATIONS")
     return rec
 
 
-def read_xyz(path: Path):
-    L = path.read_text(encoding="utf-8", errors="replace").splitlines()
-    n = int(L[0].strip())
-    out = []
-    for l in L[2:2 + n]:
-        t = l.split()
-        out.append((t[0], float(t[1]), float(t[2]), float(t[3])))
-    return out
+def load_bare_reference() -> dict:
+    if not BARE_REF.exists():
+        return {"ok": False, "reason": "REFERENCE_FILE_MISSING", "path": str(BARE_REF)}
+    raw = json.loads(BARE_REF.read_text(encoding="utf-8"))
+    actual = acc.sha256_file(BARE_REF)
+    if FREEZE.exists():
+        fr = json.loads(FREEZE.read_text(encoding="utf-8"))
+        expected = fr.get("sha256")
+        ref = acc.reference_status(BARE_REF, expected)
+        frozen_values = fr.get("values")
+    else:
+        ref = {"ok": True, "reason": "NO_BASELINE_YET", "actual_sha256": actual, "expected_sha256": None}
+        frozen_values = None
+        values = {r["solvent"]: r.get("EA_eV") for r in raw.get("rows", [])}
+        FREEZE.write_text(json.dumps({"schema": "uer.u11_ea_bare_reference_freeze/1.0", "source_file": "08_evidence/07_分子间相互作用/U11_EA_UNIFIED_R2SCAN3C.json",
+                                      "sha256": actual, "protocol": raw.get("protocol"), "solvation_protocol": "SMD(acetonitrile) implicit continuum",
+                                      "level": "r2SCAN-3c TightSCF SlowConv Opt SMD(acetonitrile), adiabatic electronic EA = E(neutral)-E(anion)",
+                                      "geometry": "neutral and anion separately optimized at r2SCAN-3c/SMD(acetonitrile)",
+                                      "values": values, "note": raw.get("note")}, indent=2, ensure_ascii=False), encoding="utf-8")
+    values = frozen_values if frozen_values is not None else {r["solvent"]: r.get("EA_eV") for r in raw.get("rows", [])}
+    return {"ok": bool(ref["ok"]), "reason": ref["reason"], "path": "08_evidence/07_分子间相互作用/U11_EA_UNIFIED_R2SCAN3C.json",
+            "sha256": actual, "expected_sha256": ref.get("expected_sha256"), "protocol": raw.get("protocol"),
+            "solvation_protocol": "SMD(acetonitrile) implicit continuum", "level": "r2SCAN-3c/SMD(acetonitrile) Opt adiabatic electronic EA",
+            "geometry": "neutral and anion separately optimized at r2SCAN-3c/SMD(acetonitrile)", "bare_EA_eV": values}
 
 
 def main() -> None:
-    out = {
-        "schema": "uer.u11_ea_r3_li/1.0",
-        "purpose": "EA12 R3 preliminary: Li+ coordination — electron affinity of Li+–solvent complexes at r2SCAN-3c/SMD(acetonitrile)",
-        "method": "cation: r2SCAN-3c TightSCF SlowConv Opt SMD(acetonitrile), charge +1 mult 1; radical: r2SCAN-3c TightSCF SlowConv SMD(acetonitrile) SP at cation geometry, charge 0 mult 2; 4 cores",
-        "sign_convention": "EA_vertical(Li+ complex) = E(cation) - E(neutral radical) at the cation-optimized geometry; positive = reduced complex lower",
-        "bare_monomer_SMD_adiabatic_EA_eV": BARE,
-        "bare_monomer_source": "U11_EA_UNIFIED_R2SCAN3C.json (r2SCAN-3c/SMD(acetonitrile) Opt, adiabatic)",
-        "hartree_to_eV": H,
-        "rows": [],
-    }
+    bare = load_bare_reference()
+    rows, assessed = [], []
     for sol, sp in SPECS.items():
-        cj = parse_energy(RES / sp["cation_job"] / "job.out", opt=True)
-        cj["job_id"] = sp["cation_id"]
-        rj = parse_energy(RES / f"ea_r3_li_{sol}_radical_sp" / "job.out", opt=False)
-        rj["job_id"] = sp["radical_id"]
-        row = {"solvent": sol, "cation_opt": cj, "radical_sp": rj}
-        # coordination distances in cation geometry
-        g = RES / sp["cation_job"] / "job.xyz"
-        if g.exists():
-            atoms = read_xyz(g)
-            li = [a for a in atoms if a[0] == "Li"][0]
-            dists = sorted([(round(math.dist(a[1:], li[1:]), 3), a[0], i) for i, a in enumerate(atoms) if a[0] != "Li"])
-            row["cation_geometry"] = {"li_nearest_atoms": [{"element": el, "index": i, "distance_A": d} for d, el, i in dists[:4]],
-                                      "li_coordination_number_within_2.3A": sum(1 for d, el, i in dists if d <= 2.3)}
-        for label in ("mulliken", "loewdin"):
-            atoms = rj.get(f"{label}_atoms")
-            if not atoms:
-                continue
-            spin_li = sum(a["spin"] for a in atoms if a["element"] == "Li")
-            spin_solv = sum(a["spin"] for a in atoms if a["element"] != "Li")
-            chg_li = sum(a["charge"] for a in atoms if a["element"] == "Li")
-            row.setdefault("radical_spin", {})[label] = {"spin_on_Li": round(spin_li, 4), "spin_on_solvent": round(spin_solv, 4),
-                                                        "charge_on_Li": round(chg_li, 4), "sum_spin": round(sum(a["spin"] for a in atoms), 4)}
-        if cj.get("E_Eh") is not None and rj.get("E_Eh") is not None and cj.get("terminated_normally") and rj.get("terminated_normally") and cj.get("opt_converged"):
-            de = cj["E_Eh"] - rj["E_Eh"]
-            row["dE_Eh"] = de
-            row["EA_vertical_Li_complex_eV"] = round(de * H, 4)
-            row["bare_solvent_EA_SMD_adiabatic_eV"] = BARE[sol]
-            row["delta_vs_bare_eV"] = round(row["EA_vertical_Li_complex_eV"] - BARE[sol], 4)
-            row["radical_spin_ok"] = rj.get("S2_last") is not None and abs(rj["S2_last"] - 0.75) < 0.05
-            row["status"] = "COMPLETE"
-        else:
-            row["status"] = "INCOMPLETE"
-        out["rows"].append(row)
-    comp = [r for r in out["rows"] if r["status"] == "COMPLETE"]
-    out["n_complete"] = len(comp)
-    out["summary_EA_vertical_Li_complex_eV"] = {r["solvent"]: r["EA_vertical_Li_complex_eV"] for r in comp}
-    out["summary_spin_on_Li_mulliken"] = {r["solvent"]: r.get("radical_spin", {}).get("mulliken", {}).get("spin_on_Li") for r in comp}
-    out["summary_spin_on_Li_loewdin"] = {r["solvent"]: r.get("radical_spin", {}).get("loewdin", {}).get("spin_on_Li") for r in comp}
-    out["verdict"] = ("LI_COORDINATION_MAKES_REDUCTION_LI_CENTERED: all four Li+–solvent complexes have positive vertical EA (+1.42 to +1.49 eV at r2SCAN-3c/SMD), "
-                      "but the spin of the reduced neutral complex sits almost entirely on Li (Mulliken 0.990–0.999, Loewdin 0.957–0.986; solvent ≤0.043), i.e. the added electron reduces Li+ toward Li(0), NOT the solvent pi* system. "
-                      "The EA of the coordinated complex is therefore not a solvent anion stability measure." if len(comp) == len(SPECS) else "PENDING")
-    out["interpretation"] = (
-        "Li+ coordination changes both the magnitude and the character of the electron attachment. Vertical EA of the Li+-solvent complex is +1.42 (AN), +1.49 (DME), +1.47 (EC), +1.48 eV (DMC) at r2SCAN-3c/SMD, "
-        "versus bare-monomer SMD adiabatic values +1.113 (AN), +0.435 (DME), +0.993 (EC), +0.832 eV (DMC). However, in the one-electron-reduced neutral complexes the spin is concentrated on Li "
-        "(Mulliken 0.990–0.999, Loewdin 0.957–0.986; solvent ≤0.043): the excess electron occupies a Li 2s-like orbital, forming a neutral Li(0)-solvent adduct rather than a solvent radical anion. "
-        "Therefore Li+ coordination does not simply stabilise the solvent-bound anion; it opens a Li-centered reduction channel. These are vertical EAs at the cation geometry; the reduced complexes were not re-optimised and no frequencies were computed."
-    )
-    out["caveats"] = [
-        "Vertical EA only: the neutral radical was not re-optimized (no adiabatic EA for the complex), no frequencies, no ZPE.",
-        "Single Li+ and single solvent molecule; no counter-anion, no second shell; SMD(acetonitrile) continuum for all four.",
-        "Li+ initial poses: AN along N lone pair; DME monodentate at O1 (the extended neutral geometry disfavours bridging); EC/DMC along the carbonyl O. Each cation optimized to a local minimum (HURRAY) but no conformational search was done.",
-        "Mulliken and Loewdin spin populations are basis-dependent; both agree that the spin is concentrated on Li (Mulliken 0.990–0.999, Loewdin 0.957–0.986), but exact numbers should not be over-interpreted.",
-        "Loewdin/Mulliken charges of Li in the reduced complex are about -0.05 (Mulliken) / -0.15 to -0.19 (Loewdin), consistent with a nearly neutral Li atom (Li(0)-solvent adduct).",
-        "The cation optimisations started from one hand-built pose each (Li+ monodentate); other coordination modes (e.g. bidentate DME) were not sampled.",
-        "These are electron affinities of the cation complexes, not reduction potentials; no absolute electrode scale conversion is made.",
-    ]
-    (EV / "U11_EA_R3_LI.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-    for r in out["rows"]:
-        c, a = r["cation_opt"], r["radical_sp"]
-        print(r["solvent"], r["status"], "E_cat", c.get("E_Eh"), "E_rad", a.get("E_Eh"), "EA_vert", r.get("EA_vertical_Li_complex_eV"), "delta", r.get("delta_vs_bare_eV"), "spin_rad", r.get("radical_spin"), "S2", a.get("S2_last"), "CN", r.get("cation_geometry", {}).get("li_coordination_number_within_2.3A"), r.get("cation_geometry", {}).get("li_nearest_atoms"))
+        cat = parse_out(RES / sp["cation_job"] / "job.out", is_opt=True)
+        rad = parse_out(RES / sp["radical_dir"] / "job.out", is_opt=False)
+        # geometry consistency: cation final geometry vs radical SP input geometry
+        g_cat = RES / sp["cation_job"] / "job.xyz"
+        g_rad_in = JOBS / sp["radical_dir"] / "job.xyz"
+        gm = acc.compare_geometries(read_xyz(g_cat) if g_cat.exists() else [], read_xyz(g_rad_in) if g_rad_in.exists() else [])
+        ea = None
+        if cat.get("E_Eh") is not None and rad.get("E_Eh") is not None:
+            ea = (cat["E_Eh"] - rad["E_Eh"]) * H
+        mull = rad.get("mulliken") or {}
+        loew = rad.get("loewdin") or {}
+        rec = {
+            "solvent": sol,
+            "cation": {"job_terminated": bool(cat.get("job_terminated")), "scf_converged": bool(cat.get("scf_converged")),
+                       "geometry_converged": bool(cat.get("opt_converged")), "E_Eh": cat.get("E_Eh"), "job_id": sp["cation_id"]},
+            "radical": {"job_terminated": bool(rad.get("job_terminated")), "scf_converged": bool(rad.get("scf_converged")),
+                        "geometry_converged": None, "frequency_verified": bool(rad.get("frequency_verified")),
+                        "stable": None,  # no STAB job for the Li complexes: NOT_ASSESSED, not a pass
+                        "E_Eh": rad.get("E_Eh"), "S2_last": rad.get("S2_last"), "job_id": sp["radical_id"],
+                        "mulliken_spin_li": mull.get("spin_li"), "mulliken_spin_solvent": mull.get("spin_solvent"),
+                        "mulliken_sum_spin": mull.get("sum_spin"), "mulliken_charge_li": mull.get("charge_li"),
+                        "loewdin_spin_li": loew.get("spin_li"), "loewdin_spin_solvent": loew.get("spin_solvent"),
+                        "loewdin_sum_spin": loew.get("sum_spin")},
+            "geometry_match": gm,
+            "EA_eV": round(ea, 4) if ea is not None else None,
+            "reference_ok": bool(bare["ok"]),
+        }
+        a = acc.assess_record(rec)
+        a["job_ids"] = {"cation": sp["cation_id"], "radical": sp["radical_id"]}
+        a["bare_reference_EA_eV"] = bare.get("bare_EA_eV", {}).get(sol) if bare.get("bare_EA_eV") else None
+        # NOTE: bare reference here is adiabatic SMD while this EA is vertical at cation geometry;
+        # they are DIFFERENT definitions and must not be subtracted as a coordination gain (EA14).
+        a["definition"] = "vertical EA of Li+-complex at cation-optimized geometry, r2SCAN-3c/SMD(acetonitrile), electronic energy only"
+        a["geometry_match"] = gm
+        assessed.append(a)
+        rows.append({**rec, "assessment": a, "raw_cation_out": str((RES / sp["cation_job"] / "job.out").relative_to(WS)),
+                     "raw_radical_out": str((RES / sp["radical_dir"] / "job.out").relative_to(WS))})
+    agg = acc.aggregate_verdict(assessed, expected_n=4, reference_ok=bool(bare["ok"]))
+    out = {"schema": "uer.u11_ea_r3_li_acceptance/1.0",
+           "purpose": "EA13 repaired dynamic acceptance for the vertical Li+-solvent complex records (Round 173 data, re-audited; original U11_EA_R3_LI.json retained unchanged)",
+           "bare_reference": bare, "rows": assessed, "aggregate": agg,
+           "note": "top-level conclusion is produced by aggregate_verdict from the parsed gates; no outcome is hard-coded. Wavefunction STAB of the reduced Li complexes has NOT been run -> wavefunction_stable=false/stab_status=NOT_ASSESSED; therefore target_state_eligible=false and the aggregate can at most be PROVISIONAL.",
+           "corrigendum": "Round 173 U11_EA_R3_LI.json 'delta_vs_bare_eV' compared a vertical complex EA with an adiabatic bare-solvent EA and must not be interpreted as a coordination gain; EA14 definition audit supersedes that interpretation. Original numbers and verdict text retained for history."}
+    (EV / "U11_EA_R3_LI_ACCEPTANCE.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    # CSV deliverable
+    cols = ["solvent", "job_terminated", "scf_converged", "geometry_converged", "frequency_verified", "wavefunction_stable",
+            "spin_purity", "population_available", "electron_localization", "target_state_eligible", "scientific_verdict",
+            "calculation_complete", "EA_eV", "S2_last", "geometry_match_max_displacement_A", "geometry_hash_equal",
+            "mulliken_li_fraction", "loewdin_li_fraction", "stab_status"]
+    with open(DOCS / "EA_STATE_ACCEPTANCE.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for a in assessed:
+            pd = a["population_diagnostics"]
+            w.writerow({"solvent": a["solvent"], "job_terminated": a["job_terminated"], "scf_converged": a["scf_converged"],
+                        "geometry_converged": a["geometry_converged"], "frequency_verified": a["frequency_verified"],
+                        "wavefunction_stable": a["wavefunction_stable"], "spin_purity": a["spin_purity"],
+                        "population_available": a["population_available"], "electron_localization": a["electron_localization"],
+                        "target_state_eligible": a["target_state_eligible"], "scientific_verdict": a["scientific_verdict"],
+                        "calculation_complete": a["calculation_complete"], "EA_eV": a["EA_eV"], "S2_last": a["S2_last"],
+                        "geometry_match_max_displacement_A": a["geometry_match"].get("max_displacement_A"),
+                        "geometry_hash_equal": a["geometry_match"].get("hash_equal"),
+                        "mulliken_li_fraction": pd.get("mulliken_li_fraction"), "loewdin_li_fraction": pd.get("loewdin_li_fraction"),
+                        "stab_status": a["stab_status"]})
+    for a in assessed:
+        print(a["solvent"], a["scientific_verdict"], "| eligible", a["target_state_eligible"], "| loc", a["electron_localization"], "| EA", a["EA_eV"], "| gm max", round(a["geometry_match"].get("max_displacement_A") or -1, 8))
+    print("AGGREGATE:", agg["scientific_conclusion"])
+    print("bare ref:", bare["reason"], bare["sha256"][:16] if bare.get("sha256") else None)
 
 
 if __name__ == "__main__":

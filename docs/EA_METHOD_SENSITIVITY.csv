@@ -1,0 +1,41 @@
+solvent,quantity,method_basis,solvent_model,EA_or_value_eV,status,source
+acetonitrile,bare_solvent_adiabatic_SMD,r2SCAN-3c,SMD(acetonitrile),1.113,AVAILABLE,U11_EA_UNIFIED_R2SCAN3C.json
+acetonitrile,bare_solvent_adiabatic_SMD,wB97X-D4/def2-TZVPD,SMD(acetonitrile),1.1758,AVAILABLE,U11_EA_GAS_HL.json
+acetonitrile,bare_solvent_vertical_GAS,r2SCAN-3c,gas,-1.6054,AVAILABLE,U11_EA_GAS_R0.json
+acetonitrile,bare_solvent_vertical_GAS,wB97X-D4/def2-TZVPD or TZVP,gas,-1.3615,AVAILABLE,U11_EA_GAS_HL.json
+acetonitrile,Li_complex_fixed_cation_geometry,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+acetonitrile,Li_complex_fixed_cation_geometry_radical_vertical,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+acetonitrile,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+acetonitrile,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+acetonitrile,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+acetonitrile,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dme,bare_solvent_adiabatic_SMD,r2SCAN-3c,SMD(acetonitrile),0.435,AVAILABLE,U11_EA_UNIFIED_R2SCAN3C.json
+dme,bare_solvent_adiabatic_SMD,wB97X-D4/def2-TZVPD,SMD(acetonitrile),0.8938,AVAILABLE,U11_EA_GAS_HL.json
+dme,bare_solvent_vertical_GAS,r2SCAN-3c,gas,-3.3432,AVAILABLE,U11_EA_GAS_R0.json
+dme,bare_solvent_vertical_GAS,wB97X-D4/def2-TZVPD or TZVP,gas,-1.3815,AVAILABLE,U11_EA_GAS_HL.json
+dme,Li_complex_fixed_cation_geometry,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dme,Li_complex_fixed_cation_geometry_radical_vertical,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dme,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dme,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dme,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dme,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+ec,bare_solvent_adiabatic_SMD,r2SCAN-3c,SMD(acetonitrile),0.993,AVAILABLE,U11_EA_UNIFIED_R2SCAN3C.json
+ec,bare_solvent_adiabatic_SMD,wB97X-D4/def2-TZVP,SMD(acetonitrile),0.8961,AVAILABLE,U11_EA_GAS_HL.json
+ec,bare_solvent_vertical_GAS,r2SCAN-3c,gas,-1.2446,AVAILABLE,U11_EA_GAS_R0.json
+ec,bare_solvent_vertical_GAS,wB97X-D4/def2-TZVPD or TZVP,gas,-1.319,AVAILABLE,U11_EA_GAS_HL.json
+ec,Li_complex_fixed_cation_geometry,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+ec,Li_complex_fixed_cation_geometry_radical_vertical,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+ec,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+ec,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+ec,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+ec,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dmc,bare_solvent_adiabatic_SMD,r2SCAN-3c,SMD(acetonitrile),0.832,AVAILABLE,U11_EA_UNIFIED_R2SCAN3C.json
+dmc,bare_solvent_adiabatic_SMD,wB97X-D4/def2-TZVP,SMD(acetonitrile),0.7602,AVAILABLE,U11_EA_GAS_HL.json
+dmc,bare_solvent_vertical_GAS,r2SCAN-3c,gas,-1.4893,AVAILABLE,U11_EA_GAS_R0.json
+dmc,bare_solvent_vertical_GAS,wB97X-D4/def2-TZVPD or TZVP,gas,-1.5248,AVAILABLE,U11_EA_GAS_HL.json
+dmc,Li_complex_fixed_cation_geometry,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dmc,Li_complex_fixed_cation_geometry_radical_vertical,r2SCAN-3c,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dmc,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dmc,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVP,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dmc,Li_complex_fixed_cation_geometry,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending
+dmc,Li_complex_fixed_cation_geometry_radical_vertical,wB97X-D4/def2-TZVPD,SMD(acetonitrile) (planned),,NOT_RUN,EA17 pending

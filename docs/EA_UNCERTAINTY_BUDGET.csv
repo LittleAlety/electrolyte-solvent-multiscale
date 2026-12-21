@@ -1,0 +1,28 @@
+category,source_of_uncertainty,system,magnitude_or_value,evidence,note
+basis,EC def2-TZVP -> ma-def2-TZVP,EC,0.152,U11_EA_BASIS_SENSITIVITY.json,shift of electronic EA at fixed geometry
+basis,DMC def2-TZVP -> ma-def2-TZVP,DMC,0.143,U11_EA_BASIS_SENSITIVITY.json,shift of electronic EA at fixed geometry
+basis,def2-TZVPD anion collapse (EC SP),EC,INVALID_STATE (+535 eV),U11_EA_AUDIT.json,variational collapse / spin contamination S2=2.562; not a physical EA
+method,r2SCAN-3c/SMD -> high-level/SMD adiabatic electronic,AN,0.063,U11_EA_UNIFIED_R2SCAN3C.json; U11_EA_DEFINITION_AUDIT.json,1.113 -> 1.176
+method,r2SCAN-3c/SMD -> high-level/SMD adiabatic electronic,DME,0.459,U11_EA_UNIFIED_R2SCAN3C.json; U11_EA_DEFINITION_AUDIT.json,0.435 -> 0.894
+method,r2SCAN-3c/SMD -> high-level/SMD adiabatic electronic,EC,0.097,U11_EA_UNIFIED_R2SCAN3C.json; U11_EA_DEFINITION_AUDIT.json,0.993 -> 0.896
+method,r2SCAN-3c/SMD -> high-level/SMD adiabatic electronic,DMC,0.072,U11_EA_UNIFIED_R2SCAN3C.json; U11_EA_DEFINITION_AUDIT.json,0.832 -> 0.760
+method,EC-DME gap changes with level,"EC,DME",0.558,U11_EA_UNIFIED_R2SCAN3C.json,0.002 eV (high level) vs 0.56 eV (r2SCAN-3c); ordering not robust
+solvation,SMD shift EA_SMD - EA_gas (high level),AN,2.537,U11_EA_GAS_HL.json,positive EA is solvent-induced under SMD
+solvation,SMD shift EA_SMD - EA_gas (high level),DME,2.275,U11_EA_GAS_HL.json,
+solvation,SMD shift EA_SMD - EA_gas (high level),EC,2.215,U11_EA_GAS_HL.json,
+solvation,SMD shift EA_SMD - EA_gas (high level),DMC,2.285,U11_EA_GAS_HL.json,
+geometry_relaxation,anion relaxation gain from vertical to adiabatic gas (AN)2,(AN)2,1.6019,U11_EA_R2_ANIONOPT.json,relaxed anion is true minimum but still +1.064 eV above neutral
+geometry_relaxation,anion relaxation gain from vertical to adiabatic gas,AN-DME,1.5056,U11_EA_R2_ANIONOPT.json,"relaxed anion true minimum, still +1.139 eV above neutral"
+geometry_relaxation,anion relaxation gain from vertical to adiabatic gas,(DME)2,0.189,U11_EA_R2_ANIONOPT.json,2 imaginary modes -> saddle
+geometry_relaxation,Li-complex radical relaxation gain (vertical -> adiabatic),AN/DME/EC/DMC,0.0019/0.0029/0.0020/0.0025,U11_EA_R3_LI_RADOPT.json,all four relaxed reduced complexes 0 imaginary
+electronic_state,SCF solution ambiguity at high-level DME anion geometry,DME,0.0322,U11_EA_DME_NUMFREQ.json,NumFreq reference -309.135449 Eh is 0.001183 Eh above Opt final at identical geometry
+electronic_state,imaginary frequency in high-level DME NumFreq reference solution,DME,-115.27 cm-1 (1 mode),U11_EA_DME_NUMFREQ.json,stationary point on that SCF solution is a saddle; lower Opt solution Hessian unverified
+electronic_state,multi-guess competing-state search (EA15),all,NOT_ESTIMABLE,pending,not yet run; no solvent-centred solution search completed
+conformer,multiple coordination poses / conformers (EA19),all,NOT_ESTIMABLE,pending,single monodentate pose per solvent in R3; single dimer conformer in R2
+coordination_number,n=1..4 boundaries (EA20),"EC,DME",NOT_ESTIMABLE,pending,only n=1 Li+ complexes computed so far
+numerical,geometry match cation final vs radical SP input,all,<=1e-8 A max displacement,U11_EA_R3_LI_ACCEPTANCE.json,coordinate hash check
+numerical,energy last-digit / SCF threshold,all,~3e-5 eV per 1e-6 Eh,method,negligible relative to basis/method shifts
+thermal,ZPE-corrected EAs,mostly MISSING,MISSING,U11_EA_DEFINITION_AUDIT.json,bare r2SCAN DME/EC and HL AN only; complex cation ZPE not computed; DME HL ZPE invalid (imaginary mode)
+thermal,thermal enthalpy / entropy / Gibbs corrections,all,MISSING,U11_EA_DEFINITION_AUDIT.json,not compiled uniformly
+solvation_definition,non-equilibrium (optical) solvent response,all,NOT_COMPUTED,U11_EA_DEFINITION_AUDIT.json,all SMD values are equilibrium solvation
+electronic_state,STAB of reduced Li-complex states,all,NOT_ASSESSED,U11_EA_R3_LI_ACCEPTANCE.json,wavefunction_stable=False/NOT_ASSESSED -> target_state_eligible=False

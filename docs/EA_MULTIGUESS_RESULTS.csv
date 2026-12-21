@@ -1,0 +1,21 @@
+solvent,guess_label,guess_basis,method,functional,basis,solvent_model,geometry_hash,energy_Eh,S2,li_spin_mulliken,solvent_spin_mulliken,orbital_character,density_difference,scf_converged,stab_status,electron_localization,status,note
+acetonitrile,A_default,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+acetonitrile,B_Li_atom_plus_neutral_solvent,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+acetonitrile,C_Li_plus_solvent_anion_fragment,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+acetonitrile,D_orbital_occupation_control,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+acetonitrile,E_constrained_electronic_state,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+dme,A_default,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+dme,B_Li_atom_plus_neutral_solvent,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+dme,C_Li_plus_solvent_anion_fragment,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+dme,D_orbital_occupation_control,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+dme,E_constrained_electronic_state,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+ec,A_default,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+ec,B_Li_atom_plus_neutral_solvent,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+ec,C_Li_plus_solvent_anion_fragment,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+ec,D_orbital_occupation_control,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+ec,E_constrained_electronic_state,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+dmc,A_default,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+dmc,B_Li_atom_plus_neutral_solvent,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+dmc,C_Li_plus_solvent_anion_fragment,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+dmc,D_orbital_occupation_control,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first
+dmc,E_constrained_electronic_state,NOT_RUN,r2SCAN-3c (planned),,,SMD(acetonitrile),,,,,,,,,,,NOT_RUN,EA15 pending; ORCA capability check for occupation/constraint keywords required first

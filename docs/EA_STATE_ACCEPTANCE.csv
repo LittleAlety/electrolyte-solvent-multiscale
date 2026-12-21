@@ -1,0 +1,5 @@
+solvent,job_terminated,scf_converged,geometry_converged,frequency_verified,wavefunction_stable,spin_purity,population_available,electron_localization,target_state_eligible,scientific_verdict,calculation_complete,EA_eV,S2_last,geometry_match_max_displacement_A,geometry_hash_equal,mulliken_li_fraction,loewdin_li_fraction,stab_status
+acetonitrile,True,True,True,False,False,True,True,LI_CENTERED,False,LI_CENTERED_NO_FREQUENCY_VERIFICATION,True,1.4201,0.750056,6.237106371056838e-09,True,0.9988,0.9864,NOT_ASSESSED
+dme,True,True,True,False,False,True,True,LI_CENTERED,False,LI_CENTERED_NO_FREQUENCY_VERIFICATION,True,1.4874,0.750137,7.163994871211063e-09,True,0.9904,0.9573,NOT_ASSESSED
+ec,True,True,True,False,False,True,True,LI_CENTERED,False,LI_CENTERED_NO_FREQUENCY_VERIFICATION,True,1.4693,0.750082,7.518048913780495e-09,True,0.9962,0.9808,NOT_ASSESSED
+dmc,True,True,True,False,False,True,True,LI_CENTERED,False,LI_CENTERED_NO_FREQUENCY_VERIFICATION,True,1.476,0.750112,6.316525840831446e-09,True,0.9994,0.9762,NOT_ASSESSED
