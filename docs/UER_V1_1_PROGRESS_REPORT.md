@@ -204,3 +204,35 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - New hypotheses H-U11-19, H-U11-20 (NOT_TESTED). New subtasks U11-EA01..EA12 (supplemental
   acceptance for S32/BR22). STAB (EA05), diffuse sensitivity, DME NumFreq, unified protocol and
   gas-phase R0 computations remain to be run.
+
+## Round 168 — EA12 R0: gas-phase counter-calculations; the positive EA is solvent-induced
+
+- **R0 (r2SCAN-3c SP without SMD at the SMD-optimized geometries, jobs 5251911–5251918):**
+  all four gas-phase vertical EAs are **NEGATIVE**: acetonitrile **−1.6054**, DME **−3.3432**,
+  EC **−1.2446**, DMC **−1.4893** eV (anion `<S**2>` 0.751–0.754, clean doublets). At the
+  same level with SMD the same pairs give +1.113 / +0.435 / +0.993 / +0.832 eV. Evidence
+  `U11_EA_GAS_R0.json`; script `scripts/uer_v1.1/ea_gas_r0.py`.
+- **R0 high level (wB97X-D4 SP without SMD at the high-level SMD-optimized geometries, jobs
+  5251984/85 AN, 5251987/5251991 DME, 5251992/5251993 EC, 5251996/5252001 DMC; all
+  COMPLETED):** gas EA AN **−1.3615** (def2-TZVPD), DME **−1.3815** (def2-TZVPD), EC
+  **−1.3190** (def2-TZVP), DMC **−1.5248** eV (def2-TZVP) vs SMD +1.1758 / +0.8938 / +0.8961
+  / +0.7602 eV. SMD shifts **+2.537 / +2.275 / +2.215 / +2.285 eV**. The reaction field
+  stabilises the anion by 2.46–2.84 eV and the neutral by 0.18–0.44 eV. Anion `<S**2>`
+  0.7501–0.7556 (DME anion needed 44 SCF cycles with step damping, still converged normally).
+  Evidence `U11_EA_GAS_HL.json`; scripts `ea_gas_hl.py`, `prep_ea_gas_hl.py`; doc
+  `docs/UER_V1_1_EA_GAS_PHASE_R0.md`.
+- **Interpretation:** the +1.176 eV acetonitrile value (and the other positive EA values) are
+  **SMD implicit-solvent adiabatic EAs**, not gas-phase valence EAs. In the gas phase the
+  compact valence π* anion lies 1.3–1.5 eV above the neutral at the high level (1.2–3.3 eV at
+  r2SCAN-3c). Verdict stays POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL; no solvent is upgraded.
+  Caveats: gas values are vertical-like at solvent-relaxed geometries (no gas-phase
+  re-optimization), no ZPE, no diffuse dipole-bound search (def2-mTZVPP / TZVP(D) not
+  designed for meV dipole-bound states). EC/DMC high-level reference is def2-TZVP because
+  def2-TZVPD collapsed.
+- EA12 → **partial** (R0 + R0-HL done; R2 explicit solvation, R3 Li⁺ coordination NOT run).
+  H19/H20 remain formally NOT_TESTED but current_evidence updated (sign flip with environment;
+  SMD shift and basis shifts dwarf EC–DME 0.002 eV).
+- EA10 DME high-level NumFreq 5251191 still RUNNING (21/96 displacements at 46 min, ETA ~15:00).
+- Cost ledger refreshed: previously uncounted EA/P1 jobs added from sacct; total
+  **236.15 core-h** (ea 59.46, ea_stab 2.47, ea_numfreq 3.06 counted so far, ea_gas_r2sc 0.195,
+  ea_gas_hl 0.754, p1_propanol 2.02, dec_high_level 119.0).

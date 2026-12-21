@@ -31,7 +31,13 @@ job.out; q=0/1, mult=1; anion q=-1, mult=2). So **all reported EA values are
 SMD(acetonitrile) implicit-solvent EAs — none is gas-phase.**
 Consequence: +1.176 eV for acetonitrile is NOT a gas-phase valence EA; literature
 dipole-bound states and negative gas-phase EC EA refer to different physical situations.
-Gas-phase R0 calculations have NOT been run yet (EA12 / R0-R5 plan).
+**Follow-up (round 168, see `UER_V1_1_EA_GAS_PHASE_R0.md`):** gas-phase single points were
+then run explicitly without SMD. r2SCAN-3c SP at the SMD-optimized geometries give
+**negative** vertical EAs for all four solvents (AN −1.6054, DME −3.3432, EC −1.2446,
+DMC −1.4893 eV; `U11_EA_GAS_R0.json`), against positive SMD values at the same level
+(+1.113/+0.435/+0.993/+0.832). At the high level (wB97X-D4/def2-TZVPD) acetonitrile is
+−1.3615 eV in gas phase vs +1.1758 eV in SMD (shift +2.537 eV; `U11_EA_GAS_HL.json`).
+The positive EA values are therefore solvent-induced under the SMD protocol.
 
 ## EA04 — anion geometry and connectivity
 Connectivity (covalent bond graph, 1.3× radii sum) identical neutral vs anion for all
@@ -145,3 +151,48 @@ Retry 5251369 (STABNRoots 1, STABMaxDim 20, STABMaxIter 400, looser STABDTol/STA
 ended after 19:15 with **ORCA_LEANSCF Convergence failure** (SCF did not converge).
 => high-level (wB97X-D4/def2-TZVPD) DME anion STAB remains **INCONCLUSIVE**; the only
 positive stability evidence for DME is r2SCAN-3c (+0.0040, small). DME stays PROVISIONAL.
+
+## EA12 (R0) — gas-phase calculations without SMD (round 168)
+
+Full details: `docs/UER_V1_1_EA_GAS_PHASE_R0.md`; evidence `U11_EA_GAS_R0.json`,
+`U11_EA_GAS_HL.json`; scripts `ea_gas_r0.py`, `ea_gas_hl.py`, `prep_ea_gas_hl.py`.
+
+**R0 (r2SCAN-3c SP, no SMD, at the SMD-optimized geometries; jobs 5251911–5251918):**
+
+| solvent | E_gas(neutral) Eh | E_gas(anion) Eh | <S**2> | EA_gas (eV) | EA_SMD same level (eV) | shift (eV) |
+|---|---:|---:|---:|---:|---:|---:|
+| acetonitrile | -132.716009732 | -132.657010772 | 0.7545 | **−1.6054** | +1.113 | +2.718 |
+| DME | -308.780042842 | -308.657181238 | 0.7514 | **−3.3432** | +0.435 | +3.778 |
+| EC | -342.353212270 | -342.307474880 | 0.7538 | **−1.2446** | +0.993 | +2.238 |
+| DMC | -343.552913489 | -343.498182327 | 0.7537 | **−1.4893** | +0.832 | +2.321 |
+
+All four gas-phase vertical EAs are **negative**: at r2SCAN-3c none of the compact valence
+anions is bound without the solvent. The positive SMD values are produced by the reaction field.
+
+**R0-HL (wB97X-D4 SP, no SMD, at the high-level SMD-optimized geometries; all 4 pairs completed,
+`U11_EA_GAS_HL.json`):**
+
+| solvent | level | E_gas(neutral) Eh | E_gas(anion) Eh | <S**2> | EA_gas (eV) | EA_SMD (eV) | Δsolv(N) eV | Δsolv(A) eV | SMD shift (eV) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| acetonitrile | wB97X-D4/def2-TZVPD | -132.856313361 | -132.806278188 | 0.7556 | **−1.3615** | +1.1758 | −0.299 | −2.836 | +2.537 |
+| DME | wB97X-D4/def2-TZVPD | -309.096998408 | -309.046230137 | 0.7501 | **−1.3815** | +0.8938 | −0.185 | −2.460 | +2.275 |
+| EC | wB97X-D4/def2-TZVP | -342.633698167 | -342.585226609 | 0.7537 | **−1.3190** | +0.8961 | −0.441 | −2.656 | +2.215 |
+| DMC | wB97X-D4/def2-TZVP | -343.847315368 | -343.791279813 | 0.7536 | **−1.5248** | +0.7602 | −0.202 | −2.487 | +2.285 |
+
+Jobs 5251984/5251985 (AN), 5251987/5251991 (DME), 5251992/5251993 (EC), 5251996/5252001 (DMC);
+all terminated normally, SCF 21–44 cycles (DME anion 44 cycles with step damping), anion
+`<S**2>` 0.7501–0.7556 (clean doublets). Every high-level gas-phase EA is negative; the SMD
+reaction field stabilises the anion by 2.46–2.84 eV vs 0.18–0.44 eV for the neutral, a
+differential stabilisation of +2.22 to +2.54 eV that flips the sign. The gas-phase ordering
+of the small differences differs from the SMD ordering.
+
+Caveats: gas values use the SMD-optimized geometries (vertical-like, not gas-phase adiabatic);
+no ZPE; def2-mTZVPP (r2SCAN-3c) has no diffuse functions and very diffuse dipole-bound states
+(meV binding) were not searched; the negative result means the compact valence π* anion is
+not bound at this level, it does not exclude a dipole-bound state. EC/DMC high-level reference
+is def2-TZVP because def2-TZVPD collapsed for these anions.
+
+**Consequence:** the +1.176 eV acetonitrile value is a solution-phase adiabatic EA under the
+SMD protocol; in the gas phase at the same high-level method the anion lies 1.36 eV above the
+neutral. EA12 stays **partial** (R0/R0-HL only; explicit solvation R2 and Li⁺ coordination R3
+not run). Verdict remains POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL.
