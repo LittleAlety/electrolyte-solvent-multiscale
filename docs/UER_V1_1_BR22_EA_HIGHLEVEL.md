@@ -32,3 +32,20 @@ numerical artifact, not a physical anion state.
 - EC: **inconclusive** — Opt+Freq aborted in LEANSCF, SP collapsed variationally. The
   r2SCAN-3c value (-0.99 eV, unbound) remains a lower-level indication only. A stabilized
   SCF protocol or a different functional would be required.
+
+## DME anion Opt+Freq (5246592) — optimization converged, frequency step crashed
+
+- Job el四月 3h13m; **THE OPTIMIZATION HAS CONVERGED (HURRAY)**; final E = -309.136632475075 Eh.
+- Then the numerical-frequency step aborted (ORCA error termination in **SCF RESPONSE**, signal 6).
+
+| quantity | value |
+|---|---:|
+| E(neutral, optimised) | -309.103787593468 Eh |
+| E(anion, optimised) | -309.136632475075 Eh |
+| **adiabatic EA (electronic)** | **-0.893 eV** |
+| vertical EA (SP at r2SCAN-3c geom) | -0.872 eV |
+| r2SCAN-3c adiabatic EA | -0.435 eV |
+
+**DME has no bound anion at the high level** (two independent high-level estimates -0.87/-0.89 eV,
+sign consistent with r2SCAN-3c). Frequencies are missing, so the anion geometry is not
+frequency-verified (no ZPE).
