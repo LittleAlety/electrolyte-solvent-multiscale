@@ -536,3 +536,6 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 
 ## Round 199 — 最终审计文字更正（CN 2→3 表述）：仅垂直可比（0.8056→0.8150，+0.0094 eV）；CN=2 对照未做绝热，不能比较绝热；CN 3→4 垂直 −0.5182 eV、绝热 −0.3954 eV
 - 修正 `EA_FINAL_AUDIT_R195.md` Round 198 条目中“绝热 +0.002 eV 左右量级：0.8150→1.0202?”的草稿表述为准确表述（CN=2 两个单齿对照仅阳离子 Opt + 自由基垂直 SP + 垂直态 STAB，未做自由基 Opt AnFreq，故无绝热 EA；仅垂直 EA 0.8056 vs 0.8150 可比，差 +0.0094 eV；Li Loewdin 0.7563→0.7888）。其余数值/结论不变；注册表 218 资产/201 WP 关联、pytest 166 passed、台账 284.37 core-h/214 条、HPC 队列为空、Git 已与远端同步。
+
+## Round 198（补充）— 生成 SHA256 证据清单 `EA_EVIDENCE_MANIFEST_SHA256.csv`
+- 新增 `docs/EA_EVIDENCE_MANIFEST_SHA256.csv`：记录关键证据 JSON（15 个，含 EA20 主/对照/结合能循环/wB97X/轨道/附着/验收/统一参考/台账等）、全部 `EA*` 文档、5 张 PNG 图、14 个 EA 相关脚本、注册表 CSV 与反事实测试文件的字节数与 sha256，便于最终审计与恢复核验。零新增计算；台账保持 284.37 core-h（214 条），HPC 队列为空。
