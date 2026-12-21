@@ -313,3 +313,17 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - H-U11-19/H-U11-20 `current_evidence` updated with the DME NumFreq negative result.
 - Cost ledger: NumFreq 5251191 final 02:51:13 COMPLETED → 11.414 core-h; total **245.83
   core-h** (145 job entries).
+- **Evidence consistency corrections (round 170):**
+  - `U11_BR22_EA_DME_EC_R2SC.json`: `EA_eV_with_ZPE` had an inverted ZPE term (−0.716/−1.105 eV).
+    Correct formula EA_ZPE = EA_elec + [ZPE(neutral) − ZPE(anion)]; raw ZPE DME 0.13981599 vs
+    0.12947990 Eh → **+0.716 eV**; EC 0.07467499 vs 0.07057741 Eh → **+1.105 eV** (electronic
+    +0.435/+0.993). `bound_anion=true` replaced by `protocol_positive_ea=true` /
+    `physically_verified_bound_anion=false`;
+  - `U11_BR22_EA_HIGHLEVEL.json`: `single_point_vertical.results[dme].vertical_EA_eV` was
+    still −0.872 (sign error); corrected to **+0.872 eV** (E_neutral − E_anion). Conclusion
+    reworded to "positive EA under the SMD protocol only"; DME anion record marked
+    `legal_minimum=false` with the NumFreq imaginary-mode follow-up;
+  - `U11_C07_ELECTRON_AFFINITY.json`: note formula corrected (EA = E(neutral) − E(anion)),
+    added verdict POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL, per-solvent verdicts
+    (AN CONDITIONALLY_SUPPORTED; EC/DME/DMC PROVISIONAL), `legal_bound_anion=false` for all
+    four, gas-phase counter-values; `U11_STATUS_SNAPSHOT.json` marked HISTORICAL (2026-12-19).
