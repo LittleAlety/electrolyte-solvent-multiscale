@@ -48,3 +48,14 @@ propanol 0.10801074, formamide 0.04507919, PP dimer 0.2178141, PF dimer 0.155933
 | **synergy(propanol+formamide)** | +0.142 | **+0.268** |
 
 ZPE corrections weaken binding by ~1.1-1.8 kcal/mol; the synergy stays small and positive.
+
+## Three-body pilot (propanol + 2 formamide, ABB) — in progress (round 164-165)
+
+- Built a 24-atom ABB trimer starting geometry (MMFF random-pose search, lowest of 200
+  trials, min interfragment distance 1.58 A) and ran r2SCAN-3c Opt (job 5249933).
+- First attempt terminated NORMALLY after 72 cycles but **did NOT converge** (hit the
+  default MaxIter; MAX gradient 0.0045 vs 0.0003; E = -534.051181530645 Eh).
+- Restarted from the last geometry with %geom MaxIter 200 (job **5250710**, 4 cores).
+- Planned: once converged, cut rigid fragments (f0 propanol [0:12], f1 formamide [12:18],
+  f2 formamide [18:24]) and run 6 SP jobs (script prep_p1_trimer_fragments.py) to get
+  E(3) = E_ABC - (E_AB+E_AC+E_BC) + (E_A+E_B+E_C) for this new-family trimer.
