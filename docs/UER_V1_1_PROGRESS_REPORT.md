@@ -542,3 +542,6 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 
 ## Round 199 — 最终冻结记录写入 `EA_FINAL_AUDIT_R195.md`：HEAD 60a9bbbb 同步；SHA256 清单 60 条；218 资产/201 关联；166 passed；284.37 core-h/214 条；HPC 队列为空；目标保持 active、200 轮为阶段冻结非结题
 - 核验并记录：本地与远端 HEAD 均为 `60a9bbbb4e16f1712eda56838fdf47c871275f06`；`EA_EVIDENCE_MANIFEST_SHA256.csv` 含 60 条记录（清单自身 sha256 前 16 位 72a433ac9f3a215e）；无未提交更改；HPC 队列为空。本阶段冻结真实计算证据与缺失清单，不把探索性/固定几何单点/单候选构象结果追认为独立验证或系综结论；目标保持 active，未标 complete。
+
+## Round 200/200 — 最终阶段审计节点记录：目标保持 active（revision 44；roundsStarted=200/max=200）；本地/远端 HEAD 同步（05055dd2 基线 + 本次提交）；218 资产/201 WP 关联；166 passed；284.37 core-h/214 条；HPC 队列为空；阶段冻结、非结题
+- 第 200 轮仅作最终核验与冻结记录：`EA_FINAL_AUDIT_R195.md` 追加 Round 200 节点记录（目标状态 active 不标 complete/blocked；交付物清单；最终科学陈述；恢复步骤与下一优先级）；`EA_EVIDENCE_MANIFEST_SHA256.csv` 60 条记录保留；无新增计算；历史证据/负结果/更正保留在文档与 Git 历史。
