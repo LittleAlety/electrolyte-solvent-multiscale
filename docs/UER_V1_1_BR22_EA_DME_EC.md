@@ -23,3 +23,16 @@ energy = BOUND. Calibration: acetonitrile +1.176 eV (U11-C07).**
 Stability ranking context (S32): acetonitrile +1.18 eV (high level) > EC +0.90 ≈ DME +0.89
 (high level) > DMC (diverged, unresolved). All bound; the ranking is about magnitude.
 Caveat: EA magnitudes are level-sensitive (meta-GGA vs range-separated hybrid; TZVP vs TZVPD).
+
+## Round 170 update — DME high-level frequency check (EA10)
+
+The missing frequency verification for the high-level DME anion is now available: numerical
+frequencies at wB97X-D4/def2-TZVPD SMD(acetonitrile) on the high-level Opt geometry
+(job 5251191, COMPLETE) give 42 vibrations with **one imaginary mode at −115.27 cm⁻¹**
+(lowest real mode 58.30 cm⁻¹, ZPE 0.14149372 Eh). The high-level DME anion stationary point
+is therefore a **first-order saddle point, not a verified minimum**; its +0.8938 eV EA is a
+protocol value at that stationary point and DME remains PROVISIONAL. The NumFreq reference
+SCF energy (−309.135449353974 Eh) lies 0.001183 Eh (0.0322 eV) above the Opt final energy
+at the identical geometry. The r2SCAN-3c SMD AnFreq DME anion remains all-real (42 modes,
+0 imaginary, lowest 45.08 cm⁻¹, ZPE 0.1294799 Eh). Details: `U11_EA_DME_NUMFREQ.json`,
+`docs/UER_V1_1_EA_ACCEPTANCE_AUDIT.md` (EA10), `docs/UER_V1_1_S32_STABILITY_STATUS.md`.

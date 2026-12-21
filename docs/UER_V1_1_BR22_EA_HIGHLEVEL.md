@@ -27,3 +27,15 @@
 **Both DME and EC have BOUND anions** (positive EA) at the high level; DME's anion is bound
 by ~0.9 eV. Technical notes: DME frequencies are missing (CP-SCF crash), EC needed def2-TZVP
 to avoid variational collapse.
+
+## Round 170 update — supersedes "bound anion" wording above
+
+The statements above reflect the round-166 revision ("bound" = positive EA under the stated
+protocol only). Further checks: (1) high-level STAB: AN/EC/DMC stable (+0.0817/+0.1718/
++0.1699), DME inconclusive after three attempts; (2) gas-phase single points without SMD
+(r2SCAN-3c and high level) give negative EAs for all four monomers — the positive high-level
+values +1.1758/+0.8938/+0.8961/+0.7602 eV are SMD implicit-solvent values; (3) DME high-level
+NumFreq (job 5251191) finds 1 imaginary mode (−115.27 cm⁻¹) → the high-level DME anion
+geometry is a first-order saddle point, not a minimum. Verdict remains
+POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL; DME PROVISIONAL. See
+`docs/UER_V1_1_EA_GAS_PHASE_R0.md`, `docs/UER_V1_1_EA_ACCEPTANCE_AUDIT.md` (EA05/EA10/EA12).

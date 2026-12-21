@@ -234,3 +234,56 @@ The spin is delocalised over both molecules (0.500/0.500 in the symmetric dimers
 0.520 DME in AN–DME). One explicit solvent molecule does not bind the electron. This is a
 preliminary R2 probe (vertical, neutral geometry, no anion relaxation/frequencies, only one
 pose per composition, n=2 only); R3 Li⁺ coordination not run. EA12 remains **partial**.
+
+## EA10 — DME high-level numerical frequencies (job 5251191, COMPLETE): one imaginary mode
+
+Numerical Hessian (NumFreq; 96 displaced gradients) at the wB97X-D4/def2-TZVPD
+SMD(acetonitrile) level on the high-level SMD-Optimized DME anion geometry
+(`ea_dme_anion_numfreq`; geometry identical to `ea_dme_anion/job.xyz`, max atomic displacement
+0.000 Å). Job 5251191, 4 cores, COMPLETED, ORCA TERMINATED NORMALLY, total run time
+2 h 51 min 13 s (10273 s ≈ 11.41 core-h). Evidence `U11_EA_DME_NUMFREQ.json`
+(`status=COMPLETE`, `verdict=IMAGINARY_FREQUENCIES_PRESENT`), parser `ea_dme_numfreq.py`.
+
+| quantity | value |
+|---|---:|
+| E (NumFreq reference SP) | −309.135449353974 Eh |
+| `<S**2>` | 0.750156 |
+| frequencies printed | 48 (6 zeros + 42 vibrations) |
+| **imaginary modes** | **1: −115.27 cm⁻¹** (ORCA flag `***imaginary mode***`) |
+| lowest five vibrations (cm⁻¹) | −115.27, 58.30, 121.38, 150.47, 174.78 |
+| lowest real frequency | 58.30 cm⁻¹ |
+| highest frequency | 3157.13 cm⁻¹ |
+| ZPE | 0.14149372 Eh (88.79 kcal/mol) |
+| total enthalpy | −308.98568518 Eh |
+| Gibbs free energy | −309.02579869 Eh |
+
+Reference at the same solvent, lower level: r2SCAN-3c SMD AnFreq DME anion
+(`ea_r2sc_dme_anion`): 42 vibrations, **0 imaginary**, lowest 45.08 cm⁻¹, ZPE 0.1294799 Eh.
+
+**Reference-energy caveat.** At the identical geometry, the NumFreq job's initial SCF
+converged (38 cycles) to a solution **0.001183 Eh (0.742 kcal/mol, 0.0322 eV) ABOVE the Opt
+final energy** −309.136632475075 Eh. The numerical Hessian therefore belongs to this slightly
+higher/metastable reference wavefunction. The same value (−309.135449353974 Eh) was obtained
+by the first high-level STAB attempt 5251061.
+
+**Interpretation.** The high-level (wB97X-D4/def2-TZVPD, SMD) DME anion stationary point
+found by analytic-gradient Opt is a **first-order saddle point, not a verified minimum**. Its
+EA (+0.8938 eV) is a protocol value evaluated at that stationary point. DME remains
+PROVISIONAL; the only converged true-minimum evidence for a DME anion is at the lower
+r2SCAN-3c level (AnFreq 42 real modes, STAB +0.0040). Whether relaxing along the imaginary
+mode gives a true high-level minimum has NOT been tested (would require displaced
+re-optimization and a new NumFreq).
+
+## Current EA verdict (after EA10 and R0/R0-HL/R2-preliminary)
+
+Verdict: **POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL**.
+- acetonitrile: CONDITIONALLY_SUPPORTED — high-level STAB +0.0817, AnFreq no imaginary;
+  +1.1758 eV is SMD adiabatic EA; gas phase at the same level −1.3615 eV (SMD shift +2.537 eV).
+- EC: PROVISIONAL — def2-TZVP only (TZVPD collapsed); STAB +0.1718; gas phase −1.3190 eV.
+- DME: PROVISIONAL — high-level stationary point has 1 imaginary NumFreq mode (−115.27 cm⁻¹);
+  high-level STAB inconclusive (3 attempts); r2SCAN-3c stable (+0.0040) and all-real AnFreq;
+  gas phase −1.3815 eV.
+- DMC: PROVISIONAL — def2-TZVP only; STAB +0.1699; gas phase −1.5248 eV.
+- Ranking descriptive only: AN > {EC, DME} > DMC; EC vs DME not orderable.
+- EA12 stays partial: R0, R0-HL complete; R2 preliminary (n=2 neutral dimers, vertical) done;
+  R2 full (anion-relaxed/larger clusters) and R3 Li⁺ coordination NOT run.

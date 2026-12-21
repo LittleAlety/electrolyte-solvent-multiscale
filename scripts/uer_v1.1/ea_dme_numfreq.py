@@ -96,6 +96,43 @@ def main() -> None:
         ref.update(parse_freqs(rt))
         ref.pop("all_frequencies_cm-1", None)
         out["reference_r2scan3c_anion"] = ref
+
+    # compare with the high-level SMD Opt that produced the geometry (ea_dme_anion)
+    opt_out = RES / "ea_dme_anion" / "job.out"
+    opt_xyz = RES / "ea_dme_anion" / "job.xyz"
+    nf_xyz = RES / "ea_dme_anion_numfreq" / "job.xyz"
+    if opt_out.exists():
+        ot = opt_out.read_text(encoding="utf-8", errors="replace")
+        oe = re.findall(r"FINAL SINGLE POINT ENERGY\s+(-?\d+\.\d+)", ot)
+        out["opt_reference"] = {
+            "job": "ea_dme_anion", "level": "wB97X-D4/def2-TZVPD SMD(acetonitrile) Opt AnFreq (analytic freq crashed after Opt)",
+            "opt_converged": "THE OPTIMIZATION HAS CONVERGED" in ot,
+            "analytic_freq_crashed": "aborting the run" in ot,
+            "E_opt_final_Eh": float(oe[-1]) if oe else None,
+        }
+        if oe and out.get("E_Eh") is not None:
+            de = out["E_Eh"] - float(oe[-1])
+            out["opt_reference"]["E_numfreq_ref_Eh"] = out["E_Eh"]
+            out["opt_reference"]["numfreq_ref_minus_opt_final_Eh"] = de
+            out["opt_reference"]["numfreq_ref_minus_opt_final_kcal_mol"] = round(de * 627.509474, 3)
+            out["opt_reference"]["numfreq_ref_minus_opt_final_eV"] = round(de * HARTREE_EV, 4)
+            out["opt_reference"]["note"] = ("At the identical geometry (max atomic displacement below), the NumFreq job's initial SCF converged to a solution "
+                                            "higher than the Opt final energy by this amount: a different/metastable SCF solution. The numerical Hessian belongs to this reference wavefunction.")
+        if opt_xyz.exists() and nf_xyz.exists():
+            def _xyz(p: Path):
+                L = p.read_text(encoding="utf-8", errors="replace").splitlines()
+                n = int(L[0].strip())
+                return [tuple(float(x) for x in l.split()[1:4]) for l in L[2:2 + n]]
+            a, b = _xyz(opt_xyz), _xyz(nf_xyz)
+            if len(a) == len(b) and a:
+                dmax = max(sum((x - y) ** 2 for x, y in zip(pa, pb)) ** 0.5 for pa, pb in zip(a, b))
+                out["opt_reference"]["max_atom_displacement_vs_numfreq_A"] = dmax
+    out["caveats"] = [
+        "Numerical Hessian (NumFreq) on 16 atoms: 96 displaced gradients; numerical noise floor for such a soft anion is not quantified here.",
+        "The NumFreq reference SCF converged to a solution 0.00118 Eh (0.74 kcal/mol, 0.032 eV) ABOVE the Opt final energy at the identical geometry; the Hessian is that of this slightly higher reference wavefunction.",
+        "One imaginary mode is found at the high-level SMD-optimized geometry -> that geometry is a first-order saddle point, NOT a verified minimum. A genuine minimum would require displacing along the imaginary mode and re-optimizing (not done).",
+        "r2SCAN-3c SMD AnFreq of the same anion gave 42 real modes, 0 imaginary (lowest 45.08 cm-1, ZPE 0.12948 Eh) — the imaginary mode is specific to the high-level PES/protocol, not to the r2SCAN-3c one.",
+    ]
     (EV / "U11_EA_DME_NUMFREQ.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print("status:", out["status"], "|", out.get("note", ""))
     if out["status"] == "COMPLETE":

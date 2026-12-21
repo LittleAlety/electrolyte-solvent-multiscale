@@ -281,3 +281,35 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
   145 job entries.
 - **EA10 DME high-level NumFreq 5251191** still RUNNING: 32/96 displaced geometries at
   ~1 h 04 min (~2.0 min per displacement), ETA ~14:55–15:05. Not yet parsed.
+
+## Round 170 — EA10 DME high-level NumFreq complete: ONE IMAGINARY MODE (−115.27 cm⁻¹)
+
+- Job **5251191** (`ea_dme_anion_numfreq`, wB97X-D4/def2-TZVPD SMD(acetonitrile) NumFreq at the
+  high-level SMD-Opt DME anion geometry, identical coordinates) **COMPLETED**, ORCA TERMINATED
+  NORMALLY, 2 h 51 min 13 s, 4 cores (11.414 core-h; 96 displaced gradients).
+  - 48 frequencies = 6 zeros + **42 vibrations**; **1 imaginary mode: −115.27 cm⁻¹**
+    (ORCA flags `***imaginary mode***`); lowest real 58.30 cm⁻¹; highest 3157.13 cm⁻¹.
+  - ZPE 0.14149372 Eh; H −308.98568518 Eh; G −309.02579869 Eh; E −309.135449353974 Eh;
+    `<S**2>` 0.750156.
+  - **⇒ the high-level DME anion stationary point is a first-order saddle point, NOT a verified
+    minimum.** EA +0.8938 eV is a protocol value at that stationary point; DME stays PROVISIONAL.
+  - NumFreq reference SCF energy is **0.001183 Eh (0.742 kcal/mol, 0.0322 eV) above the Opt
+    final energy** −309.136632475075 Eh at the identical geometry → the Hessian belongs to a
+    slightly higher/metastable SCF solution (same energy as first STAB attempt 5251061).
+  - Same-solvent lower-level reference r2SCAN-3c SMD AnFreq DME anion: 42 real modes,
+    0 imaginary, lowest 45.08 cm⁻¹, ZPE 0.1294799 Eh (true minimum at r2SCAN-3c).
+  - Evidence `U11_EA_DME_NUMFREQ.json` (`status=COMPLETE`,
+    `verdict=IMAGINARY_FREQUENCIES_PRESENT`), parser `scripts/uer_v1.1/ea_dme_numfreq.py`,
+    docs `UER_V1_1_EA_ACCEPTANCE_AUDIT.md` (EA10 + current verdict),
+    `UER_V1_1_S32_STABILITY_STATUS.md` (rewritten to current state).
+- EA10 → **done** (negative result recorded; displaced re-optimization along the imaginary
+  mode NOT done). EA05 stays partial (DME high-level STAB inconclusive after 3 attempts).
+  EA12 stays partial (R0/R0-HL complete; R2 preliminary done; R2 full + R3 not run).
+  Subtasks: 7 done (EA01–EA04, EA06, EA07, EA10), 76 rows total.
+- `U11_S32_STABILITY_RANKING.json` updated: DME entry/limitation now records the imaginary
+  mode and saddle-point status; per-solvent limitations include the gas-phase counter-values;
+  new fields `gas_phase_countercalculation` and `dme_numfreq`; verdict unchanged
+  POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL; ranking AN > {EC, DME} > DMC descriptive only.
+- H-U11-19/H-U11-20 `current_evidence` updated with the DME NumFreq negative result.
+- Cost ledger: NumFreq 5251191 final 02:51:13 COMPLETED → 11.414 core-h; total **245.83
+  core-h** (145 job entries).
