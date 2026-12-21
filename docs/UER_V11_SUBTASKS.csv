@@ -63,14 +63,14 @@ U11-BR21,pre-registered convergence protocol for longer trajectories,S-H,U11-D04
 U11-BR22,verify HPC jobs 5230277/5230278 real state; DME/EC EA when quota allows,S-H,U11-C07,breakthrough,True,partial,U11_S32_STABILITY_RANKING.json + U11_BR22_EA_HIGHLEVEL.json (DME/EC/DMC all bound at high level; sign corrected)
 U11-BR23,"water cluster ionization: spin density, electron-removal site, state continuity",S-H,U11-C07,breakthrough,True,partial,U11_BR23_IONIZATION_SITE.json (spin/O: monomer 1.06 -> tetramer 0.27x4 delocalised)
 U11-BR24,"asset lineage update: parent-child, production commit, calc id, sha256, model, source",S-H,U11-E04,breakthrough,False,partial,registry/DATA_LINEAGE.csv (+8 edges) + ASSET_REGISTRY producer_commit/calculation_id; docs/UER_V1_1_BR24_LINEAGE.md
-U11-EA01,independent recomputation of total energies and EA sign from raw outputs,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,pending,
-U11-EA02,consistency of computational method between neutral and anion,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,pending,
-U11-EA03,gas-phase vs solvation condition audit,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,pending,
-U11-EA04,anion geometry and connectivity check,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,pending,
-U11-EA05,wavefunction stability STAB,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,True,pending,
-U11-EA06,"SOMO, spin density and electron spatial distribution",S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,pending,
-U11-EA07,spin contamination check,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,pending,
-U11-EA08,TZVP/TZVPD basis sensitivity,S-F (reduction-axis acceptance),U11-S32,breakthrough-P1,False,pending,
+U11-EA01,independent recomputation of total energies and EA sign from raw outputs,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,done,"U11_EA_AUDIT.json: raw-energy recompute matches all records (AN +1.1758, DME +0.8938, EC +0.8961, DMC +0.7602 eV); signs positive"
+U11-EA02,consistency of computational method between neutral and anion,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,done,U11_EA_AUDIT.json: neutral/anion method lines identical for every pair (same functional/basis/SMD; 0/1 vs -1/2)
+U11-EA03,gas-phase vs solvation condition audit,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,done,"U11_EA_AUDIT.json: SMD(acetonitrile) active in all jobs -> all EA are implicit-solvent values, none gas-phase; gas-phase R0 not yet run"
+U11-EA04,anion geometry and connectivity check,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,done,U11_EA_AUDIT.json: anion connectivity identical to neutral for AN/DME/EC/DMC; max bond change 0.076/0.008/0.133/0.107 A; no ring opening
+U11-EA05,wavefunction stability STAB,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,True,partial,"STAB jobs submitted: 5251060 (AN), 5251061 (DME), 5251067 (EC), 5251068 (DMC) - results pending"
+U11-EA06,"SOMO, spin density and electron spatial distribution",S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,done,"U11_EA_AUDIT.json: AN anion Mulliken spin C 0.295/0.316, N 0.476 (C#N pi*); spin sums 1.000 for valid anions; collapsed EC SP spin sum 3.16"
+U11-EA07,spin contamination check,S-F (reduction-axis acceptance),U11-S32,breakthrough-P0,False,done,U11_EA_AUDIT.json: <S**2> 0.750-0.758 for all valid anions (ideal 0.75); EC TZVPD SP collapse <S**2>=2.562 (invalid)
+U11-EA08,TZVP/TZVPD basis sensitivity,S-F (reduction-axis acceptance),U11-S32,breakthrough-P1,False,partial,TZVP/TZVPD comparison partial: EC TZVP +0.896 vs TZVPD failed; DMC TZVP +0.760 vs TZVPD SCF diverged; DME TZVPD +0.894; r2SCAN-3c values differ (0.435/0.993)
 U11-EA09,extra diffuse functions sensitivity,S-F (reduction-axis acceptance),U11-S32,breakthrough-P1,True,pending,
 U11-EA10,DME numerical frequency recomputation,S-F (reduction-axis acceptance),U11-S32,breakthrough-P1,True,pending,
 U11-EA11,unified-protocol EA comparison of four solvents,S-F (reduction-axis acceptance),U11-S32,breakthrough-P1,True,pending,
