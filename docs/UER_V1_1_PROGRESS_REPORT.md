@@ -459,3 +459,10 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - 结果：双齿阳离子比单齿 O1 阳离子低 0.5832 eV；但垂直 EA +1.3253 vs 单齿 +1.4874 eV、绝热 EA +1.3341 vs +1.4903 eV（双齿反而低约 0.16 eV）；弛豫增益 +0.0088 eV。**电子中心仍为 LI_CENTERED（双齿还原络合物 Mulliken 0.9930/Loewdin 0.9391；溶剂 0.0070/0.0609），满足 EA13 全门（r2SCAN-3c/SMD、电子能、单构象）**。说明配位模式改变 EA 数值但在此例中不改变电子落点；更稳定配位 ≠ 更高 EA。
 - 新增 `scripts/uer_v1.1/prep_ea19_dme_bidentate.py`、`ea19_dme_bidentate.py`、证据 `U11_EA19_DME_BIDENTATE.json`、文档 `EA19_DME_CONFORMERS.md`；更新 `EA_SCIENTIFIC_CONCLUSIONS.md` Round 186 段。EA19 仍 partial：单齿 O2、其他二面角/螯合构象、构象自由能与更高层级均未做。
 - 成本：4 作业共 1.603 core-h（5265337 0.894；5265561 0.040；5265618 0.621；5265941 0.048），台账更新至 268.73 core-h（197 条）。
+
+## Round 187 — EA20 第一个 n=2 候选：[Li(DME)2]+（CN=3），EA 降至 0.815 eV，电子定位出现阈值敏感/溶剂分配信号
+
+- 构建 `[Li(DME)2]+`（双齿第一 DME + 单齿第二 DME）并提交 r2SCAN-3c/SMD(乙腈) 阳离子 Opt（job 5265998：33 循环收敛，27:51，E=-625.064485203109 Eh，Li–O 1.900/1.928/1.934 Å，CN=3，正常终止）与还原自由基垂直 SP（job 5266748：1:34，E=-625.094435663124 Eh，`<S**2>` 0.750354，正常终止）。垂直 EA **+0.8150 eV**（单齿 n=1 1.4874、双齿 n=1 1.3253）。第二 DME 近似电子结合能 −0.6734 eV。
+- 定位：默认阈值 0.75 下 Mulliken Li 1.1533（>1 伪影）/Loewdin Li 0.7888，归 LI_CENTERED；但阈值 0.80/0.90 时 Loewdin→MIXED（Mulliken 仍 LI）→阈值敏感；溶剂 Loewdin 自旋升至 0.2112（n=1 双齿 0.0646），附着分数 Li Loewdin 0.7935（溶剂 0.2065）。n=2 自由基仅垂直 SP、无 Opt/频率/STAB → PROVISIONAL。仅一个 n=2 候选（另一个 DME 双齿/单齿等其他候选与 n=3,4 未做，EC 全未做），**临界配位数 NOT_IDENTIFIABLE**。
+- 新增 `scripts/uer_v1.1/prep_ea20_li_dme2.py`、`ea20_li_dme2.py`、证据 `U11_EA20_LI_DME2.json`、文档 `EA20_COORDINATION_BOUNDARY.md`；更新 `EA_COORDINATION_BOUNDARY.csv`（DME n=2 行）、`EA_SCIENTIFIC_CONCLUSIONS.md` Round 187 段。
+- 成本：5265998 27:51×4/3600=1.857 core-h；5266748 1:34×4/3600=0.104 core-h；合计 +1.961 core-h，台账更新至 270.69 core-h（199 条）。
