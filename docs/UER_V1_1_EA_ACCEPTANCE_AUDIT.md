@@ -99,3 +99,23 @@ Note: STAB verifies that the SCF solution is a local minimum of the electronic e
 respect to orbital rotations in the considered (UHF/UKS) space. It is a necessary, not
 sufficient, condition for physical binding; it does not by itself establish a valence-bound
 anion nor exclude basis-set artifacts.
+
+## EA05 update (DME)
+- r2SCAN-3c STAB at the r2SCAN-3c DME anion geometry (job 5251372): lowest eigenvalue **+0.0040** -> stable (small).
+- High-level (wB97X-D4/def2-TZVPD) STAB (job 5251061): Davidson did not converge (iteration 0 gave +0.051, residual then exploded to 6.3e7; ORCA: "the stability analysis did not converge") -> **INCONCLUSIVE**, retry 5251369 (STABNRoots 1, looser tolerances) running.
+- So at present: AN, EC, DMC high-level stable; DME stable at r2SCAN-3c, high-level STAB inconclusive.
+
+## EA08/EA09 — basis-set sensitivity (extra diffuse functions)
+Single points at the existing def2-TZVP geometries with **ma-def2-TZVP** (minimally augmented diffuse):
+
+| solvent | def2-TZVP | ma-def2-TZVP | shift |
+|---|---:|---:|---:|
+| EC | +0.8961 | **+1.048** | **+0.152 eV** |
+| DMC | +0.7602 | **+0.903** | **+0.143 eV** |
+
+- The basis shift (+0.14-0.15 eV) is ~70x the EC–DME gap (0.002 eV) quoted from different protocols.
+- def2-TZVPD failed for EC (LEANSCF abort, SP variational collapse) and DMC (anion SCF diverged);
+  ma-def2-TZVP converged for both with <S**2> ~0.754 (no collapse).
+- => **H-U11-20 (basis/stability uncertainty can exceed inter-solvent EA differences) is supported descriptively.**
+- => EC and DME cannot be ordered; ranking remains AN > {EC, DME} > DMC (descriptive only).
+- Note: EC/DMC ma-def2-TZVP values were computed at the def2-TZVP geometries (single points, no re-optimization).
