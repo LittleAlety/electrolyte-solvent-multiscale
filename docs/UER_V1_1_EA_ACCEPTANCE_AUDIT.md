@@ -81,3 +81,21 @@ From Mulliken spin populations in the raw outputs:
    numerical frequency recomputation pending (EA10).
 
 Files: U11_EA_AUDIT.json (per-pair raw parse, Mulliken spin per atom, geometry checks).
+
+## EA05 — wavefunction stability (STAB), first results
+
+`%scf STABPerform true STABRestartUHFifUnstable false STABMaxIter 500 STABDTol 1e-5 STABRTol 1e-5`
+at the same high level as each anion (wB97X-D4/def2-TZVPD for AN, DME; def2-TZVP for EC, DMC),
+SMD(acetonitrile), UHF/UKS stability analysis in the UHF/UKS space (ORCA 7).
+
+| anion | lowest stability eigenvalue | stable? | job |
+|---|---:|---|---|
+| acetonitrile | **+0.0817** | YES | 5251060 |
+| EC | **+0.1718** | YES | 5251067 |
+| DMC | **+0.1699** | YES | 5251068 |
+| DME | (running) | — | 5251061 |
+
+Note: STAB verifies that the SCF solution is a local minimum of the electronic energy with
+respect to orbital rotations in the considered (UHF/UKS) space. It is a necessary, not
+sufficient, condition for physical binding; it does not by itself establish a valence-bound
+anion nor exclude basis-set artifacts.
