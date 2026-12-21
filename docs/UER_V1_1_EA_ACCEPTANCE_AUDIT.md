@@ -343,3 +343,18 @@ monodentate starting pose, population analysis basis-dependent, not a reduction 
 EA12 remains **partial**: R0, R0-HL, R2 preliminary, R2 step 1 (anion-relaxed dimers) and R3
 preliminary (Li⁺ complexes, vertical) done; R3 with relaxed reduced complexes/frequencies and
 n≥3 clusters not done.
+
+### EA12 R3 follow-up — reduced Li(0)–solvent adducts relaxed (rounds 174–175)
+
+`U11_EA_R3_LI_RADOPT.json` (scripts `prep_ea_r3_li_radopt.py`, `ea_r3_li_radopt.py`): the four
+one-electron-reduced complexes (charge 0, mult 2) were re-optimised at r2SCAN-3c/SMD(acetonitrile)
+with analytic frequencies from the vertical radical-SP geometries. All four converged normally
+and have **0 imaginary modes** (true minima at this level): AN job 5260128 (+1.4220 eV adiabatic,
++1.4201 vertical, gain +0.0019; 15 modes, lowest 70.49 cm⁻¹), DME 5260129 (+1.4903 / +1.4874,
++0.0029; 45 modes, lowest 50.04), EC 5260131 (+1.4713 / +1.4693, +0.0020; 27 modes, lowest
+60.18), DMC 5260132 (+1.4785 / +1.4760, +0.0025; 33 modes, lowest 65.65). Reduced complexes stay
+monodentate Li-bound adducts (Li–N/O 1.86–1.98 Å, +0.026–0.031 Å vs cation); Mulliken spin on Li
+0.9912–0.9998 (Loewdin 0.9584–0.9867), solvent ≤0.042. Relaxation gains tiny → Li-centred
+reduction conclusion unchanged and frequency-verified. R3 relaxed/frequency-verified reduced
+complexes done; n≥3 clusters, other coordination modes, counter-anion/second shell, gas-phase
+fate NOT run. EA12 stays **partial**.

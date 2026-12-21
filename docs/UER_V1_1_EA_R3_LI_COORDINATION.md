@@ -65,3 +65,41 @@ and the solvent is only weakly perturbed. It is NOT a solvent π* radical anion.
   conversion to an electrode scale is made.
 - r2SCAN-3c (def2-mTZVPP) has no diffuse augmentation; the radical SP states are bound doublets at
   this level, but diffuse character was not tested.
+
+---
+
+## R3 follow-up (rounds 174–175) — the reduced Li(0)–solvent adducts relaxed: true minima, tiny relaxation gains
+
+Scripts: `prep_ea_r3_li_radopt.py`, `ea_r3_li_radopt.py`. Evidence: `U11_EA_R3_LI_RADOPT.json`.
+Each one-electron-reduced complex (charge 0, mult 2) was re-optimised at r2SCAN-3c/SMD(acetonitrile)
+with analytic frequencies, starting from the vertical radical-SP geometry (= cation-optimised
+geometry): `! r2SCAN-3c TightSCF SlowConv Opt AnFreq SMD(acetonitrile)`, 4 cores, 2 h limit.
+Adiabatic EA(complex) = E(cation Opt) − E(reduced complex Opt).
+
+| solvent | job | Opt cycles / elapsed | E(reduced Opt) Eh | **EA_adiabatic (eV)** | EA_vertical (eV) | relaxation gain (eV) | `<S**2>` | modes / imaginary | lowest mode cm⁻¹ | ZPE Eh | Li–X reduced (cation) Å |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
+| acetonitrile | 5260128 | 5 / 2 min 28 s | -140.224499083 | **+1.4220** | +1.4201 | +0.0019 | 0.750054 | 15 / **0** | 70.49 | 0.04613493 | Li–N 1.981 (1.950) |
+| DME | 5260129 | 7 / 8 min 56 s | -316.286367722 | **+1.4903** | +1.4874 | +0.0029 | 0.750133 | 45 / **0** | 50.04 | 0.14159328 | Li–O 1.900 (1.873) |
+| EC | 5260131 | 11 / 8 min 12 s | -349.868190926 | **+1.4713** | +1.4693 | +0.0020 | 0.750078 | 27 / **0** | 60.18 | 0.07617782 | Li–O 1.875 (1.850) |
+| DMC | 5260132 | 7 / 6 min 37 s | -351.060311389 | **+1.4785** | +1.4760 | +0.0025 | 0.750109 | 33 / **0** | 65.65 | 0.09617145 | Li–O 1.860 (1.834) |
+
+All four jobs completed normally (HURRAY + ORCA TERMINATED NORMALLY); **0 imaginary modes in
+every case → the reduced complexes are true minima at r2SCAN-3c/SMD**. They remain Li-bound
+adducts: one short Li–N/O contact (1.86–1.98 Å), elongated by only 0.026–0.031 Å relative to the
+cation, and still monodentate.
+
+Population analysis at the relaxed geometries confirms the Li-centred picture:
+Mulliken spin on Li = 0.9993 (AN), 0.9912 (DME), 0.9961 (EC), 0.9998 (DMC); Loewdin 0.9867 /
+0.9584 / 0.9803 / 0.9771; solvent spin ≤0.042; Mulliken charge on Li −0.046 to −0.063.
+
+**Reading:** relaxing the reduced complexes gains only 0.0019–0.0029 eV relative to the vertical
+values, so the R3 conclusion is unchanged and now frequency-verified: Li⁺-coordinated solvents
+have adiabatic EAs of +1.42 to +1.49 eV at r2SCAN-3c/SMD, but the extra electron reduces Li⁺
+toward a nearly neutral Li(0)–solvent adduct (true minimum), not the solvent π* system. The
+four EAs are nearly identical, so the bare-solvent differences are largely erased once Li⁺ is
+present.
+
+Caveats: r2SCAN-3c/SMD continuum only; one Li⁺ + one solvent, single monodentate pose; spin
+populations basis-dependent (Mulliken and Loewdin both reported); raw ORCA ZPE not used to
+correct the EA (neutral solvent ZPE at the same level not computed in R3); EA of a cation
+complex, not a reduction potential; gas-phase fate of the adduct not tested.

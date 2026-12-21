@@ -380,3 +380,31 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - Cost: 8 jobs × 4 cores: 5259783 0.067, 5259787 0.249, 5259791 0.540, 5259796 0.540,
   5259956 0.032, 5259957 0.039, 5260043 0.036, 5260044 0.041 core-h → **+1.543 core-h**;
   ledger total **263.18 core-h** (156 job entries).
+
+## Rounds 174–175 — EA12 R3 follow-up: reduced Li(0)–solvent adducts are true minima, Li-centred spin confirmed
+
+- Four Opt AnFreq jobs at r2SCAN-3c/SMD(acetonitrile) for the one-electron-reduced Li⁺–solvent
+  complexes (charge 0, mult 2), starting from the vertical radical-SP geometries (= cation
+  geometries); all COMPLETED normally (`U11_EA_R3_LI_RADOPT.json`; scripts
+  `prep_ea_r3_li_radopt.py`, `ea_r3_li_radopt.py`):
+  - acetonitrile, job 5260128: 5 cycles, 2:28, E(red) -140.224499083 Eh, **EA_adiabatic +1.4220 eV**
+    (vertical +1.4201, gain +0.0019); 15 modes, **0 imaginary** (lowest 70.49 cm⁻¹); ZPE 0.04613493 Eh;
+    `<S**2>` 0.750054; Mulliken spin on Li 0.9993 (Loewdin 0.9867); Li–N 1.981 Å (cation 1.950).
+  - DME, job 5260129: 7 cycles, 8:56, E(red) -316.286367722 Eh, **+1.4903 eV** (vertical +1.4874,
+    gain +0.0029); 45 modes, **0 imaginary** (lowest 50.04); ZPE 0.14159328 Eh; `<S**2>` 0.750133;
+    Mulliken spin on Li 0.9912 (Loewdin 0.9584); Li–O 1.900 Å (cation 1.873).
+  - EC, job 5260131: 11 cycles, 8:12, E(red) -349.868190926 Eh, **+1.4713 eV** (vertical +1.4693,
+    gain +0.0020); 27 modes, **0 imaginary** (lowest 60.18); ZPE 0.07617782 Eh; `<S**2>` 0.750078;
+    Mulliken spin on Li 0.9961 (Loewdin 0.9803); Li–O 1.875 Å (cation 1.850).
+  - DMC, job 5260132: 7 cycles, 6:37, E(red) -351.060311389 Eh, **+1.4785 eV** (vertical +1.4760,
+    gain +0.0025); 33 modes, **0 imaginary** (lowest 65.65); ZPE 0.09617145 Eh; `<S**2>` 0.750109;
+    Mulliken spin on Li 0.9998 (Loewdin 0.9771); Li–O 1.860 Å (cation 1.834).
+- All four reduced complexes are **true minima** at this level and remain monodentate Li-bound
+  adducts (Li–X elongated only 0.026–0.031 Å). Spin on Li 0.9912–0.9998 (Loewdin 0.9584–0.9867),
+  solvent ≤0.042; Mulliken charge on Li −0.046 to −0.063. Relaxation gains are tiny (≤0.003 eV),
+  so the R3 conclusion stands and is now frequency-verified: Li⁺ coordination gives adiabatic EAs
+  of +1.42 to +1.49 eV but reduces Li⁺ toward a nearly neutral Li(0)–solvent adduct, not the
+  solvent π* system. Caveats: SMD continuum only, one Li⁺ + one solvent, single monodentate pose,
+  population analysis basis-dependent, EA of cation complex not a reduction potential.
+- Cost: 4 jobs × 4 cores: 5260128 2:28 → 0.164 core-h; 5260129 8:56 → 0.596; 5260131 8:12 → 0.547;
+  5260132 6:37 → 0.441; **+1.748 core-h** → ledger total **264.93 core-h** (160 job entries).
