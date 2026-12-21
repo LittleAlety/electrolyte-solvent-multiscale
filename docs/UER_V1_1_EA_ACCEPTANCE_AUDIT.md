@@ -139,3 +139,9 @@ High-level mixed-basis ranking: AN (1.176) > EC (0.896) ≈ DME (0.894) > DMC (0
 0.002 eV at high level. => The solvent ranking is NOT robust across protocols (supports
 H-U11-19/H-U11-20). Positive EA is not proof of binding; verdict stays
 POSITIVE_EA_UNDER_COMPUTATIONAL_PROTOCOL.
+
+## EA05 update 2 (DME high-level STAB retry)
+Retry 5251369 (STABNRoots 1, STABMaxDim 20, STABMaxIter 400, looser STABDTol/STABRTol 1e-4)
+ended after 19:15 with **ORCA_LEANSCF Convergence failure** (SCF did not converge).
+=> high-level (wB97X-D4/def2-TZVPD) DME anion STAB remains **INCONCLUSIVE**; the only
+positive stability evidence for DME is r2SCAN-3c (+0.0040, small). DME stays PROVISIONAL.
