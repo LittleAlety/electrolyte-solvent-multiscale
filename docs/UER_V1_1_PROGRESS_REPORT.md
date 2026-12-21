@@ -495,3 +495,10 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - 更新 `ea20_li_dme2.py`（解析 `radical_vertical_sp_stab` 并写入 QC）与 `ea20_li_dme2_controls.py`（解析 A/B 的垂直态 STAB 及 QC；修复 STAB 解析），重生成 `U11_EA20_LI_DME2.json`、`U11_EA20_LI_DME2_CONTROLS.json`；更新 `EA20_COORDINATION_BOUNDARY.md`、`EA_SCIENTIFIC_CONCLUSIONS.md`（Round 191）。
 - 成本：三 STAB +0.419 core-h（5268235 0.146 + 5268236 0.144 + 5268237 0.129）→ 277.63 core-h（208 条）。
 - CN=4 两个双齿还原自由基 Opt AnFreq job 5268157 运行中（00:29 时约 5 循环，E=-625.096694215 Eh，初始 -625.095261855 Eh）；完成后再解析绝热 EA/频率并提交 STAB。其余缺口同 Round 190。
+
+## Round 192 — wB97X-D4/def2-TZVP 固定几何敏感性：CN=3 EA 0.7435 eV（Li 中心稳健）；CN=4 EA −0.0428 eV、Loewdin Li 0.5186/溶剂 0.4814（UNRESOLVED 全阈值）
+
+- 完成 4 个 wB97X-D4/def2-TZVP 固定 r2SCAN 几何单点（SMD(乙腈)，仅电子能，PROVISIONAL_FIXED_GEOMETRY_SP_ONLY；QC 全通过）：CN=3 阳离子 5268325（4:42，E=-625.704094320253 Eh）、自由基 5268333（6:59，E=-625.731418735817 Eh）→ 垂直 EA **+0.7435 eV**（r2SCAN 位移 −0.0715）；Li 自旋 M 1.1260/L 0.8063（溶剂 L 0.1937），附着分数 Li M 1.1417/L 0.8055，默认 0.75/0.80 LI_CENTERED、0.90 阈值敏感。CN=4 阳离子 5268320（5:13，E=-625.722647969870 Eh）、自由基 5268323（12:34，E=-625.721074898600 Eh）→ 垂直 EA **−0.0428 eV**（r2SCAN 位移 −0.3396）；Li 自旋 M 1.1935/L 0.5186（溶剂 L 0.4814），附着分数 Li M 1.2450/L 0.5269（溶剂 L 0.4731）；默认阈值及 0.60–0.90 全部阈值 Mulliken LI vs Loewdin MIXED 冲突 → **UNRESOLVED**。
+- 新增 `scripts/uer_v1.1/ea20_wb97x_sensitivity.py`、`docs/EA20_WB97X_SENSITIVITY.md`、`U11_EA20_WB97X_SENSITIVITY.json`；更新 `EA20_COORDINATION_BOUNDARY.md`（Round 192）、`EA_SCIENTIFIC_CONCLUSIONS.md`（Round 192）、`EA_COORDINATION_BOUNDARY.csv`（新增 wB97X 4 列并填 CN3/CN4）。
+- 成本：4 个 wB97X 作业 5268320 0.348 + 5268323 0.838 + 5268325 0.313 + 5268333 0.466 = **+1.965 core-h**；累计 279.60 core-h（212 条）。
+- CN=4 r2SCAN 还原自由基 Opt AnFreq job 5268157 仍运行（00:47 约 19 循环，E≈-625.107056 Eh，仍降）；完成后解析绝热 EA、频率/虚频、最终几何 CN 与定位并提交 STAB。

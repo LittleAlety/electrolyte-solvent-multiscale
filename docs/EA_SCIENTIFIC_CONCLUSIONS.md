@@ -188,3 +188,12 @@
 - 对三个 n=2 候选在其阳离子最终几何上的还原自由基垂直 SP 做 STAB：CN=2（job 5268236，最低本征值 **+1.891e-02** stable）、CN=3（job 5268235，**+5.291e-02** stable）、CN=4（job 5268237，**+2.072e-02** stable）；均正常终止，STAB 能量与垂直 SP 一致（<1e-4 Eh）。→ 三个垂直还原态波函数均稳定；CN=4 的 Mulliken LI_CENTERED vs Loewdin MIXED 冲突（UNRESOLVED）不是 SCF/波函数不稳定所致，而是分区依赖的电子空间分布信号；尚需真实空间密度差分/实空间分区确认。
 - 证据 JSON 更新：`U11_EA20_LI_DME2.json`、`U11_EA20_LI_DME2_CONTROLS.json`（新增 `radical_vertical_sp_stab` 与 QC 项）。CN=4 自由基 Opt AnFreq（job 5268157）截至 00:29 运行中（约 5 循环，E 已从 -625.095261855 降至 -625.096694215 Eh）。
 - 成本：三 STAB +0.419 core-h，累计 277.63 core-h（208 条）。其余科学判断与 Round 190 相同：固定 n=2 下 CN 2→3 影响小、CN 3→4 使 EA 下降 0.5182 eV 且定位变为 UNRESOLVED；n 与 CN 都重要、非单调，临界配位数 NOT_IDENTIFIABLE。
+
+---
+
+## Round 192 更新（方法/基组敏感性：CN=3 Li 中心稳健；CN=4 在 wB97X-D4/def2-TZVP 下垂直 EA 转为 −0.0428 eV，Loewdin Li 自旋 0.5186 / 溶剂 0.4814，冲突仍在全部阈值）
+
+- 在冻结 r2SCAN-3c/SMD 阳离子几何上完成 n=2 CN=3 与 CN=4 的 **wB97X-D4/def2-TZVP** 阳离子/自由基单点（SMD(乙腈)，仅电子能，未重优化/频率/STAB，PROVISIONAL_FIXED_GEOMETRY_SP_ONLY；4 作业均收敛正常终止，QC 全通过；jobs 5268325/5268333 [CN=3]，5268320/5268323 [CN=4]）。
+- **CN=3：** wB97X-D4/TZVP 垂直 EA **+0.7435 eV**（r2SCAN 0.8150，位移 −0.0715）；Li 自旋 Mulliken 1.1260 / **Loewdin 0.8063**（溶剂 0.1937）；附着分数 Li Mulliken 1.1417/Loewdin 0.8055；默认阈值 0.75/0.80 仍 LI_CENTERED，0.90 时 Loewdin→MIXED。→ Li 中心结论对方法/基组方向稳健；定量 EA 未完全收敛（方法位移 −0.07 eV）。
+- **CN=4：** wB97X-D4/TZVP 垂直 EA **−0.0428 eV**（r2SCAN 0.2968，位移 −0.3396；比同层级 CN=3 低 0.7863 eV）——固定 r2SCAN 阳离子几何下，该层级垂直附加电子电子能略不利（未计 ZPE/弛豫/热自由能，未在 wB97X 层级重优化；不能直接外推绝热 EA 为负）。Li 自旋 Mulliken 1.1935（>1 带符号分区值）/**Loewdin 0.5186**（溶剂 **0.4814**）；附着分数 Li Mulliken 1.2450/Loewdin 0.5269（溶剂 0.4731）；默认阈值下 Mulliken LI_CENTERED vs Loewdin MIXED 冲突，**0.60–0.90 全部阈值均 UNRESOLVED**。→ CN=4 的低 EA/电子空间重分配不是 r2SCAN-3c 特有；在更大基组杂化泛函下 Loewdin 自旋与附着密度在 Li 与溶剂间近乎等分（52/48），强烈提示电子接受中心不再是纯 Li；但仍不能宣称已完成向 MIXED/溶剂中心的转换认证（Mulliken 冲突、缺 Δρ(r) 格点/Hirshfeld、多初猜与更高层级弛豫/STAB）。
+- **方法位移：** CN=3 −0.0715 eV vs CN=4 −0.3396 eV → CN=4 对泛函/基组更敏感；未做 TZVPD/增广基组、wB97X 层级几何重优化与频率/STAB。新增 `EA20_WB97X_SENSITIVITY.md`、`U11_EA20_WB97X_SENSITIVITY.json`、`ea20_wb97x_sensitivity.py`；CSV 加入 wB97X 列。CN=4 r2SCAN 还原态 Opt AnFreq job 5268157 仍运行（00:47 约 19 循环，E≈-625.107056 Eh）。

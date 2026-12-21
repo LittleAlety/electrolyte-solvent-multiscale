@@ -93,3 +93,13 @@
 - 全部正常终止、能量与对应垂直 SP 差 <10⁻⁴ Eh；三个垂直态波函数均稳定。因此 **CN=4 的定位冲突（Mulliken LI_CENTERED vs Loewdin MIXED → UNRESOLVED）不能用“波函数不稳定/SCF 未收敛”解释**；它是不同密度分区方案对同一稳定波函数的电子空间分布给出不一致结论，提示真实电子密度重分配/离域信号，需实空间密度差分与 Hirshfeld 等交叉验证（尚未做）。
 - 同时更新 `U11_EA20_LI_DME2.json`（`radical_vertical_sp_stab` 与 QC 字段）与 `U11_EA20_LI_DME2_CONTROLS.json`（A/B 的 `radical_vertical_sp_stab` 与 QC 字段）；状态仍为：CN=3 弛豫络合物通过 EA13 全门（vertical SP PROVISIONAL）；CN=2、CN=4 仅阳离子 Opt + 自由基垂直 SP（PROVISIONAL_SP_ONLY_QC_PASS），其中 CN=4 还原自由基 Opt AnFreq（job 5268157）仍在运行。
 - 成本：三 STAB 共 +0.419 core-h（5268235 0.146 + 5268236 0.144 + 5268237 0.129）→ 台账 **277.63 core-h（208 条）**。
+
+---
+
+## Round 192 更新：wB97X-D4/def2-TZVP 固定几何敏感性 —— CN=3 仍为 Li 中心（EA 0.7435 eV）；CN=4 垂直 EA 变为 −0.0428 eV、Loewdin Li 自旋降至 0.5186（溶剂 0.4814），定位冲突在全部阈值持续（UNRESOLVED）
+
+- 新提交并完成 4 个 wB97X-D4/def2-TZVP 固定 r2SCAN 几何单点（SMD(乙腈)，TightSCF SlowConv，仅电子能，PROVISIONAL_FIXED_GEOMETRY_SP_ONLY；全部 SCF 收敛、正常终止、QC 全通过）：CN=3 阳离子 job 5268325（E=-625.704094320253 Eh，4:42）、自由基 5268333（E=-625.731418735817 Eh，6:59）；CN=4 阳离子 5268320（E=-625.722647969870 Eh，5:13）、自由基 5268323（E=-625.721074898600 Eh，12:34）。
+- **CN=3：** 垂直 EA **+0.7435 eV**（相对 r2SCAN 0.8150 位移 −0.0715 eV）；Li 自旋 Mulliken 1.1260 / **Loewdin 0.8063**（溶剂 0.1937）；附着分数 Li Mulliken 1.1417 / Loewdin 0.8055；默认 0.75 与 0.80 仍 LI_CENTERED，0.90 时 Loewdin→MIXED（阈值敏感仅在最高阈值）。→ Li 中心结论对方法/基组方向稳健，但定量 EA 位移不可忽略。
+- **CN=4：** 垂直 EA **−0.0428 eV**（相对 r2SCAN 0.2968 位移 −0.3396 eV；比同层级 CN=3 低 0.7863 eV）——在冻结 r2SCAN 阳离子几何的电子能上，垂直附加电子略不利（未计 ZPE/弛豫/热自由能、未在 wB97X 重优化，不可直接外推绝热 EA 为负）；Li 自旋 Mulliken 1.1935 / **Loewdin 0.5186**（溶剂 **0.4814**）；附着分数 Li Mulliken 1.2450 / Loewdin 0.5269（溶剂 0.4731）；Mulliken 判 LI_CENTERED vs Loewdin 判 MIXED → **UNRESOLVED**，在 0.60–0.90 全部阈值下均冲突。→ CN=4 的异常不是 r2SCAN-3c 特有；在更大基组杂化泛函下电子自旋/附着密度在 Li 与溶剂间近乎等分，强烈提示电子接受中心不再是纯 Li，但仍未满足认证转换（缺实空间密度差分、多初猜、弛豫/频率/STAB）。
+- 新增脚本 `ea20_wb97x_sensitivity.py`、证据 `U11_EA20_WB97X_SENSITIVITY.json`、文档 `EA20_WB97X_SENSITIVITY.md`；CSV 增加 `EA_vertical_wB97X_D4_TZVP_eV` 等 4 列并填入 CN=3/CN=4 行。
+- CN=4 两个双齿还原自由基 r2SCAN Opt AnFreq（job 5268157）截至 00:47 仍在运行（约 19 循环，E 已降至 -625.107055784 Eh，较垂直 SP 降低约 0.0118 Eh ≈ 0.32 eV，提示显著结构/电子弛豫，最终 CN 需由优化几何重新判定）；待完成后解析。
