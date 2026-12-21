@@ -444,3 +444,10 @@ FAILS; the earlier 'DMSO +5.9%' agreement is withdrawn as an accidental single-r
 - 四溶剂方法位移（r2SCAN→TZVP）+0.1000～+0.1303 eV，基组位移（TZVP→TZVPD）+0.0136～+0.0179 eV；默认阈值下全部 LI_CENTERED，未观察到中心转向溶剂。TZVPD 四溶剂均出现 Mulliken 自旋 on Li >1 与负溶剂 Mulliken 自旋（弥散基组划分伪影/极化尾）→ 标记阈值敏感 LI_CENTERED（含弥散警示），不宣称 DIFFUSE，需 EA16 密度类指标。
 - `EA_METHOD_SENSITIVITY.csv` 重建为统一列（避免与旧历史表混列），`EA_METHOD_SENSITIVITY.md` 写入四溶剂完整表与结论；`EA_ORBITAL_CHARACTER.csv`/`U11_EA_ORBITAL_CHARACTER.json` 补全 AN/DMC s/p 分解；`U11_EA_METHOD_SENSITIVITY.json` 已刷新。
 - 成本：8 作业共 0.618 core-h（各 4 核，用时 0:30–2:31），台账更新至 267.13 core-h（193 条）。
+
+## Rounds 182–183 — EA16 电子附着密度（电荷变化判据）+ 真实数据科研图
+
+- 新增 `scripts/uer_v1.1/ea_attachment_density.py`：从阳离子(+1)到还原自由基(0)同一几何的 Mulliken/Loewdin 电荷变化积分片段电子附着密度 ΔN_Li = q_Li(cat) − q_Li(rad)，ΔN_solv = 1 − ΔN_Li；输出 `U11_EA_ATTACHMENT_DENSITY.json`、`docs/EA_ATTACHMENT_DENSITY.csv`（16 行：r2SCAN 垂直/弛豫 8 行 + EA17 TZVP/TZVPD 8 行）。
+  - r2SCAN-3c/SMD：ΔN_Li Mulliken 1.004–1.014，Loewdin 0.953–0.989；EA17 TZVP Mulliken 0.979–0.988、Loewdin 0.961–0.982；TZVPD Mulliken 1.039–1.224、Loewdin 0.831–0.957（Mulliken>1/负溶剂为划分伪影）。全部 16 条默认阈值定位 LI_CENTERED，且与自旋判据默认结论一致；TZVPD 下 DME/EC/DMC 阈值敏感（0.90 Loewdin→MIXED），AN 不敏感。→ 自旋密度与电子附着密度两种独立判据均指向 Li 获得约 0.95–1.01 个电子；仍缺 SOMO/密度差分等值面与实空间分区。
+- 新增 `scripts/uer_v1.1/ea_figures.py` 生成 5 张真实数据图（`docs/figures/`）：图 2 裸/络合物同定义 EA、图 3 定位-配位数（仅 n=1，n≥2 NOT_ESTIMABLE）、图 4 方法/基组敏感性（4 溶剂 × 3 层级）、图 5 筛选前后排序（NO_VALID_SOLVENT_RANKING）、补充图自旋 vs 附着密度。`docs/EA_FIGURES.md` 列明图 1、图 6 因数据缺失保持 NOT_ESTIMABLE（不伪造示意图）。修复了图 4 方法/基组键映射错误（tzvpd 曾被误归入 tzvp）。
+- 更新 `EA_SCIENTIFIC_CONCLUSIONS.md` Round 182–183 段；注册新证据 `U11_EA_ATTACHMENT_DENSITY.json`。本轮零新增 HPC 计算，台账保持 267.13 core-h（193 条）。

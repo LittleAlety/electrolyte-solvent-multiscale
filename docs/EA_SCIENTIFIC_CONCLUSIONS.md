@@ -112,3 +112,20 @@
   - TZVPD 在四溶剂上均出现 Mulliken 自旋 on Li >1（1.0482–1.2336）、溶剂 Mulliken 自旋为负（−0.0482～−0.2336），Loewdin Li 分数 0.8361–0.9616；DME/EC/DMC 阈值 0.90 时 Loewdin→MIXED（乙腈 Loewdin 0.9616 仍 LI，不敏感）。这是弥散基组下 Mulliken 划分的伪影/极化尾信号，表明**仅靠布居阈值无法在强 Li 中心与弥散尾之间作最终区分**，需 EA16 密度差分/实空间电子扩展指标；目前标记为阈值敏感的 LI_CENTERED（含弥散警示），不宣称 DIFFUSE。
   - 轨道 s/p 分解（`EA_ORBITAL_CHARACTER.csv`）补充了乙腈/DMC：TZVP 下乙腈 Li s 0.7173/p 0.2780（s 占 0.7207、溶剂 +0.0046），DMC Li s 0.7198/p 0.2742（s 占 0.7242、溶剂 +0.0060）；TZVPD 下乙腈 Li s 0.7624/p 0.2858（溶剂 −0.0482），DMC Li s 0.9439/p 0.2659（溶剂 −0.2097）。四种溶剂均 Li s/p 混合（约 70–81% s）。
   - 限制：全部 EA17 为固定几何 SP，无 STAB/频率/ZPE/热修正，是 PROVISIONAL 方法敏感性证据；关键体系在 wB97X-D4/TZVP 或 TZVPD 下重优化与频率/STAB 未做；增广基组（ma-def2-TZVP）Li 络合物未做；其它未完成项见上。
+
+---
+
+## Round 182–183 更新（EA16 电子附着密度 vs 自旋密度；真实数据科研图 2/3/4/5 + 补充图）
+
+1. **EA16 第二类独立判据——片段电子附着密度（电荷变化法）**：`ea_attachment_density.py` → `U11_EA_ATTACHMENT_DENSITY.json`、`EA_ATTACHMENT_DENSITY.csv`。定义 ΔN_Li = q_Li(阳离子 +1) − q_Li(还原自由基 0)（同一几何；Mulliken 与 Loewdin 两种电荷方案分别积分），ΔN_solvent = 1 − ΔN_Li；这是电子密度变化（附着密度）而非自旋密度。
+   - r2SCAN-3c/SMD 垂直 SP：Mulliken ΔN_Li 1.006–1.014，Loewdin 0.960–0.989（乙腈 1.014/0.989、DME 1.006/0.960、EC 1.008/0.982、DMC 1.014/0.978）；弛豫络合物：Mulliken 1.004–1.011、Loewdin 0.953–0.984。
+   - wB97X-D4/def2-TZVP：Mulliken ΔN_Li 0.979–0.988，Loewdin 0.961–0.982；wB97X-D4/def2-TZVPD：Mulliken 1.039–1.224（>1 的划分伪影，同自旋），Loewdin 0.831–0.957（DME 0.831、EC 0.850、DMC 0.841、AN 0.957）。
+   - 全部 16 条记录：附着密度默认阈值（0.75，Mulliken+Loewdin）判定均为 **LI_CENTERED**，且与自旋密度判定默认标签一致（spin_vs_attachment_same_default_label=True）；TZVPD 下 EC/DME/DMC 的附着密度阈值敏感（0.90 时 Loewdin→MIXED），乙腈不敏感。即**电子数变化（附着）与自旋密度两种独立判据都指向 Li 获得约 0.95–1.01 个电子**；Mulliken 略 >1 与溶剂 Mulliken 小负值是划分伪影。仍需真正的密度差分格点/等值面与实空间分区（尚未做），但“仅靠单个 Mulliken 电荷”已被排除：现在有自旋（Mulliken+Loewdin）、附着（Mulliken+Loewdin 电荷变化）、轨道角动量 s/p 分解三类证据。
+2. **真实数据科研图**（`ea_figures.py` → `docs/figures/`，说明见 `EA_FIGURES.md`）：
+   - 图 2（裸溶剂 vs Li 络合物同定义 EA）`EA_fig2_bare_vs_complex_EA.png`：数据来自 `U11_EA_DEFINITION_AUDIT.json`（r2SCAN-3c/SMD 绝热电子能；裸溶剂另加高层级/混合基组柱；注明还原目标不同）。
+   - 图 3（电子定位随配位数变化）`EA_fig3_localization_vs_coordination.png`：仅 n=1 真实点（Mulliken 圆点/Loewdin 叉），n=2,3,4 明确标 NOT_ESTIMABLE，无外推。
+   - 图 4（方法与基组敏感性）`EA_fig4_method_basis_sensitivity.png`：4 溶剂 × r2SCAN-3c / wB97X-D4/def2-TZVP / def2-TZVPD 的垂直 EA 与 Loewdin Li 自旋分数（固定 r2SCAN 几何）。
+   - 图 5（合法性筛选前后排序）`EA_fig5_ranking_before_after_state_filter.png`：裸溶剂 r2SCAN-3c/SMD 绝热 EA vs Li 络合物绝热 EA，标注严格筛选后 NO_VALID_SOLVENT_RANKING、极差压缩 89.9%、Spearman −1.0（探索性 4 分子）。
+   - 补充图（自旋密度 vs 电子附着密度）`EA_fig_extra_spin_vs_attachment.png`：r2SCAN-3c/SMD 与 wB97X-D4/def2-TZVP 的 Li 自旋分数、Mulliken/Loewdin 附着分数。
+   - **图 1（两种电子接受中心实际密度图）与图 6（通道竞争与不可辨识区域）保持 NOT_ESTIMABLE**：分别缺 SOMO/附着密度等值面/实空间格点数据（EA16 未完成）以及溶剂中心还原态能量（EA15 B/C/E 未跑、EA21 NOT_IDENTIFIABLE）；未用示意图冒充计算结果。
+3. 未完成清单不变：EA15 B/C/E、EA16 SOMO/密度差分/实空间分区/电子扩展、EA17 关键体系重优化、EA19 DME 构象、EA20 n=2–4、EA21 通道竞争、EA24 历史高层级补证。
