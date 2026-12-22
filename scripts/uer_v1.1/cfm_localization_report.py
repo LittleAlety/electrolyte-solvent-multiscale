@@ -30,14 +30,17 @@ m = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(m)
 
 STATES = [
     # key, label, radical dir, cation dir, n_solvent, CN, geometry, method
-    ("n1_CN2_vertical", "n=1 CN=2 bidentate (DME)", "cfm04_n1cn2_radical_dens", "cfm04_n1cn2_cation_dens", 1, 2, "cation geometry (vertical)", "r2SCAN-3c/SMD"),
+    # CORRIGENDUM 2026-12-22: key n1_CN2_vertical is kept only as a stable identifier. The n=1 radical
+    # density/SOMO cubes were actually produced from the RELAXED radical wavefunction
+    # (ea19_dme_bidentate_radical_opt, see CFM30_GEOMETRY_PROVENANCE.json), not from the vertical SP.
+    ("n1_CN2_vertical", "n=1 CN=2 bidentate (DME), relaxed radical [key n1_CN2_vertical retained; first-pass 'vertical' label was wrong]", "cfm04_n1cn2_radical_dens", "cfm04_n1cn2_cation_dens", 1, 2, "reduced-optimized geometry (relaxed); first-pass label 'cation geometry (vertical)' was WRONG (corrigendum 2026-12-22)", "r2SCAN-3c/SMD"),
     ("n2_CN3_vertical", "n=2 CN=3 bidentate+monodentate", "cfm04_cn3_radical_dens", "cfm04_cn3_cation_dens", 2, 3, "cation geometry (vertical)", "r2SCAN-3c/SMD"),
     ("n2_CN4_vertical", "n=2 CN=4 two bidentate", "cfm04_cn4_radical_dens", "cfm04_cn4_cation_dens", 2, 4, "cation geometry (vertical)", "r2SCAN-3c/SMD"),
     ("n2_CN4_relaxed", "n=2 CN=4 two bidentate", "cfm05_cn4_radical_at_redgeom", "cfm05_cn4_cation_at_redgeom", 2, 4, "reduced-optimized geometry (relaxed)", "r2SCAN-3c/SMD"),
 ]
 
 POP = {
-    "n1_CN2_vertical": {"mulliken_li": 0.9913, "loewdin_li": 0.9354, "attach_loewdin_li": None, "source": "U11_EA19_DME_BIDENTATE.json (vertical SP)"},
+    "n1_CN2_vertical": {"mulliken_li": 0.9930, "loewdin_li": 0.9391, "attach_loewdin_li": None, "source": "U11_EA19_DME_BIDENTATE.json radical_opt (0.993042/0.939068) - matches the relaxed geometry of the cfm04 n1 cube; the earlier vertical-SP values 0.9913/0.9354 belong to the vertical state, not this cube"},
     "n2_CN3_vertical": {"mulliken_li": 1.1533, "loewdin_li": 0.7888, "attach_loewdin_li": 0.7935, "source": "U11_EA20_LI_DME2.json"},
     "n2_CN4_vertical": {"mulliken_li": 1.1987, "loewdin_li": 0.6623, "attach_loewdin_li": 0.6719, "source": "U11_EA20_LI_DME2_CONTROLS.json"},
     "n2_CN4_relaxed": {"mulliken_li": 1.0880, "loewdin_li": 0.8297, "attach_loewdin_li": 0.7152, "source": "U11_EA20_LI_DME2_CONTROLS.json (relaxed Opt)"},

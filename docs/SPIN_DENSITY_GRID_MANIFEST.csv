@@ -1,5 +1,5 @@
 state_key,label,grid,grid_volume_bohr3,n_atoms,li_position_bohr,geometry,method
-n1_CN2_vertical,n=1 CN=2 bidentate (DME),100x100x100,0.011761,17,"[2.6166, -3.5323, -3.2028]",cation geometry (vertical),r2SCAN-3c/SMD
+n1_CN2_vertical,"n=1 CN=2 bidentate (DME), relaxed radical [key n1_CN2_vertical retained; first-pass 'vertical' label was wrong]",100x100x100,0.011761,17,"[2.6166, -3.5323, -3.2028]",reduced-optimized geometry (relaxed); first-pass label 'cation geometry (vertical)' was WRONG (corrigendum 2026-12-22),r2SCAN-3c/SMD
 n2_CN3_vertical,n=2 CN=3 bidentate+monodentate,100x100x100,0.01936,33,"[2.6162, -4.1243, -2.6384]",cation geometry (vertical),r2SCAN-3c/SMD
 n2_CN4_vertical,n=2 CN=4 two bidentate,100x100x100,0.018377,33,"[2.5808, -3.5057, -3.1861]",cation geometry (vertical),r2SCAN-3c/SMD
 n2_CN4_relaxed,n=2 CN=4 two bidentate,100x100x100,0.019099,33,"[1.5881, -3.2513, -4.2677]",reduced-optimized geometry (relaxed),r2SCAN-3c/SMD

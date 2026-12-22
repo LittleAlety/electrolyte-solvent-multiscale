@@ -19,7 +19,7 @@ def _audit():
 def test_cfm30_energies_and_frequencies_reproduced():
     a = _audit()
     s = a["summary"]
-    assert s["n_EA_states_audited"] == 10
+    assert s["n_EA_states_audited"] == 11
     assert s["max_abs_EA_deviation_eV"] <= 1e-4
     assert s["max_abs_relative_energy_deviation_eV"] <= 1e-4
     for r in a["energy_audit"]:

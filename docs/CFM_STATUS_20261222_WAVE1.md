@@ -93,3 +93,8 @@ HPC 队列：CFM03（5279737）运行中，其余空闲；当前无排队作业�
 - wB97X-D4/def2-TZVP 阳离子重优化（5280729）：9 循环 HURRAY，E=−625.723267824730，仍 CN=4（Li–O 1.936–1.943 Å），与 r2SCAN 几何最大位移 0.062 Å。
 - 已提交 TZVPD 自由基 STAB（5282468）检验该弥散态稳定性。
 - 产物：`DIFFUSE_BASIS_SENSITIVITY.csv`、`CFM08_HIGH_LEVEL_EA_QC.json`、更新 `ELECTRON_STATE_METHOD_BASIS_MATRIX.csv`。
+
+---
+
+## 更正（2026-12-22，CFM30 独立审计发现；详见 `CFM_CORRIGENDUM_N1_GEOMETRY_20261222.md`）
+本文件把 n=1 CN=2 的自旋密度/SOMO/150³ 立方体标为“垂直（cation geometry）”，**该标注错误**：这些立方体实际来自**弛豫自由基**波函数（`ea19_dme_bidentate_radical_opt/job.gbw`，几何为弛豫自由基优化几何，与阳离子优化几何对齐 RMSD 0.0282 Å）。数值本身对“弛豫的 n=1 CN=2 双齿自由基”有效：自旋 Voronoi Li 0.7686、rms 2.402 Å、≤2 Å 0.4566、>4 Å 0.0431；SOMO 0.6983/2.135 Å/0.5277/0.0097/PR 307；判定 LI_CENTERED_COMPACT 不变（配套布居应为 radical_opt 的 0.9930/0.9391，而非垂直 SP 的 0.9913/0.9354）。n=1 Δρ 除原点差 0.034007 Bohr 外还存在跨几何问题，维持 NOT_ESTIMABLE。n=2 全部数字与结论不变。真正的 n=1 垂直态密度与 SOMO 已提交重算：5286294、5286295（结果待回填）。

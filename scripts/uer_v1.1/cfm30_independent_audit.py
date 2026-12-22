@@ -53,7 +53,10 @@ EA_STATES = [
     ("n=2 CN=4 relaxed adiabatic (r2SCAN-3c/SMD)", "ea20_li_dme2_2bi_cation_opt", "ea20_li_dme2_2bi_radical_opt", 0.6248, "CFM03_11"),
     ("n=2 CN=3 relaxed adiabatic (r2SCAN-3c/SMD)", "ea20_li_dme2_cation_opt", "ea20_li_dme2_radical_opt", 1.0202, "CFM03_11"),
     ("n=2 CN=2 relaxed adiabatic (r2SCAN-3c/SMD) [SADDLE geometry]", "ea20_li_dme2_2mono_cation_opt", "cfm03_cn2_radical_opt", 1.3221, "CFM03_11"),
-    ("n=1 CN=2 bidentate vertical (r2SCAN-3c/SMD)", "cfm04_n1cn2_cation_dens", "cfm04_n1cn2_radical_dens", 1.3341, "EA20_COORDINATION_BOUNDARY (n=1 bidentate adiabatic)"),
+    # CORRIGENDUM 2026-12-22: cfm04_n1cn2_radical_dens was computed from the RELAXED radical gbw/geometry,
+    # so the pair below is the ADIABATIC energy difference, not a vertical EA.
+    ("n=1 CN=2 bidentate adiabatic (cation-opt energy - relaxed-radical energy; cfm04 n1 radical cube is at the relaxed geometry)", "ea19_dme_bidentate_cation_opt", "ea19_dme_bidentate_radical_opt", 1.3341, "EA19 / EA20_COORDINATION_BOUNDARY (adiabatic)"),
+    ("n=1 CN=2 bidentate vertical (EA19 radical SP at cation geometry)", "ea19_dme_bidentate_cation_opt", "ea19_dme_bidentate_radical_sp", 1.3253, "EA19 / EA20_COORDINATION_BOUNDARY (vertical)"),
     ("n=2 CN=4 vertical (wB97X-D4/def2-TZVP, r2SCAN geom)", "cfm08_cn4v_wb97x_cation_dens", "cfm08_cn4v_wb97x_radical_dens", -0.0429, "CFM08 method/basis matrix"),
     ("n=2 CN=4 vertical (wB97X-D4/def2-TZVPD, r2SCAN geom)", "cfm08_cn4v_tzvpd_cation_sp", "cfm08_cn4v_tzvpd_radical_sp", 0.8821, "CFM08 method/basis matrix"),
     ("n=2 CN=4 vertical (wB97X-D4/def2-TZVP @ wB97X-opt cation geom)", "cfm08_cn4v_wb97x_cation_opt", "cfm08_cn4v_wb97xgeom_radical_sp", -0.0408, "CFM08 method/basis matrix"),
@@ -206,7 +209,7 @@ def cube_metrics(cube, square=False, chunk=25):
 
 # (state_key, cube relative path, square?, reported dict, reported source)
 SPIN_AUDIT = [
-    ("n1_CN2_vertical_100", "cfm04_n1cn2_radical_dens/spindens.cube", False,
+    ("n1_CN2_relaxed_100 [first-pass key n1_CN2_vertical; cube is the RELAXED radical]", "cfm04_n1cn2_radical_dens/spindens.cube", False,
      {"integral": 0.99806, "voronoi_li_fraction": 0.7686, "rms_radius_A": 2.402, "fraction_within_2A": 0.4566, "fraction_beyond_4A": 0.0431}, "SPIN_DENSITY_INTEGRATION.csv"),
     ("n2_CN3_vertical_100", "cfm04_cn3_radical_dens/spindens.cube", False,
      {"integral": 0.99968, "voronoi_li_fraction": 0.299, "rms_radius_A": 2.843, "fraction_within_2A": 0.2971, "fraction_beyond_4A": 0.1035}, "SPIN_DENSITY_INTEGRATION.csv"),
@@ -226,7 +229,7 @@ SPIN_AUDIT = [
      {"integral": 0.99979, "voronoi_li_fraction": 0.042, "rms_radius_A": 3.375, "fraction_within_2A": 0.1036, "fraction_beyond_4A": 0.2028}, "ELECTRON_STATE_METHOD_BASIS_MATRIX.csv"),
 ]
 SOMO_AUDIT = [
-    ("n1_CN2_vertical_SOMO_mo27", "cfm06_somo_n1cn2/job.mo27a.cube", True,
+    ("n1_CN2_relaxed_SOMO_mo27 [first-pass key n1_CN2_vertical; gbw = radical_opt relaxed]", "cfm06_somo_n1cn2/job.mo27a.cube", True,
      {"integral": 0.99999, "voronoi_li_fraction": 0.6983, "rms_radius_A": 2.135, "fraction_within_2A": 0.5277, "fraction_beyond_4A": 0.0097, "participation_ratio": 307.0}, "SOMO_SPATIAL_METRICS.csv"),
     ("n2_CN4_vertical_SOMO_mo52", "cfm06_somo_cn4v/job.mo52a.cube", True,
      {"integral": 0.99965, "voronoi_li_fraction": 0.0402, "rms_radius_A": 3.466, "fraction_within_2A": 0.1395, "fraction_beyond_4A": 0.2844, "participation_ratio": 382.2}, "SOMO_SPATIAL_METRICS.csv"),
@@ -338,6 +341,7 @@ out = {
         "Agreement verifies arithmetic reproducibility and file parsing only; it does not validate r2SCAN-3c/SMD or wB97X-D4 approximations, basis-set completeness, or the physical interpretation.",
         "Cube metrics use rectangular-grid sums and a nearest-atom (Voronoi) partition identical in definition to, but implemented independently of, the original analysis; tiny deviations reflect rounding in the reported tables.",
         "Delta-rho is computed only when dims, origin, voxel axes and atom positions are identical to <1e-8 Bohr; mismatched pairs are refused, not interpolated.",
+        "CORRIGENDUM (found by this audit, see CFM30_GEOMETRY_PROVENANCE.json): the n=1 radical density cubes (100^3 and 150^3) and the n=1 SOMO cube were computed from the RELAXED radical wavefunction (ea19_dme_bidentate_radical_opt), not from the vertical radical SP. Their numbers are valid for the relaxed n=1 radical; first-pass tables labeled them 'vertical' - labels are corrected. The n=1 Delta-rho pair is additionally cross-geometry and stays refused. No n=2 number or conclusion changes.",
         "For MO cubes the header field natoms is negative and an extra line (nmo index) precedes the data; values are treated as psi and squared.",
         "Participation ratio is defined as PR = 1 / integral(rho^2 dV) with rho = psi^2 (inverse participation ratio of the density). The originally reported PR values were reproduced with this definition to within 0.3 (<=0.1%); an alternative grid-count definition (sum rho)^2/sum rho^2 differs by a factor 1/dV and is NOT what was reported.",
     ],
