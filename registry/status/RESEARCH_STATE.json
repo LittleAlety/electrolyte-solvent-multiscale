@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "f3a32378 (CFM10 STAB stable + EC2 radical Opt submitted + ledger 321.10; prior bdf4598d CFM09 STAB, 4eb4de28 radical SP, 598fec2b cations/n1 redo, bea77ee1 CFM30 audit)",
+  "head": "ab2d37b3 (CFM23-25 information-value NOT_ESTIMABLE status + CFM09 A radical Opt submitted; prior 9121638f CFM10 STAB/EC2 Opt, bdf4598d CFM09 STAB, 4eb4de28 radical SP, 598fec2b cations/n1 redo, bea77ee1 CFM30 audit)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
