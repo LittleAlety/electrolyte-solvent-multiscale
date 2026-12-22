@@ -188,6 +188,15 @@ EA_vert = E(cation, optimized geometry) − E(radical, same frozen geometry)。�
 - 未重试 AnFreq：49 原子解析 Hessian 单次已耗 1.2 h 且在 CPSCF 第 13 迭代发散；数值 Hessian 需 ~294 个位移、代价过高。B（5292593）的 AnFreq 仍在运行（3:40 剩余）。
 - 台账：**359.19 core-h / 274 条**；CFM 阶段 **74.83 core-h / 60 作业（20.8%）**；浪费 3.9268 core-h（5.2%）。
 
+## 3.9 追加（22:45）：CFM09 B 自由基 Opt+AnFreq 正常完成 —— **CN=6（三双齿）为频率验证极小；绝热 EA 仍为负（−0.1717 eV）**
+
+作业 **5292593**（02:21:10，**9.4111 core-h**，已记账）`TERMINATED NORMALLY`：Opt 17 循环收敛，E = **−933.887830715362 Eh**；解析 AnFreq 147 扰动 CPSCF 收敛（15 迭代）并组装 Hessian → **141 个振动模式，0 个虚频**，最低五个实频 **19.29、35.13、44.49、47.42、57.02 cm⁻¹**；**ZPE 0.42248521 Eh**；H −933.43668991 Eh；G −933.51959201 Eh；S² = 0.750413。
+
+- 最终几何 **CN=6**：三个双齿 DME 全保留（Li–O 2.109、2.111、2.118、2.128、2.130、2.134 Å），无配体逐出。
+- **电子绝热 EA = −0.1717 eV**（垂直 −0.1959 eV，弛豫增益仅 +0.0242 eV）→ 保留三双齿的 [Li(DME)3]• 仍不利；ZPE 校正 EA NOT_ESTIMABLE（阳离子无频率）。
+- 与 A 对照：**A 派生（逐出单齿 DME → [Li(DME)2]• CN=4 + 自由 DME）比 B 派生 CN=6 低 0.4378 eV**（电子能）；A 的 Opt 收敛但解析 AnFreq 崩溃（频率未验证）；B 频率验证通过。→ **n=3 还原的首选通道是解离式**，其电子绝热（解离）EA 为 +0.4748 eV。
+- 证据 `CFM09_RADICAL_OPT_RESULTS.json`（资产 `ASSET-U11-CFM09-RADICAL-OPT-RESULTS`）。
+
 ## 4. 下一步
 
 1. 5287844/5287845/5287849 完成后：解析 CFM09 A/B 自由基垂直 EA、S²、Mulliken/Loewdin 自旋，比较 CN=5 与 CN=6 的还原态；cis EC 同 trans 比较。

@@ -13,7 +13,7 @@
 | CFM06 | DONE（第一轮）：4 个 SOMO + 真垂直 n=1 SOMO；SOMO 非定位的充分判据；自然差分轨道未做 | `SOMO_SPATIAL_METRICS.csv`、`CFM_N1_VERTICAL_REDO.json` |
 | CFM07 | DONE（第一轮）：多判据交叉验证 + 分区稳健性（Voronoi vs 共价盆地）；Hirshfeld/stockholder 未做 | `ELECTRON_LOCALIZATION_CROSS_VALIDATION.csv`、`PARTITION_ROBUSTNESS.csv` |
 | CFM08 | **部分**：TZVP 下弥散持续、TZVPD EA 符号反转且 STAB 数值发散（ABSTAIN）；**wB97X/TZVP 自由基几何重优化运行中（5293824）**；wB97X 频率未做 | `CFM08_METHOD_BASIS_MATRIX.json`、`CFM08_STAGE3_WB97X_RADICAL_OPT.json` |
-| CFM09 | **部分**：n=3 两个阳离子极小（CN=5 2双齿+1单齿；CN=6 三双齿，低 0.2086 eV）；自由基垂直 SP：EA 均负（−0.0216 / −0.1959 eV）、Loewdin Li 0.517/0.481；STAB：B 稳定 (+3.379e-2)，A 数值失败；**A 自由基 Opt 收敛并逐出单齿 DME → [Li(DME)2]• CN=4 + DME，解离式电子绝热 EA +0.4748 eV**（AnFreq 崩溃，频率未验证）；**B 自由基 Opt 收敛保留 CN=6，绝热 EA −0.1717 eV**（AnFreq 运行中） | `CFM09_DME3_CAMPAIGN.json`、`CFM09_CFM10_FIRST_RESULTS.md` |
+| CFM09 | **部分**（r2SCAN-3c/SMD）：n=3 两个阳离子极小（CN=5 2双齿+1单齿；CN=6 三双齿，低 0.2086 eV）；自由基垂直 SP：EA 均负（−0.0216 / −0.1959 eV）、Loewdin Li 0.517/0.481；STAB：B 稳定 (+3.379e-2)，A 数值失败；**A 自由基 Opt 收敛并逐出单齿 DME → [Li(DME)2]• CN=4 + DME，解离式电子绝热 EA +0.4748 eV**（AnFreq 崩溃，频率未验证）；**B 自由基 Opt 收敛保留 CN=6，绝热 EA −0.1717 eV；解析 AnFreq 正常完成：141 模式、0 虚频、最低实频 19.29 cm⁻¹、ZPE 0.42248521 Eh → 频率验证极小** | `CFM09_DME3_CAMPAIGN.json`、`CFM09_RADICAL_OPT_RESULTS.json`、`CFM09_CFM10_FIRST_RESULTS.md` |
 | CFM10 | **DONE（r2SCAN-3c/SMD）**：cis/trans 阳离子均 CN=2（cis 低 0.027 eV）；自由基垂直 SP：EA +0.9394/+1.0651 eV，STAB 均稳定；自由基 Opt+AnFreq 均真极小（0 虚频）；**trans 派生极小为配体（碳酸酯）中心（Loewdin Li 0.0329，VorLi 0.0142，rms 3.290 Å）且比 cis 派生 Li 中心极小（Loewdin 0.9463，VorLi 0.8018，rms 2.485 Å）低 0.3710 eV** | `CFM10_EC2_CAMPAIGN.json`、`CFM10_RADICAL_OPT_RESULTS.json`、`CFM10_RELAXED_DENSITY.json` |
 | CFM11 | DONE（电子能、单构象）：阳离子相对能 CN4 0 / CN3 +0.5406 / CN2 +1.1355 eV；绝热 EA CN2 1.3221 > CN3 1.0202 > CN4 0.6248；还原态相对能 CN4 0 / CN3 +0.1452 / CN2 +0.4382 eV | `CFM03_11_CN2_REDUCED_AND_CONFORMER.md` |
 | CFM12 | 未启动（DME 高层级虚频重优化+频率；EC/DMC 高层级频率与 STAB） | — |
@@ -42,21 +42,21 @@
 5. **n=1 修正**：首次报告的 n=1 密度/SOMO 立方体来自**弛豫自由基**（非垂直）；真垂直重算后同样紧凑（VorLi 0.7576、rms 2.411 Å；SOMO 0.6835、2.140 Å），且与阳离子 cube 同格点 → 真垂直 Δρ **0.998394**（误差 −1.606e-3，VorLi(Δρ) 0.7505、rms 2.511 Å）。
 6. **构型竞争依赖还原/弛豫**：垂直 EA 排序 CN=2≈CN=3≫CN=4（0.8056/0.8150/0.2968 eV）与绝热排序（1.3221/1.0202/0.6248 eV）不同；还原使 CN=4 的领先优势从 0.5406 eV（对 CN=3）缩至 0.1452 eV、对 CN=2 从 1.1355 缩至 0.4382 eV（仅电子能）。
 7. **EC2 对照**：两个弛豫极小中，**配体中心的 trans 派生态更低**（EA +1.6845 eV），Li 中心紧凑的 cis 派生态高 0.3710 eV（EA +1.2866 eV）；垂直布居（Loewdin 0.836/0.906）具误导性——与 n=2 DME 相反的极化方向。
-8. **n=3**：两个阳离子极小（CN=5、CN=6）；垂直 EA 均负；逐出单齿 DME 后 [Li(DME)2]•(CN=4)+DME 是能量最低的还原通道（解离式电子绝热 EA +0.4748 eV），保留三双齿的 CN=6 还原态仍不利（−0.1717 eV）。两者频率验证未完成（A AnFreq 崩溃、B 运行中）。
+8. **n=3**：两个阳离子极小（CN=5、CN=6）；垂直 EA 均负；逐出单齿 DME 后 [Li(DME)2]•(CN=4)+DME 是能量最低的还原通道（解离式电子绝热 EA +0.4748 eV，A 的 Opt 收敛但 AnFreq 崩溃、频率未验证）；保留三双齿的 CN=6 还原态经解析 AnFreq 验证为**局部极小**（141 模式、0 虚频、最低实频 19.29 cm⁻¹、ZPE 0.42248521 Eh），但绝热 EA 仍为负（−0.1717 eV，不利），且比 A 派生通道高 0.4378 eV。
 9. **方法/基组**：垂直 EA 符号随基组翻转（r2SCAN +0.2968 → wB97X/TZVP −0.0429 → TZVPD +0.8821 eV）；符号反转归因于弥散基组而非几何（wB97X 阳离子重优化仍 CN=4，最大位移 0.062 Å）；弥散定性在所有层级保持。
 10. **MD 与信息价值**：固定电荷 MD 的 ε 系统性偏低且种子离散大（NOT_CONVERGED）；L0 跨家族不足（线性崩溃、树集成有限正 R²）；L1–L4 增量信息价值在当前数据上均 NOT_ESTIMABLE。
 
 ## 3. 未定 / 不可估（明示）
 
-- **未完成的计算**：CFM08 wB97X/TZVP 自由基几何重优化（运行中 5293824）与频率；CFM09 B AnFreq（运行中 5292593）；CFM12 高点频率；CFM13/14、16、18、20。
+- **未完成的计算**：CFM08 wB97X/TZVP 自由基几何重优化（运行中 5293824）与频率；CFM12 高点频率；CFM13/14、16、18、20。
 - **NOT_ESTIMABLE**：所有 ZPE 校正绝热 EA（缺阳离子频率）；EC2/n=3 的 ZPE 校正 EA；n=2 CN=3 弛豫态实空间密度（未算）与 Δρ（无同几何阳离子 cube）；L1 ΔR²；L2/L3/L4 增量价值；V^E（数据缺失）；CFM19。
 - **数值限制**：TZVPD 态 STAB 数值发散（ABSTAIN）；CFM09 A 的 STAB 与 AnFreq 均数值失败（Davidson / SCF RESPONSE segfault）；没有对 wB97X/TZVP 或更高层级做全态频率验证。
 - **总框架**：MPIST 充分性 NOT_IDENTIFIABLE；统一理论 NOT_ESTABLISHED。
 
 ## 4. 成本（sacct 实测，截至 21:40）
 
-- 台账 **359.19 core-h / 274 条**（2026-12-22T21:40 快照）；CFM 确认阶段 **74.83 core-h / 60 作业（20.8%）**；失败/取消浪费 3.9268 core-h（5.2%）。
-- 运行中未计：5292593（CFM09 B radical Opt AnFreq）、5293824（CFM08 wB97X radical Opt）。
+- 台账 **368.61 core-h / 275 条**（2026-12-22T22:45 快照）；CFM 确认阶段 **84.24 core-h / 61 作业（22.9%）**；失败/取消浪费 3.9268 core-h（4.7%）。
+- 运行中未计：5293824（CFM08 wB97X-D4/def2-TZVP CN=4 radical Opt）。
 - 详表：`CFM27_COST_RISK_PARETO.md` / `CFM27_COST_BY_WORK_PACKAGE.csv`。
 
 ## 5. 更正记录（`RESEARCH_STATE.corrigenda`）
