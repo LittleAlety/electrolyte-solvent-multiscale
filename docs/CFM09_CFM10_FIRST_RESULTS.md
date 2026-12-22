@@ -50,7 +50,7 @@
 | 5287849 | CFM10 cis 自由基垂直 SP | 00:01:35 | 4 | 0.1056 |
 | 合计（9 作业） | | | | **8.2646** |
 
-台账：**320.27 core-h / 262 条**；CFM 阶段 **35.90 core-h / 48 作业（11.2%）**；浪费 3.6357 core-h（10.1%）。运行/排队未计：5285862（紧格点 NumFreq，17:17 已 68/192 位移）、5288052、5288053、5288054（STAB）。
+台账（17:25）：**320.86 core-h / 264 条**；CFM 阶段 **36.49 core-h / 50 作业（11.4%）**；浪费 3.9268 core-h（10.8%）。运行中未计：5285862（紧格点 NumFreq，17:22 已 71/192 位移）、5288054（cis STAB）、5288155（trans STAB）。
 
 ## 3.1 追加（17:20）：三个自由基垂直 SP 均已完成（5287844、5287845、5287849）
 
@@ -74,6 +74,18 @@ EA_vert = E(cation, optimized geometry) − E(radical, same frozen geometry)。�
 - 但 EC 的 EA 高（碳酸酯基团本身电子亲和能较大）可能来自羰基 π* 受体而非 Li 1s 型轨道；**Mulliken/Loewdin 布居不能区分"Li 上"与"配体 π* 上"**。必须做 STAB、自由基 Opt+频率与实空间自旋/附着密度后才能判定。**PROVISIONAL_SP_ONLY，不宣称 EC 还原态是 Li 中心定域态。**
 
 **已提交的后续作业**：5288052（CFM09 A 自由基 SP+STAB，运行中）、5288053（CFM09 B 自由基 SP+STAB，运行中）、5288054（CFM10 cis 自由基 SP+STAB，PENDING）。待提交：CFM10 trans 自由基 STAB、自由基 Opt+AnFreq、实空间 cube。
+
+## 3.2 追加（17:25）：CFM09 自由基 STAB —— B 稳定，A 数值失败（如实记录）
+
+| 作业 | 体系 | sacct | ORCA 实际输出 | 结论 |
+|---|---|---|---|---|
+| 5288053 | CFM09 B（CN=6，3 双齿）自由基垂直 SP + STAB | COMPLETED，00:04:33，0.3033 core-h | `TERMINATED NORMALLY`；最低稳定性矩阵本征值 **+3.379e-2 → wavefunction is stable**；E=−933.886939949560 Eh | **波函数 SCF 稳定**（仅指该冻结几何下的垂直自由基波函数；不表示几何极小） |
+| 5288052 | CFM09 A（CN=5，2 双齿+1 单齿）自由基垂直 SP + STAB | COMPLETED，00:04:22，0.2911 core-h（exit 0:0） | **ORCA error termination in LEANSCF**：STAB Davidson 对角化在第 0 迭代失败 `Diagonalization failed with error code: -5`（维数 69844，3 roots，15 trial vectors），MPI signal 6 (Aborted) | **无数值稳定性结论**；计为失败输出并记为浪费成本 0.2911 core-h。不是"不稳定"的证据，只是数值方法失败 |
+
+- **重要记账诚实性**：run.sbatch 只 grep 能量/终止行，不传播 ORCA 退出码，因此 slurm sacct 把 5288052 标为 COMPLETED；但 ORCA 输出明确显示 STAB 阶段崩溃。本台账以 ORCA 输出为准，把 5288052 计为 `FAILED_OUTPUT_STAB_DAVIDSON_DIAG_ERROR_MINUS5` 并计入浪费。
+- A 的 STAB 失败可能与 CN=5 自由基态近简并/近线性依赖有关；未尝试重试。若重试，应改变数值设置（如不同积分格点/收敛策略）并事先声明，不能把失败当作"不稳定"。
+- 已提交 CFM10 trans 自由基 STAB（5288155，运行中）；cis STAB 5288054 运行中。
+- 成本更新：台账 **320.86 core-h / 264 条**；CFM 阶段 **36.49 core-h / 50 作业（11.4%）**；浪费 **3.9268 core-h（10.8%）**。
 
 ## 4. 下一步
 
