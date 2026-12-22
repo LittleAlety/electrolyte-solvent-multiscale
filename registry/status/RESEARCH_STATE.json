@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "9c4d1bbc (CFM03 tight-NumFreq adjudication -> saddle withdrawn; CFM26 regenerated ACCEPT 5/ESCALATE 7/ABSTAIN 1; CN=2 relaxed density 5292168; ledger 344.35 core-h/269; prior 2c4e84e7 CFM10 radical Opt, ab2d37b3 CFM23-25, a12a5187 CFM10 STAB, bdf4598d CFM09 STAB, 4eb4de28 CFM09/CFM10 radical SP, 598fec2b cations+n1 redo, bea77ee1 CFM30 audit)",
+  "head": "da42a2d2 (CFM03 CN=2 relaxed real-space density: LI_CENTERED_COMPACT, geometry-provenance guard; ledger 344.62 core-h/271; prior 9c4d1bbc tight-NumFreq adjudication + CFM26 regen, 2c4e84e7 CFM10 radical Opt, ab2d37b3 CFM23-25, bea77ee1 CFM30 audit)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
@@ -262,15 +262,15 @@
     ]
   },
   "ledger": {
-    "total_core_hours": 344.35,
-    "job_records": 269,
-    "hpc_queue": "2 RUNNING: 5288516 CFM09 A radical Opt AnFreq; 5292168 CN=2 relaxed radical density SP (MOREAD from cfm03_cn2_radical_opt gbw)",
+    "total_core_hours": 344.62,
+    "job_records": 271,
+    "hpc_queue": "1 RUNNING: 5288516 CFM09 A radical Opt AnFreq (~2:20)",
     "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
-    "verified_at": "2026-12-22T19:58+08:00",
+    "verified_at": "2026-12-22T20:15+08:00",
     "not_yet_booked": [
       "5288516 CFM09 A radical Opt running"
     ],
-    "note": "CFM03 tight NumFreq 16.3678; CFM10 EC2 cations 0.3667+2.3167, radical SP 0.0967+0.1056, STAB 0.1244+0.1178, radical Opt AnFreq 3.4747+3.3989; CFM09 cations 3.2356+1.96, radical SP 0.2711+0.2311, STAB 0.2911(failed waste)+0.3033; n=1 redo 0.0467+0.0011; cancelled tight attempt 1.0656"
+    "note": "CFM03: tight NumFreq 16.3678, final-geometry density 5292367 0.1344, input-geometry density 5292168 0.1400 (provenance only), standard NumFreq 7.430, displaced reopts 2.1856, radical Opt 4.5433; CFM10 EC2 cations 0.3667+2.3167, radical SP 0.0967+0.1056, STAB 0.1244+0.1178, radical Opt AnFreq 3.4747+3.3989; CFM09 cations 3.2356+1.96, radical SP 0.2711+0.2311, STAB 0.2911(failed waste)+0.3033; n=1 redo 0.0467+0.0011; cancelled tight attempt 1.0656"
   },
   "freeze_manifest": {
     "path": "docs/EA_EVIDENCE_MANIFEST_SHA256.csv",
