@@ -1,0 +1,3 @@
+case,dim,dV_bohr3,spin_integral,spin_voronoi_li,spin_rms_radius_A,drho_integral,drho_error
+n=2 CN=4 two-bidentate vertical,100,0.018377,0.99966,0.0207,3.636,0.99974,-0.000256
+n=2 CN=4 two-bidentate vertical,150,0.00539,0.99953,0.0208,3.636,0.99954,-0.000456

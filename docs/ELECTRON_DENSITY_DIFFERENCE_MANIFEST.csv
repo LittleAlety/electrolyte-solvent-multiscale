@@ -1,0 +1,5 @@
+state_key,label,CN,geometry,cation_radical_grid_identical,grid_check,drho_integral_electrons,drho_integral_error,drho_positive_electrons,drho_negative_electrons,drho_voronoi_li_fraction,drho_voronoi_solvent_fraction,cation_electrons_integrated,radical_electrons_integrated
+n1_CN2_vertical,n=1 CN=2 bidentate (DME),2,cation geometry (vertical),False,origin differs 0.03400699999999901,1.02354,0.023535,2.98709,-1.96355,0.7712,0.2288,51.949,52.973
+n2_CN3_vertical,n=2 CN=3 bidentate+monodentate,3,cation geometry (vertical),True,identical,0.99965,-0.000348,1.07587,-0.07622,0.292,0.708,102.97,103.97
+n2_CN4_vertical,n=2 CN=4 two bidentate,4,cation geometry (vertical),True,identical,0.99974,-0.000256,1.06172,-0.06198,0.0195,0.9805,101.949,102.948
+n2_CN4_relaxed,n=2 CN=4 two bidentate,4,reduced-optimized geometry (relaxed),True,identical,0.99962,-0.000379,1.07406,-0.07444,0.3788,0.6212,101.201,102.201

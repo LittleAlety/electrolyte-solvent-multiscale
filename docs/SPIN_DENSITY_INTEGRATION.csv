@@ -1,0 +1,5 @@
+state_key,label,n_solvent,CN,geometry,method,grid,grid_volume_bohr3,n_atoms,spin_integral_electrons,spin_positive_electrons,spin_negative_electrons,spin_voronoi_li_fraction,spin_voronoi_solvent_fraction,spin_fraction_within_2A,spin_fraction_within_3A,spin_fraction_within_4A,spin_fraction_beyond_4A,spin_rms_radius_A
+n1_CN2_vertical,n=1 CN=2 bidentate (DME),1,2,cation geometry (vertical),r2SCAN-3c/SMD,100x100x100,0.011761,17,0.99806,1.0021,-0.00404,0.7686,0.2314,0.4566,0.8103,0.9569,0.0431,2.402
+n2_CN3_vertical,n=2 CN=3 bidentate+monodentate,2,3,cation geometry (vertical),r2SCAN-3c/SMD,100x100x100,0.01936,33,0.99968,1.0118,-0.01212,0.299,0.701,0.2971,0.6538,0.8965,0.1035,2.843
+n2_CN4_vertical,n=2 CN=4 two bidentate,2,4,cation geometry (vertical),r2SCAN-3c/SMD,100x100x100,0.018377,33,0.99966,1.01941,-0.01976,0.0207,0.9793,0.0639,0.3,0.7148,0.2852,3.636
+n2_CN4_relaxed,n=2 CN=4 two bidentate,2,4,reduced-optimized geometry (relaxed),r2SCAN-3c/SMD,100x100x100,0.019099,33,0.99966,1.0096,-0.00994,0.3851,0.6149,0.2923,0.6548,0.8977,0.1023,2.842

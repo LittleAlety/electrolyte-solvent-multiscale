@@ -1,0 +1,30 @@
+{
+  "schema": "uer.cfm.density_grid_convergence/1.0",
+  "case": "n=2 CN=4 two-bidentate vertical",
+  "grids": [
+    {
+      "dim": 100,
+      "dV_bohr3": 0.018377,
+      "spin_integral": 0.99966,
+      "spin_voronoi_li": 0.0207,
+      "spin_rms_radius_A": 3.636,
+      "drho_integral": 0.99974,
+      "drho_error": -0.000256
+    },
+    {
+      "dim": 150,
+      "dV_bohr3": 0.00539,
+      "spin_integral": 0.99953,
+      "spin_voronoi_li": 0.0208,
+      "spin_rms_radius_A": 3.636,
+      "drho_integral": 0.99954,
+      "drho_error": -0.000456
+    }
+  ],
+  "deltas": {
+    "spin_integral": 0.00013,
+    "spin_voronoi_li": 0.0001,
+    "spin_rms_radius_A": 0.0
+  },
+  "converged": true
+}

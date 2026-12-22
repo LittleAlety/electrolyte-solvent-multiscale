@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "869a4189cdca501e441874fb8e2d732cc11f94c4",
+  "head": "UNCOMMITTED_CONFIRMATION_WAVE1 (will be set to the wave-1 commit)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
@@ -145,7 +145,8 @@
       "Q4_physical_information_value": 25,
       "Q5_trustworthy_decision_and_theory": 15,
       "note": "recommended allocation only; not an authorized or spent budget"
-    }
+    },
+    "confirmation_phase": "IN_PROGRESS_WAVE1"
   },
   "scientific_status_round200": {
     "round_200_stage": "FINISHED",
@@ -210,7 +211,7 @@
   "next_phase": {
     "name": "UER v1.1 — CONFIRMATION",
     "version_policy": "confirmation phase within UER v1.1; not a new research version",
-    "status": "READY_FOR_CONFIRMATION",
+    "status": "IN_PROGRESS_WAVE1_ELECTRON_LOCALIZATION",
     "housekeeping_completed_at_entry": [
       "CFM01 regenerate SHA256 manifest after all report edits",
       "CFM02 synchronize global RESEARCH_STATE.json"
@@ -279,6 +280,73 @@
       "regenerated SHA256 manifest after appending Round 200 record (fixes stale EA_FINAL_AUDIT_R195.md size/hash entry)",
       "synced RESEARCH_STATE.json in registry/status and workspace 00_project_management/releases",
       "recorded release commit and manifest hash in docs/FREEZE_RELEASE_RECORD_20261222.md"
+    ]
+  },
+  "statuses": {
+    "execution_status": {
+      "CFM01": "DONE_VERIFIED",
+      "CFM02": "DONE_VERIFIED",
+      "CFM03": "RUNNING_OPT_ANFREQ",
+      "CFM04": "DONE_FIRST_PASS",
+      "CFM05": "DONE_FIRST_PASS",
+      "CFM06": "DONE_FIRST_PASS",
+      "CFM07": "DONE_FIRST_PASS",
+      "CFM20": "NOT_STARTED_THIS_PHASE",
+      "CFM21": "NOT_STARTED_THIS_PHASE",
+      "CFM22": "NOT_STARTED_THIS_PHASE",
+      "CFM15": "NOT_STARTED_THIS_PHASE"
+    },
+    "evidence_status": {
+      "real_space_spin_density": "4 states integrated (real cube files)",
+      "same_geometry_density_difference": "3 n=2 states pass |integral-1|<0.01; n=1 reference +2.4% at default box",
+      "grid_convergence": "100^3 vs 150^3 converged (<0.02% integrals, identical rms)",
+      "somo": "3 of 4 planned SOMO cubes produced (CN4v, CN3v, CN4r); n1 pending"
+    },
+    "scientific_status": {
+      "CN4_vertical": "DIFFUSE_PARTITION_DEPENDENT",
+      "CN4_relaxed": "LI_CENTERED_EXTENDED",
+      "CN3_vertical": "LI_CENTERED_EXTENDED",
+      "n1_CN2": "LI_CENTERED_COMPACT",
+      "electron_accepting_center_switch": "NOT_ESTABLISHED",
+      "critical_coordination_number": "NOT_IDENTIFIABLE"
+    },
+    "validation_status": {
+      "electron_number_conservation": "PASS (<=3.8e-4)",
+      "spin_integral": "PASS (0.9997)",
+      "grid_convergence": "PASS",
+      "independent_audit": "NOT_YET",
+      "tests": "174 passed"
+    },
+    "resource_status": {
+      "hpc_queue": "1 running (cfm03)",
+      "ledger_total_core_hours": 285.88,
+      "job_records": 231
+    }
+  },
+  "cfm_wave1_summary": {
+    "date": "2026-12-22",
+    "new_compute": true,
+    "key_result": "CN=4 vertical spin state is real-space DIFFUSE (rms 3.64 A, 6.4% within 2 A of Li, 28.5% beyond 4 A, Voronoi Li 2.1%) while Mulliken atomic spin claims Li 1.199; relaxation localizes it (rms 2.84 A, 29.2% within 2 A, Loewdin Li 0.830). Atomic population and real-space distribution are different physical quantities and can disagree strongly.",
+    "deliverables": [
+      "SPIN_DENSITY_INTEGRATION.csv",
+      "SPIN_DENSITY_GRID_MANIFEST.csv",
+      "SPIN_DENSITY_CONVERGENCE.json",
+      "ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv",
+      "DENSITY_GRID_CONVERGENCE.csv",
+      "ELECTRON_NUMBER_CONSERVATION.json",
+      "FRAGMENT_DENSITY_CHANGE.csv",
+      "SOMO_SPATIAL_METRICS.csv",
+      "ELECTRON_LOCALIZATION_CROSS_VALIDATION.csv",
+      "LOCALIZATION_THRESHOLD_SENSITIVITY.json",
+      "CN4_ELECTRON_STATE_VERDICT.md",
+      "6 real-data slice figures"
+    ],
+    "limits": [
+      "r2SCAN-3c/SMD only",
+      "single conformers",
+      "no natural-difference-orbital decomposition yet",
+      "no Hirshfeld partition yet",
+      "n=1 density difference has +2.4% grid truncation error"
     ]
   }
 }

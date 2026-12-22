@@ -1,0 +1,3 @@
+state_key,mo_index,grid,psi_squared_integral,voronoi_li_fraction,rms_radius_A,fraction_within_2A,fraction_within_3A,fraction_beyond_4A,participation_ratio
+n2_CN4_vertical,52,150x150x150,0.99965,0.0402,3.466,0.1395,0.4293,0.2844,382.2
+n2_CN3_vertical,52,150x150x150,0.99972,0.0431,3.857,0.102,0.3173,0.3843,239.9
