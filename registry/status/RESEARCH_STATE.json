@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "UNCOMMITTED_CONFIRMATION_WAVE1 (will be set to the wave-1 commit)",
+  "head": "89c3c0f1 (wave-1 CFM04-07 commit)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
@@ -348,5 +348,7 @@
       "no Hirshfeld partition yet",
       "n=1 density difference has +2.4% grid truncation error"
     ]
-  }
+  },
+  "head_sha": null,
+  "wave1_commit": "89c3c0f1"
 }
