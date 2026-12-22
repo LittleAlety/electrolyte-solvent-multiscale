@@ -1,0 +1,69 @@
+# UER v1.1 — CONFIRMATION 阶段汇总（截至 2026-12-22 21:45；仍在进行中）
+
+本文件是阶段级索引与结论摘要，不引入新数据；每一条均指向已登记的证据文件/文档。**状态汇总（工作包）** 见 §1，**核心科学结论** 见 §2，**未定/不可估项** 见 §3，**成本** 见 §4，**更正记录** 见 §5。**MPIST 统一理论：NOT_ESTABLISHED；整体结题：NOT_ACCEPTED。**
+
+## 1. 工作包状态
+
+| WP | 状态 | 主要交付/证据 |
+|---|---|---|
+| CFM01/02 | DONE（清单与状态同步） | SHA256 清单、RESEARCH_STATE 两份同步 |
+| CFM03 | **DONE**：紧格点 NumFreq 撤销"鞍点"误判；CN=2 还原态为频率验证局部极小；实空间密度 **LI_CENTERED_COMPACT** | `CFM03_TIGHT_NUMFREQ_ADJUDICATION.json`、`CFM03_CN2_RELAXED_DENSITY.json`、`CFM03_11_CN2_REDUCED_AND_CONFORMER.md` |
+| CFM04 | DONE：实空间自旋密度（n=1 垂直/弛豫、n=2 CN3/CN4 垂直/弛豫、n=2 CN2 弛豫极小；含 n=1 垂直重算） | `SPIN_DENSITY_INTEGRATION.csv`、`CFM_N1_VERTICAL_REDO.json`、`CFM03_CN2_RELAXED_DENSITY.json` |
+| CFM05 | DONE：同几何 Δρ（严格格点规则）；5 个 n=2/EC 态 ESTIMABLE；n=1 真垂直态 ESTIMABLE（0.998394）；旧 n=1 弛豫对拒绝 | `ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv`、`CFM30_INDEPENDENT_AUDIT.json` |
+| CFM06 | DONE（第一轮）：4 个 SOMO + 真垂直 n=1 SOMO；SOMO 非定位的充分判据；自然差分轨道未做 | `SOMO_SPATIAL_METRICS.csv`、`CFM_N1_VERTICAL_REDO.json` |
+| CFM07 | DONE（第一轮）：多判据交叉验证 + 分区稳健性（Voronoi vs 共价盆地）；Hirshfeld/stockholder 未做 | `ELECTRON_LOCALIZATION_CROSS_VALIDATION.csv`、`PARTITION_ROBUSTNESS.csv` |
+| CFM08 | **部分**：TZVP 下弥散持续、TZVPD EA 符号反转且 STAB 数值发散（ABSTAIN）；**wB97X/TZVP 自由基几何重优化运行中（5293824）**；wB97X 频率未做 | `CFM08_METHOD_BASIS_MATRIX.json`、`CFM08_STAGE3_WB97X_RADICAL_OPT.json` |
+| CFM09 | **部分**：n=3 两个阳离子极小（CN=5 2双齿+1单齿；CN=6 三双齿，低 0.2086 eV）；自由基垂直 SP：EA 均负（−0.0216 / −0.1959 eV）、Loewdin Li 0.517/0.481；STAB：B 稳定 (+3.379e-2)，A 数值失败；**A 自由基 Opt 收敛并逐出单齿 DME → [Li(DME)2]• CN=4 + DME，解离式电子绝热 EA +0.4748 eV**（AnFreq 崩溃，频率未验证）；**B 自由基 Opt 收敛保留 CN=6，绝热 EA −0.1717 eV**（AnFreq 运行中） | `CFM09_DME3_CAMPAIGN.json`、`CFM09_CFM10_FIRST_RESULTS.md` |
+| CFM10 | **DONE（r2SCAN-3c/SMD）**：cis/trans 阳离子均 CN=2（cis 低 0.027 eV）；自由基垂直 SP：EA +0.9394/+1.0651 eV，STAB 均稳定；自由基 Opt+AnFreq 均真极小（0 虚频）；**trans 派生极小为配体（碳酸酯）中心（Loewdin Li 0.0329，VorLi 0.0142，rms 3.290 Å）且比 cis 派生 Li 中心极小（Loewdin 0.9463，VorLi 0.8018，rms 2.485 Å）低 0.3710 eV** | `CFM10_EC2_CAMPAIGN.json`、`CFM10_RADICAL_OPT_RESULTS.json`、`CFM10_RELAXED_DENSITY.json` |
+| CFM11 | DONE（电子能、单构象）：阳离子相对能 CN4 0 / CN3 +0.5406 / CN2 +1.1355 eV；绝热 EA CN2 1.3221 > CN3 1.0202 > CN4 0.6248；还原态相对能 CN4 0 / CN3 +0.1452 / CN2 +0.4382 eV | `CFM03_11_CN2_REDUCED_AND_CONFORMER.md` |
+| CFM12 | 未启动（DME 高层级虚频重优化+频率；EC/DMC 高层级频率与 STAB） | — |
+| CFM13/14 | 未启动（含盐 MD，需先确认合法参数，可能 BLOCKED_INPUT） | — |
+| CFM15 | DONE（既有 MD 汇总）：DMSO 5 seeds ε 32.52–60.59（均值 44.49，sd 10.82）vs block SE 0.17–0.81 → **NOT_CONVERGED**；固定电荷 ε 系统性偏低 | `CFM15_PURE_MD_CONVERGENCE.json` |
+| CFM16 | 未启动（力场误差分解） | — |
+| CFM17 | DONE（既有混合物 MD，描述性）：AB 交叉项份额 0.038–0.371，AA 交叉项可为负 | `CFM17_MIXTURE_FLUCTUATION.json` |
+| CFM18 | 未启动（混合物组成依赖） | — |
+| CFM19 | DONE：指定 DOI 不在本地 ThermoML 归档，数值数组被剥离 → V^E **NOT_ESTIMABLE** | `CFM19_EXCESS_VOLUME_STATUS.md` |
+| CFM20 | 未完成：独立实验介电数据未恢复（合法渠道未获） | — |
+| CFM21 | DONE：L0 强基线（100 体系面板）：Ridge LOO-family R² −1.745；ExtraTrees +0.329/+0.347 → 线性 L0 崩溃，树集成保持正 | `CFM21_L0_BENCHMARK.json` |
+| CFM22 | 部分：真实成对特征（16 二聚体/5 甲酰胺）；历史 n=9 标签表缺失 → L1 ΔR² **NOT_ESTIMABLE** | `CFM22_L1_PAIR_FEATURES.json` |
+| CFM23/24/25 | DONE（数据可得性/可辨识性）：L2（24 三聚体母簇、4 二元对，非逐体系特征）、L3（7 溶剂 MD，6/100 在面板、NOT_CONVERGED）、L4（面板无混合物实测目标）→ **均 NOT_ESTIMABLE**；零模型拟合 | `CFM23_25_INFO_VALUE_STATUS.json`、`CFM23_25_INFORMATION_VALUE_STATUS.md` |
+| CFM26 | DONE 并因 CFM03 更正重新生成：13 态 → **ACCEPT 5 / ESCALATE 7 / ABSTAIN 1**；EC2 判定另列于 CFM10 证据 | `ELECTRON_STATE_DECISION_TABLE.csv`、`CFM26_STATE_DECISION_TABLE.json` |
+| CFM27 | DONE：真实台账成本–残余风险 Pareto（P0–P4）；序数覆盖，非概率 | `CFM27_COST_RISK_PARETO.json/.md` |
+| CFM28 | PARTIAL：MPIST 任务 A 充分性 **NOT_IDENTIFIABLE**；任务 B 见 CFM21 | `MPIST_SUFFICIENCY_DECISIONS.csv` |
+| CFM29 | DONE：反例记录（更高层级非单调、更负能量对应鞍点、Mulliken 与实空间相反、单种子 ε 接近实验≠收敛） | `CFM06_STATE_IDENTITY_ABSTENTION.md` |
+| CFM30 | PARTIAL：独立复算（11 EA 态、频率/热化学、6 STAB、13 cube、5 Δρ、9 态布居）+ 几何来源审计（发现并更正 n=1 垂直/弛豫标错）；20 问总回答待阶段收尾 | `CFM30_INDEPENDENT_AUDIT.md`、`CFM30_POPULATION_AUDIT.json`、`CFM30_GEOMETRY_PROVENANCE.json` |
+
+## 2. 核心科学结论（仅列有真实证据者）
+
+1. **原子布居 ≠ 实空间分布**。CN=4 两双齿 DME 垂直还原态：Mulliken Li 自旋 1.199、Loewdin 0.662，但实空间 Voronoi Li 仅 **0.0207**、rms **3.636 Å**、>4 Å 占 28.5% → 弥散态；wB97X/TZVP 下仍弥散（VorLi 0.040、rms 3.384 Å）；def2-TZVPD 下更弥散（0.0018、4.474 Å）。Mulliken Li 值可 >1，与实空间相反，是分区病态，不是数据错误。
+2. **定位是多判据决定的**：CN=4 垂直态 Loewdin <0.75、实空间 extended、阈值敏感 → ESCALATE；CN=4 弛豫态 Loewdin 0.830（≥0.75）但 attachment Loewdin 0.715（<0.75）、阈值敏感、rms 2.842 Å → ESCALATE；n=1（4 个溶剂）与 n=2 CN=2 弛豫态（紧格点频率验证极小，Loewdin 0.9124、VorLi 0.6563、rms 2.465 Å）→ ACCEPT。
+3. **SOMO 单判据不充分**：CN=4 弛豫态净自旋紧凑（VorLi 0.385）而 SOMO 仍离域（Li 0.039、rms 3.371 Å、PR 348）→ β 自旋极化。
+4. **n=2 CN=2 还原态**：标准 NumFreq 的 2 条极软虚频为**数值噪声**；紧格点 0 虚频 → **频率验证局部极小**，绝热电子 EA **+1.3221 eV**（ZPE 校正 NOT_ESTIMABLE）；实空间 Li 中心紧凑。
+5. **n=1 修正**：首次报告的 n=1 密度/SOMO 立方体来自**弛豫自由基**（非垂直）；真垂直重算后同样紧凑（VorLi 0.7576、rms 2.411 Å；SOMO 0.6835、2.140 Å），且与阳离子 cube 同格点 → 真垂直 Δρ **0.998394**（误差 −1.606e-3，VorLi(Δρ) 0.7505、rms 2.511 Å）。
+6. **构型竞争依赖还原/弛豫**：垂直 EA 排序 CN=2≈CN=3≫CN=4（0.8056/0.8150/0.2968 eV）与绝热排序（1.3221/1.0202/0.6248 eV）不同；还原使 CN=4 的领先优势从 0.5406 eV（对 CN=3）缩至 0.1452 eV、对 CN=2 从 1.1355 缩至 0.4382 eV（仅电子能）。
+7. **EC2 对照**：两个弛豫极小中，**配体中心的 trans 派生态更低**（EA +1.6845 eV），Li 中心紧凑的 cis 派生态高 0.3710 eV（EA +1.2866 eV）；垂直布居（Loewdin 0.836/0.906）具误导性——与 n=2 DME 相反的极化方向。
+8. **n=3**：两个阳离子极小（CN=5、CN=6）；垂直 EA 均负；逐出单齿 DME 后 [Li(DME)2]•(CN=4)+DME 是能量最低的还原通道（解离式电子绝热 EA +0.4748 eV），保留三双齿的 CN=6 还原态仍不利（−0.1717 eV）。两者频率验证未完成（A AnFreq 崩溃、B 运行中）。
+9. **方法/基组**：垂直 EA 符号随基组翻转（r2SCAN +0.2968 → wB97X/TZVP −0.0429 → TZVPD +0.8821 eV）；符号反转归因于弥散基组而非几何（wB97X 阳离子重优化仍 CN=4，最大位移 0.062 Å）；弥散定性在所有层级保持。
+10. **MD 与信息价值**：固定电荷 MD 的 ε 系统性偏低且种子离散大（NOT_CONVERGED）；L0 跨家族不足（线性崩溃、树集成有限正 R²）；L1–L4 增量信息价值在当前数据上均 NOT_ESTIMABLE。
+
+## 3. 未定 / 不可估（明示）
+
+- **未完成的计算**：CFM08 wB97X/TZVP 自由基几何重优化（运行中 5293824）与频率；CFM09 B AnFreq（运行中 5292593）；CFM12 高点频率；CFM13/14、16、18、20。
+- **NOT_ESTIMABLE**：所有 ZPE 校正绝热 EA（缺阳离子频率）；EC2/n=3 的 ZPE 校正 EA；n=2 CN=3 弛豫态实空间密度（未算）与 Δρ（无同几何阳离子 cube）；L1 ΔR²；L2/L3/L4 增量价值；V^E（数据缺失）；CFM19。
+- **数值限制**：TZVPD 态 STAB 数值发散（ABSTAIN）；CFM09 A 的 STAB 与 AnFreq 均数值失败（Davidson / SCF RESPONSE segfault）；没有对 wB97X/TZVP 或更高层级做全态频率验证。
+- **总框架**：MPIST 充分性 NOT_IDENTIFIABLE；统一理论 NOT_ESTABLISHED。
+
+## 4. 成本（sacct 实测，截至 21:40）
+
+- 台账 **359.19 core-h / 274 条**（2026-12-22T21:40 快照）；CFM 确认阶段 **74.83 core-h / 60 作业（20.8%）**；失败/取消浪费 3.9268 core-h（5.2%）。
+- 运行中未计：5292593（CFM09 B radical Opt AnFreq）、5293824（CFM08 wB97X radical Opt）。
+- 详表：`CFM27_COST_RISK_PARETO.md` / `CFM27_COST_BY_WORK_PACKAGE.csv`。
+
+## 5. 更正记录（`RESEARCH_STATE.corrigenda`）
+
+1. n=1 Δρ 格点不一致 → 撤回 1.0235/1.336；后查明还跨几何；真垂直重算后得 0.998394。
+2. CN=4 垂直 EA 符号：仅限 TZVP 的"更高层级转负"表述被 TZVPD 反例限制为基组依赖。
+3. n=2 CN=2 弛豫态：标准 NumFreq 2 虚频→鞍点的判定被紧格点 NumFreq（0 虚频）撤销 → 真极小。
+4. n=1 的密度/SOMO 立方体被标为"垂直"，实为**弛豫**自由基（`CFM_CORRIGENDUM_N1_GEOMETRY_20261222.md`）；已改标签/布居并补做真垂直密度。
+5. CN=2 还原态密度首次作业（5292168）跑在 Opt 的**输入几何**，不代表极小；只用最终几何 SP（5292367）的结果。
+6. 记账完整性：5288052（STAB）、5288516（AnFreq）sacct 报 COMPLETED 但 ORCA 实际数值失败 → 以 ORCA 输出为准（前者的成本计入浪费，后者的 Opt 部分有效、频率未验证）。
