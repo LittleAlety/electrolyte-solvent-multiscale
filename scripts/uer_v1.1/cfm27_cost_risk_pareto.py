@@ -99,8 +99,10 @@ OUTCOMES = {
               "in progress: CN=2 cations (cis/trans) + vertical EAs and populations for both; STAB/frequency/relaxation pending -> no final verdict"),
     "CFM08": ("Method/basis matrix (wB97X-D4): def2-TZVP vertical EA -0.0429 eV, VorLi 0.040, rms 3.384 A (diffuse persists); "
               "def2-TZVPD EA +0.8821 eV, VorLi 0.0018, rms 4.474 A; wB97X/TZVP cation re-opt stays CN=4 (max disp 0.062 A) -> "
-              "sign reversal attributed to the diffuse basis, not geometry; TZVPD radical STAB numerically divergent -> state ABSTAIN.",
-              "found basis-dependent EA sign; 1 state ABSTAIN"),
+              "sign reversal attributed to the diffuse basis, not geometry; TZVPD radical STAB numerically divergent -> state ABSTAIN. "
+              "STAGE 3 (5293824, 02:32:43, 10.1811 core-h) wB97X-D4/def2-TZVP radical geometry Opt for CN=4: converged in 27 cycles to CN=4 (two bidentate DME retained, Li-O elongated to 2.096/2.096/2.188/2.211 A), E=-625.745371643794 Eh, S2=0.750131; electronic adiabatic EA +0.6015 eV (vs vertical -0.0408 eV; relaxation gain +0.6423 eV), close to the r2SCAN-3c/SMD adiabatic EA +0.6248 eV although the vertical EAs differ by 0.338 eV in sign. "
+              "Atomic populations at the relaxed wB97X geometry: Mulliken Li 1.096, Loewdin Li 0.889 (vertical wB97X Loewdin Li only 0.542). No wB97X frequency and no real-space cube at the wB97X relaxed geometry -> minimum not yet frequency-certified at wB97X; localization provisional on atomic populations.",
+              "found basis-dependent vertical EA sign, but adiabatic EA agrees (+0.60 vs +0.62 eV); wB97X relaxed CN=4 obtained (frequency pending); 1 state ABSTAIN"),
 }
 ZERO_COMPUTE = {
     "CFM07": "Partition robustness and localization cross-validation (from existing cubes, 0 new jobs): CN=4 vertical Voronoi Li 0.021 vs covalent-basin 0.017; 87.5% of spin outside all atomic covalent basins; n=1 0.769 vs 0.242 -> quantitative shares are partition dependent, qualitative ordering robust.",
@@ -241,7 +243,7 @@ out = {
         {"work": "CFM03", "core_h": round(by_wp["CFM03"]["core_h"], 2),
          "bought": "NumFreq + displaced re-optimization demoted the n=2 CN=2 relaxed state to saddle; flagged adiabatic EA as saddle value (tight check pending); includes 1.0656 core-h of cancelled first tight attempt 5285504"},
         {"work": "CFM08", "core_h": round(by_wp["CFM08"]["core_h"], 2),
-         "bought": "found basis-dependent sign of vertical EA; attributed to diffuse basis not geometry; one state ABSTAIN"},
+         "bought": "found basis-dependent sign of vertical EA; attributed to diffuse basis not geometry; one state ABSTAIN; wB97X/TZVP relaxed CN=4 adiabatic EA +0.6015 eV (close to r2SCAN +0.6248 eV)"},
         {"work": "zero-new-compute analyses (CFM11/15/17/19/21/22/26/28/29)", "core_h": 0.0,
          "bought": "L0 cross-family insufficiency, MD non-convergence, mixture cross-term variability, state decision table 4 ACCEPT / 7 ESCALATE / 2 ABSTAIN"},
     ],
