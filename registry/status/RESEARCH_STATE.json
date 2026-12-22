@@ -262,16 +262,15 @@
     ]
   },
   "ledger": {
-    "total_core_hours": 327.98,
-    "job_records": 268,
-    "hpc_queue": "2 RUNNING: 5285862 tight NumFreq (184/192 at 19:41), 5288516 CFM09 A radical Opt AnFreq (~1:43)",
+    "total_core_hours": 344.35,
+    "job_records": 269,
+    "hpc_queue": "2 RUNNING: 5288516 CFM09 A radical Opt AnFreq; 5292168 CN=2 relaxed radical density SP (MOREAD from cfm03_cn2_radical_opt gbw)",
     "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
-    "verified_at": "2026-12-22T19:41+08:00",
+    "verified_at": "2026-12-22T19:58+08:00",
     "not_yet_booked": [
-      "5285862 tight NumFreq running",
       "5288516 CFM09 A radical Opt running"
     ],
-    "note": "includes CFM10 EC2 cations 0.3667+2.3167, radical SP 0.0967+0.1056, STAB 0.1244+0.1178, radical Opt AnFreq 3.4747+3.3989; CFM09 cations 3.2356+1.96, radical SP 0.2711+0.2311, STAB 0.2911(failed waste)+0.3033; n=1 redo 0.0467+0.0011; cancelled tight attempt 1.0656"
+    "note": "CFM03 tight NumFreq 16.3678; CFM10 EC2 cations 0.3667+2.3167, radical SP 0.0967+0.1056, STAB 0.1244+0.1178, radical Opt AnFreq 3.4747+3.3989; CFM09 cations 3.2356+1.96, radical SP 0.2711+0.2311, STAB 0.2911(failed waste)+0.3033; n=1 redo 0.0467+0.0011; cancelled tight attempt 1.0656"
   },
   "freeze_manifest": {
     "path": "docs/EA_EVIDENCE_MANIFEST_SHA256.csv",
@@ -291,7 +290,7 @@
     "execution_status": {
       "CFM01": "DONE_VERIFIED",
       "CFM02": "DONE_VERIFIED",
-      "CFM03": "NOT_ACCEPTED_SADDLE_POINT; tight-grid NumFreq resubmitted as 5285862 (8 h wall) after 5285504 cancelled at 8/192 displacements (walltime insufficient); running",
+      "CFM03": "VERIFIED_LOCAL_MINIMUM (tight NumFreq 5285862: 0 imaginary modes) - saddle label WITHDRAWN; adiabatic electronic EA +1.3221 eV on a verified minimum; ZPE-corrected EA NOT_ESTIMABLE (no cation frequency)",
       "CFM04": "DONE_FIRST_PASS + REDO COMPLETE: n=1 relaxed cube relabeled; true vertical n=1 density 5286294 computed (VorLi 0.7576, rms 2.411 A)",
       "CFM05": "DONE_FIRST_PASS + REDO: n=1 TRUE vertical same-grid Delta-rho now ESTIMABLE (integral 0.998394, error -1.606e-3; VorLi(Delta-rho) 0.7505); first-pass relaxed pair remains refused (cross-geometry + grid mismatch); n=2 valid",
       "CFM06": "DONE_FIRST_PASS_PLUS_N1 + REDO: true vertical n=1 SOMO 5286295 computed (VorLi 0.6835, rms 2.140 A, PR 307.4); relaxed n=1 SOMO 0.6983/2.135/307.0; both compact",
@@ -304,7 +303,7 @@
       "CFM11": "DONE_ELECTRONIC_ONLY",
       "CFM17": "DONE_FROM_EXISTING_MD_DESCRIPTIVE",
       "CFM19": "NOT_ESTIMABLE (requested DOI absent; archive metadata-only)",
-      "CFM26": "DONE_REAL_EVIDENCE_DECISION_TABLE",
+      "CFM26": "REGENERATED after CFM03 corrigendum: 13 states -> ACCEPT 5 (4 n=1 relaxed + n=2 CN=2 relaxed tight-settings), ESCALATE 7 (all other n=2), ABSTAIN 1 (CN=4 vertical TZVPD); n=2 CN=2 relaxed row upgraded from ABSTAIN to ACCEPT with Loewdin Li 0.9124",
       "CFM28": "PARTIAL_TASK_A_SUFFICIENCY_NOT_IDENTIFIABLE",
       "CFM29": "COUNTEREXAMPLES_DOCUMENTED",
       "CFM27": "DONE_COST_RISK_PARETO_ZERO_NEW_COMPUTE",
@@ -361,7 +360,9 @@
       "CFM10_STAB_status": "STAB jobs for the radical vertical states submitted: 5288054 cis (RUNNING), 5288155 trans (RUNNING); results not yet available.",
       "CFM10_STAB_results": "Both EC2 radical vertical wavefunctions are SCF-stable: trans 5288155 lowest stability eigenvalue +9.143e-3, cis 5288054 +1.204e-2; both TERMINATED NORMALLY, energies -692.239937133718 / -692.245547692113 Eh. STAB stability refers to the frozen-geometry wavefunction, not a geometric minimum. Radical Opt AnFreq jobs 5288241 (trans) / 5288244 (cis) submitted and running (r2SCAN-3c TightSCF SlowConv Opt AnFreq SMD(acetonitrile), charge 0 mult 2, 4 cores, 3 h wall).",
       "CFM23_25_info_value": "Zero-compute coverage/identifiability status: V_k = L(M_{k-1}) - L(M_k) on identical samples. Frozen dielectric panel = 100 pure-liquid systems (InChIKey, eps_mean). L2: 24 trimer parent clusters (4 binary pairs x 6 motifs: dmso-water, ethanol-formamide, ethylene_glycol-formamide, formamide-dmf; 16/24 converged; 144 tri_* dirs with energies) are cluster models, not per-system features -> V_L2 NOT_ESTIMABLE. L3: MD pure-liquid dielectric summaries for 7 solvents; 6 of them in panel (dmso, dmf, ethanol, ethylene_glycol, formamide, methanol; acetonitrile not in panel) = 6/100 = 6%; water only hbond summary; MD NOT_CONVERGED (CFM15) -> V_L3 NOT_ESTIMABLE. L4: panel has no mixture-composition measured targets; 6 mixture MD compositions are simulations -> NOT_APPLICABLE. No model fitted, no Delta-R2/p-value/eta reported; cannot rank L1-L4; MPIST sufficiency NOT_IDENTIFIABLE and unified theory NOT_ESTABLISHED unchanged. Unlock conditions listed in CFM23_25_INFORMATION_VALUE_STATUS.md.",
-      "CFM10_radical_opt": "EC2 radical Opt AnFreq COMPLETED and frequency-verified as true minima (0 imaginary modes): trans 5288241 E=-692.267320801733 Eh, 51 cycles, S2=0.753746, 57 modes, lowest real 5.42 cm-1, ZPE 0.14932011 Eh, H=-692.10346421, G=-692.16061169, electronic adiabatic EA=+1.6845 eV (gain +0.7451 eV over vertical +0.9394 eV), final CN=2 (Li-O 1.735/1.881 A); cis 5288244 E=-692.253687811245 Eh, 28 cycles, S2=0.750139, 57 modes, lowest real 28.87 cm-1, ZPE 0.15228078 Eh, electronic adiabatic EA=+1.2866 eV (gain +0.2215 eV), final CN=2 (Li-O 1.926/1.939 A). Relaxation REVERSES the cis/trans order: cations differ by -0.0270 eV (cis lower) but relaxed radicals by +0.3710 eV (trans lower) -> vertical EA / cation energies cannot rank conformers. ZPE-corrected EA NOT_ESTIMABLE (cation frequencies absent). Localization still provisional: Loewdin/Mulliken populations were measured on the VERTICAL wavefunctions; no real-space cube for the relaxed radicals yet."
+      "CFM10_radical_opt": "EC2 radical Opt AnFreq COMPLETED and frequency-verified as true minima (0 imaginary modes): trans 5288241 E=-692.267320801733 Eh, 51 cycles, S2=0.753746, 57 modes, lowest real 5.42 cm-1, ZPE 0.14932011 Eh, H=-692.10346421, G=-692.16061169, electronic adiabatic EA=+1.6845 eV (gain +0.7451 eV over vertical +0.9394 eV), final CN=2 (Li-O 1.735/1.881 A); cis 5288244 E=-692.253687811245 Eh, 28 cycles, S2=0.750139, 57 modes, lowest real 28.87 cm-1, ZPE 0.15228078 Eh, electronic adiabatic EA=+1.2866 eV (gain +0.2215 eV), final CN=2 (Li-O 1.926/1.939 A). Relaxation REVERSES the cis/trans order: cations differ by -0.0270 eV (cis lower) but relaxed radicals by +0.3710 eV (trans lower) -> vertical EA / cation energies cannot rank conformers. ZPE-corrected EA NOT_ESTIMABLE (cation frequencies absent). Localization still provisional: Loewdin/Mulliken populations were measured on the VERTICAL wavefunctions; no real-space cube for the relaxed radicals yet.",
+      "CFM03_tight_numfreq": "Tight NumFreq (r2SCAN-3c VeryTightSCF TightSCF SlowConv DefGrid3, same geometry, 192 displacements, 04:05:31, 16.3678 core-h, normal termination) gives 0 imaginary modes, lowest real 15.06/27.07/52.52/60.78/67.20 cm-1, ZPE 0.28311154 Eh, H -624.78816945 Eh, G -624.85506173 Eh, E -625.091517102563 Eh, S2 0.750206. The two soft imaginary modes at standard settings (-43.90, -30.86 cm-1) were NUMERICAL NOISE; the NOT_ACCEPTED_SADDLE_POINT label is WITHDRAWN and the n=2 CN=2 reduced state passes the EA13 frequency gate as a local minimum. Consistent with the four displaced re-optimizations that returned to the same stationary point. Adiabatic electronic EA +1.3221 eV now rests on a verified minimum. ZPE-corrected adiabatic EA remains NOT_ESTIMABLE (cation frequency missing). Limits: lowest real mode only 15.06 cm-1 (flat direction); a nearby lower minimum separated by a soft mode is not excluded; the numerical tightening shifted E by -0.00838 eV.",
+      "CFM26_decision_table_update": "Regenerated with the withdrawn saddle label: 13 states -> ACCEPT 5, ESCALATE 7, ABSTAIN 1. The n=2 CN=2 two-monodentate relaxed state (tight NumFreq 5285862, 0 imaginary modes) is now ACCEPT (Loewdin Li spin 0.9124 >= 0.75, STAB stable, frequency verified, real-space not yet computed). Previously it was ABSTAIN (saddle). Remaining ABSTAIN: n=2 CN=4 vertical at wB97X-D4/def2-TZVPD (STAB numerically divergent, EA sign basis-dependent). Still ESCALATE: all other n=2 states. MPIST task A sufficiency for the new ACCEPT row is provisional because no real-space density exists for that state - a cube job (5292168) is submitted."
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
@@ -440,6 +441,12 @@
       "item": "n=1 CN=2 density/SOMO cubes geometry provenance",
       "issue": "CFM04/05/06 first-pass tables labeled the n=1 radical spindens/eldens/SOMO cubes as 'cation geometry (vertical)', but cfm04_n1cn2_radical_dens, cfm05_conv_n1cn2_radical_d150 and cfm06_somo_n1cn2 were computed from the RELAXED radical wavefunction (ea19_dme_bidentate_radical_opt/job.gbw; aligned RMSD 0.0282 A vs cation-optimized geometry; energy -316.302060 Eh = radical Opt, not vertical SP -316.301738 Eh). Found by CFM30 geometry-provenance audit.",
       "action": "numbers remain valid for the RELAXED n=1 radical (Voronoi Li 0.7686, rms 2.402 A, <=2A 0.4566, >4A 0.0431; SOMO 0.6983/2.135 A/0.5277/0.0097/PR307; LI_CENTERED_COMPACT unchanged); labels/geometry corrected in generator cfm_localization_report.py and regenerated CSVs; n=1 populations in cross-validation table changed to radical_opt 0.9930/0.9391; state_key n1_CN2_vertical retained as opaque id; n=1 Delta-rho remains NOT_ESTIMABLE for two independent reasons (grid origin diff 0.034007 Bohr AND cross-geometry); n=1 1.3341 eV is ADIABATIC EA, true vertical EA is 1.3253 eV; n=2 numbers/conclusions unchanged; true vertical n=1 density/SOMO jobs 5286294/5286295 submitted"
+    },
+    {
+      "date": "2026-12-22",
+      "item": "CN=2 reduced state saddle label",
+      "issue": "Standard-grid NumFreq 5281710 produced two soft imaginary modes (-43.90, -30.86 cm-1) and the n=2 CN=2 reduced state was recorded as NOT_ACCEPTED_SADDLE_POINT, with the adiabatic EA 1.3221 eV flagged as a saddle-geometry value.",
+      "action": "Tight NumFreq 5285862 (VeryTightSCF TightSCF SlowConv DefGrid3, same geometry) gives 0 imaginary modes (lowest real 15.06 cm-1) -> the 'imaginary modes' were numerical noise. Saddle label WITHDRAWN; the state is a frequency-verified local minimum and the adiabatic electronic EA +1.3221 eV stands on a verified minimum. ZPE-corrected EA remains NOT_ESTIMABLE (no cation frequency). Reported ZPE/H/G superseded by the tight values; CFM27 costs and CFM26/CFM03 status text updated accordingly."
     }
   ]
 }

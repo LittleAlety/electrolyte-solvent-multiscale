@@ -58,12 +58,11 @@ waste_core_h = sum(float(j["core_hours"]) for j in waste_jobs)
 # Outcome per work package (facts already recorded in docs/CFM_STATUS_20261222_WAVE1.md,
 # docs/CFM26_STATE_IDENTITY_ABSTENTION.md, docs/CFM03_11_CN2_REDUCED_AND_CONFORMER.md).
 OUTCOMES = {
-    "CFM03": ("n=2 CN=2 monodentate reduced state: Opt converged to CN=2; NumFreq gave 2 soft "
-              "imaginary modes (-43.90, -30.86 cm-1); four displaced re-optimizations returned to the "
-              "same stationary point -> NOT_ACCEPTED_SADDLE_POINT; adiabatic EA 1.3221 eV is a saddle value. "
-              "Tight NumFreq resubmitted as 5285862 (8 h wall limit) after first attempt 5285504 was cancelled at 8/192 displacements; running, not yet in ledger.",
-              "demoted 1 state from ACCEPT-eligible to saddle; flagged adiabatic EA"),
-    "CFM04": ("Real-space spin density from converged gbw cubes (r2SCAN-3c/SMD): n=2 CN=4 vertical is DIFFUSE "
+    "CFM03": ("n=2 CN=2 monodentate reduced state: Opt converged to CN=2 (37 cycles, E=-625.091210 Eh). Standard NumFreq 5281710 gave 2 soft imaginary modes (-43.90, -30.86 cm-1) and the state was first recorded as NOT_ACCEPTED_SADDLE_POINT; "
+              "TIGHT NumFreq 5285862 (VeryTightSCF TightSCF SlowConv DefGrid3, 04:05:31, 16.3678 core-h) at the SAME geometry gives 0 imaginary modes (lowest real 15.06, 27.07, 52.52, 60.78, 67.20 cm-1), ZPE 0.28311154 Eh, H -624.78816945 Eh, G -624.85506173 Eh -> the two 'imaginary' modes were NUMERICAL NOISE. "
+              "The saddle-point label is WITHDRAWN: the n=2 CN=2 reduced state is a frequency-verified local minimum (EA13 frequency gate passed) and its adiabatic electronic EA +1.3221 eV now rests on a verified minimum. ZPE-corrected adiabatic EA remains NOT_ESTIMABLE (no cation frequency).",
+              "withdrew a false negative: standard-grid finite differences had produced a spurious saddle"),
+"CFM04": ("Real-space spin density from converged gbw cubes (r2SCAN-3c/SMD): n=2 CN=4 vertical is DIFFUSE "
               "(Voronoi Li 0.0207, rms 3.636 A, 6.4% within 2 A, 28.5% beyond 4 A) despite Mulliken Li 1.199; "
               "n=2 CN=3 vertical intermediate (0.299 / 2.843 A); n=1 CN=2 compact (0.7686 / 2.402 A).",
               "reversed the atomic-population reading of CN=4 vertical"),

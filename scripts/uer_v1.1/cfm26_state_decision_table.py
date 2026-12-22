@@ -69,10 +69,12 @@ def main():
                  "attachment_li_loewdin": a.get("attachment_fraction_on_Li_loewdin"),
                  "voronoi_li": None, "rms_A": None, "stab_stable": True, "freq_verified": None,
                  "ea13_verdict": a.get("status"), "threshold_sensitive": a.get("threshold_sensitive")})
-    rows.append({"state": "n=2 CN=2 two-monodentate relaxed (Opt+NumFreq)", "method": "r2SCAN-3c/SMD",
-                 "mulliken_li": None, "loewdin_li": None, "attachment_li_loewdin": None,
-                 "voronoi_li": None, "rms_A": None, "stab_stable": True, "freq_verified": False,
-                 "ea13_verdict": "NOT_ACCEPTED_SADDLE_POINT", "threshold_sensitive": None})
+    # CORRIGENDUM 2026-12-22 (CFM03 tight NumFreq 5285862): the two soft imaginary modes at standard
+    # settings were numerical noise -> the state IS a frequency-verified local minimum.
+    rows.append({"state": "n=2 CN=2 two-monodentate relaxed (Opt+NumFreq, tight settings)", "method": "r2SCAN-3c/SMD",
+                 "mulliken_li": 1.0278, "loewdin_li": 0.9124, "attachment_li_loewdin": None,
+                 "voronoi_li": None, "rms_A": None, "stab_stable": True, "freq_verified": True,
+                 "ea13_verdict": "FREQUENCY_VERIFIED_LOCAL_MINIMUM (tight NumFreq 5285862, 0 imaginary modes; earlier saddle label withdrawn)", "threshold_sensitive": None})
     # wB97X/TZVP vertical CN4 and CN3 (from matrix rows)
     wb_rows = {w["candidate"]: w for w in wb["rows"]}
     for r in mat["rows"]:
@@ -93,7 +95,7 @@ def main():
         if r["method"].endswith("TZVPD"):
             dec = "ABSTAIN"; reasons.append("TZVPD state STAB numerically divergent (Davidson ~-3e25); vertical EA sign reverses vs TZVP (-0.043 -> +0.882 eV)")
         elif r["freq_verified"] is False:
-            dec = "ABSTAIN"; reasons.append("NumFreq 2 imaginary modes (-43.90, -30.86 cm-1); displaced reopt returns to same geometry -> not a verified minimum")
+            dec = "ABSTAIN"; reasons.append("frequency check failed (imaginary modes) -> not a verified minimum")
         else:
             lo = r["loewdin_li"]; att = r["attachment_li_loewdin"]; rms = r["rms_A"]; st = r["threshold_sensitive"]
             compact = (rms is None) or (rms < 3.2)
