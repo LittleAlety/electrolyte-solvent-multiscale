@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "ded142fe (CFM17)",
+  "head": "8747b0f6 (CFM03 NumFreq saddle point)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
@@ -286,7 +286,7 @@
     "execution_status": {
       "CFM01": "DONE_VERIFIED",
       "CFM02": "DONE_VERIFIED",
-      "CFM03": "FREQ_RUNNING_111_OF_192",
+      "CFM03": "NOT_ACCEPTED_SADDLE_POINT: Opt+STAB done, NumFreq shows 2 imaginary modes; displaced reopt jobs 5285044-5285047 submitted",
       "CFM04": "DONE_FIRST_PASS",
       "CFM05": "DONE_FIRST_PASS",
       "CFM06": "DONE_FIRST_PASS_PLUS_N1",
@@ -295,7 +295,7 @@
       "CFM21": "DONE_L0_BENCHMARK",
       "CFM22": "PAIR_FEATURES_ONLY_MODEL_GAIN_NOT_ESTIMABLE",
       "CFM15": "NOT_STARTED_THIS_PHASE",
-      "CFM08": "DONE_STAGE1+2_TZVP_REOPT_TZVPD_SP_STAB_UNRESOLVED",
+      "CFM08": "STAGE1+2_DONE_TZVPD_STATE_STAB_UNRESOLVED",
       "CFM11": "DONE_ELECTRONIC_ONLY",
       "CFM17": "DONE_FROM_EXISTING_MD_DESCRIPTIVE"
     },
@@ -315,7 +315,7 @@
       "electron_accepting_center_switch": "NOT_ESTABLISHED",
       "critical_coordination_number": "NOT_IDENTIFIABLE",
       "CFM08_method_dependence": "DIFFUSE character of CN=4 vertical state PERSISTS at wB97X-D4/def2-TZVP (not an r2SCAN artifact)",
-      "CFM03_CN2_reduced": "Opt converged 37 cycles, final CN=2 (Li-O 1.941/1.947 A), adiabatic EA 1.3221 eV (vertical 0.8056, relaxation gain 0.5165), STAB stable +2.712e-02; NumFreq running",
+      "CFM03_CN2_reduced": "Optimized geometry (37 cycles, E=-625.091209825186 Eh, CN=2 Li-O 1.941/1.947 A, STAB stable +2.712e-2) has TWO imaginary modes (-43.90, -30.86 cm-1; lowest real 14.27 cm-1; ZPE 0.28248973 Eh) -> saddle point, NOT a minimum. Adiabatic EA 1.3221 eV is a saddle-point value, not a true-minimum adiabatic EA. Status NOT_ACCEPTED_SADDLE_POINT. ZPE-corrected EA NOT_ESTIMABLE (cation ZPE missing).",
       "CFM11_conformer_competition": "vertical ordering CN2~CN3>CN4; adiabatic ordering CN2 1.322>CN3 1.020>CN4 0.625; reduced-state gap shrinks (CN4 leads CN3 0.145 eV, CN2 0.438 eV) -> reduction compresses conformer competition (electronic energies, single conformers)",
       "CFM21_L0": "ExtraTrees group-out R2 0.33/0.35 (family/DOI), linear models collapse (Ridge -1.7/-2.6), worst-family R2 strongly negative -> L0 insufficient across families; L0b/L0c NOT_ESTIMABLE",
       "CFM08_diffuse_basis": "CN=4 vertical EA sign is basis-dependent: r2SCAN +0.2968, wB97X-D4/def2-TZVP -0.0429, wB97X-D4/def2-TZVPD +0.8821 eV at same frozen geometry; TZVPD state even more diffuse (rms 4.47 A, 62% beyond 4 A, Voronoi Li 0.0018)",
@@ -332,9 +332,9 @@
       "tests": "174 passed"
     },
     "resource_status": {
-      "hpc_queue": "1 running (cfm03 numfreq 5281710, 134/192 displacements)",
-      "ledger_total_core_hours": 300.95,
-      "job_records": 246
+      "hpc_queue": "4 submitted (cfm03 displaced reopt 5285044-5285047), pending/running",
+      "ledger_total_core_hours": 308.38,
+      "job_records": 247
     }
   },
   "cfm_wave1_summary": {
@@ -389,6 +389,12 @@
       "item": "CN=4 vertical EA sign",
       "issue": "previous statement 'higher-level makes vertical EA negative' was based on wB97X-D4/def2-TZVP only",
       "action": "def2-TZVPD at same geometry gives +0.8821 eV -> sign is basis-dependent; statement restricted to TZVP basis"
+    },
+    {
+      "date": "2026-12-22",
+      "item": "CN=2 reduced-state adiabatic EA and CN retention",
+      "issue": "frequency check shows the optimized CN=2 geometry is a second-order saddle point (2 imaginary modes -43.90, -30.86 cm-1), so 'adiabatic EA 1.3221 eV' and 'final CN=2 minimum' are not established as a local minimum",
+      "action": "marked NOT_ACCEPTED_SADDLE_POINT; displaced reoptimizations submitted"
     }
   ]
 }
