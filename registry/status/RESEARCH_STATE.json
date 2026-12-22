@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "PENDING_WAVE1B_COMMIT",
+  "head": "0de66a8d (confirmation round-1)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
@@ -286,16 +286,17 @@
     "execution_status": {
       "CFM01": "DONE_VERIFIED",
       "CFM02": "DONE_VERIFIED",
-      "CFM03": "RUNNING_OPT_ANFREQ",
+      "CFM03": "GEOM_ENERGY_STAB_DONE_FREQ_RUNNING",
       "CFM04": "DONE_FIRST_PASS",
       "CFM05": "DONE_FIRST_PASS",
       "CFM06": "DONE_FIRST_PASS_PLUS_N1",
       "CFM07": "DONE_FIRST_PASS",
       "CFM20": "NOT_STARTED_THIS_PHASE",
-      "CFM21": "NOT_STARTED_THIS_PHASE",
+      "CFM21": "DONE_L0_BENCHMARK",
       "CFM22": "NOT_STARTED_THIS_PHASE",
       "CFM15": "NOT_STARTED_THIS_PHASE",
-      "CFM08": "DONE_STAGE1_FIXED_GEOMETRY"
+      "CFM08": "STAGE1_DONE_STAGE2_RUNNING",
+      "CFM11": "DONE_ELECTRONIC_ONLY"
     },
     "evidence_status": {
       "real_space_spin_density": "4 states integrated (real cube files)",
@@ -312,7 +313,10 @@
       "n1_CN2": "LI_CENTERED_COMPACT",
       "electron_accepting_center_switch": "NOT_ESTABLISHED",
       "critical_coordination_number": "NOT_IDENTIFIABLE",
-      "CFM08_method_dependence": "DIFFUSE character of CN=4 vertical state PERSISTS at wB97X-D4/def2-TZVP (not an r2SCAN artifact)"
+      "CFM08_method_dependence": "DIFFUSE character of CN=4 vertical state PERSISTS at wB97X-D4/def2-TZVP (not an r2SCAN artifact)",
+      "CFM03_CN2_reduced": "Opt converged 37 cycles, final CN=2 (Li-O 1.941/1.947 A), adiabatic EA 1.3221 eV (vertical 0.8056, relaxation gain 0.5165), STAB stable +2.712e-02; NumFreq running",
+      "CFM11_conformer_competition": "vertical ordering CN2~CN3>CN4; adiabatic ordering CN2 1.322>CN3 1.020>CN4 0.625; reduced-state gap shrinks (CN4 leads CN3 0.145 eV, CN2 0.438 eV) -> reduction compresses conformer competition (electronic energies, single conformers)",
+      "CFM21_L0": "ExtraTrees group-out R2 0.33/0.35 (family/DOI), linear models collapse (Ridge -1.7/-2.6), worst-family R2 strongly negative -> L0 insufficient across families; L0b/L0c NOT_ESTIMABLE"
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
@@ -322,9 +326,9 @@
       "tests": "174 passed"
     },
     "resource_status": {
-      "hpc_queue": "1 running (cfm03)",
-      "ledger_total_core_hours": 286.82,
-      "job_records": 237
+      "hpc_queue": "3 running (numfreq, wb97x reopt, tzvpd radical)",
+      "ledger_total_core_hours": 292.13,
+      "job_records": 240
     }
   },
   "cfm_wave1_summary": {
