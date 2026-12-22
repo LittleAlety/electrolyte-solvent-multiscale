@@ -33,7 +33,11 @@ def test_cfm08_wb97x_relaxed_cn4_real_space_is_li_centred_compact():
     assert c["references"]["vertical_wb97x_cation_geom"]["rms_A"] > 3.2
     latest = json.loads((EV / "CFM08_STAGE3_WB97X_RADICAL_OPT.json").read_text(encoding="utf-8"))
     assert abs(latest["real_space_density"]["voronoi_li_fraction"] - 0.500826) < 1e-6
-    assert "NO frequency verification" in latest["results"]["status"]
+    if "frequency" in latest:
+        assert latest["frequency"]["frequency_verified"] is True
+        assert "FREQUENCY-VERIFIED MINIMUM" in latest["results"]["status"]
+    else:
+        assert "NO frequency verification" in latest["results"]["status"]
 
 
 def test_cfm09_A_relaxed_radical_real_space_matches_n2_cn4_relaxed():

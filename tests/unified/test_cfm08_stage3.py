@@ -44,12 +44,23 @@ def test_cfm08_wb97x_atomic_populations_and_unfinished_items_declared():
     pop = d["results"]["atomic_spin_populations_relaxed_geometry"]
     assert abs(pop["mulliken_li_spin"] - 1.096351) < 1e-5
     assert abs(pop["loewdin_li_spin"] - 0.888606) < 1e-5
-    assert "NO frequency verification" in d["results"]["status"]
     # the real-space density was added later (job 5298169); when present it must be Li-centred compact
     if "real_space_density" in d:
         rs = d["real_space_density"]
         assert rs["verdict"] == "LI_CENTERED_COMPACT"
         assert rs["voronoi_li_fraction"] > 0.4 and rs["rms_radius_A"] < 3.0
+    # the frequency verification was added later (job 5298796)
+    if "frequency" in d:
+        f = d["frequency"]
+        assert f["terminated_normally"] is True and f["frequency_verified"] is True
+        assert f["n_vibrational_modes"] == 93 and f["n_imaginary_below_minus_0.5"] == 0
+        assert f["lowest_five_real_cm-1"][0] > 36.0
+        assert abs(f["ZPE_Eh"] - 0.29017932) < 1e-8
+        assert abs(f["H_Eh"] + 625.43615608) < 1e-8
+        assert abs(f["G_Eh"] + 625.49966056) < 1e-8
+        assert "FREQUENCY-VERIFIED MINIMUM" in d["results"]["status"]
+    else:
+        assert "NO frequency verification" in d["results"]["status"]
     # raw output consistency
     t = (RES / "cfm08_cn4v_wb97x_radical_opt/job.out").read_text(encoding="utf-8", errors="replace")
     assert "TERMINATED NORMALLY" in t and "THE OPTIMIZATION HAS CONVERGED" in t

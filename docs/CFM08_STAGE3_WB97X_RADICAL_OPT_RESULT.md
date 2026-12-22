@@ -1,6 +1,6 @@
 # CFM08 阶段三结果：wB97X-D4/def2-TZVP 下 CN=4 两双齿 DME 还原态的自由基几何重优化
 
-日期：2026-12-22（作业完成 23:37）。状态：**几何与电子能完成；频率/实空间未做（暂定）**。作业 **5293824** `cfm08_cn4v_wb97x_radical_opt`：`! wB97X-D4 def2-TZVP TightSCF SlowConv Opt SMD(acetonitrile)`，电荷 0 多重度 2，33 原子，从 wB97X 优化阳离子几何（`cfm08_cn4v_wb97x_cation_opt`，Li–O 1.936–1.943 Å，CN=4，E=−625.723267824730 Eh）出发。证据 `CFM08_STAGE3_WB97X_RADICAL_OPT.json`（资产 `ASSET-U11-CFM08-STAGE3-WB97X-RADICAL-OPT`）。
+日期：2026-12-22（几何与电子能 23:37；实空间 23:51；频率 2026-12-23 01:05）。状态：**DONE（wB97X-D4/def2-TZVP/SMD：几何 + 电子绝热 EA + 实空间自旋密度 + 频率验证全部完成）**。作业 **5293824** `cfm08_cn4v_wb97x_radical_opt`：`! wB97X-D4 def2-TZVP TightSCF SlowConv Opt SMD(acetonitrile)`，电荷 0 多重度 2，33 原子，从 wB97X 优化阳离子几何（`cfm08_cn4v_wb97x_cation_opt`，Li–O 1.936–1.943 Å，CN=4，E=−625.723267824730 Eh）出发。证据 `CFM08_STAGE3_WB97X_RADICAL_OPT.json`（资产 `ASSET-U11-CFM08-STAGE3-WB97X-RADICAL-OPT`）。
 
 ## 1. 结果
 
@@ -24,8 +24,8 @@
 2. **绝热 EA 在两个层级间接近（+0.6015 vs +0.6248 eV，差 0.023 eV），而垂直 EA 符号相反（−0.0408 vs +0.2968 eV，差 0.338 eV）**：wB97X/TZVP 的弛豫稳定化大得多（+0.642 eV vs +0.328 eV），把垂直态的负 EA 拉回正值。→ "更高层级使 EA 转负"只适用于**垂直/固定几何**（TZVP）；**绝热** EA 在 wB97X/TZVP 与 r2SCAN 一致为正、数值接近。这进一步限制了此前"垂直 EA 符号基组依赖"结论的适用范围。
 3. **原子布居**：wB97X/TZVP 垂直态（wB97X 阳离子几何）Loewdin Li 只有 **0.542**（r2SCAN 垂直 0.662），弛豫后升到 **0.889**（Mulliken 1.096）；r2SCAN 弛豫态 Loewdin 0.830。→ 两个层级都显示"垂直态偏弥散/非 Li 主导 → 弛豫后 Loewdin 偏 Li"的同向趋势，且 wB97X 的垂直–弛豫对比更强。
 4. **未做的部分（限制）**：
-   - **没有 wB97X/TZVP 频率验证**：不能宣称该 wB97X 松弛结构是已验证极小（同层级 AnFreq 代价高，且 CFM09 A 的 49 原子 AnFreq 已数值崩溃，提示该层级/体系的解析 Hessian 稳定性风险）。
-   - **没有 wB97X/TZVP 实空间自旋密度 cube**：定域判定仅基于原子布居（Mulliken/Loewdin），按 CFM04–07 的教训这不能替代实空间 Voronoi/rms 证据。
+   - ~~没有 wB97X/TZVP 频率验证~~ → **已完成**（5298796，93 模式、0 虚频；见 §2.2）。
+   - ~~没有 wB97X/TZVP 实空间自旋密度 cube~~ → **已完成**（5298169；见 §2.1）。
    - 单一构象（从 wB97X 阳离子几何出发）；未尝试其他起始构象；无更高层级（如 TZVPD、CCSD(T)）验证。
    - ZPE 校正 EA 不可估计（无 wB97X 频率，也无阳离子频率）。
 5. **成本**：02:32:43 × 4 核 = **10.1811 core-h**（sacct，已记账）。台账 378.79 core-h / 276 条；CFM 阶段 94.42 core-h / 62 作业（24.9%）。
@@ -49,6 +49,22 @@
 
 证据：`CFM_RELAXED_RADICAL_DENSITIES.json` 的 `CFM08_wB97X_relaxed_CN4` 项；`CFM08_STAGE3_WB97X_RADICAL_OPT.json` 的 `real_space_density` 字段。
 
+## 2.2 追加：wB97X-D4/def2-TZVP AnFreq —— **频率验证局部极小**
+
+作业 **5298796** `cfm08_cn4v_wb97x_radical_freq`（`! wB97X-D4 def2-TZVP TightSCF SlowConv AnFreq SMD(acetonitrile)`，电荷 0 多重度 2，几何 = 5293824 收敛的最终几何，sacct 01:08:31 × 4 核 = **4.5678 core-h**）`TERMINATED NORMALLY`，总运行 1h 08m 27.659s：
+
+| 量 | 值 |
+|---|---|
+| 振动模式数 | **93**（3N−6，N=33） |
+| 虚频 | **0**（最低五个实频 36.17、41.34、48.75、73.39、89.52 cm⁻¹） |
+| E | −625.745372007960 Eh（与 5293824 最终几何 SP 一致） |
+| S² | 0.750131 |
+| ZPE | **0.29017932 Eh** |
+| H | −625.43615608 Eh |
+| G | −625.49966056 Eh |
+
+→ **wB97X-D4/def2-TZVP/SMD 下，CN=4 两双齿 DME 还原自由基（Li–O 2.096–2.211 Å）是频率验证的局部极小**（最低实频 36.17 cm⁻¹，比 r2SCAN CN=4 的 98.96 cm⁻¹ 软，但仍明显正）。至此 CFM08 阶段三在 wB97X/TZVP 层级完成：几何、S²、绝热 EA、实空间密度、频率齐备。**ZPE 校正 EA 仍 NOT_ESTIMABLE**（缺 wB97X 阳离子频率）。证据：`CFM08_STAGE3_WB97X_RADICAL_OPT.json` 的 `frequency` 字段。
+
 ## 3. 对 CFM26 的含义
 
-CFM26 的 13 态表仍以 r2SCAN/wB97X 固定几何证据为基线（ACCEPT 5 / ESCALATE 7 / ABSTAIN 1）。本结果对"wB97X/TZVP 的 CN=4 态"增加了**几何/绝热 EA**与**实空间密度**证据：绝热 EA 为正且与 r2SCAN 接近；实空间自旋紧凑、Li 中心（VorLi 0.501、rms 2.660 Å、Loewdin 0.889）→ 满足 ACCEPT 的布居/实空间判据；但因**缺 wB97X 频率验证**，该层级的状态判定仍为 **ESCALATE（待频率）**，不改动 CFM26 表。
+CFM26 的 13 态表仍以 r2SCAN/wB97X 固定几何证据为基线（ACCEPT 5 / ESCALATE 7 / ABSTAIN 1）。本结果对"wB97X/TZVP 的 CN=4 态"增加了**几何/绝热 EA**与**实空间密度**证据：绝热 EA 为正且与 r2SCAN 接近；实空间自旋紧凑、Li 中心（VorLi 0.501、rms 2.660 Å、Loewdin 0.889）→ 满足 ACCEPT 的布居/实空间判据；**频率验证已完成（93 模式、0 虚频，最低实频 36.17 cm⁻¹）** → wB97X/TZVP 的 CN=4 弛豫态现在满足频率门。鉴于 CFM26 的 13 态表是在紧格点 NumFreq（CFM03）更正后按固定脚本生成的（其中 wB97X/TZVP 行对应的是**垂直** CN=4 态，仍为 ESCALATE），本结果**不改动 CFM26 表**；它作为该表的补充证据：wB97X/TZVP 的 CN=4 **弛豫**态 = LI_CENTERED_COMPACT、频率验证极小、绝热 EA +0.6015 eV（"wB97X 更高层级垂直 EA 为负"不适用于弛豫极小）。
