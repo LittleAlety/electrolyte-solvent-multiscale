@@ -3,3 +3,4 @@ n1_CN2_vertical,"n=1 CN=2 bidentate (DME), relaxed radical [key n1_CN2_vertical 
 n2_CN3_vertical,n=2 CN=3 bidentate+monodentate,3,cation geometry (vertical),0.292,0.708,1.07587,-0.07622,0.299,0.2971
 n2_CN4_vertical,n=2 CN=4 two bidentate,4,cation geometry (vertical),0.0195,0.9805,1.06172,-0.06198,0.0207,0.0639
 n2_CN4_relaxed,n=2 CN=4 two bidentate,4,reduced-optimized geometry (relaxed),0.3788,0.6212,1.07406,-0.07444,0.3851,0.2923
+n1_CN2_vertical_true,"n=1 CN=2 bidentate (DME), TRUE vertical (cation geometry)",2,cation geometry (vertical) [redo 2026-12-22 job 5286294],0.7505,0.2495,1.03859,-0.0402,0.7576,0.4532

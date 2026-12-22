@@ -37,6 +37,8 @@ STATES = [
     ("n2_CN3_vertical", "n=2 CN=3 bidentate+monodentate", "cfm04_cn3_radical_dens", "cfm04_cn3_cation_dens", 2, 3, "cation geometry (vertical)", "r2SCAN-3c/SMD"),
     ("n2_CN4_vertical", "n=2 CN=4 two bidentate", "cfm04_cn4_radical_dens", "cfm04_cn4_cation_dens", 2, 4, "cation geometry (vertical)", "r2SCAN-3c/SMD"),
     ("n2_CN4_relaxed", "n=2 CN=4 two bidentate", "cfm05_cn4_radical_at_redgeom", "cfm05_cn4_cation_at_redgeom", 2, 4, "reduced-optimized geometry (relaxed)", "r2SCAN-3c/SMD"),
+    # REDO 2026-12-22: TRUE vertical n=1 radical density (SP at cation-optimized geometry from the EA19 vertical SP gbw; job 5286294)
+    ("n1_CN2_vertical_true", "n=1 CN=2 bidentate (DME), TRUE vertical (cation geometry)", "cfm04_n1cn2_radical_vert_dens", "cfm04_n1cn2_cation_dens", 1, 2, "cation geometry (vertical) [redo 2026-12-22 job 5286294]", "r2SCAN-3c/SMD"),
 ]
 
 POP = {
@@ -44,6 +46,7 @@ POP = {
     "n2_CN3_vertical": {"mulliken_li": 1.1533, "loewdin_li": 0.7888, "attach_loewdin_li": 0.7935, "source": "U11_EA20_LI_DME2.json"},
     "n2_CN4_vertical": {"mulliken_li": 1.1987, "loewdin_li": 0.6623, "attach_loewdin_li": 0.6719, "source": "U11_EA20_LI_DME2_CONTROLS.json"},
     "n2_CN4_relaxed": {"mulliken_li": 1.0880, "loewdin_li": 0.8297, "attach_loewdin_li": 0.7152, "source": "U11_EA20_LI_DME2_CONTROLS.json (relaxed Opt)"},
+    "n1_CN2_vertical_true": {"mulliken_li": 0.9913, "loewdin_li": 0.9354, "attach_loewdin_li": None, "source": "U11_EA19_DME_BIDENTATE.json radical_vertical_sp (0.991278/0.935413)"},
 }
 
 SOMO = {
@@ -51,6 +54,7 @@ SOMO = {
     "n2_CN4_vertical": {"dir": "cfm06_somo_cn4v", "mo": 52},
     "n2_CN3_vertical": {"dir": "cfm06_somo_cn3v", "mo": 52},
     "n2_CN4_relaxed": {"dir": "cfm06_somo_cn4r", "mo": 52},
+    "n1_CN2_vertical_true": {"dir": "cfm06_somo_n1cn2_vert", "mo": 27},
 }
 
 

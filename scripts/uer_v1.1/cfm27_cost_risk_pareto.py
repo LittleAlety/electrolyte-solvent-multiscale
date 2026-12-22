@@ -79,9 +79,12 @@ OUTCOMES = {
               "87.5% of spin outside all atomic covalent basins; n=1 0.769 vs 0.242 -> quantitative shares are partition dependent, "
               "the qualitative ordering is robust. Threshold sensitivity reported.",
               "bounded partition dependence"),
-    "CFM10": ("n=2 ethylene-carbonate control [Li(EC)2]+: trans cation Opt 5285919 converged in 9 cycles to CN=2 (two monodentate carbonyl O, Li-O 1.857/1.831 A, E=-692.205416 Eh, 5:30); "
-              "cis cation Opt 5286227 and trans radical vertical SP 5286237 submitted/running. Radical/STAB/relaxation analysis PENDING.",
-              "in progress: cation geometry obtained; electronic-state verdict pending"),
+    "CFM09": ("n=3 [Li(DME)3]+ cation Opt: A 5285814 (2bi+1mono initial) converged in 27 cycles to CN=5 (two bidentate DME Li-O 2.021-2.090 A + one monodentate DME O 2.051 A, other O 4.495 A), E=-933.886472525 Eh; "
+              "B 5285815 (3bi initial) converged in 17 cycles to CN=6 (three bidentate DME, six O 2.122-2.150 A), E=-933.894139419 Eh, lower than A by 0.2086 eV (electronic energy). Radical vertical SP jobs 5287844 (A) / 5287845 (B) pending.",
+              "cation coordination minima found (CN=5 and CN=6); reduced-state EA/localization pending"),
+    "CFM10": ("n=2 ethylene-carbonate control [Li(EC)2]+: trans cation Opt 5285919 converged in 9 cycles to CN=2 (Li-O 1.857/1.831 A, O-Li-O 179.5 deg, E=-692.205416 Eh); cis cation Opt 5286227 converged in 61 cycles to CN=2 (Li-O 1.860/1.861 A, O-Li-O 144.6 deg, E=-692.206408 Eh), lower than trans by 0.0270 eV; "
+              "trans radical vertical SP 5286237 COMPLETED: E=-692.239937 Eh, S2=0.750419, vertical EA=+0.9394 eV, Mulliken Li spin 1.0484, Loewdin Li spin 0.8359 (solvent 0.1641). cis radical SP 5287849 pending; STAB/Opt not yet run. PROVISIONAL SP-ONLY, no final verdict.",
+              "in progress: CN=2 cations (cis/trans) + trans vertical EA and populations; STAB/frequency pending"),
     "CFM08": ("Method/basis matrix (wB97X-D4): def2-TZVP vertical EA -0.0429 eV, VorLi 0.040, rms 3.384 A (diffuse persists); "
               "def2-TZVPD EA +0.8821 eV, VorLi 0.0018, rms 4.474 A; wB97X/TZVP cation re-opt stays CN=4 (max disp 0.062 A) -> "
               "sign reversal attributed to the diffuse basis, not geometry; TZVPD radical STAB numerically divergent -> state ABSTAIN.",

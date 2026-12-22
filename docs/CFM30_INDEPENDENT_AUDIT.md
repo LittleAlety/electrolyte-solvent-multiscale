@@ -142,6 +142,31 @@ STAB stable 只说明该波函数是 SCF 稳定解，**不等于几何是极小�
 - 因此：n=1 的这些数值对**弛豫的 n=1 CN=2 双齿自由基**有效，首次报告把它标为"vertical"是错误的；已改生成器与全部 CSV 的 label/geometry 字段（state_key `n1_CN2_vertical` 作为不透明标识保留），布居改为 radical_opt 的 0.9930/0.9391；判定 LI_CENTERED_COMPACT 不变。n=1 Δρ 除格点原点差 0.034007 Bohr 外还有跨几何问题，维持 NOT_ESTIMABLE（两个独立原因）。n=1 的 1.3341 eV 是绝热 EA，真正垂直 EA 为 1.3253 eV（§2 已拆成两行）。**n=2 的数字与结论均不变。**
 - 已提交重算真 n=1 垂直态的作业：**5286294**（SP MOREAD 自 ea19 垂直 SP gbw，阳离子几何，100³ ElDens+SpinDens，4 核）、**5286295**（orca_plot MO 27，150³，1 核）；结果待回填，届时用同一独立 cube 解析器计算并与弛豫值比较。
 
+### 10.1 回填（17:15）：真垂直 n=1 重算已完成（`CFM_N1_VERTICAL_REDO.json`）
+
+5286294（SP，42 s，0.0467 core-h）与 5286295（orca_plot，4 s，0.0011 core-h）均 COMPLETED。用同一独立 cube 解析器从新 cube 复算，并与首次报告的弛豫 n=1 值比较（脚本 `cfm_n1_vertical_redo.py`）：
+
+| 量 | 真垂直 n=1（阳离子几何，新 cube） | 弛豫 n=1（首次 cube，已更正标签） | 垂直 − 弛豫 |
+|---|---:|---:|---:|
+| 自旋积分 | 0.998291 | 0.99806 | +0.00023 |
+| Voronoi Li 份额 | **0.757635** | 0.7686 | −0.01097 |
+| rms (Å) | **2.41125** | 2.402 | +0.00925 |
+| ≤2 Å 份额 | **0.453207** | 0.4566 | −0.00339 |
+| >4 Å 份额 | 0.04414 | 0.0431 | +0.00104 |
+| SOMO ∫ψ² | 0.999993 | 0.99999 | 0 |
+| SOMO Voronoi Li | **0.683485** | 0.6983 | −0.01481 |
+| SOMO rms (Å) | 2.13990 | 2.135 | +0.0049 |
+| SOMO ≤2 Å | 0.525662 | 0.5277 | −0.00204 |
+| SOMO >4 Å | 0.010004 | 0.0097 | +0.0003 |
+| SOMO PR | 307.39 | 307.0 | +0.39 |
+
+新 cube 原子坐标与阳离子优化几何最大偏差 2.7e-7 Å（确认垂直几何；与弛豫几何差 0.0497 Å）。**真垂直 n=1 与弛豫 n=1 同样紧凑**（VorLi 0.758 vs 0.769，rms 2.411 vs 2.402 Å；SOMO 0.683 vs 0.698，2.140 vs 2.135 Å）→ "n=1 紧凑、n≥2 弥散"的定性排序不变，差异在 0.01–0.015 量级。
+
+**n=1 Δρ 现在可估（重要更新）**：新垂直自由基 cube 与既有阳离子 cube（`cfm04_n1cn2_cation_dens`）的维数、原点、体素矢量**完全一致**（原点差 0.0 Bohr），且两 cube 都是阳离子优化几何。同几何同格点 Δρ：**∫Δρ = 0.998394**（误差 −1.606e-3，约 −0.16%）；正电子 +1.03859、负电子 −0.04020；Δρ 的 Voronoi Li 份额 0.7505、≤2 Å 0.42694、>4 Å 0.06287、rms 2.511 Å。即 n=1 垂直态电子附着主要发生在 Li 上（与自旋 VorLi 0.7576 一致），且**不再需要"NOT_ESTIMABLE"**：首次的 NOT_ESTIMABLE 是因为误用了弛豫自由基 cube；改用正确的垂直波函数后格点匹配。首次弛豫 cube 与阳离子 cube 的那一对仍然不同几何、不同格点，继续拒绝；`ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv` 中旧行 `n1_CN2_vertical` 仍为 False/空值，新增行 `n1_CN2_vertical_true` 为 True 且给出上述数值。
+
+**更正后的状态**：`cfm_localization_report.py` 新增第 5 个态 `n1_CN2_vertical_true`（radical dir `cfm04_n1cn2_radical_vert_dens`，SOMO dir `cfm06_somo_n1cn2_vert`，POP 用 EA19 垂直 SP 0.9913/0.9354），已重跑；`SPIN_DENSITY_INTEGRATION.csv`、`SOMO_SPATIAL_METRICS.csv`、`ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv`、`FRAGMENT_DENSITY_CHANGE.csv`、`ELECTRON_LOCALIZATION_CROSS_VALIDATION.csv` 均含两行 n=1（relaxed 旧键 `n1_CN2_vertical` 与 true `n1_CN2_vertical_true`）。真垂直 n=1 的判定 **LI_CENTERED_COMPACT**（Mulliken 0.9913、Loewdin 0.9354、VorLi 0.7576、≤2 Å 0.4532、rms 2.411 Å）。n=2 全部不变。
+
 ## 11. 审计后更新记录
 
 - 2026-12-22 16:15：续篇一（布居重解析，9 态，8 个有报告值全部复现，新增鞍点态布居）与续篇二（几何来源审计，发现并更正 n=1 垂直/弛豫标错）完成；生成器与 CSV 已刷新，185→（新增测试后）项测试全部通过。
+- 2026-12-22 17:15：回填真垂直 n=1 重算结果（§10.1）；n=1 Δρ 由 NOT_ESTIMABLE 更新为 ESTIMABLE_SAME_GRID（∫Δρ=0.998394）；新增 state `n1_CN2_vertical_true`；定性排序不变。
