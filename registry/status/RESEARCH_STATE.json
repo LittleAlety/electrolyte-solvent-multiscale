@@ -6,20 +6,19 @@
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
-    "unified": 166,
-    "contract": 26,
-    "total": 166,
-    "verified_at": "2026-12-22",
+    "unified": 227,
+    "total": 227,
+    "verified_at": "2026-12-23",
     "command": "pytest tests/unified -q -p no:cacheprovider",
-    "note": "unified 166 passed; legacy contract count 26 retained as metadata and not re-run in this audit"
+    "note": "227 passed (unified); test_cfm12_cn3_wb97x.py added; legacy contract count retained as metadata only"
   },
   "assets": {
-    "registered": 218,
-    "wp_links": 201,
+    "registered": 247,
+    "wp_links": 262,
     "canonical_errors": 0,
     "hash_mismatches": 0,
-    "verified_at": "2026-12-22",
-    "note": "register_v11_assets.py refreshed 139 assets; 0 new; counts from registry CSV files"
+    "verified_at": "2026-12-23",
+    "note": "register_v11_assets.py refreshed 168 assets; counts from registry CSV files"
   },
   "wp_register": {
     "v1_0_total": 130,
@@ -307,7 +306,7 @@
       "CFM27": "DONE_COST_RISK_PARETO_ZERO_NEW_COMPUTE",
       "CFM09": "DONE (r2SCAN-3c/SMD): cation minima CN=5 (2bi+1mono) & CN=6 (3bi, lower 0.2086 eV); vertical radical EAs negative; radical relaxation: A ejects monodentate DME -> [Li(DME)2]* CN=4 + free DME, electronic dissociative adiabatic EA +0.4748 eV (AnFreq crashed -> 49-atom frequency not verified), real-space density at A relaxed geometry (5298168): VorLi 0.373626, rms 2.867 A, Loewdin 0.8293 -> LI_CENTERED_COMPACT, essentially identical to the frequency-verified n=2 CN=4 relaxed radical; B retains CN=6 (three bidentate) -> analytical AnFreq completed: 141 modes, 0 imaginary, lowest real 19.29 cm-1, ZPE 0.42248521 Eh -> FREQUENCY-VERIFIED MINIMUM, but electronic adiabatic EA -0.1717 eV. A-derived radical 0.4378 eV lower than B-derived -> preferred n=3 reduction channel DISSOCIATIVE.",
       "CFM10": "RESOLVED (r2SCAN-3c/SMD): both relaxed radicals are frequency-verified minima. trans-derived (lower by 0.371 eV; adiabatic electronic EA +1.6845 eV) is LIGAND-CENTRED (Loewdin Li 0.0329, Voronoi Li 0.0142, rms 3.290 A) -> NOT_LI_CENTERED; cis-derived (EA +1.2866 eV) is LI_CENTRED COMPACT (Loewdin Li 0.9463, Voronoi Li 0.8018, rms 2.485 A) but metastable +0.371 eV. ZPE-corrected EA NOT_ESTIMABLE (no cation frequency).",
-      "CFM30": "PARTIAL_DONE: numerical audit (11 EA states, NumFreq, 6 STAB, 13 cubes, 5 Delta-rho) + population audit (9 states) + geometry provenance audit (found n=1 vertical/relaxed mislabel); 20-question answers pending stage end",
+      "CFM30": "DONE: independent audit (11 EA states reproduced with 0.0000 eV deviation, NumFreq frequencies/thermochemistry, 6 STAB, 13 cubes, 5 Delta-rho, 9-state population audit, geometry-provenance audit incl. n=1 correction) + 20-question Chinese FAQ (docs/CFM30_20QUESTIONS_ANSWERS.md; verbatim question list not in workspace, answered by topic).",
       "CFM23": "NOT_ESTIMABLE_FOR_MODEL_GAIN (L2: 24 trimer parent clusters, 16 converged, 4 binary pairs; no per-system L2 features for the 100-system panel)",
       "CFM24": "NOT_ESTIMABLE_FOR_MODEL_GAIN (L3: MD pure-liquid summaries for 7 solvents, 6/100 in panel; CFM15 NOT_CONVERGED)",
       "CFM25": "NOT_APPLICABLE_ON_FROZEN_PANEL (L4: frozen panel has pure-liquid targets only, no mixture compositions)",
@@ -473,5 +472,72 @@
       "issue": "Standard-grid NumFreq 5281710 produced two soft imaginary modes (-43.90, -30.86 cm-1) and the n=2 CN=2 reduced state was recorded as NOT_ACCEPTED_SADDLE_POINT, with the adiabatic EA 1.3221 eV flagged as a saddle-geometry value.",
       "action": "Tight NumFreq 5285862 (VeryTightSCF TightSCF SlowConv DefGrid3, same geometry) gives 0 imaginary modes (lowest real 15.06 cm-1) -> the 'imaginary modes' were numerical noise. Saddle label WITHDRAWN; the state is a frequency-verified local minimum and the adiabatic electronic EA +1.3221 eV stands on a verified minimum. ZPE-corrected EA remains NOT_ESTIMABLE (no cation frequency). Reported ZPE/H/G superseded by the tight values; CFM27 costs and CFM26/CFM03 status text updated accordingly."
     }
-  ]
+  ],
+  "confirmation_closeout": {
+    "date": "2026-12-23T04:15+08:00",
+    "phase": "CONFIRMATION closed out (CFM01-CFM30 each with final status or documented not-identifiable/blocked)",
+    "ledger": {
+      "total_core_hours": 404.03,
+      "job_records": 284,
+      "cfm_phase_core_hours": 119.67,
+      "cfm_phase_jobs": 70,
+      "waste_core_hours": 3.9268,
+      "hpc_queue": "empty",
+      "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json"
+    },
+    "tests": {
+      "unified_passed": 227
+    },
+    "assets": {
+      "registered": 247,
+      "wp_links": 262
+    },
+    "done_or_resolved": [
+      "CFM01",
+      "CFM02",
+      "CFM03",
+      "CFM04",
+      "CFM05",
+      "CFM06",
+      "CFM07",
+      "CFM08 (wB97X/TZVP stage-3 CN=4 complete incl. frequency and ZPE-corrected EA +0.5869 eV; TZVPD state ABSTAIN)",
+      "CFM09 (A dissociative channel +0.4748 eV with frequency not verified; B CN=6 frequency-verified minimum, EA -0.1717 eV)",
+      "CFM10 (EC2 trans-derived ligand-centred minimum 0.371 eV lower; cis-derived Li-centred minimum metastable)",
+      "CFM11",
+      "CFM12 (n=2 CN=3 at wB97X/TZVP: frequency-verified minimum, LI_CENTERED_COMPACT, adiabatic EA +0.9494 eV; other states not done at higher level)",
+      "CFM15",
+      "CFM16",
+      "CFM17",
+      "CFM18",
+      "CFM19 (NOT_ESTIMABLE - input missing)",
+      "CFM21",
+      "CFM22",
+      "CFM23",
+      "CFM24",
+      "CFM25",
+      "CFM26",
+      "CFM27",
+      "CFM28",
+      "CFM29",
+      "CFM30"
+    ],
+    "blocked_or_not_recovered": [
+      "CFM13 BLOCKED_INPUT (no ion force-field parameters/topology)",
+      "CFM14 BLOCKED_INPUT",
+      "CFM20 NOT_RECOVERED (no independent experimental dielectric data acquired)"
+    ],
+    "documented_limitations": [
+      "CFM09 A 49-atom analytical AnFreq crashed (SCF RESPONSE segfault at CPSCF iter 13) - frequency not verified, not retried",
+      "CFM08 TZVPD radical state: STAB numerically divergent -> ABSTAIN",
+      "r2SCAN ZPE-corrected EAs NOT_ESTIMABLE (no r2SCAN cation frequencies); CN=3/EC2/n=3 ZPE-corrected EAs NOT_ESTIMABLE",
+      "CFM16 force-field error decomposition NOT_IDENTIFIABLE; CFM18 mixture composition dependence DESCRIPTIVE_ONLY/NOT_CONVERGED",
+      "CFM12 higher-level frequencies only for CN=3 (wB97X) and CN=4 (CFM08)"
+    ],
+    "scientific_verdict": {
+      "MPIST_sufficiency": "NOT_IDENTIFIABLE",
+      "unified_theory": "NOT_ESTABLISHED",
+      "overall": "NOT_ACCEPTED",
+      "note": "marking the CONFIRMATION work package complete does not assert the theory; negative/inconclusive results are recorded as such"
+    }
+  }
 }
