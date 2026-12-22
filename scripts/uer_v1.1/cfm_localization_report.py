@@ -72,10 +72,20 @@ def analyse_state(key, label, rdir, cdir, n_solv, cn, geom, method):
            "spin_fraction_beyond_4A": round(float(spin[r_li > 4.0 / BOHR].sum() * dV) / tot_spin, 4),
            "spin_rms_radius_A": round(math.sqrt(abs(float((spin * r_li * r_li).sum() * dV) / tot_spin)) * BOHR, 3)}
     ok, why = m.same_grid(cat, rad)
+    if not ok:
+        # A same-geometry density difference is only legal on an identical grid. Refuse otherwise.
+        row.update({"cation_radical_grid_identical": False, "grid_check": why,
+                    "drho_status": "NOT_ESTIMABLE_GRID_MISMATCH",
+                    "drho_integral_electrons": None, "drho_integral_error": None,
+                    "drho_positive_electrons": None, "drho_negative_electrons": None,
+                    "drho_voronoi_li_fraction": None, "drho_voronoi_solvent_fraction": None,
+                    "cation_electrons_integrated": round(float(np.asarray(cat["data"], float).sum() * dV), 3),
+                    "radical_electrons_integrated": round(float(np.asarray(rad["data"], float).sum() * dV), 3)})
+        return row, sp, cat, rad, None, r_li
     drho = np.asarray(rad["data"], float) - np.asarray(cat["data"], float)
     integ = float(drho.sum() * dV)
     dr_li = float(drho[is_li].sum() * dV)
-    row.update({"cation_radical_grid_identical": bool(ok), "grid_check": why,
+    row.update({"cation_radical_grid_identical": True, "grid_check": why, "drho_status": "VALID",
                 "drho_integral_electrons": round(integ, 5), "drho_integral_error": round(integ - 1.0, 6),
                 "drho_positive_electrons": round(float(np.clip(drho, 0, None).sum() * dV), 5),
                 "drho_negative_electrons": round(float(np.clip(drho, None, 0).sum() * dV), 5),
@@ -179,7 +189,7 @@ def main():
     for row in rows:
         pop = POP[row["state_key"]]
         verdict, reason = classify(pop["loewdin_li"], pop["attach_loewdin_li"], row["spin_fraction_within_2A"], row["spin_rms_radius_A"])
-        xrows.append({"state_key": row["state_key"], "label": row["label"], "CN": row["CN"], "geometry": row["geometry"],
+        xrows.append({"state_key": row["state_key"], "label": row["label"], "CN": row["CN"], "geometry": row["geometry"], "drho_status": row.get("drho_status"),
                       "A_mulliken_spin_li": pop["mulliken_li"], "B_loewdin_spin_li": pop["loewdin_li"],
                       "C_attachment_loewdin_li": pop["attach_loewdin_li"],
                       "D_realspace_voronoi_li": row["spin_voronoi_li_fraction"],
@@ -258,6 +268,8 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True)
     for key, tag in (("n2_CN4_vertical", "CN4_vertical"), ("n2_CN4_relaxed", "CN4_relaxed"), ("n2_CN3_vertical", "CN3_vertical")):
         sp, cube, arr, li_pos, drho = cubes[key]
+        if drho is None:
+            continue
         slice_figure({key: (sp, sp, arr, li_pos)}, key, "spin density (e/Bohr^3)", f"CFM_spin_density_slices_{tag}.png",
                      f"Real-space spin density slices through Li - {key}")
         slice_figure({key: (sp, sp, drho, li_pos)}, key, "dRho (e/Bohr^3)", f"CFM_drho_slices_{tag}.png",
