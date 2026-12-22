@@ -1,6 +1,6 @@
 # CFM12 — 更高层级（wB97X-D4/def2-TZVP/SMD）验证 n=2 CN=3 还原态（双齿+单齿 DME）
 
-日期：2026-12-23（03:15 更新）。状态：自由基 **Opt + 实空间密度 + AnFreq 均已完成**；阳离子 wB97X 几何 Opt（5301368）运行中（用于绝热 EA）。层级：`wB97X-D4 def2-TZVP TightSCF SlowConv SMD(acetonitrile)`，电荷 0 多重度 2（自由基）或 1 1（阳离子），33 原子。证据：`CFM12_CN3_WB97X_RESULTS.json`（资产 `ASSET-U11-CFM12-CN3-WB97X-RESULTS`；脚本 `cfm12_cn3_wb97x_analysis.py`）、`CFM12_CN3_WB97X_RADICAL_OPT.json`。
+日期：2026-12-23（04:12 完成）。状态：**DONE（wB97X-D4/def2-TZVP/SMD；CN=3 自由基 Opt + 实空间密度 + AnFreq + 阳离子 Opt 全部正常完成）**。层级：`wB97X-D4 def2-TZVP TightSCF SlowConv SMD(acetonitrile)`，电荷 0 多重度 2（自由基）或 1 1（阳离子），33 原子。证据：`CFM12_CN3_WB97X_RESULTS.json`（资产 `ASSET-U11-CFM12-CN3-WB97X-RESULTS`；脚本 `cfm12_cn3_wb97x_analysis.py`）、`CFM12_CN3_WB97X_RADICAL_OPT.json`。
 
 ## 1. 起点与选择理由
 
@@ -34,8 +34,8 @@ r2SCAN-3c/SMD 下 n=2 CN=3（一双齿 + 一单齿 DME）还原态：**频率已
 1. **CN=3 还原态在 wB97X-D4/def2-TZVP/SMD 下仍是保留配位的局部极小**（10 循环收敛；一双齿 + 一单齿 DME，Li–O 2.009–2.019 Å，第四 O 4.65 Å；无重排到 CN=4、无解离），解析 AnFreq **93 模式、0 虚频**。最低实频 **13.46 cm⁻¹** 很软（比 r2SCAN 的 CN=3 更软、比 wB97X CN=4 的 36.17 软）——该方向势能面平坦，不排除软模式分隔的更低压点；但该驻点本身频率验证通过。
 2. **实空间自旋紧凑、Li 中心**：VorLi **0.543**、rms **2.516 Å**、≤2 Å 0.386、Loewdin Li **0.890**、Mulliken 1.064。与 wB97X 垂直态（固定 r2SCAN 几何：VorLi 0.329、rms 2.727 Å）相比**弛豫后更紧凑**；与 r2SCAN 弛豫态（0.385/2.842）同向但 wB97X 更紧凑；与 wB97X CN=4 弛豫态（0.501/2.660）相当（CN=3 甚至略更紧凑）。
 3. **排序**：wB97X 下 CN=4 松驰自由基仍比 CN=3 低 **0.1423 eV**（电子能）；r2SCAN 的对应差为 +0.1452 eV → **CN=4 仍是最低，但优势仅约 0.14 eV**，层级/热校正/构象系综都可能翻转这个差距（不可据此断言液相构型占比）。
-4. **绝热 EA**：需 wB97X 自己的 CN=3 阳离子能量；阳离子 Opt 5301368 运行中（起点 r2SCAN CN=3 阳离子几何，E=−625.064485203109 Eh）。完成后 `CFM12_CN3_WB97X_RESULTS.json` 的 `derived.CN3_EA_adiabatic_electronic_eV` 会自动填入。wB97X 垂直 EA（r2SCAN 几何）= +0.7435 eV。
-5. **ZPE 校正 EA（CN=3, wB97X）**：需 CN=3 阳离子 ZPE（未做）→ NOT_ESTIMABLE。**CN=4 的 ZPE 校正 EA 已在 wB97X 层级得到**（见下）。
+4. **绝热 EA（wB97X/TZVP）= +0.9494 eV**：阳离子 Opt 5301368（wB97X-D4/def2-TZVP/SMD，电荷 1 多重度 1，起点 r2SCAN CN=3 阳离子几何，sacct 02:19:35 × 4 核 = **9.3056 core-h**，37 循环收敛，正常终止）最终 E = **−625.705252822806 Eh**，CN=3 保留（Li–O 1.902/1.939/1.940 Å，第四 O 4.445 Å）。EA_adiab = (−625.705252822806) − (−625.740141193703) = 0.034888 Eh = **+0.9494 eV**；对照 wB97X 垂直 EA（r2SCAN 几何）+0.7435 eV（弛豫增益 +0.2059 eV）、r2SCAN 绝热 EA +1.0202 eV。→ wB97X 绝热 EA 比 r2SCAN 低 0.071 eV，与垂直 EA 的层级差（−0.0715 eV）一致。CN=3 的 EA 比 CN=4（+0.6015 eV）高 0.348 eV，但阳离子 CN=4 比 CN=3 低 0.490 eV，净结果 CN=4 松弛自由基仍低 0.1423 eV。
+5. **ZPE 校正 EA（CN=3, wB97X）**：需 CN=3 阳离子 ZPE（未做）→ NOT_ESTIMABLE。**CN=4 的 ZPE 校正 EA 已在 wB97X 层级得到**（见 §3）。
 
 ## 3. 同时完成：wB97X/TZVP 下 CN=4 的 ZPE 校正绝热 EA
 
@@ -61,12 +61,12 @@ r2SCAN-3c/SMD 下 n=2 CN=3（一双齿 + 一单齿 DME）还原态：**频率已
 | 5301726 | CN=3 松弛几何实空间密度 SP（120³） | 00:09:26 | 0.6289 |
 | 5301725 | CN=3 自由基 wB97X AnFreq | 01:01:59 | 4.1322 |
 | 5301372 | CN=4 阳离子 wB97X AnFreq | 00:37:23 | 2.4922 |
-| 5301368 | CN=3 阳离子 wB97X Opt | 运行中 | 未记 |
+| 5301368 | CN=3 阳离子 wB97X Opt（37 循环收敛） | 02:19:35 | 9.3056 |
 
-台账快照（03:08）：**394.72 core-h / 283 条**；CFM 阶段 **110.36 core-h / 69 作业（28.0%）**；浪费 3.9268 core-h（3.6%）。
+CFM12 合计 **17.3778 core-h**（四个作业）；加 CN=4 阳离子 AnFreq 2.4922 = 19.8700 core-h。台账快照（04:12）：**404.03 core-h / 284 条**；CFM 阶段 **119.67 core-h / 70 作业（29.6%）**；浪费 3.9268 core-h（3.3%）；HPC 队列为空。
 
 ## 5. 局限
 
 - 单构象（从 r2SCAN 松弛几何出发）；CN=3 的最低实频 13.46 cm⁻¹ 很软 → 附近可能有更低极小/构象。
-- 未做更高层级（TZVPD、CC）验证；ZPE 校正 EA 仅在 wB97X/TZVP 层级得到（CN=4）；CN=3 的 ZPE 校正 EA 待阳离子频率（未做）。
+- 未做更高层级（TZVPD、CC）验证；ZPE 校正 EA 仅在 wB97X/TZVP 层级得到（CN=4：+0.5869 eV）；CN=3 的 ZPE 校正 EA 待阳离子频率（未做）。
 - 阈值敏感性：按 CFM26 规则，CN=3 弛豫态的 Loewdin/附着在 0.75/0.80/0.90 间仍可能改变标签（0.890/0.798）→ 即使 wB97X 层级频率+实空间齐备，CFM26 的"非阈值敏感"门仍需单独评估；本结果不自动改写 CFM26 表。

@@ -1,6 +1,6 @@
 # CFM08 阶段三结果：wB97X-D4/def2-TZVP 下 CN=4 两双齿 DME 还原态的自由基几何重优化
 
-日期：2026-12-22（几何与电子能 23:37；实空间 23:51；频率 2026-12-23 01:05）。状态：**DONE（wB97X-D4/def2-TZVP/SMD：几何 + 电子绝热 EA + 实空间自旋密度 + 频率验证全部完成）**。作业 **5293824** `cfm08_cn4v_wb97x_radical_opt`：`! wB97X-D4 def2-TZVP TightSCF SlowConv Opt SMD(acetonitrile)`，电荷 0 多重度 2，33 原子，从 wB97X 优化阳离子几何（`cfm08_cn4v_wb97x_cation_opt`，Li–O 1.936–1.943 Å，CN=4，E=−625.723267824730 Eh）出发。证据 `CFM08_STAGE3_WB97X_RADICAL_OPT.json`（资产 `ASSET-U11-CFM08-STAGE3-WB97X-RADICAL-OPT`）。
+日期：2026-12-22（几何与电子能 23:37；实空间 23:51；频率 2026-12-23 01:05；阳离子频率 02:30）。状态：**DONE（wB97X-D4/def2-TZVP/SMD：几何 + 电子绝热 EA + 实空间自旋密度 + 频率验证 + ZPE 校正 EA 全部完成）**。作业 **5293824** `cfm08_cn4v_wb97x_radical_opt`：`! wB97X-D4 def2-TZVP TightSCF SlowConv Opt SMD(acetonitrile)`，电荷 0 多重度 2，33 原子，从 wB97X 优化阳离子几何（`cfm08_cn4v_wb97x_cation_opt`，Li–O 1.936–1.943 Å，CN=4，E=−625.723267824730 Eh）出发。证据 `CFM08_STAGE3_WB97X_RADICAL_OPT.json`（资产 `ASSET-U11-CFM08-STAGE3-WB97X-RADICAL-OPT`）。
 
 ## 1. 结果
 
@@ -63,7 +63,21 @@
 | H | −625.43615608 Eh |
 | G | −625.49966056 Eh |
 
-→ **wB97X-D4/def2-TZVP/SMD 下，CN=4 两双齿 DME 还原自由基（Li–O 2.096–2.211 Å）是频率验证的局部极小**（最低实频 36.17 cm⁻¹，比 r2SCAN CN=4 的 98.96 cm⁻¹ 软，但仍明显正）。至此 CFM08 阶段三在 wB97X/TZVP 层级完成：几何、S²、绝热 EA、实空间密度、频率齐备。**ZPE 校正 EA 仍 NOT_ESTIMABLE**（缺 wB97X 阳离子频率）。证据：`CFM08_STAGE3_WB97X_RADICAL_OPT.json` 的 `frequency` 字段。
+→ **wB97X-D4/def2-TZVP/SMD 下，CN=4 两双齿 DME 还原自由基（Li–O 2.096–2.211 Å）是频率验证的局部极小**（最低实频 36.17 cm⁻¹，比 r2SCAN CN=4 的 98.96 cm⁻¹ 软，但仍明显正）。至此 CFM08 阶段三在 wB97X/TZVP 层级完成：几何、S²、绝热 EA、实空间密度、频率、ZPE 校正 EA（见 §2.3）齐备。证据：`CFM08_STAGE3_WB97X_RADICAL_OPT.json` 的 `frequency` 字段。
+
+## 2.3 追加：wB97X 阳离子 AnFreq —— **ZPE 校正绝热 EA = +0.5869 eV**
+
+作业 **5301372** `cfm08_cn4v_wb97x_cation_freq`（wB97X 优化阳离子几何上的解析 AnFreq，`! wB97X-D4 def2-TZVP TightSCF SlowConv AnFreq SMD(acetonitrile)`，电荷 1 多重度 1；sacct 00:37:23 × 4 核 = **2.4922 core-h**）`TERMINATED NORMALLY`（总运行 0h 37m 20.8s）：**93 模式、0 虚频**（最低五个实频 36.16、38.61、39.77、66.04、79.79 cm⁻¹），E = −625.723266651146 Eh，**ZPE 0.29071485 Eh**，H −625.41364637 Eh，G −625.47616386 Eh → 阳离子在 wB97X/TZVP 下也是频率验证极小。
+
+| EA 定义（CN=4 两双齿 DME 还原态，wB97X-D4/def2-TZVP/SMD） | 值 (eV) |
+|---|---:|
+| 电子绝热 EA | 0.6015 |
+| ΔZPE = ZPE(rad 0.29017932) − ZPE(cat 0.29071485) | **−0.0146** |
+| **ZPE 校正绝热 EA** | **+0.5869** |
+| H 基（焓差：H_cat − H_rad） | +0.6125 |
+| G 基（吉布斯自由能差：G_cat − G_rad） | +0.6394 |
+
+→ 首次给出该态的 **ZPE 校正（及 H/G 基）绝热 EA**；此前"ZPE 校正 EA NOT_ESTIMABLE（缺阳离子频率）"在 **wB97X/TZVP 层级对该态不再成立**（r2SCAN 的 ZPE 校正 EA 仍 NOT_ESTIMABLE）。ZPE 修正很小（−0.0146 eV），不改变任何排序或结论。
 
 ## 3. 对 CFM26 的含义
 
