@@ -67,3 +67,23 @@ def test_cfm10_ec2_cations_and_both_radical_sps():
     assert r["radical_vertical_SP_cis_5287849"]["EA_vertical_eV"] > r["radical_vertical_SP_trans_5286237"]["EA_vertical_eV"]
     # provisional status must be explicit
     assert "PROVISIONAL" in d["analysis_status"].upper() or "PROVISIONAL" in d["results_so_far"]["comparison_trans_vs_cis_vertical"]["note"].upper()
+
+
+def test_cfm09_cfm10_stab_results_recorded_honestly():
+    d9 = _j("CFM09_DME3_CAMPAIGN.json")
+    assert d9["stab_results"]["B_CN6_5288053"]["terminated_normally"] is True
+    assert d9["stab_results"]["B_CN6_5288053"]["wavefunction_stable"] is True
+    assert d9["stab_results"]["B_CN6_5288053"]["lowest_stability_eigenvalue"] == 0.03379
+    # A crashed numerically despite sacct COMPLETED -> must not be recorded as stable/unstable
+    a = d9["stab_results"]["A_CN5_5288052"]
+    assert a["terminated_normally"] is False and a["wavefunction_stable"] is None
+    assert "error code -5" in a["failure"]
+    assert d9["jobs"]["5288052"]["counted_as_waste"] is True
+    assert d9["jobs"]["5288052"]["sacct_state"] == "COMPLETED"
+    d10 = _j("CFM10_EC2_CAMPAIGN.json")
+    for k in ("trans_5288155", "cis_5288054"):
+        assert d10["stab_results"][k]["terminated_normally"] is True
+        assert d10["stab_results"][k]["wavefunction_stable"] is True
+        assert d10["stab_results"][k]["lowest_stability_eigenvalue"] > 0
+    assert d10["jobs"]["5288241"]["status"] == "RUNNING" and d10["jobs"]["5288244"]["status"] == "RUNNING"
+
