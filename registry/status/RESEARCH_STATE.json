@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "40fe993b (CFM03 displaced reopt)",
+  "head": "b6c92d65 (CFM15)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
@@ -286,7 +286,7 @@
     "execution_status": {
       "CFM01": "DONE_VERIFIED",
       "CFM02": "DONE_VERIFIED",
-      "CFM03": "NOT_ACCEPTED_SADDLE_POINT (soft): NumFreq 2 imag modes; 4 displaced reoptimizations all return to same geometry (CN=2 retained)",
+      "CFM03": "NOT_ACCEPTED_SADDLE_POINT (soft)",
       "CFM04": "DONE_FIRST_PASS",
       "CFM05": "DONE_FIRST_PASS",
       "CFM06": "DONE_FIRST_PASS_PLUS_N1",
@@ -294,7 +294,7 @@
       "CFM20": "NOT_STARTED_THIS_PHASE",
       "CFM21": "DONE_L0_BENCHMARK",
       "CFM22": "PAIR_FEATURES_ONLY_MODEL_GAIN_NOT_ESTIMABLE",
-      "CFM15": "NOT_STARTED_THIS_PHASE",
+      "CFM15": "DONE_FROM_EXISTING_MD_SUMMARIES_NOT_CONVERGED",
       "CFM08": "STAGE1+2_DONE_TZVPD_STATE_STAB_UNRESOLVED",
       "CFM11": "DONE_ELECTRONIC_ONLY",
       "CFM17": "DONE_FROM_EXISTING_MD_DESCRIPTIVE",
@@ -324,7 +324,8 @@
       "CFM22": "formamide-involved dimer dE median -10.41 kcal/mol (n=5) vs -7.36 (n=16); synergy proxy +0.94 (n=4) vs +0.18 (n=7); L1 Delta-R2 NOT_ESTIMABLE (mixture label table absent)",
       "CFM08_conclusion": "CN=4 cation stays CN=4 on wB97X/TZVP reopt (9 cycles); radical EA at wB97X geom -0.0408 eV (frozen geom -0.0429) both diffuse (rms 3.38 A, Li Voronoi 0.04); wB97X-D4/def2-TZVPD gives +0.8821 eV with even more diffuse state (rms 4.47 A, 62% beyond 4 A, Li 0.0018) -> negative vertical EA is basis-dependent (TZVP only); TZVPD state STAB numerically diverged (Davidson ~-3e25) -> NOT certified, UNRESOLVED",
       "CFM17_mixture_fluctuation": "6 existing mixture runs; algebraic closure exact (max rel err 1.8e-16, identity check only); DMSO-water AB cross share 37.1% (corr 0.655) at x_A=0.25 vs 3.8% (corr 0.053) at x_A=0.75; ethylene glycol-formamide AB 35.1% (corr 0.595); ethanol-formamide 15.8%; negative AA cross terms; descriptive only (80 ps, fixed charge, no error bars)",
-      "CFM03_displaced_reopt": "4 displaced reoptimizations along imaginary modes 6 (-43.90) and 7 (-30.86 cm-1), +-0.35 normalized step: all HURRAY in 5-11 cycles, all return to the same stationary geometry (max disp 0.04-0.08 A, dE +-0.0002 eV, CN=2 Li-O 1.942-1.948 A) -> extremely soft H/methyl-torsion modes; no lower minimum found; frequency gate still not passed -> NOT_ACCEPTED_SADDLE_POINT (marginal/soft)"
+      "CFM03_displaced_reopt": "4 displaced reoptimizations along imaginary modes 6 (-43.90) and 7 (-30.86 cm-1), +-0.35 normalized step: all HURRAY in 5-11 cycles, all return to the same stationary geometry (max disp 0.04-0.08 A, dE +-0.0002 eV, CN=2 Li-O 1.942-1.948 A) -> extremely soft H/methyl-torsion modes; no lower minimum found; frequency gate still not passed -> NOT_ACCEPTED_SADDLE_POINT (marginal/soft)",
+      "CFM15_MD_convergence": "NOT_CONVERGED: DMSO 600 ps 5-seed epsilon 32.52-60.59 (mean 44.49, sd 10.82), g 2.696+-0.724 vs within-run block SE 0.17-0.81; 1200 ps seed epsilon 57.97; acetonitrile 150/300/600 ps = 18.7/26.2/23.0 non-monotonic; fixed-charge eps systematically low for H-bonding solvents (methanol 14.81, formamide 46.52) -> no defensible converged length; L3 features carry large uncertainty"
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
