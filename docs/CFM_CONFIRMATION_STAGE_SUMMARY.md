@@ -16,14 +16,14 @@
 | CFM09 | **部分**（r2SCAN-3c/SMD）：n=3 两个阳离子极小（CN=5 2双齿+1单齿；CN=6 三双齿，低 0.2086 eV）；自由基垂直 SP：EA 均负（−0.0216 / −0.1959 eV）、Loewdin Li 0.517/0.481；STAB：B 稳定 (+3.379e-2)，A 数值失败；**A 自由基 Opt 收敛并逐出单齿 DME → [Li(DME)2]• CN=4 + DME，解离式电子绝热 EA +0.4748 eV**（AnFreq 崩溃，频率未验证）；**B 自由基 Opt 收敛保留 CN=6，绝热 EA −0.1717 eV；解析 AnFreq 正常完成：141 模式、0 虚频、最低实频 19.29 cm⁻¹、ZPE 0.42248521 Eh → 频率验证极小**；**A 松弛几何实空间密度（5298168）**：VorLi **0.3736**、rms **2.867 Å**、Loewdin 0.8293 → LI_CENTERED_COMPACT，与 n=2 CN=4 松弛自由基（VorLi 0.385、rms 2.842 Å、Loewdin 0.830）几乎一致 | `CFM09_DME3_CAMPAIGN.json`、`CFM09_RADICAL_OPT_RESULTS.json`、`CFM09_CFM10_FIRST_RESULTS.md`、`CFM_RELAXED_RADICAL_DENSITIES.json` |
 | CFM10 | **DONE（r2SCAN-3c/SMD）**：cis/trans 阳离子均 CN=2（cis 低 0.027 eV）；自由基垂直 SP：EA +0.9394/+1.0651 eV，STAB 均稳定；自由基 Opt+AnFreq 均真极小（0 虚频）；**trans 派生极小为配体（碳酸酯）中心（Loewdin Li 0.0329，VorLi 0.0142，rms 3.290 Å）且比 cis 派生 Li 中心极小（Loewdin 0.9463，VorLi 0.8018，rms 2.485 Å）低 0.3710 eV** | `CFM10_EC2_CAMPAIGN.json`、`CFM10_RADICAL_OPT_RESULTS.json`、`CFM10_RELAXED_DENSITY.json` |
 | CFM11 | DONE（电子能、单构象）：阳离子相对能 CN4 0 / CN3 +0.5406 / CN2 +1.1355 eV；绝热 EA CN2 1.3221 > CN3 1.0202 > CN4 0.6248；还原态相对能 CN4 0 / CN3 +0.1452 / CN2 +0.4382 eV | `CFM03_11_CN2_REDUCED_AND_CONFORMER.md` |
-| CFM12 | 未启动（DME 高层级虚频重优化+频率；EC/DMC 高层级频率与 STAB） | — |
-| CFM13/14 | 未启动（含盐 MD，需先确认合法参数，可能 BLOCKED_INPUT） | — |
+| CFM12 | **未启动（NOT_STARTED）**：更高层级（wB97X/TZVP）频率扫描未做；部分由 CFM08 阶段三覆盖（CN=4 两双齿 DME 弛豫自由基 wB97X 频率验证极小 93 模式 0 虚频）。零核时 | `CFM12_13_14_20_STATUS.md` |
+| CFM13/14 | **BLOCKED_INPUT**：工作区 MD 能力仅覆盖 11 个中性溶剂（openff-2.1.0 + NAGL AM1-BCC），无任何离子参数/拓扑/验证协议 → 不启动；零核时 | `CFM12_13_14_20_STATUS.md` |
 | CFM15 | DONE（既有 MD 汇总）：DMSO 5 seeds ε 32.52–60.59（均值 44.49，sd 10.82）vs block SE 0.17–0.81 → **NOT_CONVERGED**；固定电荷 ε 系统性偏低 | `CFM15_PURE_MD_CONVERGENCE.json` |
-| CFM16 | 未启动（力场误差分解） | — |
+| CFM16 | **DONE（零新增 MD）— NOT_IDENTIFIABLE**：600 ps 固定电荷 ε 对 6/7 溶剂偏低（−36%~−61%；DMSO +5.9%）；偏差单因子分解 = g_needed/g_MD 0.94–2.65 或 μ_needed/μ_MD 0.97–1.63；运行长度/种子离散与偏差同量级（DMSO 种子 sd 24.3%；300→600 ps ε 变化 −16%~+112%）→ 力场误差与采样误差不可分；缺极化是合理解释但不可唯一归因 | `CFM16_FORCEFIELD_ERROR_DECOMPOSITION.json`、`CFM16_FORCEFIELD_ERROR_DECOMPOSITION.md` |
 | CFM17 | DONE（既有混合物 MD，描述性）：AB 交叉项份额 0.038–0.371，AA 交叉项可为负 | `CFM17_MIXTURE_FLUCTUATION.json` |
-| CFM18 | 未启动（混合物组成依赖） | — |
+| CFM18 | **DONE（零新增 MD）— DESCRIPTIVE_ONLY / NOT_CONVERGED**：DMSO–水 ε(x_A=0.25/0.50/0.75)=22.99/14.05/19.83 非单调；AB 交叉项份额 0.371→0.273→0.038；corr(M_A,M_B) 0.655→0.388→0.053；水–水 H-键/水 0.294(x=0.05)→0.531(x=0.50)、水–DMSO H-键/水 0.028→0.501；x=0.5 四个体系 ε 14.05–15.38；理想混合参考 NOT_ESTIMABLE（无同协议纯组分） | `CFM18_MIXTURE_COMPOSITION_DEPENDENCE.json`、`CFM18_MIXTURE_COMPOSITION_DEPENDENCE.md` |
 | CFM19 | DONE：指定 DOI 不在本地 ThermoML 归档，数值数组被剥离 → V^E **NOT_ESTIMABLE** | `CFM19_EXCESS_VOLUME_STATUS.md` |
-| CFM20 | 未完成：独立实验介电数据未恢复（合法渠道未获） | — |
+| CFM20 | **NOT_RECOVERED**：5 个候选独立数据源（E01 筛查）均未取得原始数值；零数据进入分析；外部验证仍缺 | `CFM12_13_14_20_STATUS.md`、`U11_E01_INDEPENDENT_SOURCE_CANDIDATES.md` |
 | CFM21 | DONE：L0 强基线（100 体系面板）：Ridge LOO-family R² −1.745；ExtraTrees +0.329/+0.347 → 线性 L0 崩溃，树集成保持正 | `CFM21_L0_BENCHMARK.json` |
 | CFM22 | 部分：真实成对特征（16 二聚体/5 甲酰胺）；历史 n=9 标签表缺失 → L1 ΔR² **NOT_ESTIMABLE** | `CFM22_L1_PAIR_FEATURES.json` |
 | CFM23/24/25 | DONE（数据可得性/可辨识性）：L2（24 三聚体母簇、4 二元对，非逐体系特征）、L3（7 溶剂 MD，6/100 在面板、NOT_CONVERGED）、L4（面板无混合物实测目标）→ **均 NOT_ESTIMABLE**；零模型拟合 | `CFM23_25_INFO_VALUE_STATUS.json`、`CFM23_25_INFORMATION_VALUE_STATUS.md` |
@@ -44,7 +44,7 @@
 7. **EC2 对照**：两个弛豫极小中，**配体中心的 trans 派生态更低**（EA +1.6845 eV），Li 中心紧凑的 cis 派生态高 0.3710 eV（EA +1.2866 eV）；垂直布居（Loewdin 0.836/0.906）具误导性——与 n=2 DME 相反的极化方向。
 8. **n=3**：两个阳离子极小（CN=5、CN=6）；垂直 EA 均负；逐出单齿 DME 后 [Li(DME)2]•(CN=4)+DME 是能量最低的还原通道（解离式电子绝热 EA +0.4748 eV，A 的 Opt 收敛但 AnFreq 崩溃、频率未验证）；保留三双齿的 CN=6 还原态经解析 AnFreq 验证为**局部极小**（141 模式、0 虚频、最低实频 19.29 cm⁻¹、ZPE 0.42248521 Eh），但绝热 EA 仍为负（−0.1717 eV，不利），且比 A 派生通道高 0.4378 eV。
 9. **方法/基组**：垂直 EA 符号随基组翻转（r2SCAN +0.2968 → wB97X/TZVP −0.0429 → TZVPD +0.8821 eV）；符号反转归因于弥散基组而非几何（wB97X 阳离子重优化仍 CN=4，最大位移 0.062 Å）；弥散定性在所有层级保持。**但绝热 EA 在 wB97X/TZVP 下为 +0.6015 eV**（自由基几何重优化后 CN=4 保留、Li–O 2.096–2.211 Å、弛豫增益 +0.6423 eV），与 r2SCAN-3c/SMD 的 +0.6248 eV 接近——"更高层级使 EA 转负"只限垂直/固定几何。**wB97X/TZVP 完整闭环**：松弛几何实空间自旋密度 LI_CENTERED_COMPACT（VorLi 0.501、rms 2.660 Å、Loewdin 0.889；垂直 wB97X VorLi 0.042 弥散）+ 解析 AnFreq 频率验证极小（93 模式、0 虚频、最低实频 36.17 cm⁻¹、ZPE 0.29017932 Eh）。
-10. **MD 与信息价值**：固定电荷 MD 的 ε 系统性偏低且种子离散大（NOT_CONVERGED）；L0 跨家族不足（线性崩溃、树集成有限正 R²）；L1–L4 增量信息价值在当前数据上均 NOT_ESTIMABLE。
+10. **MD 与信息价值**：固定电荷 MD 的 ε 系统性偏低且种子离散大（NOT_CONVERGED）；**CFM16**：偏差的单因子分解给 g_needed/g_MD 0.94–2.65 或 μ_needed/μ_MD 0.97–1.63，且运行长度/种子离散与偏差同量级 → 力场误差与采样不可分（NOT_IDENTIFIABLE）；**CFM18**：DMSO–水 ε 随组成非单调（22.99/14.05/19.83），AB 交叉项份额 0.371→0.273→0.038、水 H-键网络随组成变化显著，但单次 80 ps 仅描述性；L0 跨家族不足（线性崩溃、树集成有限正 R²）；L1–L4 增量信息价值在当前数据上均 NOT_ESTIMABLE。
 
 ## 3. 未定 / 不可估（明示）
 

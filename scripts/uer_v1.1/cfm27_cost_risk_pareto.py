@@ -136,12 +136,12 @@ wp_rows.sort(key=lambda r: (-r["core_h"], r["wp"]))
 # ---------------------------------------------------------------------------
 risks = [
     {"id": "K1", "risk": "n=2 CN=2 relaxed state: two very soft imaginary modes (-43.90/-30.86 cm-1) may be numerical noise rather than a true saddle.",
-     "current_status": "NOT_ACCEPTED_SADDLE_POINT at standard numerical settings; tight NumFreq 5285862 in flight (first attempt cancelled)",
+     "current_status": "RESOLVED: tight NumFreq 5285862 (VeryTightSCF TightSCF SlowConv DefGrid3, 16.3678 core-h, 192 displacements) gave 0 imaginary modes (lowest real 15.06, 27.07, 52.52, 60.78, 67.20 cm-1) -> the saddle-point label from the standard-grid NumFreq is WITHDRAWN; n=2 CN=2 relaxed is a frequency-verified local minimum (softest mode 15.06 cm-1; nearby lower minima separated by a soft mode not excluded)",
      "decisive_test": "tight NumFreq (TightSCF VeryTightSCF SlowConv DefGrid3) on the same geometry"},
     {"id": "K2", "risk": "def2-TZVPD radical state: STAB numerically divergent; vertical EA sign flips with basis (+0.297 r2SCAN / -0.043 TZVP / +0.882 TZVPD).",
      "current_status": "ABSTAIN", "decisive_test": "numerically stable STAB / frequency at TZVPD or larger; not currently attempted"},
     {"id": "K3", "risk": "No n=2 state meets ACCEPT: all 7 n=2 states ESCALATE; a Li-localized minimum at a higher level of theory is neither found nor excluded.",
-     "current_status": "ESCALATE (7 states)", "decisive_test": "wB97X-D4/def2-TZVP radical geometry re-optimization + NumFreq/STAB for CN=4 vertical and CN=3"},
+     "current_status": "PARTIALLY ADDRESSED: the 13-state table (after the CFM03 correction) is ACCEPT 5 / ESCALATE 7 / ABSTAIN 1 - n=2 CN=2 relaxed is now ACCEPT (tight NumFreq 0 imaginary + real-space LI_CENTERED_COMPACT). The 7 ESCALATE are CN=3/CN=4 vertical and relaxed r2SCAN states, CN=2 vertical, and the wB97X/TZVP CN=3/CN=4 vertical states. Supplementary (not folded into the 13-state table): the wB97X-D4/def2-TZVP CN=4 relaxed radical is a frequency-verified minimum (93 modes, 0 imaginary, lowest real 36.17 cm-1), LI_CENTERED_COMPACT in real space (VorLi 0.501, rms 2.660 A), electronic adiabatic EA +0.6015 eV.", "decisive_test": "for the remaining ESCALATE states: numerically stable STAB/frequency at wB97X/TZVP or higher for CN=3 vertical; real-space density at the relaxed wB97X CN=3 geometry"},
     {"id": "K4", "risk": "Quantitative spin shares are partition dependent (Voronoi vs covalent basins); SOMO vs net spin disagree in CN=4 relaxed; Hirshfeld/stockholder and natural-difference-orbital decomposition not done.",
      "current_status": "bounded, not resolved", "decisive_test": "Hirshfeld/stockholder partition and NDO decomposition from existing cubes/gbw (no new SCF)"},
     {"id": "K5", "risk": "L1 incremental value over L0 NOT_ESTIMABLE: historical n=9 table absent; real pairwise sample is 16 dimers (5 formamide) with a synergy proxy for 11 pairs only.",
@@ -149,7 +149,7 @@ risks = [
     {"id": "K6", "risk": "L0 dielectric baseline fails under family/DOI transfer (Ridge LOO-family R2 -1.745); only tree ensembles stay positive (ExtraTrees +0.329).",
      "current_status": "L0 insufficient; independent dielectric data not yet recovered", "decisive_test": "independent experimental dielectric data for out-of-family systems (CFM20)"},
     {"id": "K7", "risk": "Pure-liquid MD dielectric response not converged: DMSO 5 seeds epsilon 32.52-60.59 (mean 44.49, sd 10.82) vs block SE 0.17-0.81.",
-     "current_status": "NOT_CONVERGED", "decisive_test": "more seeds / longer production (GPU time, not in ORCA core-h ledger)"},
+     "current_status": "NOT_CONVERGED; CFM16 (zero new MD) one-factor decomposition: the 600 ps bias vs experiment corresponds to g_needed/g_MD 0.94-2.65 OR mu_needed/mu_MD 0.97-1.63; run-length/seed dispersion is comparable to the bias (DMSO 5-seed sd 24.3% of the mean; 300->600 ps changes epsilon by -16% to +112%) -> the force-field error is NOT_IDENTIFIABLE from existing runs. CFM18 (zero new MD): DMSO-water epsilon(x_A=0.25/0.50/0.75) = 22.99/14.05/19.83 (non-monotonic), AB cross-term share 0.371/0.273/0.038, corr(M_A,M_B) 0.655/0.388/0.053; single 80 ps runs -> DESCRIPTIVE_ONLY", "decisive_test": "more seeds / longer production (GPU time, not in ORCA core-h ledger); polarizable model to separate missing polarization from dipole/orientation errors"},
     {"id": "K8", "risk": "Excess molar volume V^E not estimable: designated DOI absent from local archive, related ThermoML records carry metadata only (numeric arrays stripped).",
      "current_status": "NOT_ESTIMABLE (input missing)", "decisive_test": "retrieve numeric V^E data through a legitimate channel"},
 ]
@@ -235,7 +235,7 @@ out = {
                         "cfm_waste_jobs": [{"job_id": j["job_id"], "name": j["name"], "state": j["state"], "core_hours": j["core_hours"]} for j in waste_jobs],
                         "not_yet_counted": ["5285862 cfm03_cn2_numfreq_tight RUNNING (tight NumFreq, 8 h wall limit)", "5285814 cfm09_dme3_2bi1mono_cation_opt RUNNING", "5285815 cfm09_dme3_3bi_cation_opt RUNNING"]},
     "cost_by_work_package": wp_rows,
-    "not_started_or_partial_wps_as_of_this_checkpoint": ["CFM01", "CFM02", "CFM09", "CFM10", "CFM12", "CFM13", "CFM14", "CFM16", "CFM18", "CFM20", "CFM23", "CFM24", "CFM25", "CFM30"],
+    "not_started_or_partial_wps_as_of_this_checkpoint": ["CFM12", "CFM13", "CFM14", "CFM20"],
     "not_started_note": "CFM01/CFM02 are housekeeping (manifest/state sync) and consume no ORCA core-hours; the remaining listed WPs had zero new ORCA core-hours booked at this checkpoint (CFM20 attempted in part, no data recovered).",
     "retrospective_verdict_value": [
         {"work": "CFM04+05+06+07", "core_h": round(by_wp["CFM04"]["core_h"] + by_wp["CFM05"]["core_h"] + by_wp["CFM06"]["core_h"], 2),
@@ -245,7 +245,7 @@ out = {
         {"work": "CFM08", "core_h": round(by_wp["CFM08"]["core_h"], 2),
          "bought": "found basis-dependent sign of vertical EA; attributed to diffuse basis not geometry; one state ABSTAIN; wB97X/TZVP relaxed CN=4 adiabatic EA +0.6015 eV (close to r2SCAN +0.6248 eV)"},
         {"work": "zero-new-compute analyses (CFM11/15/17/19/21/22/26/28/29)", "core_h": 0.0,
-         "bought": "L0 cross-family insufficiency, MD non-convergence, mixture cross-term variability, state decision table 4 ACCEPT / 7 ESCALATE / 2 ABSTAIN"},
+         "bought": "L0 cross-family insufficiency, MD non-convergence, mixture cross-term variability, state decision table ACCEPT 5 / ESCALATE 7 / ABSTAIN 1 (after CFM03 correction); CFM16 force-field error one-factor decomposition (NOT_IDENTIFIABLE); CFM18 composition dependence (DESCRIPTIVE_ONLY)"},
     ],
     "open_residual_risks": risks,
     "options": options,
