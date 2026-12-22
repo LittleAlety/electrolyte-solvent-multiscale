@@ -262,16 +262,16 @@
     ]
   },
   "ledger": {
-    "total_core_hours": 319.66,
-    "job_records": 259,
-    "hpc_queue": "1 RUNNING + 3 PENDING: 5285862 tight NumFreq (62/192 at 17:08); 5287844 CFM09 A radical SP pending; 5287845 CFM09 B radical SP pending; 5287849 CFM10 cis radical SP pending",
+    "total_core_hours": 320.27,
+    "job_records": 262,
+    "hpc_queue": "1 RUNNING (5285862 tight NumFreq 68/192 at 17:17) + STAB jobs 5288052/5288053 running, 5288054 pending",
     "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
-    "verified_at": "2026-12-22T17:15+08:00",
+    "verified_at": "2026-12-22T17:20+08:00",
     "not_yet_booked": [
       "5285862 tight NumFreq running",
-      "5287844/5287845/5287849 radical SP pending"
+      "5288052/5288053/5288054 STAB jobs"
     ],
-    "note": "includes cancelled tight attempt 5285504 (1.0656), CFM09 cation Opts (3.2356+1.96), CFM10 cis cation (2.3167), CFM10 trans radical SP (0.0967), n=1 vertical redo density+SOMO (0.0467+0.0011)"
+    "note": "includes CFM09 cation Opts 3.2356+1.96, CFM09 radical SP 0.2711+0.2311, CFM10 cations 0.3667+2.3167, CFM10 radical SP 0.0967+0.1056, n=1 redo 0.0467+0.0011, cancelled tight attempt 1.0656"
   },
   "freeze_manifest": {
     "path": "docs/EA_EVIDENCE_MANIFEST_SHA256.csv",
@@ -308,8 +308,8 @@
       "CFM28": "PARTIAL_TASK_A_SUFFICIENCY_NOT_IDENTIFIABLE",
       "CFM29": "COUNTEREXAMPLES_DOCUMENTED",
       "CFM27": "DONE_COST_RISK_PARETO_ZERO_NEW_COMPUTE",
-      "CFM09": "CATION_STAGE_DONE: A 5285814 CN=5 (2bi+1mono), B 5285815 CN=6 (3bi); radical vertical SP 5287844/5287845 PENDING",
-      "CFM10": "TRANS+CIS CATIONS DONE (both CN=2); trans radical vertical SP 5286237 DONE (EA +0.9394 eV, Loewdin Li 0.8359, provisional SP-only); cis radical SP 5287849 PENDING; STAB/Opt not run",
+      "CFM09": "CATION + RADICAL VERTICAL SP DONE (provisional SP-only): A 5285814 CN=5, B 5285815 CN=6; radical SP 5287844/5287845 COMPLETED, EA_vert negative both; STAB 5288052/5288053 running; relaxation/frequency/real-space density pending",
+      "CFM10": "CATIONS + BOTH RADICAL VERTICAL SP DONE (provisional SP-only): trans/cis CN=2; trans EA +0.9394 eV, cis +1.0651 eV; Loewdin Li 0.8359/0.9055; STAB 5288054 (cis) pending; trans STAB/Opt/frequency/real-space density pending",
       "CFM30": "PARTIAL_DONE: numerical audit (11 EA states, NumFreq, 6 STAB, 13 cubes, 5 Delta-rho) + population audit (9 states) + geometry provenance audit (found n=1 vertical/relaxed mislabel); 20-question answers pending stage end"
     },
     "evidence_status": {
@@ -351,7 +351,9 @@
       "CFM30_geometry_provenance": "density/SOMO job geometry provenance audited: n=1 radical cubes (100^3 cfm04_n1cn2_radical_dens, 150^3 cfm05_conv_n1cn2_radical_d150) and SOMO cfm06_somo_n1cn2 use the RELAXED radical geometry/gbw (RMSD 0.0000 vs relaxed, 0.0282 A vs cation-optimized); n=2 CN4/CN3 vertical radical cubes and CN4 150^3 convergence cubes use cation-optimized (vertical) geometry (RMSD 0.0000); CN4 relaxed cube uses relaxed geometry. Mislabel corrected in CSVs/docs; n=1 EA 1.3341 is adiabatic, vertical 1.3253; n=2 unchanged. Redo jobs 5286294/5286295 submitted.",
       "CFM09_cation_results": "n=3 [Li(DME)3]+ cation r2SCAN-3c/SMD: A (5285814, initial 2bi+1mono) converged 27 cycles to CN=5: two bidentate DME (Li-O 2.021,2.090,2.067,2.034 A) + one monodentate DME (O 2.051 A, other O 4.495 A), E=-933.886472524943 Eh; B (5285815, initial 3bi) converged 17 cycles to CN=6: three bidentate DME, six O 2.122-2.150 A, E=-933.894139418503 Eh. B lower than A by 0.2086 eV (electronic energy only, no ZPE). Inter-ligand contacts relaxed from 1.5-1.6 A to >=2.35 A. Radical vertical SP 5287844/5287845 pending.",
       "CFM10_results": "cis [Li(EC)2]+ cation (5286227) converged 61 cycles: CN=2, two monodentate EC via carbonyl O, Li-O 1.860/1.861 A, O-Li-O 144.62 deg, E=-692.206407698480 Eh; trans (5285919) CN=2 Li-O 1.857/1.831 A, O-Li-O 179.48 deg, E=-692.205416149126 Eh; cis lower than trans by 0.0270 eV. trans radical vertical SP (5286237) E=-692.239937133718 Eh, S2=0.750419, vertical EA=+0.9394 eV, Mulliken Li spin 1.0484, Loewdin Li spin 0.8359 (solvent 0.1641), spin sums 1.0000. Provisional SP-only; cis radical SP 5287849 pending; STAB/frequency/relaxation not yet done -> no final verdict.",
-      "CFM_n1_vertical_redo": "True vertical n=1 CN=2 bidentate radical density (5286294, 0.0467 core-h) and SOMO (5286295, 0.0011 core-h): spin integral 0.998291, Voronoi Li 0.757635, rms 2.41125 A, <=2A 0.453207, >4A 0.04414; SOMO integral 0.999993, VorLi 0.683485, rms 2.1399 A, <=2A 0.525662, >4A 0.010004, PR 307.39. Both true-vertical and relaxed n=1 are compact (relaxed VorLi 0.7686/2.402 A; SOMO 0.6983/2.135 A) -> qualitative ordering n=1 compact, n>=2 diffuse unchanged. New vertical radical cube has IDENTICAL grid to cation cube -> n=1 same-geometry Delta-rho now ESTIMABLE: integral 0.998394 (error -1.606e-3), positive 1.03859 e, negative -0.04020 e, Voronoi Li share 0.7505, <=2A 0.42694, >4A 0.06287, rms 2.511 A; verdict LI_CENTERED_COMPACT. First-pass relaxed cube pair stays refused. n=2 unchanged."
+      "CFM_n1_vertical_redo": "True vertical n=1 CN=2 bidentate radical density (5286294, 0.0467 core-h) and SOMO (5286295, 0.0011 core-h): spin integral 0.998291, Voronoi Li 0.757635, rms 2.41125 A, <=2A 0.453207, >4A 0.04414; SOMO integral 0.999993, VorLi 0.683485, rms 2.1399 A, <=2A 0.525662, >4A 0.010004, PR 307.39. Both true-vertical and relaxed n=1 are compact (relaxed VorLi 0.7686/2.402 A; SOMO 0.6983/2.135 A) -> qualitative ordering n=1 compact, n>=2 diffuse unchanged. New vertical radical cube has IDENTICAL grid to cation cube -> n=1 same-geometry Delta-rho now ESTIMABLE: integral 0.998394 (error -1.606e-3), positive 1.03859 e, negative -0.04020 e, Voronoi Li share 0.7505, <=2A 0.42694, >4A 0.06287, rms 2.511 A; verdict LI_CENTERED_COMPACT. First-pass relaxed cube pair stays refused. n=2 unchanged.",
+      "CFM09_radical_vertical_SP": "Vertical electron attachment to the two n=3 [Li(DME)3]+ cation minima (r2SCAN-3c/SMD, charge 0 mult 2, frozen cation geometry): A CN=5 (5287844) E_rad=-933.885679807977 Eh, EA_vert=-0.0216 eV, S2=0.750380, Mulliken Li spin 1.6015 (solvent -0.6015), Loewdin Li spin 0.5172 (solvent 0.4828); B CN=6 (5287845) E_rad=-933.886939949560 Eh, EA_vert=-0.1959 eV, S2=0.750385, Mulliken Li 1.8258, Loewdin Li 0.4810 (solvent 0.5190). Spin totals 1.0000. Both vertical EAs are NEGATIVE, in contrast to n=1 DME bidentate (+1.3253 eV vertical) and n=2 DME (+0.2968 to +0.8150 eV): electron affinity decreases with n and crosses zero at n=3. Loewdin Li share <0.52 (not Li-dominated) while Mulliken Li >1.6 (pathological) -> strong scheme disagreement, consistent with solvent-centred/diffuse attachment. PROVISIONAL SP-ONLY: no STAB/frequency/relaxation/real-space density yet -> no final verdict.",
+      "CFM10_radical_vertical_SP": "Vertical electron attachment to both [Li(EC)2]+ CN=2 cations (frozen geometry, charge 0 mult 2): trans (5286237) EA_vert=+0.9394 eV, S2=0.750419, Mulliken Li 1.0484, Loewdin Li 0.8359 (solvent 0.1641); cis (5287849) EA_vert=+1.0651 eV, S2=0.750234, Mulliken Li 1.0685, Loewdin Li 0.9055 (solvent 0.0945); spin totals 1.0000. cis (bent, 144.6 deg, lower cation energy by 0.0270 eV) also has higher EA (+0.126 eV) and higher Loewdin Li share. Both EC2 cations bind the electron with positive EA and Loewdin Li >0.8, in contrast to n=2 DME (0.66-0.79) and n=3 DME (~0.48-0.52). PROVISIONAL SP-ONLY: STAB/frequency/relaxation/real-space density not done; Loewdin/Mulliken atomic populations cannot distinguish Li-centred from carbonyl pi* attachment -> no final electronic-state verdict."
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
