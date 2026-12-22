@@ -1,0 +1,5 @@
+state_key,voronoi_li_fraction,covalent_basin_li_fraction,interstitial_fraction,shell_1.5A,shell_2A,shell_2.5A,shell_3A,shell_4A,shell_5A,delta_voronoi_minus_covalent
+n1_CN2_vertical,0.7686,0.2423,0.7383,0.2275,0.4566,0.6625,0.8103,0.9569,0.9934,0.5263
+n2_CN3_vertical,0.299,0.1379,0.7895,0.1284,0.2971,0.4801,0.6538,0.8965,0.9774,0.1611
+n2_CN4_vertical,0.0207,0.0169,0.8747,0.0151,0.0639,0.1516,0.3,0.7148,0.9283,0.0038
+n2_CN4_relaxed,0.3851,0.1352,0.8004,0.1242,0.2923,0.4854,0.6548,0.8977,0.9776,0.2498
