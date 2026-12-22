@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "3e11894d (CFM09 submission; CFM27 in 2515eb86)",
+  "head": "b0830d7b (CFM27 + ledger update; CFM09 submission in 3e11894d; tight NumFreq resubmitted 5285862)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
