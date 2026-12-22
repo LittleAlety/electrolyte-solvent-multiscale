@@ -262,16 +262,16 @@
     ]
   },
   "ledger": {
-    "total_core_hours": 344.86,
-    "job_records": 273,
-    "hpc_queue": "3 RUNNING: 5288516 CFM09 A radical Opt AnFreq (CPSCF iter 5), 5292593 CFM09 B radical Opt AnFreq, 5293824 CFM08 wB97X-D4/def2-TZVP CN=4 radical Opt",
+    "total_core_hours": 359.19,
+    "job_records": 274,
+    "hpc_queue": "2 RUNNING: 5292593 CFM09 B radical Opt AnFreq (~1:20); 5293824 CFM08 wB97X-D4/def2-TZVP CN=4 radical Opt (~35 min)",
     "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
-    "verified_at": "2026-12-22T20:44+08:00",
+    "verified_at": "2026-12-22T21:40+08:00",
     "not_yet_booked": [
-      "5288516 CFM09 A radical Opt AnFreq running",
-      "5292593 CFM09 B radical Opt running"
+      "5292593 CFM09 B radical Opt AnFreq running",
+      "5293824 CFM08 wB97X radical Opt running"
     ],
-    "note": "adds CFM10 relaxed density 0.0989+0.14; CFM03 tight NumFreq 16.3678 + final density 0.1344 + input-geometry density 0.14; CFM10 EC2 cations 0.3667+2.3167, radical SP 0.0967+0.1056, STAB 0.1244+0.1178, radical Opt AnFreq 3.4747+3.3989; CFM09 cations 3.2356+1.96, radical SP 0.2711+0.2311, STAB 0.2911(failed waste)+0.3033; n=1 redo 0.0467+0.0011; cancelled tight attempt 1.0656"
+    "note": "adds CFM09 A radical Opt+AnFreq 14.3333 (Opt valid, AnFreq crashed in SCF RESPONSE); CFM10 relaxed density 0.0989+0.14; CFM03 tight NumFreq 16.3678 + final density 0.1344 + input-geometry density 0.14; CFM10 EC2 cations 0.3667+2.3167, radical SP 0.0967+0.1056, STAB 0.1244+0.1178, radical Opt AnFreq 3.4747+3.3989; CFM09 cations 3.2356+1.96, radical SP 0.2711+0.2311, STAB 0.2911(failed waste)+0.3033; n=1 redo 0.0467+0.0011; cancelled tight attempt 1.0656"
   },
   "freeze_manifest": {
     "path": "docs/EA_EVIDENCE_MANIFEST_SHA256.csv",
@@ -300,7 +300,7 @@
       "CFM21": "DONE_L0_BENCHMARK",
       "CFM22": "PAIR_FEATURES_ONLY_MODEL_GAIN_NOT_ESTIMABLE",
       "CFM15": "DONE_FROM_EXISTING_MD_SUMMARIES_NOT_CONVERGED",
-      "CFM08": "STAGE1+2_DONE (TZVP diffuse persists, TZVPD sign reversal, TZVPD state STAB numerically unresolved); STAGE3 SUBMITTED: wB97X-D4/def2-TZVP radical geometry Opt for CN=4 (job 5293824, running)",
+      "CFM08": "STAGE1+2_DONE (TZVP diffuse persists, TZVPD sign reversal, TZVPD state STAB numerically unresolved); STAGE3 RUNNING: wB97X-D4/def2-TZVP radical geometry Opt for CN=4 (job 5293824)",
       "CFM11": "DONE_ELECTRONIC_ONLY",
       "CFM17": "DONE_FROM_EXISTING_MD_DESCRIPTIVE",
       "CFM19": "NOT_ESTIMABLE (requested DOI absent; archive metadata-only)",
@@ -308,7 +308,7 @@
       "CFM28": "PARTIAL_TASK_A_SUFFICIENCY_NOT_IDENTIFIABLE",
       "CFM29": "COUNTEREXAMPLES_DOCUMENTED",
       "CFM27": "DONE_COST_RISK_PARETO_ZERO_NEW_COMPUTE",
-      "CFM09": "A radical Opt converged -> eject monodentate DME: [Li(DME)2]* CN=4 + free DME, electronic adiabatic EA +0.4748 eV; B radical Opt converged -> retains CN=6 (three bidentate), adiabatic EA -0.1717 eV; A-derived radical 0.4378 eV lower than B-derived. Both AnFreq frequency verifications IN PROGRESS (A at CPSCF iteration 5, B in AnFreq) -> no final minimum verdict yet.",
+      "CFM09": "A radical Opt converged (66 cycles -> ejected monodentate DME, [Li(DME)2]* CN=4 + free DME, electronic adiabatic EA +0.4748 eV) but its analytical AnFreq CRASHED (SCF RESPONSE segfault at CPSCF iter 13; sacct misreports COMPLETED) -> frequency NOT verified for the 49-atom structure. B radical Opt converged (17 cycles -> CN=6 retained, adiabatic EA -0.1717 eV); B AnFreq RUNNING. A-derived radical 0.4378 eV lower than B-derived.",
       "CFM10": "RESOLVED (r2SCAN-3c/SMD): both relaxed radicals are frequency-verified minima. trans-derived (lower by 0.371 eV; adiabatic electronic EA +1.6845 eV) is LIGAND-CENTRED (Loewdin Li 0.0329, Voronoi Li 0.0142, rms 3.290 A) -> NOT_LI_CENTERED; cis-derived (EA +1.2866 eV) is LI_CENTRED COMPACT (Loewdin Li 0.9463, Voronoi Li 0.8018, rms 2.485 A) but metastable +0.371 eV. ZPE-corrected EA NOT_ESTIMABLE (no cation frequency).",
       "CFM30": "PARTIAL_DONE: numerical audit (11 EA states, NumFreq, 6 STAB, 13 cubes, 5 Delta-rho) + population audit (9 states) + geometry provenance audit (found n=1 vertical/relaxed mislabel); 20-question answers pending stage end",
       "CFM23": "NOT_ESTIMABLE_FOR_MODEL_GAIN (L2: 24 trimer parent clusters, 16 converged, 4 binary pairs; no per-system L2 features for the 100-system panel)",
@@ -368,7 +368,8 @@
       "CFM09_radical_opt_A": "CFM09 A (CN=5 cation, 2 bidentate + 1 monodentate DME) radical Opt (5288516) converged in 66 cycles to E=-933.903919323742 Eh: the monodentate DME is EJECTED - final CN=4 (two bidentate DME, Li-O 2.084, 2.055, 2.097, 2.058 A) and the third DME sits 5.03/5.72 A from Li. Electronic adiabatic EA for [Li(DME)3]+ + e- -> [Li(DME)2]* + DME = +0.4748 eV (relaxation gain 0.4964 eV over the vertical -0.0216 eV). This is a DISSOCIATIVE electron attachment channel, not a bound n=3 reduced minimum. Frequency verification (analytical AnFreq) still in progress at 20:24 - the relaxed structure is not yet certified as a minimum. B radical Opt (5292593) running.",
       "CFM10_relaxed_density": "Real-space spin density of the two frequency-verified relaxed EC2 radical minima (plain SP at final geometries, jobs 5293167 trans / 5293168 cis): trans-derived relaxed radical (E=-692.267320802 Eh, lowest) is LIGAND-CENTRED: Mulliken Li 0.0315, Loewdin Li 0.0329, Voronoi Li 0.0142, rms 3.290 A, <=2A 0.1351, >4A 0.1287, spin integral 1.0001 -> NOT_LI_CENTERED. cis-derived relaxed radical (E=-692.253687811 Eh, +0.3710 eV) is LI-CENTRED COMPACT: Mulliken Li 1.0120, Loewdin Li 0.9463, Voronoi Li 0.8018, rms 2.485 A, <=2A 0.4271, >4A 0.0551, spin integral 0.9937 -> LI_CENTERED_COMPACT. KEY: the thermodynamically preferred reduced minimum of [Li(EC)2] is NOT Li-centred (carbonate ligand radical); the Li-centred minimum is metastable. The vertical-wavefunction populations (Loewdin Li 0.836/0.906) were misleading - the opposite polarization direction from n=2 DME (vertical CN=4 diffuse -> relaxed net spin compact on Li). ZPE-corrected EA remains NOT_ESTIMABLE (cation frequencies missing). No claim about liquid-phase populations/kinetics.",
       "CFM09_radical_opt_B": "CFM09 B (CN=6 cation, three bidentate DME) radical Opt (5292593) converged in 17 cycles to E=-933.887829799623 Eh, retains CN=6 with Li-O 2.128/2.111, 2.109/2.130, 2.118/2.134 A (no ligand ejection). Electronic adiabatic EA = -0.1717 eV (vertical -0.1959 eV, relaxation gain only 0.0242 eV) -> electron attachment to the CN=6 complex remains unfavorable. The A-derived radical (after monodentate DME ejection, CN=4) is 0.4378 eV lower in electronic energy than the B-derived CN=6 radical. Both analytical AnFreq frequency verifications are in progress -> neither relaxed structure is yet certified as a minimum; ZPE-corrected EA not estimable.",
-      "CFM08_stage3": "wB97X-D4/def2-TZVP radical geometry optimization for the CN=4 two-bidentate DME reduced state submitted as job 5293824 (charge 0 mult 2, starting from the wB97X-optimized cation geometry, Li-O 1.936-1.943 A, CN=4; walltime 4 h, 4 cores, maxcore 3000). Purpose: test whether the CN=4 reduced state, which was a diffuse vertical state at both r2SCAN-3c/SMD (EA +0.2968 eV, Voronoi Li 0.0207) and wB97X/TZVP (EA -0.0408/-0.0429 eV, Voronoi Li 0.040-0.042), relaxes to a compact Li-centred minimum at the higher level as it does at r2SCAN-3c/SMD (relaxed EA +0.6248 eV, Voronoi Li 0.3851, rms 2.842 A). Running, not yet booked."
+      "CFM08_stage3": "wB97X-D4/def2-TZVP radical geometry optimization for the CN=4 two-bidentate DME reduced state submitted as job 5293824 (charge 0 mult 2, starting from the wB97X-optimized cation geometry, Li-O 1.936-1.943 A, CN=4; walltime 4 h, 4 cores, maxcore 3000). Purpose: test whether the CN=4 reduced state, which was a diffuse vertical state at both r2SCAN-3c/SMD (EA +0.2968 eV, Voronoi Li 0.0207) and wB97X/TZVP (EA -0.0408/-0.0429 eV, Voronoi Li 0.040-0.042), relaxes to a compact Li-centred minimum at the higher level as it does at r2SCAN-3c/SMD (relaxed EA +0.6248 eV, Voronoi Li 0.3851, rms 2.842 A). Running, not yet booked.",
+      "CFM09_A_anfreq_failure": "CFM09 A radical Opt+AnFreq job 5288516 (03:35:00, 14.3333 core-h): Opt converged in 66 cycles (E=-933.903919323742 Eh, monodentate DME ejected, CN=4 [Li(DME)2]* + free DME), but the analytical AnFreq CRASHED at CPSCF iteration 13: ORCA error termination in SCF RESPONSE, prterun process rank 2 exited on signal 11 (Segmentation fault). slurm sacct reports COMPLETED exit 0:0 because the run script does not propagate ORCA exit status -> recorded as OPT valid / frequency failed. The 49-atom relaxed structure is NOT frequency-certified as a minimum. Its [Li(DME)2]* fragment Li-O distances (2.055-2.097 A) match the frequency-verified n=2 CN=4 radical (2.051-2.102 A; EA20 5268157, 0 imaginary modes) but that is not a certification of the 49-atom structure. AnFreq not retried (analytical run already took 1.2 h before diverging; numerical Hessian ~294 displacements too costly)."
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",

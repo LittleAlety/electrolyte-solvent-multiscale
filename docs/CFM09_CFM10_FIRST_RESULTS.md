@@ -178,6 +178,16 @@ EA_vert = E(cation, optimized geometry) − E(radical, same frozen geometry)。�
 - **两者频率验证均未完成**（A 的解析 AnFreq 在 CPSCF 求解阶段，B 刚进入 AnFreq）：在频率确认 0 虚频前，上述结构不作为"已验证极小"下定论；也无 ZPE 校正 EA。
 - 证据更新：`CFM09_DME3_CAMPAIGN.json`。
 
+## 3.8 追加（21:40）：CFM09 A 自由基 Opt+AnFreq 的 AnFreq 崩溃 —— Opt 结果有效，**频率未验证**
+
+作业 5288516（03:35:00，14.3333 core-h）**Opt 部分成功**（66 循环收敛，E=−933.903919323742 Eh，单齿 DME 被逐出，最终 CN=4，[Li(DME)2]• + 自由 DME），但在解析 AnFreq 的 CPSCF 求解阶段**崩溃**：
+
+- ORCA 输出：`ITERATION 13:` 之后 `ORCA finished by error termination in SCF RESPONSE`；`prterun noticed that process rank 2 ... exited on signal 11 (Segmentation fault)`；`ORCA finished by error termination in SCF RESPONSE`。
+- **slurm sacct 仍报 COMPLETED exit 0:0**（run.sbatch 不传播 ORCA 退出码）→ 以 ORCA 输出为准，记为该作业"Opt 有效、频率失败"，成本 14.3333 core-h 已记账（不计为纯浪费，但 AnFreq 部分无产出）。
+- **结论**：A 的 49 原子弛豫结构（[Li(DME)2]• + 自由 DME）**未获频率验证**，不能宣称是已验证极小。其 [Li(DME)2]• 片段的 Li–O 距离（2.055–2.097 Å）与已频率验证的 n=2 CN=4 自由基（EA20，0 虚频）接近，但这不等于对 49 原子结构的认证。
+- 未重试 AnFreq：49 原子解析 Hessian 单次已耗 1.2 h 且在 CPSCF 第 13 迭代发散；数值 Hessian 需 ~294 个位移、代价过高。B（5292593）的 AnFreq 仍在运行（3:40 剩余）。
+- 台账：**359.19 core-h / 274 条**；CFM 阶段 **74.83 core-h / 60 作业（20.8%）**；浪费 3.9268 core-h（5.2%）。
+
 ## 4. 下一步
 
 1. 5287844/5287845/5287849 完成后：解析 CFM09 A/B 自由基垂直 EA、S²、Mulliken/Loewdin 自旋，比较 CN=5 与 CN=6 的还原态；cis EC 同 trans 比较。
