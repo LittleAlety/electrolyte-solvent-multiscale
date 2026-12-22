@@ -65,6 +65,7 @@ def main():
         ("n2_CN4_vertical", "r2SCAN-3c/SMD", "cfm04_cn4_radical_dens", "cfm04_cn4_cation_dens"),
         ("n2_CN4_vertical", "wB97X-D4/def2-TZVP", "cfm08_cn4v_wb97x_radical_dens", "cfm08_cn4v_wb97x_cation_dens"),
         ("n2_CN4_vertical", "wB97X-D4/def2-TZVPD", "cfm08_cn4v_tzvpd_radical_sp", "cfm08_cn4v_tzvpd_cation_sp"),
+        ("n2_CN4_vertical", "wB97X-D4/def2-TZVP @ wB97X-opt geom", "cfm08_cn4v_wb97xgeom_radical_sp", "cfm08_cn4v_wb97x_cation_opt"),
     ]
     rows = []
     for key, meth, rdir, cdir in specs:
