@@ -1,0 +1,6 @@
+state_key,method,grid,vertical_EA_eV,voronoi_li,rms_radius_A,frac_within_2A,frac_within_3A,frac_beyond_4A,spin_integral,drho_integral
+n2_CN3_vertical,r2SCAN-3c/SMD,100,,0.299,2.843,0.2971,0.6538,0.1035,0.99968,0.99965
+n2_CN3_vertical,wB97X-D4/def2-TZVP,120,,0.329,2.727,0.3056,0.6984,0.0731,0.99956,
+n2_CN4_vertical,r2SCAN-3c/SMD,100,0.2968,0.0207,3.636,0.0639,0.3,0.2852,0.99966,0.99974
+n2_CN4_vertical,wB97X-D4/def2-TZVP,120,-0.0429,0.04,3.384,0.1004,0.4156,0.2047,0.99957,0.99957
+n2_CN4_vertical,wB97X-D4/def2-TZVPD,120,0.8821,0.0018,4.474,0.0106,0.0894,0.6222,0.99794,

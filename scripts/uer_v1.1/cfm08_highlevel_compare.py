@@ -23,6 +23,7 @@ cda = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(cda)
 CASES = [
     ("n2_CN3_vertical", "r2SCAN-3c/SMD", "cfm04_cn3_radical_dens", "cfm04_cn3_cation_dens", "wB97X-D4/def2-TZVP", "cfm08_cn3v_wb97x_radical_dens", "cfm08_cn3v_wb97x_cation_dens"),
     ("n2_CN4_vertical", "r2SCAN-3c/SMD", "cfm04_cn4_radical_dens", "cfm04_cn4_cation_dens", "wB97X-D4/def2-TZVP", "cfm08_cn4v_wb97x_radical_dens", "cfm08_cn4v_wb97x_cation_dens"),
+    ("n2_CN4_vertical", "wB97X-D4/def2-TZVP", "cfm08_cn4v_wb97x_radical_dens", "cfm08_cn4v_wb97x_cation_dens", "wB97X-D4/def2-TZVPD", "cfm08_cn4v_tzvpd_radical_sp", None),
 ]
 
 
@@ -36,7 +37,7 @@ def metrics(rdir, cdir):
          "frac_within_2A": round(float(spin[r <= 2.0 / BOHR].sum() * dV) / tot, 4),
          "frac_within_3A": round(float(spin[r <= 3.0 / BOHR].sum() * dV) / tot, 4),
          "frac_beyond_4A": round(float(spin[r > 4.0 / BOHR].sum() * dV) / tot, 4)}
-    if cdir and (RES / cdir / "eldens.cube").exists():
+    if cdir and (RES / cdir / "eldens.cube").exists() and (RES / rdir / "eldens.cube").exists():
         c = cda.read_cube(RES / cdir / "eldens.cube"); rad = cda.read_cube(RES / rdir / "eldens.cube")
         ok, why = cda.same_grid(c, rad)
         m["drho_grid_identical"] = bool(ok)
@@ -44,25 +45,42 @@ def metrics(rdir, cdir):
             dr = np.asarray(rad["data"], float) - np.asarray(c["data"], float)
             m["drho_integral"] = round(float(dr.sum() * dV), 5)
             m["drho_error"] = round(float(dr.sum() * dV) - 1.0, 6)
+    # vertical EA from raw energies when both job.out are available
+    import re
+    ec_path = RES / cdir / "job.out" if cdir else None
+    er_path = RES / rdir / "job.out"
+    if ec_path and ec_path.exists() and er_path.exists():
+        ec = re.findall(r"FINAL SINGLE POINT ENERGY\s+(-?\d+\.\d+)", ec_path.read_text(errors="replace"))
+        er = re.findall(r"FINAL SINGLE POINT ENERGY\s+(-?\d+\.\d+)", er_path.read_text(errors="replace"))
+        if ec and er:
+            m["E_cation_Eh"] = float(ec[-1]); m["E_radical_Eh"] = float(er[-1])
+            m["vertical_EA_eV"] = round((float(ec[-1]) - float(er[-1])) * 27.211386245988, 4)
     return m
 
 
 def main():
+    specs = [
+        ("n2_CN3_vertical", "r2SCAN-3c/SMD", "cfm04_cn3_radical_dens", "cfm04_cn3_cation_dens"),
+        ("n2_CN3_vertical", "wB97X-D4/def2-TZVP", "cfm08_cn3v_wb97x_radical_dens", "cfm08_cn3v_wb97x_cation_dens"),
+        ("n2_CN4_vertical", "r2SCAN-3c/SMD", "cfm04_cn4_radical_dens", "cfm04_cn4_cation_dens"),
+        ("n2_CN4_vertical", "wB97X-D4/def2-TZVP", "cfm08_cn4v_wb97x_radical_dens", "cfm08_cn4v_wb97x_cation_dens"),
+        ("n2_CN4_vertical", "wB97X-D4/def2-TZVPD", "cfm08_cn4v_tzvpd_radical_sp", "cfm08_cn4v_tzvpd_cation_sp"),
+    ]
     rows = []
-    for key, m1, r1, c1, m2, r2, c2 in CASES:
-        a = metrics(r1, c1); b = metrics(r2, c2) if (RES / r2 / "spindens.cube").exists() else None
-        rows.append({"state_key": key, "method": m1, **a})
-        if b:
-            rows.append({"state_key": key, "method": m2, **b})
+    for key, meth, rdir, cdir in specs:
+        if not (RES / rdir / "spindens.cube").exists():
+            continue
+        r = {"state_key": key, "method": meth, **metrics(rdir, cdir)}
+        rows.append(r)
     with open(DOCS / "ELECTRON_STATE_METHOD_BASIS_MATRIX.csv", "w", encoding="utf-8", newline="") as f:
-        cols = ["state_key", "method", "grid", "spin_integral", "voronoi_li", "rms_radius_A", "frac_within_2A", "frac_within_3A", "frac_beyond_4A"]
+        cols = ["state_key", "method", "grid", "spin_integral", "voronoi_li", "rms_radius_A", "frac_within_2A", "frac_within_3A", "frac_beyond_4A", "drho_integral", "drho_error", "vertical_EA_eV", "E_cation_Eh", "E_radical_Eh"]
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
-    out = {"schema": "uer.cfm08.method_basis_matrix/1.0",
-           "purpose": "CFM08 stage-1: real-space spin-density metrics at frozen r2SCAN geometry, r2SCAN-3c/SMD vs wB97X-D4/def2-TZVP",
+    out = {"schema": "uer.cfm08.method_basis_matrix/1.1",
+           "purpose": "CFM08: real-space spin-density metrics at frozen r2SCAN geometry across r2SCAN-3c/SMD, wB97X-D4/def2-TZVP, wB97X-D4/def2-TZVPD (and vertical EA where both energies available)",
            "rows": rows}
     (EV / "CFM08_METHOD_BASIS_MATRIX.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     for r in rows:
-        print(f"{r['state_key']:18s} {r['method']:22s} spin={r['spin_integral']} VorLi={r['voronoi_li']} rms={r['rms_radius_A']} <2A={r['frac_within_2A']} >4A={r['frac_beyond_4A']} drho={r.get('drho_integral')}")
+        print(f"{r['state_key']:18s} {r['method']:24s} spin={r['spin_integral']} VorLi={r['voronoi_li']} rms={r['rms_radius_A']} <2A={r['frac_within_2A']} >4A={r['frac_beyond_4A']} drho={r.get('drho_integral')} EA={r.get('vertical_EA_eV')}")
 
 
 if __name__ == "__main__":
