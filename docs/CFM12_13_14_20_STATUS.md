@@ -2,8 +2,9 @@
 
 日期：2026-12-23。本文件记录 CONFIRMATION 阶段结束时仍未启动/未取得输入的四项，逐项给出**为什么没做、已有什么替代证据、要解锁需要什么**。四项**均未消耗 ORCA 核时或 MD 时间**（CFM27 台账 384.16 core-h / 279 条中无对应作业）。
 
-## CFM12 — 更高层级的高点频率（未启动，NOT_STARTED）
+## CFM12 — 更高层级的高点频率（**IN PROGRESS：CN=3 wB97X 自由基 Opt 5300338 运行中，2026-12-23T01:12 提交**）
 
+- **2026-12-23 更新**：CFM12 已启动。第一个目标选 **n=2 CN=3（双齿+单齿 DME）还原态**——r2SCAN 下频率已验证且紧凑（VorLi 0.3851、rms 2.842 Å、Loewdin 0.8679、附着 0.7978）但为 ESCALATE（阈值敏感）；wB97X/TZVP 下只有固定几何垂直 SP。作业 **5300338** `cfm12_cn3_wb97x_radical_opt`：`! wB97X-D4 def2-TZVP TightSCF SlowConv Opt SMD(acetonitrile)`，电荷 0 多重度 2，33 原子，从 `results/orca_jobs/ea20_li_dme2_radical_opt/job.xyz`（r2SCAN CN=3 松弛自由基，E=−625.101977039783 Eh，Li–O 1.996/2.002/2.009 Å）出发，4 核、4 h 上限。完成后视结果做 AnFreq（频率验证）与实空间自旋密度 cube，并计算绝热 EA（需 wB97X CN=3 阳离子能量）。证据 `CFM12_CN3_WB97X_RADICAL_OPT.json`（资产 `ASSET-U11-CFM12-CN3-WB97X-RADICAL-OPT`）。运行中未记账。
 - **目标（既有计划）**：对 r2SCAN-3c/SMD 下尚未在更高层级验证的还原态补 wB97X/TZVP（或更高）频率/热化学，确认 r2SCAN 的频率结论不是层级伪影。相关候选：n=1 单齿四态、n=2 CN=2/CN=3/CN=4、EC2 trans/cis 等。
 - **本阶段已完成的替代/部分证据**：
   - CFM08 阶段三：wB97X-D4/def2-TZVP 下 **CN=4 两双齿 DME 还原自由基**完成 Opt（5293824，10.1811 core-h）+ 实空间密度（5298169，0.5422）+ 解析 AnFreq（5298796，4.5678）→ **93 模式、0 虚频、最低实频 36.17 cm⁻¹、ZPE 0.29017932 Eh**，绝热 EA +0.6015 eV —— 相当于对最关键的弥散/紧凑争议态做了"更高层级频率验证"（但属于 CFM08，不是完整的 CFM12 扫描）。
