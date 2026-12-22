@@ -463,7 +463,7 @@ def main() -> int:
          "electronic_structure", "dataset", "QC-A", ["U11-C07","U11-S32"]),
         ("ASSET-U11-CFM17-MIXTURE-FLUCTUATION",
          WS / "08_evidence/07_分子间相互作用/CFM17_MIXTURE_FLUCTUATION.json",
-         "liquid_collective_response", "dataset", "QC-B", ["U11-G01","U11-E01"]),
+         "collective_response", "dataset", "QC-B", ["U11-G01","U11-E01"]),
         ("ASSET-U11-DEC-PLAN",
          WS / "05_code/electrolyte-solvent-multiscale/docs/UER_V1_1_DEC_PLAN.md",
          "electronic_structure", "specification", "QC-B", ["U11-C07"]),
