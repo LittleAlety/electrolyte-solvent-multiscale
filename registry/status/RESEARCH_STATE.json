@@ -308,7 +308,8 @@
       "CFM28": "PARTIAL_TASK_A_SUFFICIENCY_NOT_IDENTIFIABLE",
       "CFM29": "COUNTEREXAMPLES_DOCUMENTED",
       "CFM27": "DONE_COST_RISK_PARETO_ZERO_NEW_COMPUTE",
-      "CFM09": "CATION_OPT_SUBMITTED (5285814 2bi+1mono, 5285815 3bi; running/pending, not yet booked)"
+      "CFM09": "CATION_OPT_SUBMITTED (5285814 2bi+1mono, 5285815 3bi; running/pending, not yet booked)",
+      "CFM10": "CATION_OPT_SUBMITTED (5285919 trans, pending; cis input prepared not submitted)"
     },
     "evidence_status": {
       "real_space_spin_density": "4 states integrated (real cube files)",
@@ -341,7 +342,8 @@
       "CFM29_counterexamples": "higher level not monotonically better (TZVPD sign reversal); more negative energy at saddle != valid state; Mulliken vs real-space opposite conclusions; epsilon close to experiment at one seed not convergence (CFM15).",
       "CFM27_cost_risk": "CFM27 (zero new ORCA): real ledger 311.63 core-h/252 jobs, of which CFM phase 27.27 core-h/38 jobs (8.8%), failed/cancelled waste 3.6357 core-h (13.3%, includes 1.0656 core-h cancelled first tight attempt 5285504). Running not yet booked: 5285862 tight NumFreq (8 h wall, est. 20-32 core-h), 5285814/5285815 CFM09 cation Opt. Retrospective: 1.696 core-h real-space density overturned the Mulliken reading of CN=4 vertical; 7.43 core-h standard NumFreq demoted n=2 CN=2 relaxed to saddle; 10.24 core-h CFM08 found basis-dependent EA sign. Residual risks K1-K8 listed; ORCA core-h Pareto staircase P0..P4 (0 -> 131-158 core-h) covers K4 -> K4,K2,K1,K3,K5; coverage ordinal analyst-assigned, not probability; K6/K7/K8 off-axis (external data / GPU / missing input). Decision aid only, not evidence for any physical hypothesis.",
       "CFM27_scope": "Costs measured; risk coverage ordinal and analyst-assigned; single realized campaign cannot measure EVOI; zero core-h != zero cost (agent time untracked); not a recommendation rule.",
-      "CFM09_dme3_campaign": "n=3 [Li(DME)3]+ initial guesses built from scratch around Li+ with the optimized EA19 bidentate chelate as rigid ligand template: A two bidentate + one monodentate (initial target CN=5, octahedral vertices +x+y,+z-y,-z used, -x vacant), B three bidentate (initial target CN=6, (+x,+y)(-x,+z)(-y,-z)). Both C12H30O6Li+, 49 atoms, r2SCAN-3c TightSCF SlowConv Opt SMD(acetonitrile), charge +1 mult 1, 4 cores, 3 h wall limit. Initial guesses are idealized and contain compressed H...H inter-ligand contacts (~1.5-1.6 A) that optimization must relieve; those are starting-geometry descriptors only, not results. Coordination to be determined from optimized geometry."
+      "CFM09_dme3_campaign": "n=3 [Li(DME)3]+ initial guesses built from scratch around Li+ with the optimized EA19 bidentate chelate as rigid ligand template: A two bidentate + one monodentate (initial target CN=5, octahedral vertices +x+y,+z-y,-z used, -x vacant), B three bidentate (initial target CN=6, (+x,+y)(-x,+z)(-y,-z)). Both C12H30O6Li+, 49 atoms, r2SCAN-3c TightSCF SlowConv Opt SMD(acetonitrile), charge +1 mult 1, 4 cores, 3 h wall limit. Initial guesses are idealized and contain compressed H...H inter-ligand contacts (~1.5-1.6 A) that optimization must relieve; those are starting-geometry descriptors only, not results. Coordination to be determined from optimized geometry.",
+      "CFM10_ec2_campaign": "n=2 [Li(EC)2]+ control initial guesses: base = optimized monodentate [Li(EC)]+ (Li-O carbonyl 1.850 A); second neutral r2SCAN EC placed by carbonyl lone pair at Li-O 1.90 A; trans pose (min dist to first fragment 3.750 A) submitted as 5285919 (r2SCAN-3c TightSCF SlowConv Opt SMD(acetonitrile), charge +1 mult 1, 21 atoms, 4 cores, 1.5 h wall); cis pose (2.652 A) prepared, not yet submitted due to 16-core quota. Coordination to be determined from optimized geometry."
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
