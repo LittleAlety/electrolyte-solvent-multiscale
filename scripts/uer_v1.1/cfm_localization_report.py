@@ -44,6 +44,7 @@ POP = {
 }
 
 SOMO = {
+    "n1_CN2_vertical": {"dir": "cfm06_somo_n1cn2", "mo": 27},
     "n2_CN4_vertical": {"dir": "cfm06_somo_cn4v", "mo": 52},
     "n2_CN3_vertical": {"dir": "cfm06_somo_cn3v", "mo": 52},
     "n2_CN4_relaxed": {"dir": "cfm06_somo_cn4r", "mo": 52},
@@ -96,7 +97,7 @@ def analyse_state(key, label, rdir, cdir, n_solv, cn, geom, method):
 
 
 def somo_metrics(key, spec):
-    p = RES / spec["dir"] / "job.mo52a.cube"
+    p = RES / spec["dir"] / ("job.mo%da.cube" % spec["mo"])
     if not p.exists():
         return None
     c = m.read_cube(p); dV = m.grid_volume(c)
