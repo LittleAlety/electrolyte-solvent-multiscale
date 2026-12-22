@@ -85,5 +85,7 @@ def test_cfm09_cfm10_stab_results_recorded_honestly():
         assert d10["stab_results"][k]["terminated_normally"] is True
         assert d10["stab_results"][k]["wavefunction_stable"] is True
         assert d10["stab_results"][k]["lowest_stability_eigenvalue"] > 0
-    assert d10["jobs"]["5288241"]["status"] == "RUNNING" and d10["jobs"]["5288244"]["status"] == "RUNNING"
+    # the EC2 radical Opt jobs finished later; status may be RUNNING (at write time) or COMPLETED
+    assert d10["jobs"]["5288241"]["status"] in ("RUNNING", "COMPLETED")
+    assert d10["jobs"]["5288244"]["status"] in ("RUNNING", "COMPLETED")
 

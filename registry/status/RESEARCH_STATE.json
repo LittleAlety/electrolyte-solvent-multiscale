@@ -262,16 +262,16 @@
     ]
   },
   "ledger": {
-    "total_core_hours": 321.1,
-    "job_records": 266,
-    "hpc_queue": "5285862 tight NumFreq RUNNING (~84/192 at 17:39); 5288241/5288244 EC2 radical Opt AnFreq RUNNING; 5288516 CFM09 A radical Opt AnFreq PENDING",
+    "total_core_hours": 327.98,
+    "job_records": 268,
+    "hpc_queue": "2 RUNNING: 5285862 tight NumFreq (184/192 at 19:41), 5288516 CFM09 A radical Opt AnFreq (~1:43)",
     "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
-    "verified_at": "2026-12-22T17:28+08:00",
+    "verified_at": "2026-12-22T19:41+08:00",
     "not_yet_booked": [
       "5285862 tight NumFreq running",
-      "5288241/5288244 EC2 radical Opt AnFreq running"
+      "5288516 CFM09 A radical Opt running"
     ],
-    "note": "includes cancelled tight attempt 1.0656, CFM09 cations 3.2356+1.96, CFM09 radical SP 0.2711+0.2311, CFM09 STAB 0.2911(failed waste)+0.3033, CFM10 cations 0.3667+2.3167, CFM10 radical SP 0.0967+0.1056, CFM10 STAB 0.1244+0.1178, n=1 redo 0.0467+0.0011"
+    "note": "includes CFM10 EC2 cations 0.3667+2.3167, radical SP 0.0967+0.1056, STAB 0.1244+0.1178, radical Opt AnFreq 3.4747+3.3989; CFM09 cations 3.2356+1.96, radical SP 0.2711+0.2311, STAB 0.2911(failed waste)+0.3033; n=1 redo 0.0467+0.0011; cancelled tight attempt 1.0656"
   },
   "freeze_manifest": {
     "path": "docs/EA_EVIDENCE_MANIFEST_SHA256.csv",
@@ -309,7 +309,7 @@
       "CFM29": "COUNTEREXAMPLES_DOCUMENTED",
       "CFM27": "DONE_COST_RISK_PARETO_ZERO_NEW_COMPUTE",
       "CFM09": "CATION + RADICAL VERTICAL SP + STAB DONE (provisional SP-only): A CN=5 (EA -0.0216 eV, Loewdin Li 0.517), B CN=6 (EA -0.1959 eV, Loewdin Li 0.481); B radical STAB stable (+3.379e-2); A STAB failed numerically (Davidson diag error -5); relaxation/frequency/real-space density pending",
-      "CFM10": "CATIONS + RADICAL VERTICAL SP + STAB DONE; radical Opt AnFreq 5288241 (trans)/5288244 (cis) RUNNING; real-space density pending; still provisional (no final verdict)",
+      "CFM10": "RADICAL RELAXED STATES DONE + FREQUENCY VERIFIED (true minima, 0 imag): trans 5288241 adiabatic electronic EA +1.6845 eV, cis 5288244 +1.2866 eV; relaxation reverses cis/trans order (relaxed trans radical 0.3710 eV lower); ZPE-corrected EA NOT_ESTIMABLE (cation freq missing); real-space density still pending -> localization provisional",
       "CFM30": "PARTIAL_DONE: numerical audit (11 EA states, NumFreq, 6 STAB, 13 cubes, 5 Delta-rho) + population audit (9 states) + geometry provenance audit (found n=1 vertical/relaxed mislabel); 20-question answers pending stage end",
       "CFM23": "NOT_ESTIMABLE_FOR_MODEL_GAIN (L2: 24 trimer parent clusters, 16 converged, 4 binary pairs; no per-system L2 features for the 100-system panel)",
       "CFM24": "NOT_ESTIMABLE_FOR_MODEL_GAIN (L3: MD pure-liquid summaries for 7 solvents, 6/100 in panel; CFM15 NOT_CONVERGED)",
@@ -360,7 +360,8 @@
       "CFM09_STAB": "Radical vertical SP + STAB: B (CN=6, 5288053) COMPLETED normally, lowest stability eigenvalue +3.379e-2 -> wavefunction stable at the frozen geometry; E=-933.886939949560 Eh. A (CN=5, 5288052) FAILED numerically: STAB Davidson diagonalization error code -5 at iteration 0 (dim 69844, roots 3, 15 trial vectors), ORCA error termination in LEANSCF / MPI signal 6; slurm sacct reported COMPLETED exit 0:0 (run script does not propagate ORCA exit status) -> recorded FAILED_OUTPUT_STAB_NUMERICAL, 0.2911 core-h counted as waste; no stability conclusion for A (not evidence of instability).",
       "CFM10_STAB_status": "STAB jobs for the radical vertical states submitted: 5288054 cis (RUNNING), 5288155 trans (RUNNING); results not yet available.",
       "CFM10_STAB_results": "Both EC2 radical vertical wavefunctions are SCF-stable: trans 5288155 lowest stability eigenvalue +9.143e-3, cis 5288054 +1.204e-2; both TERMINATED NORMALLY, energies -692.239937133718 / -692.245547692113 Eh. STAB stability refers to the frozen-geometry wavefunction, not a geometric minimum. Radical Opt AnFreq jobs 5288241 (trans) / 5288244 (cis) submitted and running (r2SCAN-3c TightSCF SlowConv Opt AnFreq SMD(acetonitrile), charge 0 mult 2, 4 cores, 3 h wall).",
-      "CFM23_25_info_value": "Zero-compute coverage/identifiability status: V_k = L(M_{k-1}) - L(M_k) on identical samples. Frozen dielectric panel = 100 pure-liquid systems (InChIKey, eps_mean). L2: 24 trimer parent clusters (4 binary pairs x 6 motifs: dmso-water, ethanol-formamide, ethylene_glycol-formamide, formamide-dmf; 16/24 converged; 144 tri_* dirs with energies) are cluster models, not per-system features -> V_L2 NOT_ESTIMABLE. L3: MD pure-liquid dielectric summaries for 7 solvents; 6 of them in panel (dmso, dmf, ethanol, ethylene_glycol, formamide, methanol; acetonitrile not in panel) = 6/100 = 6%; water only hbond summary; MD NOT_CONVERGED (CFM15) -> V_L3 NOT_ESTIMABLE. L4: panel has no mixture-composition measured targets; 6 mixture MD compositions are simulations -> NOT_APPLICABLE. No model fitted, no Delta-R2/p-value/eta reported; cannot rank L1-L4; MPIST sufficiency NOT_IDENTIFIABLE and unified theory NOT_ESTABLISHED unchanged. Unlock conditions listed in CFM23_25_INFORMATION_VALUE_STATUS.md."
+      "CFM23_25_info_value": "Zero-compute coverage/identifiability status: V_k = L(M_{k-1}) - L(M_k) on identical samples. Frozen dielectric panel = 100 pure-liquid systems (InChIKey, eps_mean). L2: 24 trimer parent clusters (4 binary pairs x 6 motifs: dmso-water, ethanol-formamide, ethylene_glycol-formamide, formamide-dmf; 16/24 converged; 144 tri_* dirs with energies) are cluster models, not per-system features -> V_L2 NOT_ESTIMABLE. L3: MD pure-liquid dielectric summaries for 7 solvents; 6 of them in panel (dmso, dmf, ethanol, ethylene_glycol, formamide, methanol; acetonitrile not in panel) = 6/100 = 6%; water only hbond summary; MD NOT_CONVERGED (CFM15) -> V_L3 NOT_ESTIMABLE. L4: panel has no mixture-composition measured targets; 6 mixture MD compositions are simulations -> NOT_APPLICABLE. No model fitted, no Delta-R2/p-value/eta reported; cannot rank L1-L4; MPIST sufficiency NOT_IDENTIFIABLE and unified theory NOT_ESTABLISHED unchanged. Unlock conditions listed in CFM23_25_INFORMATION_VALUE_STATUS.md.",
+      "CFM10_radical_opt": "EC2 radical Opt AnFreq COMPLETED and frequency-verified as true minima (0 imaginary modes): trans 5288241 E=-692.267320801733 Eh, 51 cycles, S2=0.753746, 57 modes, lowest real 5.42 cm-1, ZPE 0.14932011 Eh, H=-692.10346421, G=-692.16061169, electronic adiabatic EA=+1.6845 eV (gain +0.7451 eV over vertical +0.9394 eV), final CN=2 (Li-O 1.735/1.881 A); cis 5288244 E=-692.253687811245 Eh, 28 cycles, S2=0.750139, 57 modes, lowest real 28.87 cm-1, ZPE 0.15228078 Eh, electronic adiabatic EA=+1.2866 eV (gain +0.2215 eV), final CN=2 (Li-O 1.926/1.939 A). Relaxation REVERSES the cis/trans order: cations differ by -0.0270 eV (cis lower) but relaxed radicals by +0.3710 eV (trans lower) -> vertical EA / cation energies cannot rank conformers. ZPE-corrected EA NOT_ESTIMABLE (cation frequencies absent). Localization still provisional: Loewdin/Mulliken populations were measured on the VERTICAL wavefunctions; no real-space cube for the relaxed radicals yet."
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
