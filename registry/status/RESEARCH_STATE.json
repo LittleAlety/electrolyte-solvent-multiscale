@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "257d334e (CFM10 trans cation CN=2 + ledger 312.00; CFM30 audit in 522329dd; CFM27 in 2515eb86/b0830d7b)",
+  "head": "598fec2b (CFM09/CFM10 first results + true-vertical n=1 redo + ledger 319.66; CFM30 audit/corrigendum in bea77ee1)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
