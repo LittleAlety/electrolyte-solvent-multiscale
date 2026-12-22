@@ -60,7 +60,9 @@ waste_core_h = sum(float(j["core_hours"]) for j in waste_jobs)
 OUTCOMES = {
     "CFM03": ("n=2 CN=2 monodentate reduced state: Opt converged to CN=2 (37 cycles, E=-625.091210 Eh). Standard NumFreq 5281710 gave 2 soft imaginary modes (-43.90, -30.86 cm-1) and the state was first recorded as NOT_ACCEPTED_SADDLE_POINT; "
               "TIGHT NumFreq 5285862 (VeryTightSCF TightSCF SlowConv DefGrid3, 04:05:31, 16.3678 core-h) at the SAME geometry gives 0 imaginary modes (lowest real 15.06, 27.07, 52.52, 60.78, 67.20 cm-1), ZPE 0.28311154 Eh, H -624.78816945 Eh, G -624.85506173 Eh -> the two 'imaginary' modes were NUMERICAL NOISE. "
-              "The saddle-point label is WITHDRAWN: the n=2 CN=2 reduced state is a frequency-verified local minimum (EA13 frequency gate passed) and its adiabatic electronic EA +1.3221 eV now rests on a verified minimum. ZPE-corrected adiabatic EA remains NOT_ESTIMABLE (no cation frequency).",
+              "The saddle-point label is WITHDRAWN: the n=2 CN=2 reduced state is a frequency-verified local minimum (EA13 frequency gate passed) and its adiabatic electronic EA +1.3221 eV now rests on a verified minimum. ZPE-corrected adiabatic EA remains NOT_ESTIMABLE (no cation frequency). "
+              "Real-space density at the minimum (cube job 5292367, plain SP at the final optimized geometry): spin integral 0.999529, Voronoi Li 0.656258, rms 2.464542 A, <=2A 0.434243, >4A 0.050176, Mulliken Li 1.027785 / Loewdin Li 0.912410 -> LI_CENTERED_COMPACT; Delta-rho NOT_ESTIMABLE (no same-geometry cation cube). "
+              "Geometry-provenance guard: an earlier density job (5292168) ran at the Opt job's INPUT geometry (up to 1.276 A from the minimum) and reproduced the input-geometry population block (Loewdin 0.7563) - kept for provenance only, not used for the minimum.",
               "withdrew a false negative: standard-grid finite differences had produced a spurious saddle"),
 "CFM04": ("Real-space spin density from converged gbw cubes (r2SCAN-3c/SMD): n=2 CN=4 vertical is DIFFUSE "
               "(Voronoi Li 0.0207, rms 3.636 A, 6.4% within 2 A, 28.5% beyond 4 A) despite Mulliken Li 1.199; "
