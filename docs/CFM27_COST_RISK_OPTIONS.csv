@@ -1,5 +1,5 @@
 option_id,action,cost_low_core_h,cost_high_core_h,cost_unit,addresses_risks,status,basis
-O1,"tight NumFreq for the n=2 CN=2 relaxed state (job 5285504, already running)",7.43,12.0,ORCA core-h,K1,in flight (sunk cost not yet booked),standard NumFreq 5281710 measured 7.430 core-h; job wall limit 3 h x 4 cores = 12.0 core-h ceiling
+O1,"tight NumFreq for the n=2 CN=2 relaxed state (job 5285862 running, 8 h wall limit; first attempt 5285504 cancelled after 8/192 displacements)",20.0,32.0,ORCA core-h,K1,"in flight; 1.0656 core-h of cancelled first attempt booked as waste, 5285862 not yet booked","first attempt 5285504 measured 8 displaced gradients in 00:15:59 (~2 min each) -> 192 displacements ~ 6.4 h x 4 cores ~ 25.6 core-h; range 20-32 core-h, ceiling 8 h x 4 cores = 32 core-h; standard NumFreq 5281710 cost 7.430 core-h for comparison"
 O2,wB97X-D4/def2-TZVP radical geometry re-optimization + NumFreq/STAB for n=2 CN=4 vertical and CN=3,40.0,52.0,ORCA core-h,K3,not started,"measured wB97X/TZVP cation re-opt 2.708 core-h / 9 cycles = 0.30 core-h per cycle; 30-50 cycles -> 9-15 core-h per state; measured high-level DME NumFreq 11.41 core-h -> 20-26 core-h per state, x2 states"
 O3,Hirshfeld/stockholder partition + natural-difference-orbital decomposition from existing cubes/gbw,0.0,0.0,ORCA core-h (analysis time only),K4,not started; zero marginal ORCA core-h,reuses converged gbw and cubes already on disk; ORCA 7.0.0 orca_2mkl/orca_plot present
 O4,extend L1 pairwise dE to 16 additional real pairs,70.0,70.0,ORCA core-h,K5,not started,measured mean dimer r2SCAN-3c Opt 1.466 core-h x 3 dimers per pair (AB+AA+BB) = 4.4 core-h per pair; 16 pairs
@@ -8,6 +8,6 @@ O5,recover independent experimental dielectric / excess-volume data through legi
 O6,longer / more-seed pure-liquid MD (e.g. 6 seeds x 3 ns instead of 5 x 0.6 ns + 1 x 1.2 ns),0.0,0.0,GPU-hours (not in ORCA core-h ledger),K7,not started; different resource pool,measured timing_s prod 1834.4 s per 600 ps seed (DMSO seed1); 18 ns ~ 30.6 GPU-hours
 P0,PORTFOLIO O3,0.0,0.0,ORCA core-h,K4,pareto_non_dominated=True,
 P1,PORTFOLIO O3+O7,1.0,4.0,ORCA core-h,K4;K2,pareto_non_dominated=True,
-P2,PORTFOLIO O3+O7+O1,8.43,16.0,ORCA core-h,K4;K2;K1,pareto_non_dominated=True,
-P3,PORTFOLIO O3+O7+O1+O2,48.43,68.0,ORCA core-h,K4;K2;K1;K3,pareto_non_dominated=True,
-P4,PORTFOLIO O3+O7+O1+O2+O4,118.43,138.0,ORCA core-h,K4;K2;K1;K3;K5,pareto_non_dominated=True,
+P2,PORTFOLIO O3+O7+O1,21.0,36.0,ORCA core-h,K4;K2;K1,pareto_non_dominated=True,
+P3,PORTFOLIO O3+O7+O1+O2,61.0,88.0,ORCA core-h,K4;K2;K1;K3,pareto_non_dominated=True,
+P4,PORTFOLIO O3+O7+O1+O2+O4,131.0,158.0,ORCA core-h,K4;K2;K1;K3;K5,pareto_non_dominated=True,

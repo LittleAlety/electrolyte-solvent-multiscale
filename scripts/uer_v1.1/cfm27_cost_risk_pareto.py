@@ -61,7 +61,7 @@ OUTCOMES = {
     "CFM03": ("n=2 CN=2 monodentate reduced state: Opt converged to CN=2; NumFreq gave 2 soft "
               "imaginary modes (-43.90, -30.86 cm-1); four displaced re-optimizations returned to the "
               "same stationary point -> NOT_ACCEPTED_SADDLE_POINT; adiabatic EA 1.3221 eV is a saddle value. "
-              "Tight NumFreq 5285504 RUNNING, not yet in ledger.",
+              "Tight NumFreq resubmitted as 5285862 (8 h wall limit) after first attempt 5285504 was cancelled at 8/192 displacements; running, not yet in ledger.",
               "demoted 1 state from ACCEPT-eligible to saddle; flagged adiabatic EA"),
     "CFM04": ("Real-space spin density from converged gbw cubes (r2SCAN-3c/SMD): n=2 CN=4 vertical is DIFFUSE "
               "(Voronoi Li 0.0207, rms 3.636 A, 6.4% within 2 A, 28.5% beyond 4 A) despite Mulliken Li 1.199; "
@@ -116,7 +116,7 @@ wp_rows.sort(key=lambda r: (-r["core_h"], r["wp"]))
 # ---------------------------------------------------------------------------
 risks = [
     {"id": "K1", "risk": "n=2 CN=2 relaxed state: two very soft imaginary modes (-43.90/-30.86 cm-1) may be numerical noise rather than a true saddle.",
-     "current_status": "NOT_ACCEPTED_SADDLE_POINT at standard numerical settings; tight NumFreq 5285504 in flight",
+     "current_status": "NOT_ACCEPTED_SADDLE_POINT at standard numerical settings; tight NumFreq 5285862 in flight (first attempt cancelled)",
      "decisive_test": "tight NumFreq (TightSCF VeryTightSCF SlowConv DefGrid3) on the same geometry"},
     {"id": "K2", "risk": "def2-TZVPD radical state: STAB numerically divergent; vertical EA sign flips with basis (+0.297 r2SCAN / -0.043 TZVP / +0.882 TZVPD).",
      "current_status": "ABSTAIN", "decisive_test": "numerically stable STAB / frequency at TZVPD or larger; not currently attempted"},
@@ -138,10 +138,10 @@ risks = [
 # 3. Decision options (cost estimates extrapolated from MEASURED analogues in the ledger)
 # ---------------------------------------------------------------------------
 options = [
-    {"id": "O1", "action": "tight NumFreq for the n=2 CN=2 relaxed state (job 5285504, already running)",
-     "cost_low": 7.43, "cost_high": 12.0, "cost_unit": "ORCA core-h",
-     "basis": "standard NumFreq 5281710 measured 7.430 core-h; job wall limit 3 h x 4 cores = 12.0 core-h ceiling",
-     "addresses": ["K1"], "status": "in flight (sunk cost not yet booked)"},
+    {"id": "O1", "action": "tight NumFreq for the n=2 CN=2 relaxed state (job 5285862 running, 8 h wall limit; first attempt 5285504 cancelled after 8/192 displacements)",
+     "cost_low": 20.0, "cost_high": 32.0, "cost_unit": "ORCA core-h",
+     "basis": "first attempt 5285504 measured 8 displaced gradients in 00:15:59 (~2 min each) -> 192 displacements ~ 6.4 h x 4 cores ~ 25.6 core-h; range 20-32 core-h, ceiling 8 h x 4 cores = 32 core-h; standard NumFreq 5281710 cost 7.430 core-h for comparison",
+     "addresses": ["K1"], "status": "in flight; 1.0656 core-h of cancelled first attempt booked as waste, 5285862 not yet booked"},
     {"id": "O2", "action": "wB97X-D4/def2-TZVP radical geometry re-optimization + NumFreq/STAB for n=2 CN=4 vertical and CN=3",
      "cost_low": 40.0, "cost_high": 52.0, "cost_unit": "ORCA core-h",
      "basis": "measured wB97X/TZVP cation re-opt 2.708 core-h / 9 cycles = 0.30 core-h per cycle; 30-50 cycles -> 9-15 core-h per state; measured high-level DME NumFreq 11.41 core-h -> 20-26 core-h per state, x2 states",
@@ -172,9 +172,9 @@ options = [
 portfolios = [
     {"id": "P0", "members": ["O3"], "cost_low": 0.0, "cost_high": 0.0, "risks": ["K4"]},
     {"id": "P1", "members": ["O3", "O7"], "cost_low": 1.0, "cost_high": 4.0, "risks": ["K4", "K2"]},
-    {"id": "P2", "members": ["O3", "O7", "O1"], "cost_low": 8.43, "cost_high": 16.0, "risks": ["K4", "K2", "K1"]},
-    {"id": "P3", "members": ["O3", "O7", "O1", "O2"], "cost_low": 48.43, "cost_high": 68.0, "risks": ["K4", "K2", "K1", "K3"]},
-    {"id": "P4", "members": ["O3", "O7", "O1", "O2", "O4"], "cost_low": 118.43, "cost_high": 138.0, "risks": ["K4", "K2", "K1", "K3", "K5"]},
+    {"id": "P2", "members": ["O3", "O7", "O1"], "cost_low": 21.0, "cost_high": 36.0, "risks": ["K4", "K2", "K1"]},
+    {"id": "P3", "members": ["O3", "O7", "O1", "O2"], "cost_low": 61.0, "cost_high": 88.0, "risks": ["K4", "K2", "K1", "K3"]},
+    {"id": "P4", "members": ["O3", "O7", "O1", "O2", "O4"], "cost_low": 131.0, "cost_high": 158.0, "risks": ["K4", "K2", "K1", "K3", "K5"]},
 ]
 for p in portfolios:
     p["n_risks_addressed"] = len(p["risks"])
@@ -213,7 +213,7 @@ out = {
                         "cfm_waste_core_h": round(waste_core_h, 4),
                         "cfm_waste_share": round(waste_core_h / cfm_core_h, 4),
                         "cfm_waste_jobs": [{"job_id": j["job_id"], "name": j["name"], "state": j["state"], "core_hours": j["core_hours"]} for j in waste_jobs],
-                        "not_yet_counted": ["5285504 cfm03_cn2_numfreq_tight RUNNING (tight NumFreq)"]},
+                        "not_yet_counted": ["5285862 cfm03_cn2_numfreq_tight RUNNING (tight NumFreq, 8 h wall limit)", "5285814 cfm09_dme3_2bi1mono_cation_opt RUNNING", "5285815 cfm09_dme3_3bi_cation_opt RUNNING"]},
     "cost_by_work_package": wp_rows,
     "not_started_or_partial_wps_as_of_this_checkpoint": ["CFM01", "CFM02", "CFM09", "CFM10", "CFM12", "CFM13", "CFM14", "CFM16", "CFM18", "CFM20", "CFM23", "CFM24", "CFM25", "CFM30"],
     "not_started_note": "CFM01/CFM02 are housekeeping (manifest/state sync) and consume no ORCA core-hours; the remaining listed WPs had zero new ORCA core-hours booked at this checkpoint (CFM20 attempted in part, no data recovered).",
@@ -221,7 +221,7 @@ out = {
         {"work": "CFM04+05+06+07", "core_h": round(by_wp["CFM04"]["core_h"] + by_wp["CFM05"]["core_h"] + by_wp["CFM06"]["core_h"], 2),
          "bought": "real-space spin density overturned the Mulliken 'Li-localized' reading of CN=4 vertical; retracted an invalid n=1 Delta-rho; showed SOMO alone is not sufficient"},
         {"work": "CFM03", "core_h": round(by_wp["CFM03"]["core_h"], 2),
-         "bought": "NumFreq + displaced re-optimization demoted the n=2 CN=2 relaxed state to saddle; flagged adiabatic EA as saddle value (tight check pending)"},
+         "bought": "NumFreq + displaced re-optimization demoted the n=2 CN=2 relaxed state to saddle; flagged adiabatic EA as saddle value (tight check pending); includes 1.0656 core-h of cancelled first tight attempt 5285504"},
         {"work": "CFM08", "core_h": round(by_wp["CFM08"]["core_h"], 2),
          "bought": "found basis-dependent sign of vertical EA; attributed to diffuse basis not geometry; one state ABSTAIN"},
         {"work": "zero-new-compute analyses (CFM11/15/17/19/21/22/26/28/29)", "core_h": 0.0,
