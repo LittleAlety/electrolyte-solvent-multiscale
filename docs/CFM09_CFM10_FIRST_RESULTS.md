@@ -197,6 +197,25 @@ EA_vert = E(cation, optimized geometry) − E(radical, same frozen geometry)。�
 - 与 A 对照：**A 派生（逐出单齿 DME → [Li(DME)2]• CN=4 + 自由 DME）比 B 派生 CN=6 低 0.4378 eV**（电子能）；A 的 Opt 收敛但解析 AnFreq 崩溃（频率未验证）；B 频率验证通过。→ **n=3 还原的首选通道是解离式**，其电子绝热（解离）EA 为 +0.4748 eV。
 - 证据 `CFM09_RADICAL_OPT_RESULTS.json`（资产 `ASSET-U11-CFM09-RADICAL-OPT-RESULTS`）。
 
+## 3.10 追加（23:55）：CFM09 A 松弛自由基实空间自旋密度 —— 与 n=2 CN=4 松弛自由基几乎一致，确认解离产物为 [Li(DME)2]•(CN=4) + 自由 DME
+
+作业 **5298168**（`cfm09_dme3_2bi1mono_radical_opt_dens`，r2SCAN-3c/SMD，普通 SP + `%plots 100³`，电荷 0 多重度 2，在 A 的收敛最终几何上）：E=−933.903919308911 Eh，正常终止，S²=0.75024；sacct 00:03:57 × 4 核 = **0.2633 core-h**。
+
+| 量 | A 松弛自由基（5298168） | 已频率验证的 n=2 CN=4 松弛自由基（EA20，对照） |
+|---|---:|---:|
+| 自旋积分 | 1.000444 | 0.999656 |
+| **Voronoi Li 份额** | **0.373626** | 0.3851 |
+| **rms 半径 (Å)** | **2.866879** | 2.842 |
+| ≤2 Å 份额 | 0.278975 | 0.2923 |
+| >4 Å 份额 | 0.104915 | 0.1023 |
+| Mulliken Li 自旋 | 1.12045 | 1.088 |
+| Loewdin Li 自旋 | 0.829337 | 0.8297 |
+| 判定 | **LI_CENTERED_COMPACT** | LI_CENTERED_COMPACT |
+
+→ A 派生自由基（逐出单齿 DME 后）的实空间自旋密度与 **n=2 CN=4 两双齿松弛自由基几乎逐项相同**（VorLi 0.374 vs 0.385、rms 2.867 vs 2.842 Å、Loewdin 0.8293 vs 0.8297）。这从电子结构上确认：**A 的还原通道产物就是 [Li(DME)2]•（CN=4，Li 中心但扩展）+ 一个自由 DME**；不是新的 n=3 定域态。其电子绝热（解离式）EA +0.4748 eV 对应 `[Li(DME)3]⁺ + e⁻ → [Li(DME)2]• + DME`。
+- 该 49 原子结构的**频率仍未验证**（AnFreq 崩溃）；[Li(DME)2]• 片段的"已验证极小"身份来自 n=2 CN=4 的既有频率计算，不构成对整个 49 原子超分子结构的频率认证。
+- 证据 `CFM_RELAXED_RADICAL_DENSITIES.json`（资产 `ASSET-U11-CFM-RELAXED-RADICAL-DENSITIES`）。
+
 ## 4. 下一步
 
 1. 5287844/5287845/5287849 完成后：解析 CFM09 A/B 自由基垂直 EA、S²、Mulliken/Loewdin 自旋，比较 CN=5 与 CN=6 的还原态；cis EC 同 trans 比较。

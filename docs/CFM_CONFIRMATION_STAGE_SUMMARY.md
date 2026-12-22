@@ -12,8 +12,8 @@
 | CFM05 | DONE：同几何 Δρ（严格格点规则）；5 个 n=2/EC 态 ESTIMABLE；n=1 真垂直态 ESTIMABLE（0.998394）；旧 n=1 弛豫对拒绝 | `ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv`、`CFM30_INDEPENDENT_AUDIT.json` |
 | CFM06 | DONE（第一轮）：4 个 SOMO + 真垂直 n=1 SOMO；SOMO 非定位的充分判据；自然差分轨道未做 | `SOMO_SPATIAL_METRICS.csv`、`CFM_N1_VERTICAL_REDO.json` |
 | CFM07 | DONE（第一轮）：多判据交叉验证 + 分区稳健性（Voronoi vs 共价盆地）；Hirshfeld/stockholder 未做 | `ELECTRON_LOCALIZATION_CROSS_VALIDATION.csv`、`PARTITION_ROBUSTNESS.csv` |
-| CFM08 | **部分**：TZVP 下弥散持续、TZVPD EA 符号反转且 STAB 数值发散（ABSTAIN）；**wB97X/TZVP 自由基几何重优化（5293824）完成**：27 循环收敛，CN=4 保留，Li–O 拉长至 2.096–2.211 Å，电子绝热 EA **+0.6015 eV**（垂直 −0.0408 eV，弛豫增益 +0.6423 eV），与 r2SCAN 绝热 EA +0.6248 eV 接近；松弛几何 Loewdin Li 0.889（垂直 wB97X 0.542）；wB97X 频率与实空间密度未做 | `CFM08_METHOD_BASIS_MATRIX.json`、`CFM08_STAGE3_WB97X_RADICAL_OPT.json`、`CFM08_STAGE3_WB97X_RADICAL_OPT_RESULT.md` |
-| CFM09 | **部分**（r2SCAN-3c/SMD）：n=3 两个阳离子极小（CN=5 2双齿+1单齿；CN=6 三双齿，低 0.2086 eV）；自由基垂直 SP：EA 均负（−0.0216 / −0.1959 eV）、Loewdin Li 0.517/0.481；STAB：B 稳定 (+3.379e-2)，A 数值失败；**A 自由基 Opt 收敛并逐出单齿 DME → [Li(DME)2]• CN=4 + DME，解离式电子绝热 EA +0.4748 eV**（AnFreq 崩溃，频率未验证）；**B 自由基 Opt 收敛保留 CN=6，绝热 EA −0.1717 eV；解析 AnFreq 正常完成：141 模式、0 虚频、最低实频 19.29 cm⁻¹、ZPE 0.42248521 Eh → 频率验证极小** | `CFM09_DME3_CAMPAIGN.json`、`CFM09_RADICAL_OPT_RESULTS.json`、`CFM09_CFM10_FIRST_RESULTS.md` |
+| CFM08 | **部分**：TZVP 下弥散持续、TZVPD EA 符号反转且 STAB 数值发散（ABSTAIN）；**wB97X/TZVP 自由基几何重优化（5293824）完成**：27 循环收敛，CN=4 保留，Li–O 拉长至 2.096–2.211 Å，电子绝热 EA **+0.6015 eV**（垂直 −0.0408 eV，弛豫增益 +0.6423 eV），与 r2SCAN 绝热 EA +0.6248 eV 接近；松弛几何 Loewdin Li 0.889（垂直 wB97X 0.542）；**wB97X 松弛几何实空间自旋密度（5298169）**：VorLi **0.5008**、rms **2.660 Å**、≤2 Å 0.3266、Loewdin 0.8886 → **LI_CENTERED_COMPACT**（垂直 wB97X：VorLi 0.042、rms 3.375 Å 弥散）→ 垂直弥散→弛豫紧凑在 wB97X/TZVP 上获实空间证实；仅缺 wB97X 频率 | `CFM08_METHOD_BASIS_MATRIX.json`、`CFM08_STAGE3_WB97X_RADICAL_OPT.json`、`CFM08_STAGE3_WB97X_RADICAL_OPT_RESULT.md`、`CFM_RELAXED_RADICAL_DENSITIES.json` |
+| CFM09 | **部分**（r2SCAN-3c/SMD）：n=3 两个阳离子极小（CN=5 2双齿+1单齿；CN=6 三双齿，低 0.2086 eV）；自由基垂直 SP：EA 均负（−0.0216 / −0.1959 eV）、Loewdin Li 0.517/0.481；STAB：B 稳定 (+3.379e-2)，A 数值失败；**A 自由基 Opt 收敛并逐出单齿 DME → [Li(DME)2]• CN=4 + DME，解离式电子绝热 EA +0.4748 eV**（AnFreq 崩溃，频率未验证）；**B 自由基 Opt 收敛保留 CN=6，绝热 EA −0.1717 eV；解析 AnFreq 正常完成：141 模式、0 虚频、最低实频 19.29 cm⁻¹、ZPE 0.42248521 Eh → 频率验证极小**；**A 松弛几何实空间密度（5298168）**：VorLi **0.3736**、rms **2.867 Å**、Loewdin 0.8293 → LI_CENTERED_COMPACT，与 n=2 CN=4 松弛自由基（VorLi 0.385、rms 2.842 Å、Loewdin 0.830）几乎一致 | `CFM09_DME3_CAMPAIGN.json`、`CFM09_RADICAL_OPT_RESULTS.json`、`CFM09_CFM10_FIRST_RESULTS.md`、`CFM_RELAXED_RADICAL_DENSITIES.json` |
 | CFM10 | **DONE（r2SCAN-3c/SMD）**：cis/trans 阳离子均 CN=2（cis 低 0.027 eV）；自由基垂直 SP：EA +0.9394/+1.0651 eV，STAB 均稳定；自由基 Opt+AnFreq 均真极小（0 虚频）；**trans 派生极小为配体（碳酸酯）中心（Loewdin Li 0.0329，VorLi 0.0142，rms 3.290 Å）且比 cis 派生 Li 中心极小（Loewdin 0.9463，VorLi 0.8018，rms 2.485 Å）低 0.3710 eV** | `CFM10_EC2_CAMPAIGN.json`、`CFM10_RADICAL_OPT_RESULTS.json`、`CFM10_RELAXED_DENSITY.json` |
 | CFM11 | DONE（电子能、单构象）：阳离子相对能 CN4 0 / CN3 +0.5406 / CN2 +1.1355 eV；绝热 EA CN2 1.3221 > CN3 1.0202 > CN4 0.6248；还原态相对能 CN4 0 / CN3 +0.1452 / CN2 +0.4382 eV | `CFM03_11_CN2_REDUCED_AND_CONFORMER.md` |
 | CFM12 | 未启动（DME 高层级虚频重优化+频率；EC/DMC 高层级频率与 STAB） | — |
@@ -48,14 +48,14 @@
 
 ## 3. 未定 / 不可估（明示）
 
-- **未完成的计算**：CFM08 wB97X/TZVP 频率与实空间密度（几何与绝热 EA 已完成）；CFM12 高点频率；CFM13/14、16、18、20。
+- **未完成的计算**：CFM08 wB97X/TZVP 频率（几何、绝热 EA 与实空间密度已完成）；CFM12 高点频率；CFM13/14、16、18、20。
 - **NOT_ESTIMABLE**：所有 ZPE 校正绝热 EA（缺阳离子频率）；EC2/n=3 的 ZPE 校正 EA；n=2 CN=3 弛豫态实空间密度（未算）与 Δρ（无同几何阳离子 cube）；L1 ΔR²；L2/L3/L4 增量价值；V^E（数据缺失）；CFM19。
 - **数值限制**：TZVPD 态 STAB 数值发散（ABSTAIN）；CFM09 A 的 STAB 与 AnFreq 均数值失败（Davidson / SCF RESPONSE segfault）；没有对 wB97X/TZVP 或更高层级做全态频率验证。
 - **总框架**：MPIST 充分性 NOT_IDENTIFIABLE；统一理论 NOT_ESTABLISHED。
 
 ## 4. 成本（sacct 实测，截至 21:40）
 
-- 台账 **378.79 core-h / 276 条**（2026-12-22T23:40 快照）；CFM 确认阶段 **94.42 core-h / 62 作业（24.9%）**；失败/取消浪费 3.9268 core-h（4.2%）。
+- 台账 **379.59 core-h / 278 条**（2026-12-22T23:55 快照）；CFM 确认阶段 **95.23 core-h / 64 作业（25.1%）**；失败/取消浪费 3.9268 core-h（4.1%）。
 - 当前无运行中作业（HPC 队列为空）。
 - 详表：`CFM27_COST_RISK_PARETO.md` / `CFM27_COST_BY_WORK_PACKAGE.csv`。
 
