@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "f4680df0 (CFM08 stage 3 wB97X-D4/def2-TZVP CN=4 radical Opt done: adiabatic EA +0.6015 eV, CN=4 retained; ledger 378.79 core-h/276, queue empty; prior f414991d CFM09 B verified minimum, 2398db98 stage summary, a6fc3e43 CFM09 A AnFreq crash, 85249815 CFM08 stage3 submitted, cc403ea9 CFM09 B radical Opt, cb7c1024 CFM10 relaxed densities, da42a2d2 CFM03 real-space density, 9c4d1bbc tight-NumFreq adjudication, 2c4e84e7 CFM10 radical Opt, ab2d37b3 CFM23-25, bea77ee1 CFM30 audit)",
+  "head": "5b6a766f (CFM08 wB97X relaxed real-space density LI_CENTERED_COMPACT + CFM09 A relaxed density matches n=2 CN=4; ledger 379.59 core-h/278; prior 222e5ae4 CFM08 stage3, 7d94c7e6 CFM09 B verified minimum, 2398db98 stage summary, a6fc3e43 CFM09 A AnFreq crash, 85249815 CFM08 stage3 submitted, cb7c1024 CFM10 relaxed densities, da42a2d2 CFM03 real-space density, 9c4d1bbc tight-NumFreq adjudication, 2c4e84e7 CFM10 radical Opt, ab2d37b3 CFM23-25, bea77ee1 CFM30 audit)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
@@ -264,10 +264,12 @@
   "ledger": {
     "total_core_hours": 379.59,
     "job_records": 278,
-    "hpc_queue": "empty",
+    "hpc_queue": "1 RUNNING: 5298796 CFM08 wB97X-D4/def2-TZVP AnFreq for the relaxed CN=4 radical (submitted 2026-12-22T23:59+08:00; 4 h walltime)",
     "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
     "verified_at": "2026-12-22T23:55+08:00",
-    "not_yet_booked": [],
+    "not_yet_booked": [
+      "5298796 CFM08 wB97X AnFreq running"
+    ],
     "note": "adds relaxed-radical density SP 0.2633 (CFM09 A) + 0.5422 (CFM08 wB97X), CFM08 wB97X radical Opt 10.1811, CFM09 B radical Opt+AnFreq 9.4111 (verified minimum), CFM09 A radical Opt+AnFreq 14.3333 (Opt valid, AnFreq crashed), CFM10 relaxed density 0.0989+0.14, CFM03 tight NumFreq 16.3678 + final density 0.1344 + input-geometry density 0.14, CFM10 EC2 cations 0.3667+2.3167, radical SP 0.0967+0.1056, STAB 0.1244+0.1178, radical Opt AnFreq 3.4747+3.3989, CFM09 cations 3.2356+1.96, radical SP 0.2711+0.2311, STAB 0.2911(failed waste)+0.3033, n=1 redo 0.0467+0.0011, cancelled tight attempt 1.0656"
   },
   "freeze_manifest": {
@@ -370,7 +372,8 @@
       "CFM09_radical_opt_B_verified": "CFM09 B radical Opt+AnFreq 5292593 (02:21:10, 9.4111 core-h) TERMINATED NORMALLY: Opt 17 cycles, E=-933.887830715362 Eh; analytical AnFreq (147 perturbations, CPSCF 15 iterations, Hessian assembled): 141 vibrational modes, 0 imaginary, lowest real 19.29/35.13/44.49/47.42/57.02 cm-1, ZPE 0.42248521 Eh, H -933.43668991 Eh, G -933.51959201 Eh, S2=0.750413. Final geometry CN=6 (three bidentate DME, Li-O 2.109, 2.111, 2.118, 2.128, 2.130, 2.134 A), no ligand ejected -> FREQUENCY-VERIFIED LOCAL MINIMUM. Electronic adiabatic EA = -0.1717 eV (vertical -0.1959 eV, relaxation gain 0.0242 eV) -> the bound CN=6 n=3 reduced state is thermodynamically unfavorable at this level. ZPE-corrected EA NOT_ESTIMABLE (cation frequency missing). A-derived radical (after monodentate DME ejection, CN=4, [Li(DME)2]* + free DME) is 0.4378 eV lower in electronic energy; its Opt converged but AnFreq crashed so its frequency is not verified. Preferred n=3 reduction channel: DISSOCIATIVE [Li(DME)3]+ + e- -> [Li(DME)2]* + DME (electronic adiabatic EA +0.4748 eV).",
       "CFM08_stage3_results": "wB97X-D4/def2-TZVP radical geometry optimization for the CN=4 two-bidentate DME reduced state (job 5293824, 02:32:43, 10.1811 core-h): 27 cycles HURRAY, TERMINATED NORMALLY, E=-625.745371643794 Eh, S2=0.750131, final CN=4 (two bidentate DME retained; Li-O elongated from cation 1.936-1.943 A to 2.096, 2.096, 2.188, 2.211 A). Electronic adiabatic EA = +0.6015 eV, close to r2SCAN-3c/SMD CN=4 +0.6248 eV, while vertical EA is -0.0408 eV (opposite sign to r2SCAN +0.2968 eV); relaxation gain +0.6423 eV (r2SCAN +0.328 eV). Atomic populations at the relaxed wB97X geometry: Mulliken Li 1.096, Loewdin Li 0.889 (vertical wB97X: Mulliken 1.236, Loewdin 0.542; r2SCAN vertical Loewdin 0.662, relaxed 0.830). NOT done: wB97X/TZVP frequency verification and real-space spin density cube at the relaxed geometry -> the wB97X relaxed structure is not frequency-certified as a minimum and its localization verdict rests on atomic populations only (ESCALATE pending frequency/real-space).",
       "CFM08_wb97x_relaxed_real_space": "wB97X-D4/def2-TZVP spin density at the wB97X-relaxed CN=4 radical geometry (job 5298169, 00:08:08, 0.5422 core-h, 120^3): E=-625.745372007960 Eh, S2=0.750131, spin integral 0.999620, Voronoi Li 0.500826, rms 2.660124 A, <=2A 0.326634, >4A 0.063300, Mulliken Li 1.096345, Loewdin Li 0.888602 -> LI_CENTERED_COMPACT. This is the real-space confirmation, at the wB97X/TZVP level, of the same vertical->relaxed transformation seen at r2SCAN-3c/SMD: vertical wB97X diffuse (VorLi 0.042, rms 3.375 A) -> relaxed compact Li-centred (VorLi 0.501, rms 2.660 A; r2SCAN relaxed VorLi 0.385, rms 2.842 A). wB97X frequency still not done.",
-      "CFM09_A_relaxed_real_space": "Spin density at the CFM09 A relaxed radical geometry ([Li(DME)2]* CN=4 + free DME, job 5298168, 00:03:57, 0.2633 core-h, 100^3): E=-933.903919308911 Eh, S2=0.75024, spin integral 1.000444, Voronoi Li 0.373626, rms 2.866879 A, <=2A 0.278975, >4A 0.104915, Mulliken Li 1.12045, Loewdin Li 0.829337 -> LI_CENTERED_COMPACT. Essentially identical to the frequency-verified n=2 CN=4 relaxed radical (VorLi 0.3851, rms 2.842 A, Loewdin 0.8297) -> confirms the DME-ejected product is [Li(DME)2]* (CN=4, Li-centred but extended) + free DME. The 49-atom structure's own frequency is not verified (AnFreq crashed)."
+      "CFM09_A_relaxed_real_space": "Spin density at the CFM09 A relaxed radical geometry ([Li(DME)2]* CN=4 + free DME, job 5298168, 00:03:57, 0.2633 core-h, 100^3): E=-933.903919308911 Eh, S2=0.75024, spin integral 1.000444, Voronoi Li 0.373626, rms 2.866879 A, <=2A 0.278975, >4A 0.104915, Mulliken Li 1.12045, Loewdin Li 0.829337 -> LI_CENTERED_COMPACT. Essentially identical to the frequency-verified n=2 CN=4 relaxed radical (VorLi 0.3851, rms 2.842 A, Loewdin 0.8297) -> confirms the DME-ejected product is [Li(DME)2]* (CN=4, Li-centred but extended) + free DME. The 49-atom structure's own frequency is not verified (AnFreq crashed).",
+      "CFM08_wb97x_freq_attempt": "wB97X-D4/def2-TZVP AnFreq submitted as job 5298796 (4 h walltime) to test whether the wB97X-relaxed CN=4 radical is a frequency-verified minimum. Running; not yet booked."
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
