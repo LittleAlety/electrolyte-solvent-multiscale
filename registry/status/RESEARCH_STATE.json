@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "89c3c0f1 (wave-1 CFM04-07 commit)",
+  "head": "PENDING_WAVE1B_COMMIT",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
@@ -289,18 +289,21 @@
       "CFM03": "RUNNING_OPT_ANFREQ",
       "CFM04": "DONE_FIRST_PASS",
       "CFM05": "DONE_FIRST_PASS",
-      "CFM06": "DONE_FIRST_PASS",
+      "CFM06": "DONE_FIRST_PASS_PLUS_N1",
       "CFM07": "DONE_FIRST_PASS",
       "CFM20": "NOT_STARTED_THIS_PHASE",
       "CFM21": "NOT_STARTED_THIS_PHASE",
       "CFM22": "NOT_STARTED_THIS_PHASE",
-      "CFM15": "NOT_STARTED_THIS_PHASE"
+      "CFM15": "NOT_STARTED_THIS_PHASE",
+      "CFM08": "DONE_STAGE1_FIXED_GEOMETRY"
     },
     "evidence_status": {
       "real_space_spin_density": "4 states integrated (real cube files)",
       "same_geometry_density_difference": "3 n=2 states pass |integral-1|<0.01; n=1 reference +2.4% at default box",
       "grid_convergence": "100^3 vs 150^3 converged (<0.02% integrals, identical rms)",
-      "somo": "3 of 4 planned SOMO cubes produced (CN4v, CN3v, CN4r); n1 pending"
+      "somo": "4 SOMO cubes exist (CN4v, CN3v, CN4r, n1); metrics computed for 3 (n1 pending analysis)",
+      "method_dependence": "wB97X-D4/def2-TZVP fixed-geometry real-space spin density for CN=3/CN=4: CN=4 still diffuse (VorLi 0.040, rms 3.38 A, 90% beyond 2 A) -> not an r2SCAN artifact",
+      "n1_drho": "NOT_ESTIMABLE_GRID_MISMATCH (cation/radical default boxes differ by 0.034 Bohr); n=1 spin metrics valid at both grids"
     },
     "scientific_status": {
       "CN4_vertical": "DIFFUSE_PARTITION_DEPENDENT",
@@ -308,7 +311,8 @@
       "CN3_vertical": "LI_CENTERED_EXTENDED",
       "n1_CN2": "LI_CENTERED_COMPACT",
       "electron_accepting_center_switch": "NOT_ESTABLISHED",
-      "critical_coordination_number": "NOT_IDENTIFIABLE"
+      "critical_coordination_number": "NOT_IDENTIFIABLE",
+      "CFM08_method_dependence": "DIFFUSE character of CN=4 vertical state PERSISTS at wB97X-D4/def2-TZVP (not an r2SCAN artifact)"
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
@@ -319,8 +323,8 @@
     },
     "resource_status": {
       "hpc_queue": "1 running (cfm03)",
-      "ledger_total_core_hours": 285.88,
-      "job_records": 231
+      "ledger_total_core_hours": 286.82,
+      "job_records": 237
     }
   },
   "cfm_wave1_summary": {
@@ -347,8 +351,28 @@
       "no natural-difference-orbital decomposition yet",
       "no Hirshfeld partition yet",
       "n=1 density difference has +2.4% grid truncation error"
-    ]
+    ],
+    "cfm08_stage1": {
+      "r2scan_cn4": {
+        "voronoi_li": 0.0207,
+        "rms_A": 3.636
+      },
+      "wb97x_tzvp_cn4": {
+        "voronoi_li": 0.04,
+        "rms_A": 3.384,
+        "drho_integral": 0.99957
+      },
+      "verdict": "diffuse character persists; method shift insufficient to change classification"
+    }
   },
   "head_sha": null,
-  "wave1_commit": "89c3c0f1"
+  "wave1_commit": "89c3c0f1",
+  "corrigenda": [
+    {
+      "date": "2026-12-22",
+      "item": "n=1 CN=2 density difference",
+      "issue": "cation/radical ORCA default cube grids differ (origin 0.034 Bohr) so subtraction is illegal",
+      "action": "retracted prior n=1 drho values (1.0235 at 100^3 and 1.336 at 150^3); set NOT_ESTIMABLE_GRID_MISMATCH; enforced by code and tests"
+    }
+  ]
 }
