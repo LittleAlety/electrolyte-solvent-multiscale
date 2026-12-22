@@ -301,7 +301,8 @@
       "CFM19": "NOT_ESTIMABLE (requested DOI absent; archive metadata-only)",
       "CFM26": "DONE_REAL_EVIDENCE_DECISION_TABLE",
       "CFM28": "PARTIAL_TASK_A_SUFFICIENCY_NOT_IDENTIFIABLE",
-      "CFM29": "COUNTEREXAMPLES_DOCUMENTED"
+      "CFM29": "COUNTEREXAMPLES_DOCUMENTED",
+      "CFM27": "DONE_COST_RISK_PARETO_ZERO_NEW_COMPUTE"
     },
     "evidence_status": {
       "real_space_spin_density": "4 states integrated (real cube files)",
@@ -331,7 +332,9 @@
       "CFM15_MD_convergence": "NOT_CONVERGED: DMSO 600 ps 5-seed epsilon 32.52-60.59 (mean 44.49, sd 10.82), g 2.696+-0.724 vs within-run block SE 0.17-0.81; 1200 ps seed epsilon 57.97; acetonitrile 150/300/600 ps = 18.7/26.2/23.0 non-monotonic; fixed-charge eps systematically low for H-bonding solvents (methanol 14.81, formamide 46.52) -> no defensible converged length; L3 features carry large uncertainty",
       "CFM26_decision_table": "13 real electronic states -> ACCEPT 4 (n=1 monodentate relaxed, all EA13 gates), ESCALATE 7 (all n=2 states: threshold sensitivity, spin-vs-attachment tension, extended/diffuse real-space), ABSTAIN 2 (CN=2 relaxed not a verified minimum; TZVPD CN=4 STAB numerically divergent + EA sign reversal). No n=2 state ACCEPTED as confirmed compact Li-centred state.",
       "CFM28_taskA": "sufficiency NOT_IDENTIFIABLE: no information set certified sufficient for n=2 states; L0 insufficient across families (CFM21); real-space density + frequencies/STAB + higher-level basis required.",
-      "CFM29_counterexamples": "higher level not monotonically better (TZVPD sign reversal); more negative energy at saddle != valid state; Mulliken vs real-space opposite conclusions; epsilon close to experiment at one seed not convergence (CFM15)."
+      "CFM29_counterexamples": "higher level not monotonically better (TZVPD sign reversal); more negative energy at saddle != valid state; Mulliken vs real-space opposite conclusions; epsilon close to experiment at one seed not convergence (CFM15).",
+      "CFM27_cost_risk": "CFM27 (zero new ORCA): real ledger 310.57 core-h/251 jobs, of which CFM phase 26.20 core-h/37 jobs (8.4%), failed/cancelled waste 2.5701 core-h (9.8%); tight NumFreq 5285504 running not yet booked. Retrospective: 1.696 core-h real-space density overturned the Mulliken reading of CN=4 vertical; 7.43 core-h NumFreq demoted n=2 CN=2 relaxed to saddle; 10.24 core-h CFM08 found basis-dependent EA sign. Residual risks K1-K8 listed; ORCA core-h Pareto staircase P0..P4 (0 -> 118-138 core-h) covers K4 -> K4,K2,K1,K3,K5; coverage ordinal analyst-assigned, not probability; K6/K7/K8 off-axis (external data / GPU / missing input). Decision aid only, not evidence for any physical hypothesis.",
+      "CFM27_scope": "Costs measured; risk coverage ordinal and analyst-assigned; single realized campaign cannot measure EVOI; zero core-h != zero cost (agent time untracked); not a recommendation rule."
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",

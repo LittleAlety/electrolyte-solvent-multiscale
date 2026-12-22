@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""CFM27 - cost / residual-risk Pareto for the UER v1.1 CONFIRMATION phase.
+
+Everything on the cost axis is taken from the real session ledger
+(08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json: 251 sacct rows, 310.57 core-h).
+Nothing here is a new calculation. The risk axis is an ORDINAL, analyst-assigned
+coverage of the open residual risks that a decisive test would retire; it is NOT a
+probability and NOT a measured error bar. The script writes:
+  08_evidence/07_分子间相互作用/CFM27_COST_RISK_PARETO.json
+  05_code/electrolyte-solvent-multiscale/docs/CFM27_COST_BY_WORK_PACKAGE.csv
+  05_code/electrolyte-solvent-multiscale/docs/CFM27_COST_RISK_OPTIONS.csv
+"""
+from __future__ import annotations
+import csv
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+WS = Path(r"E:/Claude Code/electrolyte-solvent-workspace")
+EV = WS / "08_evidence/07_分子间相互作用"
+DOCS = WS / "05_code/electrolyte-solvent-multiscale/docs"
+
+# ---------------------------------------------------------------------------
+# 1. Real cost accounting from the ledger
+# ---------------------------------------------------------------------------
+ledger = json.loads((EV / "U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
+jobs = ledger["jobs"]
+total_core_h = float(ledger["total_core_hours_this_session"])
+assert abs(sum(j["core_hours"] for j in jobs) - total_core_h) < 0.02, "ledger sum mismatch"
+
+by_wp = defaultdict(lambda: {"n_jobs": 0, "core_h": 0.0, "states": set(), "jobs": []})
+for j in jobs:
+    m = re.match(r"(cfm\d+)", j["name"])
+    wp = m.group(1).upper() if m else "PRE_CFM"
+    a = by_wp[wp]
+    a["n_jobs"] += 1
+    a["core_h"] += float(j["core_hours"])
+    a["states"].add(j["state"])
+    a["jobs"].append(j)
+
+cfm_keys = sorted(k for k in by_wp if k != "PRE_CFM")
+cfm_core_h = sum(by_wp[k]["core_h"] for k in cfm_keys)
+pre_cfm_core_h = by_wp["PRE_CFM"]["core_h"]
+cfm_n = sum(by_wp[k]["n_jobs"] for k in cfm_keys)
+
+# Wasted = cancelled / failed jobs inside the CFM phase (opt that timed out at the
+# frequency stage is NOT counted as waste: its converged geometry was used).
+def is_waste(j):
+    s = j["state"]
+    if s in ("COMPLETED", "CANCELLED_TIMEOUT_AT_FREQ"):
+        return False
+    return s.startswith("CANCELLED") or s.startswith("FAILED")
+
+waste_jobs = [j for j in jobs if j["name"].startswith("cfm") and is_waste(j)]
+waste_core_h = sum(float(j["core_hours"]) for j in waste_jobs)
+
+# Outcome per work package (facts already recorded in docs/CFM_STATUS_20261222_WAVE1.md,
+# docs/CFM26_STATE_IDENTITY_ABSTENTION.md, docs/CFM03_11_CN2_REDUCED_AND_CONFORMER.md).
+OUTCOMES = {
+    "CFM03": ("n=2 CN=2 monodentate reduced state: Opt converged to CN=2; NumFreq gave 2 soft "
+              "imaginary modes (-43.90, -30.86 cm-1); four displaced re-optimizations returned to the "
+              "same stationary point -> NOT_ACCEPTED_SADDLE_POINT; adiabatic EA 1.3221 eV is a saddle value. "
+              "Tight NumFreq 5285504 RUNNING, not yet in ledger.",
+              "demoted 1 state from ACCEPT-eligible to saddle; flagged adiabatic EA"),
+    "CFM04": ("Real-space spin density from converged gbw cubes (r2SCAN-3c/SMD): n=2 CN=4 vertical is DIFFUSE "
+              "(Voronoi Li 0.0207, rms 3.636 A, 6.4% within 2 A, 28.5% beyond 4 A) despite Mulliken Li 1.199; "
+              "n=2 CN=3 vertical intermediate (0.299 / 2.843 A); n=1 CN=2 compact (0.7686 / 2.402 A).",
+              "reversed the atomic-population reading of CN=4 vertical"),
+    "CFM05": ("Same-geometry electron density difference: n=2 states conserve electron number (integral 0.99965-0.99974); "
+              "100^3 vs 150^3 grid convergence (spin integral diff 1.3e-4, VorLi diff 1e-4, rms diff 0.000 A); "
+              "n=1 Delta-rho NOT_ESTIMABLE (cation/radical cube origins differ by 0.034 Bohr; earlier 1.0235 retracted).",
+              "validated n=2 Delta-rho; retracted an invalid n=1 number"),
+    "CFM06": ("SOMO spatial metrics for 4 states: n=1 compact (Li 0.698, rms 2.14 A); all three n=2 SOMOs diffuse "
+              "(Li 0.039-0.043, rms 3.37-3.86 A); CN=4 relaxed net spin compact (Li 0.830) while its SOMO is not -> "
+              "single SOMO is not a sufficient localization criterion (beta spin polarization).",
+              "showed SOMO alone is not sufficient"),
+    "CFM07": ("Partition robustness and localization cross-validation: CN=4 vertical Voronoi Li 0.021 vs covalent-basin 0.017, "
+              "87.5% of spin outside all atomic covalent basins; n=1 0.769 vs 0.242 -> quantitative shares are partition dependent, "
+              "the qualitative ordering is robust. Threshold sensitivity reported.",
+              "bounded partition dependence"),
+    "CFM08": ("Method/basis matrix (wB97X-D4): def2-TZVP vertical EA -0.0429 eV, VorLi 0.040, rms 3.384 A (diffuse persists); "
+              "def2-TZVPD EA +0.8821 eV, VorLi 0.0018, rms 4.474 A; wB97X/TZVP cation re-opt stays CN=4 (max disp 0.062 A) -> "
+              "sign reversal attributed to the diffuse basis, not geometry; TZVPD radical STAB numerically divergent -> state ABSTAIN.",
+              "found basis-dependent EA sign; 1 state ABSTAIN"),
+}
+ZERO_COMPUTE = {
+    "CFM07": "Partition robustness and localization cross-validation (from existing cubes, 0 new jobs): CN=4 vertical Voronoi Li 0.021 vs covalent-basin 0.017; 87.5% of spin outside all atomic covalent basins; n=1 0.769 vs 0.242 -> quantitative shares are partition dependent, qualitative ordering robust.",
+    "CFM11": "Conformational competition (reuses existing cation/radical energies): vertical EA CN2 0.8056 > CN3 0.8150 >> CN4 0.2968; adiabatic CN2 1.3221 (saddle) > CN3 1.0202 > CN4 0.6248; reduction shrinks the CN4 advantage from 0.5406 to 0.1452 eV over CN3.",
+    "CFM15": "Pure-liquid MD convergence from existing runs: DMSO 5 seeds epsilon 32.52-60.59 (mean 44.49, sd 10.82) vs block SE 0.17-0.81 -> NOT_CONVERGED; fixed-charge epsilon systematically low.",
+    "CFM17": "Mixture dipole fluctuation decomposition of existing 80 ps runs: cross term fraction 0.038-0.371, AA cross term can be negative; descriptive only, no error bars.",
+    "CFM19": "Excess molar volume availability: designated DOI absent from local ThermoML archive; related records have numeric arrays stripped -> V^E NOT_ESTIMABLE.",
+    "CFM21": "L0 strong baseline on 100-system frozen panel: Ridge LOO-family R2 -1.745, LOO-DOI -2.643; ExtraTrees +0.329 / +0.347; linear L0 fails under grouped transfer, tree ensembles stay positive -> L0 cross-family insufficient.",
+    "CFM22": "L1 family dependence: real pairwise features (16 non-formamide / 5 formamide dimers) show larger formamide dE and synergy proxy; historical n=9 table absent -> Delta-R2 NOT_ESTIMABLE.",
+    "CFM26": "State-identity decision table: 13 states -> ACCEPT 4 (all n=1 relaxed), ESCALATE 7 (all n=2), ABSTAIN 2.",
+    "CFM28": "MPIST sufficiency: NOT_IDENTIFIABLE (no information set certified sufficient).",
+    "CFM29": "Counterexamples to monotone 'higher level is better': more negative energy at a saddle; Mulliken vs real-space opposite; single-seed epsilon near experiment != convergence.",
+}
+
+wp_rows = []
+for wp in cfm_keys + sorted(ZERO_COMPUTE):
+    if wp in by_wp:
+        a = by_wp[wp]
+        outcome, impact = OUTCOMES.get(wp, ("see docs/CFM_STATUS_20261222_WAVE1.md", ""))
+        wp_rows.append({"wp": wp, "core_h": round(a["core_h"], 4), "n_jobs": a["n_jobs"],
+                        "n_completed": sum(1 for j in a["jobs"] if j["state"] == "COMPLETED"),
+                        "n_failed_or_cancelled": sum(1 for j in a["jobs"] if is_waste(j)),
+                        "outcome": outcome, "verdict_impact": impact})
+    else:
+        wp_rows.append({"wp": wp, "core_h": 0.0, "n_jobs": 0, "n_completed": 0, "n_failed_or_cancelled": 0,
+                        "outcome": ZERO_COMPUTE[wp], "verdict_impact": "zero new ORCA core-hours (reuses existing outputs/data)"})
+wp_rows.sort(key=lambda r: (-r["core_h"], r["wp"]))
+
+# ---------------------------------------------------------------------------
+# 2. Open residual risks (status as of this checkpoint; each is traceable to a doc)
+# ---------------------------------------------------------------------------
+risks = [
+    {"id": "K1", "risk": "n=2 CN=2 relaxed state: two very soft imaginary modes (-43.90/-30.86 cm-1) may be numerical noise rather than a true saddle.",
+     "current_status": "NOT_ACCEPTED_SADDLE_POINT at standard numerical settings; tight NumFreq 5285504 in flight",
+     "decisive_test": "tight NumFreq (TightSCF VeryTightSCF SlowConv DefGrid3) on the same geometry"},
+    {"id": "K2", "risk": "def2-TZVPD radical state: STAB numerically divergent; vertical EA sign flips with basis (+0.297 r2SCAN / -0.043 TZVP / +0.882 TZVPD).",
+     "current_status": "ABSTAIN", "decisive_test": "numerically stable STAB / frequency at TZVPD or larger; not currently attempted"},
+    {"id": "K3", "risk": "No n=2 state meets ACCEPT: all 7 n=2 states ESCALATE; a Li-localized minimum at a higher level of theory is neither found nor excluded.",
+     "current_status": "ESCALATE (7 states)", "decisive_test": "wB97X-D4/def2-TZVP radical geometry re-optimization + NumFreq/STAB for CN=4 vertical and CN=3"},
+    {"id": "K4", "risk": "Quantitative spin shares are partition dependent (Voronoi vs covalent basins); SOMO vs net spin disagree in CN=4 relaxed; Hirshfeld/stockholder and natural-difference-orbital decomposition not done.",
+     "current_status": "bounded, not resolved", "decisive_test": "Hirshfeld/stockholder partition and NDO decomposition from existing cubes/gbw (no new SCF)"},
+    {"id": "K5", "risk": "L1 incremental value over L0 NOT_ESTIMABLE: historical n=9 table absent; real pairwise sample is 16 dimers (5 formamide) with a synergy proxy for 11 pairs only.",
+     "current_status": "NOT_ESTIMABLE", "decisive_test": "compute dE for additional real pairs (3 dimers per pair)"},
+    {"id": "K6", "risk": "L0 dielectric baseline fails under family/DOI transfer (Ridge LOO-family R2 -1.745); only tree ensembles stay positive (ExtraTrees +0.329).",
+     "current_status": "L0 insufficient; independent dielectric data not yet recovered", "decisive_test": "independent experimental dielectric data for out-of-family systems (CFM20)"},
+    {"id": "K7", "risk": "Pure-liquid MD dielectric response not converged: DMSO 5 seeds epsilon 32.52-60.59 (mean 44.49, sd 10.82) vs block SE 0.17-0.81.",
+     "current_status": "NOT_CONVERGED", "decisive_test": "more seeds / longer production (GPU time, not in ORCA core-h ledger)"},
+    {"id": "K8", "risk": "Excess molar volume V^E not estimable: designated DOI absent from local archive, related ThermoML records carry metadata only (numeric arrays stripped).",
+     "current_status": "NOT_ESTIMABLE (input missing)", "decisive_test": "retrieve numeric V^E data through a legitimate channel"},
+]
+
+# ---------------------------------------------------------------------------
+# 3. Decision options (cost estimates extrapolated from MEASURED analogues in the ledger)
+# ---------------------------------------------------------------------------
+options = [
+    {"id": "O1", "action": "tight NumFreq for the n=2 CN=2 relaxed state (job 5285504, already running)",
+     "cost_low": 7.43, "cost_high": 12.0, "cost_unit": "ORCA core-h",
+     "basis": "standard NumFreq 5281710 measured 7.430 core-h; job wall limit 3 h x 4 cores = 12.0 core-h ceiling",
+     "addresses": ["K1"], "status": "in flight (sunk cost not yet booked)"},
+    {"id": "O2", "action": "wB97X-D4/def2-TZVP radical geometry re-optimization + NumFreq/STAB for n=2 CN=4 vertical and CN=3",
+     "cost_low": 40.0, "cost_high": 52.0, "cost_unit": "ORCA core-h",
+     "basis": "measured wB97X/TZVP cation re-opt 2.708 core-h / 9 cycles = 0.30 core-h per cycle; 30-50 cycles -> 9-15 core-h per state; measured high-level DME NumFreq 11.41 core-h -> 20-26 core-h per state, x2 states",
+     "addresses": ["K3"], "status": "not started"},
+    {"id": "O3", "action": "Hirshfeld/stockholder partition + natural-difference-orbital decomposition from existing cubes/gbw",
+     "cost_low": 0.0, "cost_high": 0.0, "cost_unit": "ORCA core-h (analysis time only)",
+     "basis": "reuses converged gbw and cubes already on disk; ORCA 7.0.0 orca_2mkl/orca_plot present",
+     "addresses": ["K4"], "status": "not started; zero marginal ORCA core-h"},
+    {"id": "O4", "action": "extend L1 pairwise dE to 16 additional real pairs",
+     "cost_low": 70.0, "cost_high": 70.0, "cost_unit": "ORCA core-h",
+     "basis": "measured mean dimer r2SCAN-3c Opt 1.466 core-h x 3 dimers per pair (AB+AA+BB) = 4.4 core-h per pair; 16 pairs",
+     "addresses": ["K5"], "status": "not started"},
+    {"id": "O7", "action": "numerically stabilized STAB for the def2-TZVPD radical state (re-converge wavefunction, alternative SCF strategy, or larger basis)",
+     "cost_low": 1.0, "cost_high": 4.0, "cost_unit": "ORCA core-h",
+     "basis": "three prior TZVPD STAB attempts consumed 0.988 + 0.012 + 0.798 core-h before cancellation; TZVPD radical SP measured 3.147 core-h; allows 1-3 further attempts",
+     "addresses": ["K2"], "status": "previously failed 3 times (SCF struggle, then Davidson divergence); not scheduled"},
+    {"id": "O5", "action": "recover independent experimental dielectric / excess-volume data through legitimate channels (CFM20)",
+     "cost_low": 0.0, "cost_high": 0.0, "cost_unit": "ORCA core-h (external access risk)",
+     "basis": "no new calculation; blocked by data availability so far",
+     "addresses": ["K6", "K8"], "status": "attempted in part; no data recovered yet"},
+    {"id": "O6", "action": "longer / more-seed pure-liquid MD (e.g. 6 seeds x 3 ns instead of 5 x 0.6 ns + 1 x 1.2 ns)",
+     "cost_low": 0.0, "cost_high": 0.0, "cost_unit": "GPU-hours (not in ORCA core-h ledger)",
+     "basis": "measured timing_s prod 1834.4 s per 600 ps seed (DMSO seed1); 18 ns ~ 30.6 GPU-hours",
+     "addresses": ["K7"], "status": "not started; different resource pool"},
+]
+
+# Portfolios on the ORCA core-h axis (zero-cost O3 always included; O5/O6 are off-axis resources)
+portfolios = [
+    {"id": "P0", "members": ["O3"], "cost_low": 0.0, "cost_high": 0.0, "risks": ["K4"]},
+    {"id": "P1", "members": ["O3", "O7"], "cost_low": 1.0, "cost_high": 4.0, "risks": ["K4", "K2"]},
+    {"id": "P2", "members": ["O3", "O7", "O1"], "cost_low": 8.43, "cost_high": 16.0, "risks": ["K4", "K2", "K1"]},
+    {"id": "P3", "members": ["O3", "O7", "O1", "O2"], "cost_low": 48.43, "cost_high": 68.0, "risks": ["K4", "K2", "K1", "K3"]},
+    {"id": "P4", "members": ["O3", "O7", "O1", "O2", "O4"], "cost_low": 118.43, "cost_high": 138.0, "risks": ["K4", "K2", "K1", "K3", "K5"]},
+]
+for p in portfolios:
+    p["n_risks_addressed"] = len(p["risks"])
+    p["core_h_per_risk_addressed"] = None if not p["risks"] else round(((p["cost_low"] + p["cost_high"]) / 2) / len(p["risks"]), 2)
+
+SUCCESS_OUTLOOK = {"O1": "high (standard NumFreq completed; tight settings are a numerical check)",
+                   "O2": "medium (wB97X cation re-opt converged in 9 cycles; radical SCF at TZVPD was ill-conditioned)",
+                   "O3": "high (reuses converged cubes/gbw; analysis only)",
+                   "O4": "high (routine dimer optimizations)",
+                   "O5": "low so far (no data recovered through legitimate channels)",
+                   "O6": "medium (convergence not guaranteed by longer runs)",
+                   "O7": "low-medium (3 prior failures: SCF struggle, then Davidson divergence)"}
+for _o in options:
+    _o["success_outlook_ordinal"] = SUCCESS_OUTLOOK[_o["id"]]
+
+# Non-dominance check: lower cost and at least as many risks addressed, strictly better on one.
+for p in portfolios:
+    dominated = False
+    for q in portfolios:
+        if q is p:
+            continue
+        if (q["cost_high"] <= p["cost_low"] and q["n_risks_addressed"] >= p["n_risks_addressed"]
+                and (q["cost_high"] < p["cost_low"] or q["n_risks_addressed"] > p["n_risks_addressed"])):
+            dominated = True
+    p["pareto_non_dominated"] = not dominated
+    # add the risks not covered
+    p["risks_not_addressed"] = [r["id"] for r in risks if r["id"] not in p["risks"]]
+
+out = {
+    "schema": "uer.u11_cfm27_cost_risk_pareto/1.0",
+    "date": "2026-12-22",
+    "source_ledger": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
+    "ledger_snapshot": {"total_core_h": total_core_h, "n_jobs": len(jobs),
+                        "pre_cfm_core_h": round(pre_cfm_core_h, 2), "cfm_phase_core_h": round(cfm_core_h, 2),
+                        "cfm_phase_jobs": cfm_n, "cfm_share_of_session": round(cfm_core_h / total_core_h, 4),
+                        "cfm_waste_core_h": round(waste_core_h, 4),
+                        "cfm_waste_share": round(waste_core_h / cfm_core_h, 4),
+                        "cfm_waste_jobs": [{"job_id": j["job_id"], "name": j["name"], "state": j["state"], "core_hours": j["core_hours"]} for j in waste_jobs],
+                        "not_yet_counted": ["5285504 cfm03_cn2_numfreq_tight RUNNING (tight NumFreq)"]},
+    "cost_by_work_package": wp_rows,
+    "not_started_or_partial_wps_as_of_this_checkpoint": ["CFM01", "CFM02", "CFM09", "CFM10", "CFM12", "CFM13", "CFM14", "CFM16", "CFM18", "CFM20", "CFM23", "CFM24", "CFM25", "CFM30"],
+    "not_started_note": "CFM01/CFM02 are housekeeping (manifest/state sync) and consume no ORCA core-hours; the remaining listed WPs had zero new ORCA core-hours booked at this checkpoint (CFM20 attempted in part, no data recovered).",
+    "retrospective_verdict_value": [
+        {"work": "CFM04+05+06+07", "core_h": round(by_wp["CFM04"]["core_h"] + by_wp["CFM05"]["core_h"] + by_wp["CFM06"]["core_h"], 2),
+         "bought": "real-space spin density overturned the Mulliken 'Li-localized' reading of CN=4 vertical; retracted an invalid n=1 Delta-rho; showed SOMO alone is not sufficient"},
+        {"work": "CFM03", "core_h": round(by_wp["CFM03"]["core_h"], 2),
+         "bought": "NumFreq + displaced re-optimization demoted the n=2 CN=2 relaxed state to saddle; flagged adiabatic EA as saddle value (tight check pending)"},
+        {"work": "CFM08", "core_h": round(by_wp["CFM08"]["core_h"], 2),
+         "bought": "found basis-dependent sign of vertical EA; attributed to diffuse basis not geometry; one state ABSTAIN"},
+        {"work": "zero-new-compute analyses (CFM11/15/17/19/21/22/26/28/29)", "core_h": 0.0,
+         "bought": "L0 cross-family insufficiency, MD non-convergence, mixture cross-term variability, state decision table 4 ACCEPT / 7 ESCALATE / 2 ABSTAIN"},
+    ],
+    "open_residual_risks": risks,
+    "options": options,
+    "pareto_portfolios_orca_core_h_axis": portfolios,
+    "off_axis_resources": ["O5: zero ORCA core-h but blocked by external data availability", "O6: GPU-hours, not comparable with ORCA core-h"],
+    "caveats": [
+        "Coverage counts each retired risk once and ignores the probability that a test succeeds; the ordinal success outlook per option is reported separately (O7 is cheap but has failed three times, so a low core-hour-per-risk ratio is NOT a recommendation).",
+        "Risk coverage is ordinal and analyst-assigned from the decisive-test logic; it is not a probability, not a measured variance reduction, and not a validated decision rule.",
+        "Cost figures for future options are extrapolations from measured analogues in the same ledger; they carry the spread of those analogues, not a formal uncertainty.",
+        "A single realized campaign cannot measure expected value of information: the retrospective rows list what actually changed a verdict, not what would have happened without the work.",
+        "Zero ORCA core-h does not mean zero cost: agent time and wall-clock are not tracked in this ledger; MD uses GPU time outside the ORCA core-h ledger.",
+        "Waste is counted as failed/cancelled jobs only; the Opt that timed out at the frequency stage is not waste because its converged geometry was reused.",
+        "This is a decision aid for the next confirmation increment, not evidence for or against any physical hypothesis.",
+    ],
+}
+(EV / "CFM27_COST_RISK_PARETO.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+with (DOCS / "CFM27_COST_BY_WORK_PACKAGE.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, fieldnames=["wp", "core_h", "n_jobs", "n_completed", "n_failed_or_cancelled", "verdict_impact", "outcome"])
+    w.writeheader()
+    for r in wp_rows:
+        w.writerow(r)
+with (DOCS / "CFM27_COST_RISK_OPTIONS.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["option_id", "action", "cost_low_core_h", "cost_high_core_h", "cost_unit", "addresses_risks", "status", "basis"])
+    for o in options:
+        w.writerow([o["id"], o["action"], o["cost_low"], o["cost_high"], o["cost_unit"], ";".join(o["addresses"]), o["status"], o["basis"]])
+    for p in portfolios:
+        w.writerow([p["id"], "PORTFOLIO " + "+".join(p["members"]), p["cost_low"], p["cost_high"], "ORCA core-h",
+                    ";".join(p["risks"]), "pareto_non_dominated=%s" % p["pareto_non_dominated"], ""])
+
+print("ledger total %.2f core-h / %d jobs; CFM phase %.2f core-h / %d jobs (%.1f%%), waste %.4f core-h (%.1f%%)" % (
+    total_core_h, len(jobs), cfm_core_h, cfm_n, 100 * cfm_core_h / total_core_h, waste_core_h, 100 * waste_core_h / cfm_core_h))
+for r in wp_rows:
+    print("%-6s %8.3f core-h  jobs=%2d  waste=%d" % (r["wp"], r["core_h"], r["n_jobs"], r["n_failed_or_cancelled"]))
+for p in portfolios:
+    print(p["id"], p["members"], p["cost_low"], p["cost_high"], p["risks"], "non_dominated=", p["pareto_non_dominated"])
