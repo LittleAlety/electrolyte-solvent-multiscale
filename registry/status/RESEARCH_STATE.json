@@ -2,7 +2,7 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "0de66a8d (confirmation round-1)",
+  "head": "f5ab9d3f (CFM08 stage-2 / CFM22)",
   "last_sync": "2026-12-22",
   "status": "active",
   "tests": {
@@ -293,9 +293,9 @@
       "CFM07": "DONE_FIRST_PASS",
       "CFM20": "NOT_STARTED_THIS_PHASE",
       "CFM21": "DONE_L0_BENCHMARK",
-      "CFM22": "NOT_STARTED_THIS_PHASE",
+      "CFM22": "PAIR_FEATURE_TABLE_DONE_MODEL_GAIN_NOT_ESTIMABLE",
       "CFM15": "NOT_STARTED_THIS_PHASE",
-      "CFM08": "STAGE1_DONE_STAGE2_RUNNING",
+      "CFM08": "STAGE1+2_PARTIAL_TZVP_REOPT_DONE_TZVPD_SP_DONE",
       "CFM11": "DONE_ELECTRONIC_ONLY"
     },
     "evidence_status": {
@@ -316,7 +316,10 @@
       "CFM08_method_dependence": "DIFFUSE character of CN=4 vertical state PERSISTS at wB97X-D4/def2-TZVP (not an r2SCAN artifact)",
       "CFM03_CN2_reduced": "Opt converged 37 cycles, final CN=2 (Li-O 1.941/1.947 A), adiabatic EA 1.3221 eV (vertical 0.8056, relaxation gain 0.5165), STAB stable +2.712e-02; NumFreq running",
       "CFM11_conformer_competition": "vertical ordering CN2~CN3>CN4; adiabatic ordering CN2 1.322>CN3 1.020>CN4 0.625; reduced-state gap shrinks (CN4 leads CN3 0.145 eV, CN2 0.438 eV) -> reduction compresses conformer competition (electronic energies, single conformers)",
-      "CFM21_L0": "ExtraTrees group-out R2 0.33/0.35 (family/DOI), linear models collapse (Ridge -1.7/-2.6), worst-family R2 strongly negative -> L0 insufficient across families; L0b/L0c NOT_ESTIMABLE"
+      "CFM21_L0": "ExtraTrees group-out R2 0.33/0.35 (family/DOI), linear models collapse (Ridge -1.7/-2.6), worst-family R2 strongly negative -> L0 insufficient across families; L0b/L0c NOT_ESTIMABLE",
+      "CFM08_diffuse_basis": "CN=4 vertical EA sign is basis-dependent: r2SCAN +0.2968, wB97X-D4/def2-TZVP -0.0429, wB97X-D4/def2-TZVPD +0.8821 eV at same frozen geometry; TZVPD state even more diffuse (rms 4.47 A, 62% beyond 4 A, Voronoi Li 0.0018)",
+      "CFM08_wb97x_cation_reopt": "wB97X-D4/def2-TZVP CN=4 cation reoptimization converges in 9 cycles, stays CN=4 (Li-O 1.936-1.943 A, max disp 0.062 A vs r2SCAN)",
+      "CFM22": "real dimer energies: formamide-involved dE median -10.41 kcal/mol (n=5) vs -7.36 (n=16); synergy proxy +0.94 (n=4) vs +0.18 (n=7); L1 Delta-R2 gain NOT_ESTIMABLE (mixture label table absent)"
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
@@ -326,9 +329,9 @@
       "tests": "174 passed"
     },
     "resource_status": {
-      "hpc_queue": "3 running (numfreq, wb97x reopt, tzvpd radical)",
-      "ledger_total_core_hours": 292.13,
-      "job_records": 240
+      "hpc_queue": "3 running (numfreq 5281710, TZVPD STAB 5282468, wB97X-geom radical SP 5282791)",
+      "ledger_total_core_hours": 297.98,
+      "job_records": 242
     }
   },
   "cfm_wave1_summary": {
@@ -377,6 +380,12 @@
       "item": "n=1 CN=2 density difference",
       "issue": "cation/radical ORCA default cube grids differ (origin 0.034 Bohr) so subtraction is illegal",
       "action": "retracted prior n=1 drho values (1.0235 at 100^3 and 1.336 at 150^3); set NOT_ESTIMABLE_GRID_MISMATCH; enforced by code and tests"
+    },
+    {
+      "date": "2026-12-22",
+      "item": "CN=4 vertical EA sign",
+      "issue": "previous statement 'higher-level makes vertical EA negative' was based on wB97X-D4/def2-TZVP only",
+      "action": "def2-TZVPD at same geometry gives +0.8821 eV -> sign is basis-dependent; statement restricted to TZVP basis"
     }
   ]
 }
