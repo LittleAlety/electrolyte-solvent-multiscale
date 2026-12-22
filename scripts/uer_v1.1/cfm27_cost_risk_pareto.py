@@ -79,6 +79,9 @@ OUTCOMES = {
               "87.5% of spin outside all atomic covalent basins; n=1 0.769 vs 0.242 -> quantitative shares are partition dependent, "
               "the qualitative ordering is robust. Threshold sensitivity reported.",
               "bounded partition dependence"),
+    "CFM10": ("n=2 ethylene-carbonate control [Li(EC)2]+: trans cation Opt 5285919 converged in 9 cycles to CN=2 (two monodentate carbonyl O, Li-O 1.857/1.831 A, E=-692.205416 Eh, 5:30); "
+              "cis cation Opt 5286227 and trans radical vertical SP 5286237 submitted/running. Radical/STAB/relaxation analysis PENDING.",
+              "in progress: cation geometry obtained; electronic-state verdict pending"),
     "CFM08": ("Method/basis matrix (wB97X-D4): def2-TZVP vertical EA -0.0429 eV, VorLi 0.040, rms 3.384 A (diffuse persists); "
               "def2-TZVPD EA +0.8821 eV, VorLi 0.0018, rms 4.474 A; wB97X/TZVP cation re-opt stays CN=4 (max disp 0.062 A) -> "
               "sign reversal attributed to the diffuse basis, not geometry; TZVPD radical STAB numerically divergent -> state ABSTAIN.",

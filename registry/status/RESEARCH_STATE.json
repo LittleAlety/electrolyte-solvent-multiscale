@@ -262,16 +262,18 @@
     ]
   },
   "ledger": {
-    "total_core_hours": 311.63,
-    "job_records": 252,
-    "hpc_queue": "3 RUNNING: 5285862 cfm03_cn2_numfreq_tight (8 h wall), 5285814 cfm09_dme3_2bi1mono_cation_opt, 5285815 cfm09_dme3_3bi_cation_opt",
+    "total_core_hours": 312.0,
+    "job_records": 253,
+    "hpc_queue": "4 RUNNING + 1 PENDING: 5285862 tight NumFreq; 5285814/5285815 CFM09 cation Opt; 5286227 CFM10 cis cation Opt; 5286237 CFM10 trans radical SP (pending)",
     "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
     "verified_at": "2026-12-22",
     "not_yet_booked": [
       "5285862 tight NumFreq running (est. 20-32 core-h)",
-      "5285814 / 5285815 CFM09 cation Opt running"
+      "5285814 / 5285815 CFM09 cation Opt running",
+      "5286227 CFM10 cis cation Opt running",
+      "5286237 CFM10 trans radical SP pending"
     ],
-    "note": "includes 1.0656 core-h of cancelled tight-NumFreq first attempt 5285504"
+    "note": "includes 1.0656 core-h cancelled tight-NumFreq first attempt 5285504 and 0.3667 core-h CFM10 trans cation Opt 5285919"
   },
   "freeze_manifest": {
     "path": "docs/EA_EVIDENCE_MANIFEST_SHA256.csv",
@@ -309,7 +311,7 @@
       "CFM29": "COUNTEREXAMPLES_DOCUMENTED",
       "CFM27": "DONE_COST_RISK_PARETO_ZERO_NEW_COMPUTE",
       "CFM09": "CATION_OPT_SUBMITTED (5285814 2bi+1mono, 5285815 3bi; running/pending, not yet booked)",
-      "CFM10": "CATION_OPT_SUBMITTED (5285919 trans, pending; cis input prepared not submitted)",
+      "CFM10": "TRANS_CATION_CONVERGED_CN2 (5285919, 0.3667 core-h); cis cation Opt 5286227 running; trans radical SP 5286237 pending",
       "CFM30": "PARTIAL_DONE_INDEPENDENT_NUMERICAL_AUDIT; 20-question answers pending stage end"
     },
     "evidence_status": {
@@ -341,11 +343,12 @@
       "CFM26_decision_table": "13 real electronic states -> ACCEPT 4 (n=1 monodentate relaxed, all EA13 gates), ESCALATE 7 (all n=2 states: threshold sensitivity, spin-vs-attachment tension, extended/diffuse real-space), ABSTAIN 2 (CN=2 relaxed not a verified minimum; TZVPD CN=4 STAB numerically divergent + EA sign reversal). No n=2 state ACCEPTED as confirmed compact Li-centred state.",
       "CFM28_taskA": "sufficiency NOT_IDENTIFIABLE: no information set certified sufficient for n=2 states; L0 insufficient across families (CFM21); real-space density + frequencies/STAB + higher-level basis required.",
       "CFM29_counterexamples": "higher level not monotonically better (TZVPD sign reversal); more negative energy at saddle != valid state; Mulliken vs real-space opposite conclusions; epsilon close to experiment at one seed not convergence (CFM15).",
-      "CFM27_cost_risk": "CFM27 (zero new ORCA): real ledger 311.63 core-h/252 jobs, of which CFM phase 27.27 core-h/38 jobs (8.8%), failed/cancelled waste 3.6357 core-h (13.3%, includes 1.0656 core-h cancelled first tight attempt 5285504). Running not yet booked: 5285862 tight NumFreq (8 h wall, est. 20-32 core-h), 5285814/5285815 CFM09 cation Opt. Retrospective: 1.696 core-h real-space density overturned the Mulliken reading of CN=4 vertical; 7.43 core-h standard NumFreq demoted n=2 CN=2 relaxed to saddle; 10.24 core-h CFM08 found basis-dependent EA sign. Residual risks K1-K8 listed; ORCA core-h Pareto staircase P0..P4 (0 -> 131-158 core-h) covers K4 -> K4,K2,K1,K3,K5; coverage ordinal analyst-assigned, not probability; K6/K7/K8 off-axis (external data / GPU / missing input). Decision aid only, not evidence for any physical hypothesis.",
+      "CFM27_cost_risk": "CFM27 (zero new ORCA): real ledger 312.00 core-h/253 jobs, of which CFM phase 27.64 core-h/39 jobs (8.9%), failed/cancelled waste 3.6357 core-h (13.2%, includes 1.0656 core-h cancelled first tight attempt 5285504). Running not yet booked: 5285862 tight NumFreq (8 h wall, est. 20-32 core-h), 5285814/5285815 CFM09 cation Opt. Retrospective: 1.696 core-h real-space density overturned the Mulliken reading of CN=4 vertical; 7.43 core-h standard NumFreq demoted n=2 CN=2 relaxed to saddle; 10.24 core-h CFM08 found basis-dependent EA sign. Residual risks K1-K8 listed; ORCA core-h Pareto staircase P0..P4 (0 -> 131-158 core-h) covers K4 -> K4,K2,K1,K3,K5; coverage ordinal analyst-assigned, not probability; K6/K7/K8 off-axis (external data / GPU / missing input). Decision aid only, not evidence for any physical hypothesis.",
       "CFM27_scope": "Costs measured; risk coverage ordinal and analyst-assigned; single realized campaign cannot measure EVOI; zero core-h != zero cost (agent time untracked); not a recommendation rule.",
       "CFM09_dme3_campaign": "n=3 [Li(DME)3]+ initial guesses built from scratch around Li+ with the optimized EA19 bidentate chelate as rigid ligand template: A two bidentate + one monodentate (initial target CN=5, octahedral vertices +x+y,+z-y,-z used, -x vacant), B three bidentate (initial target CN=6, (+x,+y)(-x,+z)(-y,-z)). Both C12H30O6Li+, 49 atoms, r2SCAN-3c TightSCF SlowConv Opt SMD(acetonitrile), charge +1 mult 1, 4 cores, 3 h wall limit. Initial guesses are idealized and contain compressed H...H inter-ligand contacts (~1.5-1.6 A) that optimization must relieve; those are starting-geometry descriptors only, not results. Coordination to be determined from optimized geometry.",
       "CFM10_ec2_campaign": "n=2 [Li(EC)2]+ control initial guesses: base = optimized monodentate [Li(EC)]+ (Li-O carbonyl 1.850 A); second neutral r2SCAN EC placed by carbonyl lone pair at Li-O 1.90 A; trans pose (min dist to first fragment 3.750 A) submitted as 5285919 (r2SCAN-3c TightSCF SlowConv Opt SMD(acetonitrile), charge +1 mult 1, 21 atoms, 4 cores, 1.5 h wall); cis pose (2.652 A) prepared, not yet submitted due to 16-core quota. Coordination to be determined from optimized geometry.",
-      "CFM30_independent_audit": "second independent implementation (no import of original CFM modules) re-read raw ORCA job.out and cube files: 10 EA states reproduced to 0.0000 eV (max dev 0.0), 2 relative-energy sets match, CFM03 NumFreq 2 imaginary modes -43.90/-30.86 cm-1 + lowest real 14.27 + ZPE/H/G/S2 exact, 6 STAB eigenvalues match (all wavefunctions stable; STAB stable != geometric minimum), 13 cubes (9 spin + 4 SOMO) match reported integral/Voronoi/rms/fractions within rounding (max |dev| integral 4e-6, VorLi 4.9e-5, rms 0.0005 A); PR definition clarified as 1/integral(rho^2 dV) with rho=psi^2 (reproduced within 0.3). Delta-rho: 5 same-grid states reproducible (0.999744/0.999652/0.999621/0.999544/0.999574); n=1 refused at both 100^3 and 150^3 (origin diff 0.034007 Bohr); TZVPD not estimable (no cation cube). Arithmetic reproducibility only, does not validate DFT approximations; Mulliken/Loewdin populations not yet re-parsed. MPIST and unified theory remain NOT_ESTABLISHED."
+      "CFM30_independent_audit": "second independent implementation (no import of original CFM modules) re-read raw ORCA job.out and cube files: 10 EA states reproduced to 0.0000 eV (max dev 0.0), 2 relative-energy sets match, CFM03 NumFreq 2 imaginary modes -43.90/-30.86 cm-1 + lowest real 14.27 + ZPE/H/G/S2 exact, 6 STAB eigenvalues match (all wavefunctions stable; STAB stable != geometric minimum), 13 cubes (9 spin + 4 SOMO) match reported integral/Voronoi/rms/fractions within rounding (max |dev| integral 4e-6, VorLi 4.9e-5, rms 0.0005 A); PR definition clarified as 1/integral(rho^2 dV) with rho=psi^2 (reproduced within 0.3). Delta-rho: 5 same-grid states reproducible (0.999744/0.999652/0.999621/0.999544/0.999574); n=1 refused at both 100^3 and 150^3 (origin diff 0.034007 Bohr); TZVPD not estimable (no cation cube). Arithmetic reproducibility only, does not validate DFT approximations; Mulliken/Loewdin populations not yet re-parsed. MPIST and unified theory remain NOT_ESTABLISHED.",
+      "CFM10_cation_trans": "trans [Li(EC)2]+ cation r2SCAN-3c/SMD Opt 5285919 converged in 9 cycles, E=-692.205416149126 Eh, 5:28.778; CN=2: two monodentate EC via carbonyl O, Li-O 1.857 and 1.831 A, other O 3.403-4.083 A. Radical/STAB/relaxation PENDING -> no electronic-state verdict yet."
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
