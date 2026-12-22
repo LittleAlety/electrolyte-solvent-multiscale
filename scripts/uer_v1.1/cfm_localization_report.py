@@ -39,6 +39,8 @@ STATES = [
     ("n2_CN4_relaxed", "n=2 CN=4 two bidentate", "cfm05_cn4_radical_at_redgeom", "cfm05_cn4_cation_at_redgeom", 2, 4, "reduced-optimized geometry (relaxed)", "r2SCAN-3c/SMD"),
     # REDO 2026-12-22: TRUE vertical n=1 radical density (SP at cation-optimized geometry from the EA19 vertical SP gbw; job 5286294)
     ("n1_CN2_vertical_true", "n=1 CN=2 bidentate (DME), TRUE vertical (cation geometry)", "cfm04_n1cn2_radical_vert_dens", "cfm04_n1cn2_cation_dens", 1, 2, "cation geometry (vertical) [redo 2026-12-22 job 5286294]", "r2SCAN-3c/SMD"),
+    # CFM03 2026-12-22: n=2 CN=2 two-monodentate reduced state at its frequency-verified minimum (tight NumFreq 5285862)
+    ("n2_CN2_relaxed", "n=2 CN=2 two monodentate (DME), relaxed minimum", "cfm03_cn2_final_dens", None, 2, 2, "reduced-optimized geometry (relaxed) [frequency-verified minimum, tight NumFreq 5285862; cube job 5292367]", "r2SCAN-3c/SMD"),
 ]
 
 POP = {
@@ -47,6 +49,7 @@ POP = {
     "n2_CN4_vertical": {"mulliken_li": 1.1987, "loewdin_li": 0.6623, "attach_loewdin_li": 0.6719, "source": "U11_EA20_LI_DME2_CONTROLS.json"},
     "n2_CN4_relaxed": {"mulliken_li": 1.0880, "loewdin_li": 0.8297, "attach_loewdin_li": 0.7152, "source": "U11_EA20_LI_DME2_CONTROLS.json (relaxed Opt)"},
     "n1_CN2_vertical_true": {"mulliken_li": 0.9913, "loewdin_li": 0.9354, "attach_loewdin_li": None, "source": "U11_EA19_DME_BIDENTATE.json radical_vertical_sp (0.991278/0.935413)"},
+    "n2_CN2_relaxed": {"mulliken_li": 1.0278, "loewdin_li": 0.9124, "attach_loewdin_li": None, "source": "cfm03_cn2_radical_opt converged-geometry block (1.027785/0.912410), reproduced by cube job 5292367"},
 }
 
 SOMO = {
@@ -55,13 +58,15 @@ SOMO = {
     "n2_CN3_vertical": {"dir": "cfm06_somo_cn3v", "mo": 52},
     "n2_CN4_relaxed": {"dir": "cfm06_somo_cn4r", "mo": 52},
     "n1_CN2_vertical_true": {"dir": "cfm06_somo_n1cn2_vert", "mo": 27},
+    "n2_CN2_relaxed": {"dir": None, "mo": None},
 }
 
 
 def analyse_state(key, label, rdir, cdir, n_solv, cn, geom, method):
     sp = m.read_cube(RES / rdir / "spindens.cube")
-    cat = m.read_cube(RES / cdir / "eldens.cube")
     rad = m.read_cube(RES / rdir / "eldens.cube")
+    # cdir may be None when no same-geometry cation cube exists (Delta-rho then stays NOT_ESTIMABLE)
+    cat = m.read_cube(RES / cdir / "eldens.cube") if cdir else None
     dV = m.grid_volume(sp)
     spin = np.asarray(sp["data"], float)
     is_li, r_li = m.partition_fragments(sp)
@@ -79,7 +84,7 @@ def analyse_state(key, label, rdir, cdir, n_solv, cn, geom, method):
            "spin_fraction_within_4A": round(float(spin[r_li <= 4.0 / BOHR].sum() * dV) / tot_spin, 4),
            "spin_fraction_beyond_4A": round(float(spin[r_li > 4.0 / BOHR].sum() * dV) / tot_spin, 4),
            "spin_rms_radius_A": round(math.sqrt(abs(float((spin * r_li * r_li).sum() * dV) / tot_spin)) * BOHR, 3)}
-    ok, why = m.same_grid(cat, rad)
+    ok, why = (False, {"reason": "no same-geometry cation cube available (Delta-rho not estimable by construction)"}) if cat is None else m.same_grid(cat, rad)
     if not ok:
         # A same-geometry density difference is only legal on an identical grid. Refuse otherwise.
         row.update({"cation_radical_grid_identical": False, "grid_check": why,
@@ -87,7 +92,7 @@ def analyse_state(key, label, rdir, cdir, n_solv, cn, geom, method):
                     "drho_integral_electrons": None, "drho_integral_error": None,
                     "drho_positive_electrons": None, "drho_negative_electrons": None,
                     "drho_voronoi_li_fraction": None, "drho_voronoi_solvent_fraction": None,
-                    "cation_electrons_integrated": round(float(np.asarray(cat["data"], float).sum() * dV), 3),
+                    "cation_electrons_integrated": (round(float(np.asarray(cat["data"], float).sum() * dV), 3) if cat is not None else None),
                     "radical_electrons_integrated": round(float(np.asarray(rad["data"], float).sum() * dV), 3)})
         return row, sp, cat, rad, None, r_li
     drho = np.asarray(rad["data"], float) - np.asarray(cat["data"], float)
@@ -104,6 +109,8 @@ def analyse_state(key, label, rdir, cdir, n_solv, cn, geom, method):
 
 
 def somo_metrics(key, spec):
+    if not spec.get("dir") or not spec.get("mo"):
+        return None
     p = RES / spec["dir"] / ("job.mo%da.cube" % spec["mo"])
     if not p.exists():
         return None
