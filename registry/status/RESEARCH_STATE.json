@@ -8,17 +8,17 @@
   "tests": {
     "unified": 236,
     "total": 236,
-    "verified_at": "2026-12-23T15:02+08:00",
+    "verified_at": "2026-12-23T15:18+08:00",
     "command": "pytest tests/unified -q -p no:cacheprovider",
-    "note": "236 passed (227 + 9 RCI recovery tests) before commit; re-run after state sync"
+    "note": "236 passed (227 + 9 RCI recovery); re-run after state sync"
   },
   "assets": {
-    "registered": 257,
-    "wp_links": 282,
+    "registered": 258,
+    "wp_links": 284,
     "canonical_errors": 0,
     "hash_mismatches": 0,
-    "verified_at": "2026-12-23T15:02+08:00",
-    "note": "RCI13 asset registered; total 257, links 282"
+    "verified_at": "2026-12-23T15:18+08:00",
+    "note": "RCI15 asset registered; total 258, links 284"
   },
   "wp_register": {
     "v1_0_total": 130,
@@ -261,11 +261,11 @@
     ]
   },
   "ledger": {
-    "total_core_hours": 404.1,
-    "job_records": 285,
+    "total_core_hours": 404.3,
+    "job_records": 287,
     "hpc_queue": "1 RUNNING: 5322095 RCI14 CN=3 cation wB97X AnFreq",
     "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
-    "verified_at": "2026-12-23T15:02+08:00",
+    "verified_at": "2026-12-23T15:18+08:00",
     "not_yet_booked": [
       "5322095 RCI14 CN=3 cation wB97X AnFreq running"
     ],
@@ -331,7 +331,7 @@
       "RCI12": "DONE: coverage matrix; design06 L1 9/124, L2 4/124, L3 6/124, L4 124/124; common L1-L2-L3-L4 = 2 pairs; pure-liquid L3 6/100",
       "RCI13": "DONE for r2SCAN-3c/SMD STAB: job 5322096 COMPLETED at trans-derived ligand-centred relaxed EC2 radical geometry, lowest stability eigenvalue +7.611e-02 -> wavefunction stable; E=-692.267320806796 Eh, S2=0.753746, 00:01:07 (0.0744 core-h). Higher-level wB97X/TZVP EC2 trans Opt+AnFreq NOT yet done.",
       "RCI14": "IN_PROGRESS: CN=3 cation wB97X AnFreq job 5322095 submitted (33 atoms, charge 1 mult 1) for cation ZPE -> ZPE-corrected EA",
-      "RCI15": "PENDING: Hirshfeld and natural difference orbital analysis not done",
+      "RCI15": "PARTIAL_DONE: Hirshfeld spin populations for n2 CN4 vertical (Li 0.2736) and relaxed (Li 0.6274) two-bidentate DME reduced state (jobs 5322556/5322557, r2SCAN-3c/SMD, 0.1978 core-h); partition hierarchy Mulliken>Hirshfeld/Loewdin>Voronoi; vertical non-Li-localized in all schemes. NDO not done (needs wavefunction-level analysis).",
       "RCI16": "BLOCKED_INPUT: no validated Li-salt ion force-field parameters/topology in workspace",
       "RCI17": "PENDING: multi-seed MD convergence/error separation requires new MD runs"
     },
@@ -408,7 +408,8 @@
       "CFM12_cn3_wb97x_final": "CFM12 CN=3 wB97X-D4/def2-TZVP/SMD complete: cation Opt 5301368 (02:19:35, 9.3056 core-h, 37 cycles, TERMINATED NORMALLY) E=-625.705252822806 Eh, CN=3 retained (Li-O 1.902/1.939/1.940 A, fourth O 4.445 A). With radical Opt 5300338 (E=-625.740141193703 Eh): electronic adiabatic EA = +0.9494 eV (vertical at r2SCAN geometries +0.7435 eV; relaxation gain +0.2059 eV; r2SCAN adiabatic +1.0202 eV). At wB97X/TZVP the CN=3 (bidentate+monodentate DME) reduced state is a FREQUENCY-VERIFIED MINIMUM (93 modes, 0 imaginary, lowest real 13.46 cm-1 - soft), LI_CENTERED_COMPACT in real space (VorLi 0.542940, rms 2.515931 A, <=2A 0.385665, >4A 0.045694, Mulliken Li 1.064268, Loewdin Li 0.890020), and lies +0.1423 eV (electronic) above the wB97X CN=4 two-bidentate relaxed radical (r2SCAN gap +0.1452 eV). ZPE-corrected EA for CN=3 NOT_ESTIMABLE (no CN=3 cation frequency). ZPE-corrected adiabatic EA for CN=4 at wB97X: +0.5869 eV (H 0.6125, G 0.6394).",
       "RCI01_RCI03_corrigenda": "RCI01: CN=4 ZPE-corrected EA +0.6161 eV (was +0.5869); RCI02: n=3 unified reference (CN=6 lowest cation): A diss +0.2661 eV vs B retained -0.1717 eV; A not confirmed preferred (frequency/STAB/fragment limit unverified); RCI03: Delta-rho valid for n2 CN3 vertical 0.99965, n2 CN4 vertical 0.99974, n2 CN4 relaxed 0.99962, n1 true vertical 0.998394 + grid variants 0.999544/0.999574; CFM26 CN3 relaxed copied values cleared.",
       "RCI05_RCI06_RCI09_RCI10_recovery": "BR02 recovered (33 eps + 11 V^E, independent); design06 recovered (124 pairs/368 curves/5190 points/37 DOIs/36 pair-DOI components; 118 n>=8 train subset); n=9 L1 recovered (LOO delta 0.4852; source-shared, exploratory); pure-liquid DOI graph 7 components with dominant-DOI leakage 43/100; design06 solvent graph 1 component; mixture L0 baseline R2 0.31-0.49, BR02 external underprediction.",
-      "RCI13_ec2_ligand_stab": "r2SCAN-3c/SMD STAB on the trans-derived ligand-centred relaxed EC2 radical minimum (job 5322096, 00:01:07, 0.0744 core-h): lowest stability eigenvalue +7.611e-02 (stable), E=-692.267320806796 Eh, S2=0.753746, TERMINATED NORMALLY. Higher-level wB97X/TZVP EC2 trans Opt+AnFreq not yet done."
+      "RCI13_ec2_ligand_stab": "r2SCAN-3c/SMD STAB on the trans-derived ligand-centred relaxed EC2 radical minimum (job 5322096, 00:01:07, 0.0744 core-h): lowest stability eigenvalue +7.611e-02 (stable), E=-692.267320806796 Eh, S2=0.753746, TERMINATED NORMALLY. Higher-level wB97X/TZVP EC2 trans Opt+AnFreq not yet done.",
+      "RCI15_hirshfeld": "Hirshfeld (stockholder) Li spin: n2 CN4 vertical 0.2736 (at cation geometry), relaxed 0.6274 (at reduced-optimized geometry); total spin 0.9997/0.9997. Third independent partition confirms the vertical state is not Li-localized in real space (Mulliken>1 is a partitioning artifact) and relaxation increases Li spin. Natural difference orbitals not done."
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
@@ -622,7 +623,7 @@
       "RCI12": "DONE: coverage matrix; design06 L1 9/124, L2 4/124, L3 6/124, L4 124/124; common L1-L2-L3-L4 = 2 pairs; pure-liquid L3 6/100",
       "RCI13": "DONE for r2SCAN-3c/SMD STAB: job 5322096 COMPLETED at trans-derived ligand-centred relaxed EC2 radical geometry, lowest stability eigenvalue +7.611e-02 -> wavefunction stable; E=-692.267320806796 Eh, S2=0.753746, 00:01:07 (0.0744 core-h). Higher-level wB97X/TZVP EC2 trans Opt+AnFreq NOT yet done.",
       "RCI14": "IN_PROGRESS: CN=3 cation wB97X AnFreq job 5322095 submitted (33 atoms, charge 1 mult 1) for cation ZPE -> ZPE-corrected EA",
-      "RCI15": "PENDING: Hirshfeld and natural difference orbital analysis not done",
+      "RCI15": "PARTIAL_DONE: Hirshfeld spin populations for n2 CN4 vertical (Li 0.2736) and relaxed (Li 0.6274) two-bidentate DME reduced state (jobs 5322556/5322557, r2SCAN-3c/SMD, 0.1978 core-h); partition hierarchy Mulliken>Hirshfeld/Loewdin>Voronoi; vertical non-Li-localized in all schemes. NDO not done (needs wavefunction-level analysis).",
       "RCI16": "BLOCKED_INPUT: no validated Li-salt ion force-field parameters/topology in workspace",
       "RCI17": "PENDING: multi-seed MD convergence/error separation requires new MD runs"
     },
@@ -646,11 +647,12 @@
       "docs/RCI12_COVERAGE_MATRIX.csv",
       "docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md",
       "RCI18_RECOVERY_INTEGRATION_AUDIT.json",
-      "RCI13_EC2_LIGAND_STAB.json"
+      "RCI13_EC2_LIGAND_STAB.json",
+      "RCI15_HIRSHFELD_PARTITION.json"
     ],
     "ledger": {
-      "total_core_hours": 404.1,
-      "job_records": 285,
+      "total_core_hours": 404.3,
+      "job_records": 287,
       "cfm_phase_core_hours": 119.67,
       "cfm_phase_jobs": 70,
       "waste_core_hours": 3.9268

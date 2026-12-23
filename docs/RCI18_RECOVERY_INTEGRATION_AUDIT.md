@@ -28,7 +28,7 @@
 
 - **RCI14（CN=3 阳离子频率及 ZPE 校正）— IN PROGRESS**：已提交 `rci14_cn3_wb97x_cation_freq`（job **5322095**，wB97X-D4/def2-TZVP/SMD AnFreq，33 原子，电荷 1 多重度 1，几何来自 5301368 CN=3 阳离子 Opt）→ 完成后可给 CN=3 阳离子 ZPE，从而得 CN=3 的 ZPE 校正绝热 EA（此前 NOT_ESTIMABLE）。
 - **RCI13（EC 配体中心弛豫态 STAB 及高层级补证）— DONE for r2SCAN STAB / PENDING higher level**：job **5322096** 已完成（00:01:07，0.0744 core-h，TERMINATED NORMALLY）：在 trans 派生配体中心松弛极小几何上，最低稳定性本征值 **+7.611e-02 → 波函数稳定**；E=−692.267320806796 Eh，S²=0.753746。高层级（wB97X/TZVP）EC2 trans Opt/AnFreq 尚未提交。证据 `RCI13_EC2_LIGAND_STAB.json`。
-- **RCI15（Hirshfeld 与自然差分轨道）— PENDING**：尚未做。已有实空间自旋/Δρ cube 可支持 Hirshfeld 型分区再分析的部分工作，但自然差分轨道通常需要相容的密度矩阵/波函数，不能保证仅凭现有 cube 完成。
+- **RCI15（Hirshfeld 与自然差分轨道）— PARTIAL_DONE**：已完成 CN=4 两双齿 DME 还原态（垂直/弛豫两形态）的 **Hirshfeld（stockholder）自旋布居**（jobs 5322556/5322557，r2SCAN-3c/SMD，共 0.1978 core-h）：**Li Hirshfeld 自旋 0.2736（垂直）vs 0.6274（弛豫）**，总自旋 0.9997。分区层级 Mulliken > Hirshfeld/Loewdin > Voronoi 保持；垂直态在所有分区下都不是 Li 定域 → Mulliken>1 是分区伪影，弥散性质对分区稳健。**未做**：自然差分轨道（需波函数/密度矩阵级分析，不能仅凭 cube 完成）；n=1/CN=2/CN=3/EC2 的 Hirshfeld 未跑。证据 `RCI15_HIRSHFELD_PARTITION.json`。
 - **RCI16（合法 Li 盐力场参数与最小 MD 试点）— BLOCKED_INPUT（未见合法参数）**：工作区仍只有 11 个中性溶剂的 openff-2.1.0 + NAGL AM1-BCC 能力，无 Li 盐离子参数/拓扑/验证协议；未启动。
 - **RCI17（多种子 MD 收敛与误差分离）— PENDING**：需新 MD（GPU/CPU 时间）；现有 CFM15/16 已给出 NOT_CONVERGED 与 NOT_IDENTIFIABLE 的证据，尚未运行新的多 seed。
 
@@ -46,7 +46,7 @@
 
 ## 5. 计算成本、测试与 Git
 
-- 台账：**404.10 core-h / 285 条**（新增 5322096 RCI13 STAB 0.0744 core-h）；CFM 阶段 119.67 core-h / 70 作业，29.6%；浪费 3.9268 core-h，3.3%。
+- 台账：**404.30 core-h / 287 条**（新增 5322096 RCI13 STAB 0.0744、5322556/5322557 RCI15 Hirshfeld 0.1978 core-h）；CFM 阶段 119.67 core-h / 70 作业，29.6%；浪费 3.9268 core-h，3.3%。
 - 仍运行未记账：5322095（RCI14 CN=3 阳离子 wB97X AnFreq）。
 - 测试与资产在提交前由 register_v11_assets.py 刷新并用 `pytest tests/unified -q -p no:cacheprovider` 验证（见 git 提交信息与 state）。
 
