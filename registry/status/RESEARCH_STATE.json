@@ -2,23 +2,23 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "bf8187ec (RECOVERY round 3: RCI16 Li-salt audit corrected + exploratory LiPF6-in-EC MD pilot (EXPLORATORY ONLY, parameter validation BLOCKED_INPUT); RCI17 MD incident record + --tag guard; 239 tests; prior 04505bbc)",
-  "last_sync": "2026-12-23T16:15+08:00",
+  "head": "6414bb25 (RECOVERY round 4: RCI17 new 5-seed DMSO MD 30+100 ps each -> epsilon 32.284 +/- 8.9011, g 3.428 +/- 1.2365, NOT_CONVERGED at 100 ps; between-seed dispersion dominates (eps sd 8.90 vs block SE 0.86); RCI18 updated; asset 262/293; 240 tests; prior fef70e4e)",
+  "last_sync": "2026-12-23T16:40+08:00",
   "status": "active (CONFIRMATION execution closeout CONDITIONALLY_ACCEPTED; RECOVERY & INTEGRATION in progress; overall scientific closeout NOT_ACCEPTED)",
   "tests": {
-    "unified": 239,
-    "total": 239,
-    "verified_at": "2026-12-23T16:10+08:00",
+    "unified": 240,
+    "total": 240,
+    "verified_at": "2026-12-23T16:38+08:00",
     "command": "pytest tests/unified -q -p no:cacheprovider",
-    "note": "239 passed (227 + 12 RCI recovery tests; added RCI16 audit/pilot and RCI17 incident/tag-guard tests)"
+    "note": "240 passed (227 + 13 RCI recovery tests; added RCI17 multiseed NOT_CONVERGED test)"
   },
   "assets": {
-    "registered": 261,
-    "wp_links": 290,
+    "registered": 262,
+    "wp_links": 293,
     "canonical_errors": 0,
     "hash_mismatches": 0,
-    "verified_at": "2026-12-23T16:10+08:00",
-    "note": "RCI16 assets registered (RCI16_LI_SALT_FF_AUDIT, RCI16_SALT_MD_PILOT); total 261, links 290; re-registered after audit v2.1 fix (system_builds recorded True separately from optional nb readout)"
+    "verified_at": "2026-12-23T16:38+08:00",
+    "note": "ASSET-U11-RCI17-MD-MULTISEED registered; total 262, links 293"
   },
   "wp_register": {
     "v1_0_total": 130,
@@ -331,7 +331,7 @@
       "RCI14": "DONE_WITH_LIMITATION: CN=3 cation wB97X-D4/def2-TZVP/SMD AnFreq (5322095, 00:32:30, 2.1667 core-h) completed: 93 modes with ONE imaginary mode -11.13 cm-1 -> cation geometry is a shallow saddle, not a verified minimum. Provisional: electronic adiabatic EA +0.9492 eV (AnFreq energy)/+0.9494 (Opt); ZPE-corrected EA +0.9779 eV (dZPE +0.0287); H-based +0.9508; G-based +1.0187. Cation re-optimization at wB97X needed for verification.",
       "RCI15": "PARTIAL_DONE: Hirshfeld spin populations for n2 CN4 vertical (Li 0.2736) and relaxed (Li 0.6274) two-bidentate DME reduced state (jobs 5322556/5322557, r2SCAN-3c/SMD, 0.1978 core-h); partition hierarchy Mulliken>Hirshfeld/Loewdin>Voronoi; vertical non-Li-localized in all schemes. NDO not done (needs wavefunction-level analysis).",
       "RCI16": "PARAMETERS_AVAILABLE_BUT_UNVALIDATED + EXPLORATORY MD PILOT DONE: earlier claim 'no Li parameters' was wrong (SMIRKS use atomic-number syntax [#3+1:1]). openff-2.1.0 has Li+ LibraryCharge +1 e, vdW sigma 1.826 A eps 0.02799 kcal/mol, halide params; NAGL assigns PF6-/TFSI-/FSI- charges summing -1.0. Pilot: 100 EC + 6 Li+ + 6 PF6- (1048 atoms, box 2.3458 nm, 1.25 g/cm3, 298.15 K), 3 seeds x (10 ps equil + 40 ps prod) + 1 seed x (20 ps equil + 120 ps production) on CPU. Li-O first peak 0.195-0.205 nm, Li-O coordination 2.09/2.13/2.34/2.49 (mean 2.26, sd 0.18); Li-F first peak 0.215 nm, Li-F coordination 5.33/4.97/4.83/4.64 (mean 4.94, sd 0.30) -> contact ion pairs. EXPLORATORY ONLY: ion parameters are generic SAGE, not validated against experiment; runs short and not convergence-checked; no NPT. RCI16 validation status remains BLOCKED_INPUT.",
-      "RCI17": "PENDING: multi-seed MD convergence/error separation requires new MD runs"
+      "RCI17": "DONE (result: NOT_CONVERGED at 100 ps) — RCI17 ran 5 new independent velocity seeds of DMSO (216 molecules, openff-2.1.0 + NAGL charges, PME, same setup as U11-D04), 30 ps equilibration + 100 ps production each, 500 samples/seed, CPU 16 threads local (seeds 20261231-20261235). New ensemble: epsilon = 32.284 +/- 8.9011 (sd, n=5; range 21.5452-43.5955, CV 27.6%); Kirkwood g = 3.428 +/- 1.2365 (range 1.8991-5.0662, CV 36.1%); cross/total = 0.673 +/- 0.128. Error separation: between-seed epsilon sd 8.9011 vs mean within-run 8-block SE 0.8572 (ratio 10.4x); g sd 1.2365 vs mean block SE 0.7207 (ratio 1.7x; per-seed block SE 0.41-1.21, itself large/unstable) -> seed-to-seed dispersion dominates the error budget and a single-run block SE is not a valid uncertainty for epsilon. Consistent with CFM15 NOT_CONVERGED; the CFM16 fixed-charge dielectric bias decomposition remains NOT_IDENTIFIABLE. Historical 600 ps 5-seed ensemble (epsilon 44.49 +/- 10.82, g 2.696 +/- 0.724) is not length-matched: comparison descriptive only. No converged dielectric constant or required run length is claimed. Evidence RCI17_MD_MULTISEED.json; incident record docs/RCI17_MD_INCIDENT_RECORD.md."
     },
     "evidence_status": {
       "real_space_spin_density": "4 states integrated (real cube files)",
@@ -415,7 +415,7 @@
       "spin_integral": "PASS (0.9997)",
       "grid_convergence": "PASS",
       "independent_audit": "NOT_YET",
-      "tests": "239 passed"
+      "tests": "240 passed"
     },
     "resource_status": {
       "hpc_queue": "1 running (cfm03 tight NumFreq 5285504)",
@@ -624,7 +624,7 @@
   },
   "recovery_integration": {
     "date": "2026-12-23",
-    "status": "IN_PROGRESS (P0 + zero-compute P1 done; RCI13/14/15 done with limitations; RCI16: generic Li+ nonbonded parameters + halide parameters exist but are NOT validated -> validation BLOCKED_INPUT, exploratory LiPF6/EC pilot done (NOT a scientific result); RCI08 blocked by missing original text; RCI17: incident recorded (historical methanol dipole file overwritten, reconstructed partially), new multi-seed DMSO MD running)",
+    "status": "IN_PROGRESS (P0 + zero-compute P1 done; RCI13/14/15 done with limitations; RCI16: generic Li+ and halide parameters exist but NOT validated -> validation BLOCKED_INPUT, exploratory LiPF6/EC pilot only (not a scientific result); RCI17: new 5-seed DMSO MD ensemble (30+100 ps each) -> NOT_CONVERGED at 100 ps, between-seed dispersion dominates; RCI08 still blocked by missing original question text; overall scientific closeout NOT_ACCEPTED)",
     "tasks": {
       "RCI01": "DONE: ZPE-corrected CN=4 wB97X/TZVP EA corrected +0.5869 -> +0.6161 eV (EA_elec 0.6015 + ZPE_cat-ZPE_rad 0.0146); H 0.6125, G 0.6394 unchanged",
       "RCI02": "DONE: n=3 unified initial-state reference: CN=5->A diss +0.4748, CN=6->A diss +0.2661, CN=6->B retained -0.1717, CN=5->B +0.0370; caveats frequency/STAB/fragment limit",
@@ -642,7 +642,7 @@
       "RCI14": "DONE_WITH_LIMITATION: CN=3 cation wB97X-D4/def2-TZVP/SMD AnFreq (5322095, 00:32:30, 2.1667 core-h) completed: 93 modes with ONE imaginary mode -11.13 cm-1 -> cation geometry is a shallow saddle, not a verified minimum. Provisional: electronic adiabatic EA +0.9492 eV (AnFreq energy)/+0.9494 (Opt); ZPE-corrected EA +0.9779 eV (dZPE +0.0287); H-based +0.9508; G-based +1.0187. Cation re-optimization at wB97X needed for verification.",
       "RCI15": "PARTIAL_DONE: Hirshfeld spin populations for n2 CN4 vertical (Li 0.2736) and relaxed (Li 0.6274) two-bidentate DME reduced state (jobs 5322556/5322557, r2SCAN-3c/SMD, 0.1978 core-h); partition hierarchy Mulliken>Hirshfeld/Loewdin>Voronoi; vertical non-Li-localized in all schemes. NDO not done (needs wavefunction-level analysis).",
       "RCI16": "PARAMETERS_AVAILABLE_BUT_UNVALIDATED + EXPLORATORY MD PILOT DONE: earlier claim 'no Li parameters' was wrong (SMIRKS use atomic-number syntax [#3+1:1]). openff-2.1.0 has Li+ LibraryCharge +1 e, vdW sigma 1.826 A eps 0.02799 kcal/mol, halide params; NAGL assigns PF6-/TFSI-/FSI- charges summing -1.0. Pilot: 100 EC + 6 Li+ + 6 PF6- (1048 atoms, box 2.3458 nm, 1.25 g/cm3, 298.15 K), 3 seeds x (10 ps equil + 40 ps prod) + 1 seed x (20 ps equil + 120 ps production) on CPU. Li-O first peak 0.195-0.205 nm, Li-O coordination 2.09/2.13/2.34/2.49 (mean 2.26, sd 0.18); Li-F first peak 0.215 nm, Li-F coordination 5.33/4.97/4.83/4.64 (mean 4.94, sd 0.30) -> contact ion pairs. EXPLORATORY ONLY: ion parameters are generic SAGE, not validated against experiment; runs short and not convergence-checked; no NPT. RCI16 validation status remains BLOCKED_INPUT.",
-      "RCI17": "PENDING: multi-seed MD convergence/error separation requires new MD runs"
+      "RCI17": "DONE (result: NOT_CONVERGED at 100 ps) — RCI17 ran 5 new independent velocity seeds of DMSO (216 molecules, openff-2.1.0 + NAGL charges, PME, same setup as U11-D04), 30 ps equilibration + 100 ps production each, 500 samples/seed, CPU 16 threads local (seeds 20261231-20261235). New ensemble: epsilon = 32.284 +/- 8.9011 (sd, n=5; range 21.5452-43.5955, CV 27.6%); Kirkwood g = 3.428 +/- 1.2365 (range 1.8991-5.0662, CV 36.1%); cross/total = 0.673 +/- 0.128. Error separation: between-seed epsilon sd 8.9011 vs mean within-run 8-block SE 0.8572 (ratio 10.4x); g sd 1.2365 vs mean block SE 0.7207 (ratio 1.7x; per-seed block SE 0.41-1.21, itself large/unstable) -> seed-to-seed dispersion dominates the error budget and a single-run block SE is not a valid uncertainty for epsilon. Consistent with CFM15 NOT_CONVERGED; the CFM16 fixed-charge dielectric bias decomposition remains NOT_IDENTIFIABLE. Historical 600 ps 5-seed ensemble (epsilon 44.49 +/- 10.82, g 2.696 +/- 0.724) is not length-matched: comparison descriptive only. No converged dielectric constant or required run length is claimed. Evidence RCI17_MD_MULTISEED.json; incident record docs/RCI17_MD_INCIDENT_RECORD.md."
     },
     "artifacts": [
       "docs/RCI01_RCI03_CORRIGENDUM.md",
@@ -669,14 +669,16 @@
       "RCI14_CN3_CATION_FREQ.json",
       "RCI16_LI_SALT_FF_AUDIT.json",
       "RCI16_SALT_MD_PILOT.json",
-      "docs/RCI17_MD_INCIDENT_RECORD.md"
+      "docs/RCI17_MD_INCIDENT_RECORD.md",
+      "RCI17_MD_MULTISEED.json"
     ],
     "ledger": {
       "total_core_hours": 406.47,
       "job_records": 288,
       "cfm_phase_core_hours": 119.67,
       "cfm_phase_jobs": 70,
-      "waste_core_hours": 3.9268
+      "waste_core_hours": 3.9268,
+      "local_cpu_runs_note": "RCI17 (5 seeds x 30 ps equil + 100 ps prod DMSO, 216 molecules) and RCI16 salt pilot ran locally on CPU (OpenMM), not on HPC/ORCA: no ORCA core-hours booked; wall time 170-277 s per RCI17 seed on 16 threads."
     },
     "hpc_running_unbooked": [],
     "verdict": {
