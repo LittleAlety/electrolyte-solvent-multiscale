@@ -30,7 +30,7 @@
 - **RCI13（EC 配体中心弛豫态 STAB 及高层级补证）— DONE for r2SCAN STAB / PENDING higher level**：job **5322096** 已完成（00:01:07，0.0744 core-h，TERMINATED NORMALLY）：在 trans 派生配体中心松弛极小几何上，最低稳定性本征值 **+7.611e-02 → 波函数稳定**；E=−692.267320806796 Eh，S²=0.753746。高层级（wB97X/TZVP）EC2 trans Opt/AnFreq 尚未提交。证据 `RCI13_EC2_LIGAND_STAB.json`。
 - **RCI15（Hirshfeld 与自然差分轨道）— PARTIAL_DONE**：已完成 CN=4 两双齿 DME 还原态（垂直/弛豫两形态）的 **Hirshfeld（stockholder）自旋布居**（jobs 5322556/5322557，r2SCAN-3c/SMD，共 0.1978 core-h）：**Li Hirshfeld 自旋 0.2736（垂直）vs 0.6274（弛豫）**，总自旋 0.9997。分区层级 Mulliken > Hirshfeld/Loewdin > Voronoi 保持；垂直态在所有分区下都不是 Li 定域 → Mulliken>1 是分区伪影，弥散性质对分区稳健。**未做**：自然差分轨道（需波函数/密度矩阵级分析，不能仅凭 cube 完成）；n=1/CN=2/CN=3/EC2 的 Hirshfeld 未跑。证据 `RCI15_HIRSHFELD_PARTITION.json`。
 - **RCI16（合法 Li 盐力场参数与最小 MD 试点）— 参数存在但未经验证 + 已做探索性 MD 试点**：**更正**——此前"无 Li 参数"是错的（SMIRKS 用原子序数写法 `[#3+1:1]`，不是元素符号 "Li"）。openff-2.1.0/unconstrained-2.1.0/2.2.1 有 Li+ 的 LibraryCharge（+1 e）与 vdW（σ 1.826342 Å、ε 0.0279896 kcal/mol）以及卤素参数；NAGL（openff-gnn-am1bcc-1.0.0.pt）可给 PF6⁻/TFSI⁻/FSI⁻ 赋电荷（和 −1.0），系统可构建。**但这些是通用中性有机 SAGE 参数，工作区没有任何 Li⁺/阴离子参数的实验验证** → 验证状态仍 BLOCKED_INPUT。已运行**探索性**最小 MD 试点（`rci16_li_salt_md_pilot.py`）：100 EC + 6 Li⁺ + 6 PF6⁻（1048 原子，盒边 2.3458 nm，假设密度 1.25 g/cm³，298.15 K），3 个 seed ×（10 ps 平衡 + 40 ps 生产）+ 1 个 seed ×（20 ps 平衡 + 120 ps 生产），CPU。结果：Li–O 第一峰 0.195–0.205 nm，Li–O 配位数 2.09/2.13/2.34/2.49（均值 2.26，sd 0.19，n−1）；Li–F 第一峰 0.215 nm，Li–F 配位数 5.33/4.97/4.83/4.64（均值 4.94，sd 0.29，n−1）→ 接触离子对。**仅探索性**：通用未验证离子参数、轨迹短且未做收敛检查、无 NPT；**不能**作为真实 LiPF6/EC 电解液结构或电导的证据；RCI16 验证状态仍 BLOCKED_INPUT。证据 `RCI16_LI_SALT_FF_AUDIT.json`、`RCI16_SALT_MD_PILOT.json`。
-- **RCI17（多种子 MD 收敛与误差分离）— PENDING**：需新 MD（GPU/CPU 时间）；现有 CFM15/16 已给出 NOT_CONVERGED 与 NOT_IDENTIFIABLE 的证据，尚未运行新的多 seed。
+- **RCI17（多种子 MD 收敛与误差分离）— DONE（结果 NOT_CONVERGED at 100 ps）**：新跑 5 个独立速度 seed 的 DMSO 216 分子固定电荷 MD（openff-2.1.0 + NAGL，PME，与 U11-D04 相同设置；30 ps 平衡 + 100 ps 生产，每 seed 500 采样，CPU 16 线程本地；seed 20261231–20261235）。新系综：**ε = 32.284 ± 8.9011**（sd，n=5；范围 21.5452–43.5955，CV 27.6%）；**Kirkwood g = 3.428 ± 1.2365**（范围 1.8991–5.0662，CV 36.1%）；cross/total = 0.673 ± 0.128。**误差分离**：between-seed ε sd 8.9011 vs 运行内 8 块平均 SE 0.8572（比值 10.4×）；g sd 1.2365 vs 块平均 SE 0.7207（比值 1.7×；逐 seed 块 SE 0.41–1.21，本身大且不稳）→ **seed-to-seed 离散主导误差预算**，单次运行的块 SE 不是 ε 的有效不确定度。与 CFM15 的 NOT_CONVERGED 一致；CFM16 的固定电荷介电偏差分解仍 NOT_IDENTIFIABLE。历史 600 ps 5-seed 系综（ε 44.49 ± 10.82、g 2.696 ± 0.724）与本次 100 ps **长度不匹配，仅描述性对比**（新 ε 均值偏低但 sd 8.9，二者重叠，不能归因于运行长度）。**不主张**已收敛的介电常数或“所需运行长度”。证据 `RCI17_MD_MULTISEED.json`；事故记录 `RCI17_MD_INCIDENT_RECORD.md`。
 
 ## 4. 更正与作用域变化总览
 
@@ -47,7 +47,7 @@
 ## 5. 计算成本、测试与 Git
 
 - 台账：**406.47 core-h / 288 条**（新增 5322096 RCI13 STAB 0.0744、5322556/5322557 RCI15 Hirshfeld 0.1978、5322095 RCI14 CN=3 阳离子 AnFreq 2.1667 core-h）；HPC 队列为空；CFM 阶段 119.67 core-h / 70 作业，29.6%；浪费 3.9268 core-h，3.3%。
-- 已无运行中作业（HPC 队列为空）。
+- 已无运行中作业（HPC 队列为空）。**RCI17 新 MD**：5 seeds ×（30 ps 平衡 + 100 ps 生产）DMSO 216 分子，本地 CPU（OpenMM，16 线程），每 seed 墙钟 170–277 s，2026-12-23 16:12–16:31 CST 完成；不属 ORCA 作业，台账 core-h 不变（406.47 / 288）。
 - **数据完整性事故（RCI17，2026-12-23 ~16:01）**：为 RCI17 做成本基准时直接运行 `md_dipole_decomposition.py`（`--n-mol 64 --prod-ps 10 --seed 991`），该脚本固定写 `U11_D04_methanol_dipole_decomp.json`，覆盖了历史 216 分子 / 30 ps + 200 ps 甲醇文件（CFM15 `run_length_sensitivity.methanol` 与 CFM16 数据源）。已据 `CFM15_PURE_MD_CONVERGENCE.json` 等已登记证据重建派生量（eps 15.213、g 2.946、se 0.533、cross_over_total 0.6606、200 ps、216 分子、10000 采样），丢失的 5 个原始字段（self_term_sum_mu2、cross_term、total_M2、mean_mu2_per_molecule、timing_s）**置 null 不编造**；覆盖时的基准输出（64 分子、10 ps、eps 2.832、g 2.364）无效已弃用。重跑 CFM16 脚本后甲醇行不变（−2.65%）。脚本已加 `--tag` 防护（新运行写独立文件名），详见 `docs/RCI17_MD_INCIDENT_RECORD.md`。档案在 `07_runs/`（不入 git），仅本地磁盘。**无结论性影响。**
 - 测试与资产在提交前由 register_v11_assets.py 刷新并用 `pytest tests/unified -q -p no:cacheprovider` 验证（见 git 提交信息与 state）。
 
@@ -55,5 +55,5 @@
 
 1. **RCI08**：请提供原始 20 问逐字文本或文件路径；否则只能保留按主题重建的 FAQ（不冒充原文）。
 2. **RCI13/RCI14**：已完成解析（RCI13 STAB 稳定；RCI14 阳离子含 1 条 −11.13 cm⁻¹ 虚频 → CN=3 阳离子浅鞍点，CN=3 ZPE 校正 EA 暂定 +0.9779 eV）。若需验证的 CN=3 极小，应在 wB97X 下重优化阳离子并重跑 AnFreq；EC2 的高层级 wB97X trans Opt/AnFreq 若要做需再排核时。
-3. **RCI15/RCI16/RCI17**：Hirshfeld/NDO、Li 盐合法参数、多种子 MD 收敛仍开放；RCI16 受输入阻塞。
+3. **RCI15/RCI16/RCI17**：Hirshfeld 已做（NDO 仍开放）；RCI16 参数存在但未经验证（验证仍 BLOCKED_INPUT；探索性试点已做，非科学结论）；RCI17 多种子 MD 已跑 → **NOT_CONVERGED at 100 ps**（seed-to-seed 离散主导）。若需要收敛的介电常数，需更长/更好的采样（远超本轮本地 CPU 预算）。
 4. **RCI18**：本文件为首轮审计；完成后更新状态。

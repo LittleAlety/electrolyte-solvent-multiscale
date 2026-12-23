@@ -185,3 +185,33 @@ def test_rci17_md_incident_record_and_tag_guard():
         assert d["provenance_RCI17_RECOVERY"]["status"] == "RECONSTRUCTED_PARTIAL_AFTER_ACCIDENTAL_OVERWRITE"
         for k in ("self_term_sum_mu2", "cross_term", "total_M2", "mean_mu2_per_molecule", "timing_s"):
             assert d[k] is None
+
+
+def test_rci17_multiseed_md_not_converged():
+    d = _j("RCI17_MD_MULTISEED.json")
+    assert d["verdict_label"] == "NOT_CONVERGED" and d["verdict"].startswith("NOT_CONVERGED at 100 ps")
+    s = d["summary"]
+    assert s["epsilon"]["n"] == 5 and abs(s["epsilon"]["mean"] - 32.284) < 1e-9 and abs(s["epsilon"]["sd"] - 8.9011) < 1e-9
+    assert abs(s["epsilon"]["min"] - 21.5452) < 1e-9 and abs(s["epsilon"]["max"] - 43.5955) < 1e-9
+    assert abs(s["kirkwood_g"]["mean"] - 3.428) < 1e-9 and abs(s["kirkwood_g"]["sd"] - 1.2365) < 1e-9
+    assert abs(s["kirkwood_g"]["min"] - 1.8991) < 1e-9 and abs(s["kirkwood_g"]["max"] - 5.0662) < 1e-9
+    e = d["error_separation"]
+    assert abs(e["ratio_between_seed_eps_sd_to_mean_block_se"] - 10.38) < 1e-9
+    assert abs(e["ratio_between_seed_g_sd_to_mean_block_se"] - 1.72) < 1e-9
+    assert abs(e["within_run_eps_block_se"]["mean"] - 0.8572) < 1e-9
+    assert abs(e["within_run_g_block_se"]["mean"] - 0.7207) < 1e-9
+    assert [x["seed"] for x in d["seeds"]] == [20261231, 20261232, 20261233, 20261234, 20261235]
+    assert d["setup"]["n_molecules"] == 216 and d["setup"]["equil_ps"] == 30.0 and d["setup"]["prod_ps"] == 100.0
+    hist = d["historical_comparison"]
+    assert hist["historical_epsilon"]["n"] == 5 and abs(hist["historical_epsilon"]["mean"] - 44.49) < 1e-9
+    assert abs(hist["historical_kirkwood_g"]["mean"] - 2.6962) < 1e-9
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert r18["tasks"]["RCI17"].startswith("DONE (result: NOT_CONVERGED at 100 ps)")
+    assert r18["verdict"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
+    t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
+    assert "ε = 32.284 ± 8.9011" in t and "g = 3.428 ± 1.2365" in t and "NOT_CONVERGED at 100 ps" in t
+    raw = WS / "07_runs/07_液相MD/u11_dipole_rci17/RCI17_dmso_multiseed_raw.json"
+    if raw.exists():
+        r = json.loads(raw.read_text(encoding="utf-8"))
+        assert r["completed"] is True and len(r["records"]) == 5
+        assert abs(r["records"][0]["kirkwood_g"] - 3.1609) < 1e-9 and abs(r["records"][4]["epsilon_same_run"] - 39.0364) < 1e-9
