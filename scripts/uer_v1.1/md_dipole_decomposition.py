@@ -65,9 +65,17 @@ def build(smiles,n_mol,rho,mw,T,platform):
             try:
                 f.setNonbondedMethod(openmm.NonbondedForce.PME)
                 f.setCutoffDistance(cut*u.nanometer); f.setUseDispersionCorrection(True)
+                try:
+                    f.setSwitchingDistance(cut*0.9*u.nanometer)
+                except Exception:
+                    pass
             except Exception: pass
     integ=openmm.LangevinMiddleIntegrator(T*u.kelvin,1.0/u.picosecond,2.0*u.femtosecond)
-    sim=app.Simulation(top.to_openmm(),system,integ,openmm.Platform.getPlatformByName(platform))
+    import os as _os
+    if platform=="CPU" and _os.environ.get("OPENMM_CPU_THREADS"):
+        sim=app.Simulation(top.to_openmm(),system,integ,openmm.Platform.getPlatformByName(platform),{"Threads": _os.environ["OPENMM_CPU_THREADS"]})
+    else:
+        sim=app.Simulation(top.to_openmm(),system,integ,openmm.Platform.getPlatformByName(platform))
     sim.context.setPositions(pos); sim.minimizeEnergy(maxIterations=500)
     sim.context.setVelocitiesToTemperature(T*u.kelvin)
     return sim,mol,edge
@@ -91,6 +99,7 @@ def main() -> int:
     ap.add_argument("--prod-ps",type=float,default=300.0)
     ap.add_argument("--platform",default="CPU")
     ap.add_argument("--seed",type=int,default=0)
+    ap.add_argument("--tag",default="",help="if set, write U11_D04_<solvent>_<tag>_dipole_decomp.json (NEVER overwrite frozen historical files)")
     a=ap.parse_args()
     smi,rho,mw=DATA[a.solvent]
     t0=time.time(); sim,mol,edge=build(smi,a.n_mol,rho,mw,a.temperature,a.platform)
@@ -135,7 +144,12 @@ def main() -> int:
       "note":("self/cross split of the dipole fluctuation and Kirkwood g are "
                "structural quantities; g>1 means net parallel orientational "
                "correlation. Not a proof of any mechanism.")}
-    (OUT/f"U11_D04_{a.solvent}_dipole_decomp.json").write_text(json.dumps(doc,indent=2,ensure_ascii=False),encoding="utf-8")
+    if a.tag:
+        doc["tag"] = a.tag
+        doc["model"] = {"forcefield": FORCEFIELD, "charge_model": CHARGE_MODEL, "n_molecules": a.n_mol, "equil_ps": a.equil_ps, "prod_ps": a.prod_ps, "seed": a.seed, "platform": a.platform, "temperature_K": a.temperature}
+        (OUT/f"U11_D04_{a.solvent}_{a.tag}_dipole_decomp.json").write_text(json.dumps(doc,indent=2,ensure_ascii=False),encoding="utf-8")
+    else:
+        (OUT/f"U11_D04_{a.solvent}_dipole_decomp.json").write_text(json.dumps(doc,indent=2,ensure_ascii=False),encoding="utf-8")
     print(json.dumps(doc,indent=2,ensure_ascii=False))
     return 0
 

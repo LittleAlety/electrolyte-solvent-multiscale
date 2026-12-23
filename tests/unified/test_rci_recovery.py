@@ -111,7 +111,8 @@ def test_rci08_and_rci18_statuses_honest():
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert d["tasks"]["RCI08"].startswith("BLOCKED_INPUT")
     assert d["tasks"]["RCI01"].startswith("DONE") and d["tasks"]["RCI10"].startswith("DONE")
-    assert d["tasks"]["RCI16"].startswith("BLOCKED_INPUT")
+    assert d["tasks"]["RCI16"].startswith("PARAMETERS_AVAILABLE_BUT_UNVALIDATED")
+    assert "EXPLORATORY MD PILOT DONE" in d["tasks"]["RCI16"]
     assert d["verdict"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and d["verdict"]["MPIST"] == "NOT_IDENTIFIABLE"
 
 
@@ -136,3 +137,51 @@ def test_rci13_rci14_rci15_results_honest():
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert d["tasks"]["RCI13"].startswith("DONE") and d["tasks"]["RCI14"].startswith("DONE_WITH_LIMITATION")
     assert d["tasks"]["RCI15"].startswith("PARTIAL_DONE")
+
+
+def test_rci16_li_salt_ff_audit_and_exploratory_pilot():
+    a = _j("RCI16_LI_SALT_FF_AUDIT.json")
+    ff = a["checks"]["forcefields"]
+    assert all(v["loadable"] and v["has_li_nonbonded"] for v in ff.values())
+    v = ff["openff-2.1.0.offxml"]
+    assert v["library_charge_smirks_lithium"] == ["[#3+1:1]"]
+    assert abs(v["vdw_li_sigma_epsilon"][0]["sigma_angstrom"] - 1.8263423721876955) < 1e-9
+    assert abs(v["vdw_li_sigma_epsilon"][0]["epsilon_kcal_mol"] - 0.0279896) < 1e-9
+    builds = a["checks"]["direct_parameterization_tests"]["openff_system_builds"]
+    assert all(x["system_builds"] is True for x in builds.values())
+    assert builds["Li+ + PF6-"]["n_particles"] == 8 and builds["Li+ + PF6- + EC + DME"]["n_particles"] == 34
+    chg = a["checks"]["direct_parameterization_tests"]["anion_nagl_charge_sums"]
+    assert all(abs(x["nagl_charge_sum"] + 1.0) < 1e-6 for x in chg.values())
+    assert "BLOCKED_INPUT" in a["status"]
+    p = _j("RCI16_SALT_MD_PILOT.json")
+    assert p["system"]["n_ec"] == 100 and p["system"]["n_li"] == 6 and p["system"]["n_pf6"] == 6 and p["system"]["n_atoms"] == 1048
+    assert set(p["seeds"]) == {"seed1", "seed2", "seed3", "seed4"}
+    s = p["summary"]
+    assert abs(s["li_o_coordination_mean"] - 2.26) < 1e-9 and abs(s["li_o_coordination_sd"] - 0.19) < 1e-9
+    assert abs(s["li_f_coordination_mean"] - 4.94) < 1e-9 and abs(s["li_f_coordination_sd"] - 0.29) < 1e-9
+    assert abs(s["li_o_first_peak_nm_range"][0] - 0.195) < 1e-9 and abs(s["li_o_first_peak_nm_range"][1] - 0.205) < 1e-9
+    assert all(abs(x - 0.215) < 1e-9 for x in s["li_f_first_peak_nm_range"])
+    assert p["status"].startswith("EXPLORATORY_PILOT_DONE")
+    assert "NOT_VALIDATED" in p["force_field"]["validation_status"]
+    t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
+    assert "均值 2.26，sd 0.19" in t and "均值 4.94，sd 0.29" in t
+    assert "RCI17_MD_INCIDENT_RECORD.md" in t
+
+
+def test_rci17_md_incident_record_and_tag_guard():
+    md = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI17_MD_INCIDENT_RECORD.md").read_text(encoding="utf-8")
+    assert "U11_D04_methanol_dipole_decomp.json" in md
+    assert "CFM15_PURE_MD_CONVERGENCE.json" in md and "CFM16" in md
+    assert "self_term_sum_mu2" in md and "null" in md and "216" in md and "200" in md
+    sc = (WS / "05_code/electrolyte-solvent-multiscale/scripts/uer_v1.1/md_dipole_decomposition.py").read_text(encoding="utf-8")
+    assert '"--tag"' in sc
+    assert 'U11_D04_{a.solvent}_{a.tag}_dipole_decomp.json' in sc
+    # the reconstructed local file (07_runs is not in git) carries explicit provenance and nulls for lost raw fields
+    p = WS / "07_runs/07_液相MD/u11_dipole/U11_D04_methanol_dipole_decomp.json"
+    if p.exists():
+        d = json.loads(p.read_text(encoding="utf-8"))
+        assert d["n_molecules"] == 216 and d["prod_ps"] == 200.0 and d["equil_ps"] == 30.0
+        assert abs(d["epsilon_same_run"] - 15.213) < 1e-9 and abs(d["kirkwood_g"] - 2.946) < 1e-9
+        assert d["provenance_RCI17_RECOVERY"]["status"] == "RECONSTRUCTED_PARTIAL_AFTER_ACCIDENTAL_OVERWRITE"
+        for k in ("self_term_sum_mu2", "cross_term", "total_M2", "mean_mu2_per_molecule", "timing_s"):
+            assert d[k] is None
