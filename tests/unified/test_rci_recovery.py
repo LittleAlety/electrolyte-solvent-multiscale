@@ -136,7 +136,7 @@ def test_rci13_rci14_rci15_results_honest():
     assert v["li_hirshfeld_spin"] < v["reference_populations"]["loewdin_li"]
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert d["tasks"]["RCI13"].startswith("DONE") and d["tasks"]["RCI14"].startswith("DONE_WITH_LIMITATION")
-    assert d["tasks"]["RCI15"].startswith("PARTIAL_DONE")
+    assert d["tasks"]["RCI15"].startswith("DONE (Hirshfeld + NDO")
 
 
 def test_rci13_higher_level_wb97x_minimum_confirmed_after_follow_up():
@@ -166,9 +166,44 @@ def test_rci13_higher_level_wb97x_minimum_confirmed_after_follow_up():
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert d["tasks"]["RCI13"].startswith("DONE (with limitations)")
     assert "RCI13_EC2_HIGHER_LEVEL.json" in d["artifacts"]["RCI13"]
-    assert d["ledger"]["total_core_hours"] == 425.42 and d["ledger"]["job_records"] == 292
+    assert d["ledger"]["total_core_hours"] == 426.02 and d["ledger"]["job_records"] == 300
     t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
-    assert "0 虚频" in t and "−8.31 cm⁻¹" in t and "425.42 core-h / 292 条" in t
+    assert "0 虚频" in t and "−8.31 cm⁻¹" in t and "426.02 core-h / 300 条" in t
+
+
+def test_rci15_ndo_analysis_vertical_vs_relaxed():
+    d = _j("RCI15_NDO_ANALYSIS.json")
+    assert d["status"].startswith("DONE")
+    V = d["states"]["vertical"]; R = d["states"]["relaxed"]
+    for st, job in ((V, "5333682"), (R, "5333683")):
+        assert st["geometry_identical_rad_vs_cat"] is True and st["nao"] == 359 and st["li_atom_index"] == 16
+        assert st["electron_count_from_trace_DS"] == {"radical": 103.0, "cation": 102.0, "difference": 1.0}
+        assert abs(st["radical_alpha_trace_DS"] - 52.0) < 1e-9 and abs(st["radical_spin_trace_DS"] - 1.0) < 1e-9
+        assert abs(st["ndo_occupation_sum"] - 1.0) < 1e-9
+        assert st["radical_job"]["job_id"] == job and st["radical_job"]["terminated_normally"] is True
+        assert st["cation_job"]["terminated_normally"] is True
+    tv = [n for n in V["top_ndos_by_abs_occupation"] if n["occupation"] > 0.5][0]
+    tr = [n for n in R["top_ndos_by_abs_occupation"] if n["occupation"] > 0.5][0]
+    assert abs(tv["occupation"] - 1.0002) < 1e-9 and abs(tr["occupation"] - 1.0002) < 1e-9
+    assert abs(tv["li_loewdin"] - 0.6647) < 1e-9 and abs(tv["li_mulliken"] - 1.1967) < 1e-9
+    assert abs(tr["li_loewdin"] - 0.8302) < 1e-9 and abs(tr["li_mulliken"] - 1.0668) < 1e-9
+    assert tv["top_atoms_loewdin"][0]["element"] == "Li" and tr["top_atoms_loewdin"][0]["element"] == "Li"
+    assert abs(V["attachment_density_li_loewdin"] - 0.6749) < 1e-9 and abs(R["attachment_density_li_loewdin"] - 0.8536) < 1e-9
+    assert abs(V["attachment_density_li_mulliken"] - 1.2307) < 1e-9 and abs(R["attachment_density_li_mulliken"] - 1.1253) < 1e-9
+    assert V["n_attachment_ndo_gt_0.01"] == 7 and R["n_attachment_ndo_gt_0.01"] == 8
+    r15 = _j("RCI15_HIRSHFELD_PARTITION.json")
+    assert r15["ndo_analysis"]["vertical"]["li_loewdin"] == 0.6647 and r15["ndo_analysis"]["relaxed"]["li_loewdin"] == 0.8302
+    assert r15["status"].startswith("DONE (Hirshfeld + NDO")
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert r18["tasks"]["RCI15"].startswith("DONE (Hirshfeld + NDO")
+    assert "RCI15_NDO_ANALYSIS.json" in r18["artifacts"]["RCI15"]
+    assert r18["ledger"]["total_core_hours"] == 426.02 and r18["ledger"]["job_records"] == 300
+    t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
+    assert "自然差分轨道" in t and "0.6647" in t and "0.8302" in t
+    led = json.loads((WS / "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
+    assert abs(sum(j["core_hours"] for j in led["jobs"]) - led["total_core_hours_this_session"]) < 0.02
+    assert led["job_records"] == 300 if "job_records" in led else True
+    assert any(j["job_id"] == "5333682" and j["core_hours"] == 0.1056 for j in led["jobs"])
 
 
 def test_rci16_li_salt_ff_audit_and_exploratory_pilot():
