@@ -126,16 +126,27 @@ def test_rci13_rci14_rci15_results_honest():
     assert abs(r14["result"]["imaginary_modes_cm-1"][0] - (-11.13)) < 1e-9
     assert r14["result"]["frequency_verified"] is False
     ea = r14["cn3_zpe_corrected_ea"]
-    assert abs(ea["EA_ZPE_corrected_eV"] - 0.9779) < 5e-4
-    assert abs(ea["delta_ZPE_cation_minus_radical_eV"] - 0.0287) < 5e-4
-    assert "PROVISIONAL" in ea["status"]
+    assert abs(ea["EA_ZPE_corrected_eV"] - 0.9789) < 5e-4
+    assert abs(ea["delta_ZPE_cation_minus_radical_eV"] - 0.0300) < 5e-4
+    assert abs(ea["EA_electronic_eV"] - 0.9488) < 5e-4
+    assert "UPDATED" in ea["status"] and "frequency-verified" in ea["status"]
+    assert abs(r14["cn3_zpe_corrected_ea_before_followup"]["EA_ZPE_corrected_eV"] - 0.9779) < 5e-4
+    fu = r14["follow_up_imaginary_mode"]
+    o2 = fu["optimization2"]; f2 = fu["frequency2"]
+    assert o2["job_id"] == "5334305" and o2["opt_converged"] is True and o2["n_opt_cycles"] == 14
+    assert abs(o2["E_Eh"] - (-625.705268893521)) < 1e-9 and o2["final_geometry"]["CN_Li_O_le_2.3A"] == 3
+    assert f2["job_id"] == "5336853" and f2["terminated_normally"] is True and f2["frequency_verified"] is True
+    assert f2["n_vibrational_modes"] == 93 and f2["imaginary_modes_cm-1"] == [] and f2["n_imaginary_below_minus_0.5"] == 0
+    assert f2["lowest_five_real_cm-1"][0] == 15.04 and abs(f2["ZPE_Eh"] - 0.29040772) < 1e-9
+    assert abs(f2["E_Eh"] - (-625.705273598618)) < 1e-9
+    assert r14["status"].startswith("DONE: CN=3 cation") and "0 imaginary modes" in r14["status"]
     r15 = _j("RCI15_HIRSHFELD_PARTITION.json")
     v = r15["results"]["n2_CN4_vertical"]; r = r15["results"]["n2_CN4_relaxed"]
     assert abs(v["li_hirshfeld_spin"] - 0.273613) < 1e-5 and abs(r["li_hirshfeld_spin"] - 0.627392) < 1e-5
     assert v["total_spin"] > 0.999 and r["total_spin"] > 0.999
     assert v["li_hirshfeld_spin"] < v["reference_populations"]["loewdin_li"]
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
-    assert d["tasks"]["RCI13"].startswith("DONE") and d["tasks"]["RCI14"].startswith("DONE_WITH_LIMITATION")
+    assert d["tasks"]["RCI13"].startswith("DONE") and d["tasks"]["RCI14"].startswith("DONE: CN=3 cation")
     assert d["tasks"]["RCI15"].startswith("DONE (Hirshfeld + NDO")
 
 
@@ -166,9 +177,9 @@ def test_rci13_higher_level_wb97x_minimum_confirmed_after_follow_up():
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert d["tasks"]["RCI13"].startswith("DONE (with limitations)")
     assert "RCI13_EC2_HIGHER_LEVEL.json" in d["artifacts"]["RCI13"]
-    assert d["ledger"]["total_core_hours"] == 426.02 and d["ledger"]["job_records"] == 300
+    assert d["ledger"]["total_core_hours"] == 432.32 and d["ledger"]["job_records"] == 302
     t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
-    assert "0 虚频" in t and "−8.31 cm⁻¹" in t and "426.02 core-h / 300 条" in t
+    assert "0 虚频" in t and "−8.31 cm⁻¹" in t and "432.32 core-h / 302 条" in t
 
 
 def test_rci15_ndo_analysis_vertical_vs_relaxed():
@@ -197,7 +208,7 @@ def test_rci15_ndo_analysis_vertical_vs_relaxed():
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert r18["tasks"]["RCI15"].startswith("DONE (Hirshfeld + NDO")
     assert "RCI15_NDO_ANALYSIS.json" in r18["artifacts"]["RCI15"]
-    assert r18["ledger"]["total_core_hours"] == 426.02 and r18["ledger"]["job_records"] == 300
+    assert r18["ledger"]["total_core_hours"] == 432.32 and r18["ledger"]["job_records"] == 302
     t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
     assert "自然差分轨道" in t and "0.6647" in t and "0.8302" in t
     led = json.loads((WS / "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
