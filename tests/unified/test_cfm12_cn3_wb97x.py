@@ -61,8 +61,12 @@ def test_cn4_cation_freq_gives_zpe_corrected_ea_at_wb97x():
     assert abs(cf["H_Eh"] + 625.41364637) < 1e-8 and abs(cf["G_Eh"] + 625.47616386) < 1e-8
     der = d["derived"]
     assert abs(der["CN4_EA_adiabatic_electronic_wB97X_eV"] - 0.6015) < 5e-4
-    assert abs(der["CN4_EA_adiabatic_ZPE_corrected_eV"] - 0.5869) < 5e-4
+    # RCI01: EA_ZPE = EA_elec + (ZPE_cat - ZPE_rad) = 0.6015 + 0.0146 = +0.6161 eV (was wrongly 0.5869)
+    assert abs(der["CN4_EA_adiabatic_ZPE_corrected_eV"] - 0.6161) < 5e-4
+    assert abs(der["CN4_delta_ZPE_cation_minus_radical_eV"] - 0.0146) < 5e-4
+    assert der["CN4_EA_adiabatic_ZPE_corrected_eV"] > der["CN4_EA_adiabatic_electronic_wB97X_eV"]
     assert abs(der["CN4_H_EA_eV"] - 0.6125) < 5e-4 and abs(der["CN4_G_EA_eV"] - 0.6394) < 5e-4
     s3 = json.loads((EV / "CFM08_STAGE3_WB97X_RADICAL_OPT.json").read_text(encoding="utf-8"))
     assert s3["zpe_corrected_ea"]["status"].startswith("ESTIMABLE")
-    assert abs(s3["zpe_corrected_ea"]["value_eV"] - 0.5869) < 5e-4
+    assert abs(s3["zpe_corrected_ea"]["value_eV"] - 0.6161) < 5e-4
+    assert abs(s3["zpe_corrected_ea"]["delta_ZPE_eV"] - 0.0146) < 5e-4

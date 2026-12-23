@@ -1,0 +1,10 @@
+pair,synergy_kcal,dev_mean,dev_n,verified_minimum,eps_lo,eps_hi,pair_minimum_status,abs_ex,solvent_a,solvent_b
+dmf+ethanol,0.2766159154312992,0.1183149366351599,16.0,True,23.87,36.55,verified_minimum,0.2766159154312992,dmf,ethanol
+dmf+ethanolamine,0.8660064460855539,0.4134840401560818,11.0,True,31.46,36.55,verified_minimum,0.8660064460855539,dmf,ethanolamine
+dmf+ethylene_glycol,0.0853260038974053,1.6028012505094875,16.0,True,36.55,39.84,verified_minimum,0.0853260038974053,dmf,ethylene_glycol
+dmf+formamide,3.995075278292166,14.908826546518709,17.0,True,36.55,106.14,verified_minimum,3.995075278292166,dmf,formamide
+dmso+water,-1.8274672820820417,6.561782559090907,66.0,True,45.94,79.98,verified_minimum,1.8274672820820417,dmso,water
+ethanol+ethanolamine,0.7935424649497156,0.4828375656810835,11.0,True,23.87,31.46,verified_minimum,0.7935424649497156,ethanol,ethanolamine
+ethanolamine+ethylene_glycol,0.1801775721423446,0.553437976580737,11.0,True,31.46,39.84,verified_minimum,0.1801775721423446,ethanolamine,ethylene_glycol
+ethanolamine+formamide,0.9545863918986512,5.874071605792231,23.0,True,31.46,106.14,verified_minimum,0.9545863918986512,ethanolamine,formamide
+ethylene_glycol+formamide,-0.4099129600606854,3.5741123681997022,16.0,True,39.84,106.14,verified_minimum,0.4099129600606854,ethylene_glycol,formamide

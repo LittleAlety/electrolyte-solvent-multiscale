@@ -46,12 +46,12 @@ r2SCAN-3c/SMD 下 n=2 CN=3（一双齿 + 一单齿 DME）还原态：**频率已
 | EA 定义（CN=4 两双齿 DME 还原态，wB97X-D4/def2-TZVP/SMD） | 值 |
 |---|---:|
 | 电子绝热 EA | **+0.6015 eV** |
-| ΔZPE = ZPE(rad) − ZPE(cat) | −0.0146 eV |
-| **ZPE 校正绝热 EA** | **+0.5869 eV** |
+| ΔZPE = ZPE(cat) − ZPE(rad) | +0.0146 eV |
+| **ZPE 校正绝热 EA** = EA_elec + (ZPE_cat − ZPE_rad) | **+0.6161 eV** |
 | H 基（焓差）EA | +0.6125 eV |
 | G 基（吉布斯自由能差）EA | +0.6394 eV |
 
-→ 首次给出 CN=4 两双齿 DME 还原态的 **ZPE 校正绝热 EA（+0.5869 eV）** 与 H/G 基 EA；此前"ZPE 校正 EA NOT_ESTIMABLE（缺阳离子频率）"在 **wB97X/TZVP 层级对这一态不再成立**（r2SCAN 层级的 ZPE 校正 EA 仍 NOT_ESTIMABLE）。
+→ 首次给出 CN=4 两双齿 DME 还原态的 **ZPE 校正绝热 EA（+0.6161 eV，RCI01 更正；此前误写 +0.5869 eV）** 与 H/G 基 EA；此前"ZPE 校正 EA NOT_ESTIMABLE（缺阳离子频率）"在 **wB97X/TZVP 层级对这一态不再成立**（r2SCAN 层级的 ZPE 校正 EA 仍 NOT_ESTIMABLE）。
 
 ## 4. 成本（sacct 实测，已记账）
 
@@ -68,5 +68,5 @@ CFM12 合计 **17.3778 core-h**（四个作业）；加 CN=4 阳离子 AnFreq 2.
 ## 5. 局限
 
 - 单构象（从 r2SCAN 松弛几何出发）；CN=3 的最低实频 13.46 cm⁻¹ 很软 → 附近可能有更低极小/构象。
-- 未做更高层级（TZVPD、CC）验证；ZPE 校正 EA 仅在 wB97X/TZVP 层级得到（CN=4：+0.5869 eV）；CN=3 的 ZPE 校正 EA 待阳离子频率（未做）。
+- 未做更高层级（TZVPD、CC）验证；ZPE 校正 EA 仅在 wB97X/TZVP 层级得到（CN=4：+0.6161 eV）；CN=3 的 ZPE 校正 EA 待阳离子频率（未做）。
 - 阈值敏感性：按 CFM26 规则，CN=3 弛豫态的 Loewdin/附着在 0.75/0.80/0.90 间仍可能改变标签（0.890/0.798）→ 即使 wB97X 层级频率+实空间齐备，CFM26 的"非阈值敏感"门仍需单独评估；本结果不自动改写 CFM26 表。

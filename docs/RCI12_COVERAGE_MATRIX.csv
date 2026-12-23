@@ -1,0 +1,11 @@
+panel,level,n_covered,n_total,coverage_fraction,n_points_covered,n_points_total,n_curves_covered,n_curves_total,note
+design06_mixture,L0_pure_component,124,124,1.0,5190.0,5190.0,368.0,368.0,pure-component endpoint features available for all 124 pairs (extended descriptors have missingness)
+design06_mixture,L1_pair_exchange_energy,9,124,0.0726,187.0,5190.0,15.0,368.0,|DE_ex| from U11_C10_SYNERGY_VS_NONIDEALITY.csv (9 verified-minimum pairs); 10th row ethanol+formamide is a saddle
+design06_mixture,L2_trimer_three_body,4,124,0.0323,115.0,5190.0,9.0,368.0,U11_C09_L2_FULL_ANALYSIS / U11_C09_THREE_BODY_E3: 4 binary pairs x 4 motifs = 16 compositions
+design06_mixture,L3_MD_pure_solvent_both_endpoints,6,124,0.0484,165.0,5190.0,9.0,368.0,MD summaries exist for 7 pure solvents; pair needs both endpoints in this set
+design06_mixture,L4_mixture_composition_measured,124,124,1.0,5190.0,5190.0,368.0,368.0,"design06 target itself (5190 points, 368 curves)"
+pure_liquid_100,L0_structure_descriptors,100,100,1.0,,,,,RDKit + H-bond block (CFM21)
+pure_liquid_100,L1_pair_exchange_energy,0,100,0.0,,,,,no pair features per pure-liquid system
+pure_liquid_100,L2_trimer_three_body,0,100,0.0,,,,,"trimer features are binary-pair cluster models, not per-system pure-liquid features"
+pure_liquid_100,L3_MD_pure_solvent,6,100,0.06,,,,,"MD pure-solvent summaries: dmso, dmf, ethanol, ethylene glycol, formamide, methanol in panel; acetonitrile not in panel (CFM24)"
+pure_liquid_100,L4_mixture_composition_measured,0,100,0.0,,,,,pure-liquid panel has no mixture composition targets

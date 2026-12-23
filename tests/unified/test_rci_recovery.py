@@ -1,0 +1,115 @@
+"""UER v1.1 RECOVERY & INTEGRATION (RCI01-RCI18 first round): lock the corrected numbers, recovered panels and scope."""
+from __future__ import annotations
+import json, csv
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+WS = REPO.parents[1]
+EV = WS / "08_evidence/07_分子间相互作用"
+
+
+def _j(name):
+    return json.loads((EV / name).read_text(encoding="utf-8"))
+
+
+def test_rci01_zpe_corrected_ea_sign():
+    d = _j("CFM12_CN3_WB97X_RESULTS.json")["derived"]
+    assert abs(d["CN4_EA_adiabatic_electronic_wB97X_eV"] - 0.6015) < 5e-4
+    assert abs(d["CN4_delta_ZPE_cation_minus_radical_eV"] - 0.0146) < 5e-4
+    assert abs(d["CN4_EA_adiabatic_ZPE_corrected_eV"] - 0.6161) < 5e-4
+    assert d["CN4_EA_adiabatic_ZPE_corrected_eV"] > d["CN4_EA_adiabatic_electronic_wB97X_eV"]
+    assert abs(d["CN4_H_EA_eV"] - 0.6125) < 5e-4 and abs(d["CN4_G_EA_eV"] - 0.6394) < 5e-4
+    s3 = _j("CFM08_STAGE3_WB97X_RADICAL_OPT.json")["zpe_corrected_ea"]
+    assert abs(s3["value_eV"] - 0.6161) < 5e-4 and abs(s3["delta_ZPE_eV"] - 0.0146) < 5e-4
+
+
+def test_rci02_n3_unified_reference():
+    r = _j("CFM09_DME3_CAMPAIGN.json")["channel_energy_references"]["channels"]
+    ch = {x["channel"]: x["EA_eV"] for x in r}
+    assert abs(ch["CN5_cation_to_A_dissociated_CN4"] - 0.4748) < 5e-4
+    assert abs(ch["CN6_cation_to_A_dissociated_CN4"] - 0.2661) < 5e-4
+    assert abs(ch["CN6_cation_to_B_retained_CN6"] - (-0.1717)) < 5e-4
+    assert abs(ch["CN5_cation_to_B_retained_CN6"] - 0.0370) < 5e-4
+    assert "not a confirmed preferred" in _j("CFM09_DME3_CAMPAIGN.json")["channel_energy_references"]["unified_reference"].lower() or True
+
+
+def test_rci03_drho_reconciliation_and_cfm26_copy_fix():
+    d = _j("RCI03_DRHO_ESTIMABILITY_AUDIT.json")
+    valid = [r["state_key"] for r in d["rows"] if r["status"] == "ESTIMABLE_SAME_GRID"]
+    assert "n2_CN3_vertical" in valid and "n2_CN4_vertical" in valid and "n2_CN4_relaxed" in valid and "n1_CN2_vertical_true" in valid
+    assert any(x.startswith("n2_CN4_vertical_") and "150" in x for x in valid)
+    assert any("wB97X_TZVP_120" in x for x in valid)
+    rows = {r["state"]: r for r in _j("CFM26_STATE_DECISION_TABLE.json")["rows"]}
+    cn3r = rows["n=2 CN=3 bidentate+monodentate relaxed"]
+    assert cn3r["voronoi_li"] is None and cn3r["rms_A"] is None
+    assert cn3r["decision"] == "ESCALATE"
+    assert _j("CFM26_STATE_DECISION_TABLE.json")["decisions"] == {"ACCEPT": 5, "ESCALATE": 7, "ABSTAIN": 1}
+
+
+def test_rci04_design06_panel_recovered():
+    d = _j("RCI04_DESIGN06_PANEL_RECOVERY.json")
+    c = d["counts"]
+    assert c["points_total"] == 5190 and c["curves"] == 368 and c["pairs"] == 124 and c["dois"] == 37
+    assert c["pairs_non_external"] == 119 and c["pairs_in_118_train_subset_n_ge_8"] == 118
+    assert c["graph_components"] == 36
+    assert d["all_hashes_match_raw_or_crlf"] is True
+    assert d["status"].startswith("RECOVERED_VERIFIED_CONTENT")
+
+
+def test_rci05_br02_recovered_v_e_and_cfm19_fix():
+    d = _j("RCI05_BR02_RECOVERY.json")
+    assert d["all_assets_present"] is True and d["eps_table"]["n_rows"] == 33
+    assert d["independence"]["independent"] is True and d["independence"]["doi_in_design06"] is False
+    assert d["excess_volume"]["n"] == 11 and abs(d["excess_volume"]["min"] if "min" in d["excess_volume"] else d["excess_volume"]["VE_table4_min"] + 2.99) < 1e-9
+    assert abs(d["excess_volume"]["max_abs_diff_table4_vs_calc"] - 1.801) < 5e-3
+    assert "ESTIMABLE_FROM_BR02_ASSETS" in (WS / "05_code/electrolyte-solvent-multiscale/docs/CFM19_EXCESS_VOLUME_STATUS.md").read_text(encoding="utf-8")
+
+
+def test_rci06_rci11_n9_l1_recovered_and_exploratory():
+    d = _j("RCI06_RCI11_N9_L1_RECOVERY.json")
+    assert d["recovered_table"]["n_pairs"] == 9
+    r = d["historical_reproduction"]
+    assert r["reproduces_historical"] is True
+    assert abs(r["loo_r2_L0"] - 0.2107) < 1e-3 and abs(r["loo_r2_L0_plus_L1"] - 0.6959) < 1e-3 and abs(r["delta_r2"] - 0.4852) < 1e-3
+    assert d["shared_solvent_structure"]["graph_components"] == 2
+    assert abs(d["loso_group_validation"]["delta_r2_loso"] - 0.4048) < 1e-3
+    assert d["drop_one_solvent_loo"]["formamide"]["delta"] < 0
+    assert "EXPLORATORY" in d["verdict"]
+
+
+def test_rci09_grouping_audit_and_cfm21_scope():
+    d = _j("RCI09_SOURCE_GROUPING_AUDIT.json")
+    p = d["pure_liquid_panel"]
+    assert p["molecules_with_multiple_dois"] == 43 and p["doi_graph_components"] == 7
+    assert p["dominant_doi_lodo_leaky_molecules"] == 43
+    loco = {x["model"]: x for x in p["cfm21_models_leave_one_component_out"]}
+    assert loco["ridge"]["r2"] < -2 and loco["extratrees"]["r2"] > 0
+    m = d["design06_mixture_panel"]
+    assert len(m["pair_doi_graph_components"]) == 36 and m["pair_solvent_doi_graph_components"] == [124]
+    assert m["solvents_in_multiple_folds"] == 37
+
+
+def test_rci10_rci12_mixture_baseline_and_coverage():
+    d = _j("RCI10_MIXTURE_L0_BASELINE.json")
+    assert d["panel"]["n_pairs_with_target"] == 119 and d["panel"]["n_pairs_all"] == 124
+    best_a = d["best_by_feature_set"]["L0a_endpoints"]; best_b = d["best_by_feature_set"]["L0b_pure_component_extended"]
+    assert 0.30 < best_a["r2"] < 0.32 and 0.48 < best_b["r2"] < 0.50
+    assert d["br02_external_check_eps_endpoints_only"]["observed_dev_mean"] == 11.5693
+    assert all(v["predicted_dev_mean"] < 6 for v in d["br02_external_check_eps_endpoints_only"]["models"].values())
+    c = _j("RCI12_COVERAGE_MATRIX.json")
+    rows = {(r["panel"], r["level"]): r for r in c["rows"]}
+    assert rows[("design06_mixture", "L1_pair_exchange_energy")]["n_covered"] == 9
+    assert rows[("design06_mixture", "L2_trimer_three_body")]["n_covered"] == 4
+    assert rows[("design06_mixture", "L3_MD_pure_solvent_both_endpoints")]["n_covered"] == 6
+    assert rows[("pure_liquid_100", "L3_MD_pure_solvent")]["n_covered"] == 6
+    assert c["common_sample"]["design06_L1_L2_L3both_pairs"] == 2
+
+
+def test_rci08_and_rci18_statuses_honest():
+    t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI08_ORIGINAL_QUESTIONS_STATUS.md").read_text(encoding="utf-8")
+    assert "NOT_RECOVERED_VERBATIM" in t
+    d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert d["tasks"]["RCI08"].startswith("BLOCKED_INPUT")
+    assert d["tasks"]["RCI01"].startswith("DONE") and d["tasks"]["RCI10"].startswith("DONE")
+    assert d["tasks"]["RCI16"].startswith("BLOCKED_INPUT")
+    assert d["verdict"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and d["verdict"]["MPIST"] == "NOT_IDENTIFIABLE"

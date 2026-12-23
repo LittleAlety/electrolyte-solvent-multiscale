@@ -37,3 +37,11 @@
 ## 5. 诚实边界
 
 覆盖计数来自当前磁盘快照（`07_runs/07_液相MD/{u11_dipole,u11_mixture}`、`results/orca_jobs/tri_*`、冻结面板 CSV、identity 表）；RDKit 生成的 InChIKey 用于判定 MD 溶剂是否在面板。未检索付费/外部数据库；未尝试用外部混合物数据拼凑 L4。**本文件是数据可得性与可辨识性结论，不是"集体效应不重要"的证据。**
+
+
+## RCI07/RCI12 作用域更正（2026-12-23）
+
+- **本文件对 L2/L3/L4 的 NOT_ESTIMABLE 结论只针对纯液体 100 体系面板 A**（`panel_dielectric_static_293_303K_v1.csv`）；它不是对二元混合物面板的结论。此前 CFM21 用纯液体 `log10(eps_mean)` 目标替代历史 design06 二元混合物 `dev_mean` 目标是研究目标偏移，不能互相替代。
+- **恢复的 design06 二元混合物面板 B（124 对）**：L0 124/124；L1（|DE_ex|）9/124；L2（三体 E3）4/124；L3（两端点均在 7 个 MD 纯溶剂中）6/124；L4（混合物组成实测目标本身）124/124。**L1∩L2∩L3∩L4 共同样本仅 2 对**（dmf+formamide、ethylene_glycol+formamide）→ 增量信息价值仍 **NOT_ESTIMABLE**，但原因是共同样本太小，而不是"没有混合物数据"。详见 `RCI12_COVERAGE_MATRIX.json` / `.csv` 与 `RCI07_PANEL_SEPARATION.md`。
+- **历史 n=9 L1 表已恢复**（RCI06/RCI11）：LOO ΔR² +0.4852 可复现，但共享溶剂分组后仍为探索性、非独立确认；CFM22 旧的"标签表不存在"已作废。
+- **BR02 独立数据已恢复**（RCI05）：33 个 ε 点 + 11 个 V^E 点；CFM19 的 V^E NOT_ESTIMABLE 与 CFM20 的"零数据"均已更正（见 `CFM19_EXCESS_VOLUME_STATUS.md`、`CFM12_13_14_20_STATUS.md`、`RCI05_BR02_RECOVERY.json`）。

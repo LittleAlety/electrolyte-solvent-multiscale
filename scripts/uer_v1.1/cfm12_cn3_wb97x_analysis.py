@@ -188,16 +188,21 @@ if rec["radical_opt"] and rec["radical_opt"]["E_Eh"]:
         derived["CN3_ZPE_corrected_EA"] = "NOT_ESTIMABLE (CN=3 cation ZPE not computed)"
 # CN=4 ZPE-corrected EA at wB97X
 if cat.get("CN4_cation_freq", {}).get("ZPE_Eh") is not None:
-    ea4 = (E_WB97X_CN4_CAT_OPT - E_WB97X_CN4_RAD_RELAX) * H
-    dzpe = (ZPE_WB97X_CN4_RAD - cat["CN4_cation_freq"]["ZPE_Eh"]) * H
+    # use the cation energy of the AnFreq job (same geometry, final SP) for internal consistency
+    ea4 = (cat["CN4_cation_freq"]["E_Eh"] - E_WB97X_CN4_RAD_RELAX) * H
+    # RCI01 CORRIGENDUM (2026-12-23): EA is defined as E(cation) - E(radical). With zero-point energy
+    # EA_ZPE = (E_cat + ZPE_cat) - (E_rad + ZPE_rad) = EA_elec + (ZPE_cat - ZPE_rad).
+    # The earlier code added (ZPE_rad - ZPE_cat) -> wrong sign (reported +0.5869 instead of +0.6161 eV).
+    dzpe = (cat["CN4_cation_freq"]["ZPE_Eh"] - ZPE_WB97X_CN4_RAD) * H
     derived["CN4_EA_adiabatic_electronic_wB97X_eV"] = round(ea4, 4)
     derived["CN4_ZPE_radical_Eh"] = ZPE_WB97X_CN4_RAD
     derived["CN4_ZPE_cation_Eh"] = cat["CN4_cation_freq"]["ZPE_Eh"]
+    derived["CN4_delta_ZPE_cation_minus_radical_eV"] = round(dzpe, 4)
     derived["CN4_delta_ZPE_eV"] = round(dzpe, 4)
     derived["CN4_EA_adiabatic_ZPE_corrected_eV"] = round(ea4 + dzpe, 4)
     derived["CN4_H_EA_eV"] = round(((cat["CN4_cation_freq"]["H_Eh"] - (-625.43615608)) * H), 4)
     derived["CN4_G_EA_eV"] = round(((cat["CN4_cation_freq"]["G_Eh"] - (-625.49966056)) * H), 4)
-    derived["CN4_note"] = "adiabatic EA including ZPE difference (radical ZPE 0.29017932 Eh from 5298796 minus cation ZPE); H and G based EAs use the radical H -625.43615608 Eh / G -625.49966056 Eh from 5298796 and the cation H/G from 5301372 (both at the same wB97X-D4/def2-TZVP/SMD level, their own optimized minima)."
+    derived["CN4_note"] = "EA = E(cation) - E(radical). ZPE-corrected EA = (E_cat + ZPE_cat) - (E_rad + ZPE_rad) = EA_elec + (ZPE_cat - ZPE_rad) = 0.6015 + 0.0146 = +0.6161 eV (RCI01 sign correction; earlier +0.5869 eV was wrong). H-based EA = H_cat - H_rad = +0.6125 eV; G-based EA = G_cat - G_rad = +0.6394 eV; radical ZPE 0.29017932 Eh / H -625.43615608 Eh / G -625.49966056 Eh from 5298796, cation ZPE 0.29071485 Eh / H -625.41364637 Eh / G -625.47616386 Eh from 5301372."
 else:
     derived["CN4_ZPE_corrected_EA"] = "PENDING (cation AnFreq 5301372 not finished yet)"
 out["derived"] = derived
@@ -205,7 +210,25 @@ out["references"] = {"r2SCAN_CN3_relaxed": {"E_radical_opt_Eh": -625.10197703978
                      "r2SCAN_CN4_relaxed": {"E_radical_opt_Eh": -625.107312639943, "EA_adiabatic_eV": EA_R2SCAN_CN4_ADIAB},
                      "wB97X_CN4_relaxed": {"E_radical_opt_Eh": E_WB97X_CN4_RAD_RELAX, "EA_adiabatic_eV": 0.6015, "VorLi": 0.500826, "rms_A": 2.660124, "loewdin_li": 0.888602, "ZPE_radical_Eh": ZPE_WB97X_CN4_RAD, "freq_verified": True},
                      "wB97X_CN3_vertical_at_r2SCAN_geom": {"EA_vertical_eV": 0.7435, "loewdin_li": 0.806297, "mulliken_li": 1.126, "VorLi": 0.329, "rms_A": 2.727}}
-out["status"] = "radical Opt + real-space density done; radical AnFreq, cation Opt (CN=3) and CN=4 cation AnFreq pending" if not (rec["radical_freq"] and cat.get("CN3_cation_opt", {}).get("E_Eh")) else "see fields"
+out["status"] = "DONE: CN=3 wB97X-D4/def2-TZVP/SMD radical Opt (5300338), real-space density (5301726), radical AnFreq (5301725), cation Opt (5301368) and CN=4 cation AnFreq (5301372) all completed normally."
+out["summary"] = {
+  "CN3_radical_opt_E_Eh": rec["radical_opt"]["E_Eh"] if rec["radical_opt"] else None,
+  "CN3_cation_opt_E_Eh": cat.get("CN3_cation_opt", {}).get("E_Eh"),
+  "CN3_EA_adiabatic_electronic_eV": derived.get("CN3_EA_adiabatic_electronic_eV"),
+  "CN3_EA_vertical_wB97X_r2SCANgeom_eV": derived.get("CN3_EA_vertical_wB97X_at_r2SCAN_geom_eV"),
+  "CN3_relaxation_gain_eV": derived.get("CN3_relaxation_gain_eV"),
+  "CN3_freq_verified": bool(rec["radical_freq"] and rec["radical_freq"].get("frequency_verified")),
+  "CN3_lowest_real_cm-1": (rec["radical_freq"] or {}).get("lowest_five_real_cm-1", [None])[0] if rec["radical_freq"] else None,
+  "CN3_ZPE_Eh": (rec["radical_freq"] or {}).get("ZPE_Eh"), "CN3_H_Eh": (rec["radical_freq"] or {}).get("H_Eh"), "CN3_G_Eh": (rec["radical_freq"] or {}).get("G_Eh"),
+  "CN3_real_space": ({k: rec["radical_density"]["spin_density"][k] for k in ("voronoi_li_fraction", "rms_radius_A", "fraction_within_2A", "fraction_beyond_4A")} | {"mulliken_li": rec["radical_density"]["atomic_spin_populations"]["mulliken"]["spin_li"], "loewdin_li": rec["radical_density"]["atomic_spin_populations"]["loewdin"]["spin_li"], "verdict": rec["radical_density"]["verdict"]}) if rec["radical_density"] else None,
+  "CN4_EA_adiabatic_electronic_eV": derived.get("CN4_EA_adiabatic_electronic_wB97X_eV"),
+  "CN4_EA_ZPE_corrected_eV": derived.get("CN4_EA_adiabatic_ZPE_corrected_eV"),
+  "CN4_delta_ZPE_cation_minus_radical_eV": derived.get("CN4_delta_ZPE_cation_minus_radical_eV"),
+  "CN4_EA_H_eV": derived.get("CN4_H_EA_eV"), "CN4_EA_G_eV": derived.get("CN4_G_EA_eV"),
+  "CN3_minus_CN4_relaxed_radical_eV": rec["radical_opt"].get("relative_to_wb97x_CN4_relaxed_radical_eV") if rec["radical_opt"] else None,
+  "r2scan_CN3_EA_adiabatic_eV": EA_R2SCAN_CN3_ADIAB, "r2scan_CN4_EA_adiabatic_eV": EA_R2SCAN_CN4_ADIAB,
+  "corrigendum_RCI01": "ZPE-corrected EA for CN=4 at wB97X/TZVP = EA_elec + (ZPE_cat - ZPE_rad) = 0.6015 + 0.0146 = +0.6161 eV (earlier +0.5869 eV had the ZPE sign reversed)."}
+out["corrigenda"] = ["RCI01 (2026-12-23): ZPE-corrected CN=4 adiabatic EA corrected from +0.5869 to +0.6161 eV: EA_ZPE = (E_cat+ZPE_cat) - (E_rad+ZPE_rad) = EA_elec + (ZPE_cat - ZPE_rad). H-based (+0.6125) and G-based (+0.6394) EAs unchanged."]
 (EV / "CFM12_CN3_WB97X_RESULTS.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 print("== CN3 radical opt:", json.dumps(rec["radical_opt"], ensure_ascii=False))

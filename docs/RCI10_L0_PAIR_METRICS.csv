@@ -1,0 +1,13 @@
+feature_set,model,n,n_folds,r2,mae,rmse
+L0a_endpoints,mean_baseline,119,5,-0.0277,1.3651,2.6884
+L0a_endpoints,ridge_a1,119,5,0.3064,1.2707,2.2087
+L0a_endpoints,elasticnet,119,5,0.3079,1.2624,2.2063
+L0a_endpoints,randomforest,119,5,0.0076,1.1666,2.6418
+L0a_endpoints,extratrees,119,5,0.0208,1.1727,2.6242
+L0a_endpoints,hist_gbr,119,5,0.0995,1.4876,2.5166
+L0b_pure_component_extended,mean_baseline,119,5,-0.0277,1.3651,2.6884
+L0b_pure_component_extended,ridge_a1,119,5,0.4793,1.1707,1.9137
+L0b_pure_component_extended,elasticnet,119,5,0.489,1.1597,1.8957
+L0b_pure_component_extended,randomforest,119,5,-0.0541,1.3041,2.7228
+L0b_pure_component_extended,extratrees,119,5,-0.0067,1.128,2.6608
+L0b_pure_component_extended,hist_gbr,119,5,0.164,1.29,2.4248

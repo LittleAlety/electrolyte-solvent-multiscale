@@ -1,0 +1,22 @@
+record_type,state_key,label,geometry,cation_radical_grid_identical,drho_integral_electrons,drho_integral_error,drho_voronoi_li_fraction,status,source
+manifest_row,n1_CN2_vertical,"n=1 CN=2 bidentate (DME), relaxed radical [key n1_CN2_vertical retained; first-pass 'vertical' label was wrong]",reduced-optimized geometry (relaxed); first-pass label 'cation geometry (vertical)' was WRONG (corrigendum 2026-12-22),False,,,,NOT_ESTIMABLE_GRID_MISMATCH_REFUSED (old mislabelled relaxed pair; superseded by n1_CN2_vertical_true),docs/ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv
+manifest_row,n2_CN3_vertical,n=2 CN=3 bidentate+monodentate,cation geometry (vertical),True,0.99965,-0.000348,0.292,ESTIMABLE_SAME_GRID,docs/ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv
+manifest_row,n2_CN4_vertical,n=2 CN=4 two bidentate,cation geometry (vertical),True,0.99974,-0.000256,0.0195,ESTIMABLE_SAME_GRID,docs/ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv
+manifest_row,n2_CN4_relaxed,n=2 CN=4 two bidentate,reduced-optimized geometry (relaxed),True,0.99962,-0.000379,0.3788,ESTIMABLE_SAME_GRID,docs/ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv
+manifest_row,n1_CN2_vertical_true,"n=1 CN=2 bidentate (DME), TRUE vertical (cation geometry)",cation geometry (vertical) [redo 2026-12-22 job 5286294],True,0.99839,-0.001606,0.7505,ESTIMABLE_SAME_GRID,docs/ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv
+manifest_row,n2_CN2_relaxed,"n=2 CN=2 two monodentate (DME), relaxed minimum","reduced-optimized geometry (relaxed) [frequency-verified minimum, tight NumFreq 5285862; cube job 5292367]",False,,,,NOT_ESTIMABLE_NO_SAME_GEOMETRY_CATION_CUBE,docs/ELECTRON_DENSITY_DIFFERENCE_MANIFEST.csv
+independent_audit_grid_variant,n2_CN4_vertical_100,n2_CN4_vertical_100,vertical,True,0.999744,-0.000256,,ESTIMABLE_SAME_GRID,CFM30_INDEPENDENT_AUDIT.json/delta_rho_audit
+independent_audit_grid_variant,n2_CN3_vertical_100,n2_CN3_vertical_100,vertical,True,0.999652,-0.000348,,ESTIMABLE_SAME_GRID,CFM30_INDEPENDENT_AUDIT.json/delta_rho_audit
+independent_audit_grid_variant,n1_CN2_vertical_100,n1_CN2_vertical_100,vertical,False,,,,NOT_ESTIMABLE_GRID_MISMATCH_REFUSED,CFM30_INDEPENDENT_AUDIT.json/delta_rho_audit
+independent_audit_grid_variant,n2_CN4_relaxed_100,n2_CN4_relaxed_100,relaxed,True,0.999621,-0.000379,,ESTIMABLE_SAME_GRID,CFM30_INDEPENDENT_AUDIT.json/delta_rho_audit
+independent_audit_grid_variant,n2_CN4_vertical_150,n2_CN4_vertical_150,vertical,True,0.999544,-0.000456,,ESTIMABLE_SAME_GRID,CFM30_INDEPENDENT_AUDIT.json/delta_rho_audit
+independent_audit_grid_variant,n1_CN2_vertical_150,n1_CN2_vertical_150,vertical,False,,,,NOT_ESTIMABLE_GRID_MISMATCH_REFUSED,CFM30_INDEPENDENT_AUDIT.json/delta_rho_audit
+independent_audit_grid_variant,n2_CN4_vertical_wB97X_TZVP_120,n2_CN4_vertical_wB97X_TZVP_120,vertical,True,0.999574,-0.000426,,ESTIMABLE_SAME_GRID,CFM30_INDEPENDENT_AUDIT.json/delta_rho_audit
+independent_audit_grid_variant,n2_CN4_vertical_wB97X_TZVPD_120,n2_CN4_vertical_wB97X_TZVPD_120,vertical,,,,,NOT_ESTIMABLE_MISSING_CATION_CUBE,CFM30_INDEPENDENT_AUDIT.json/delta_rho_audit
+n1_true_vertical_redo,n1_CN2_vertical_true,"n=1 CN=2 bidentate (DME), TRUE vertical (cation geometry)",cation geometry (vertical),True,0.9983936711352116,-0.0016063288647883978,0.7505019624678543,ESTIMABLE_SAME_GRID,CFM_N1_VERTICAL_REDO.json/delta_rho_attempt
+additional_state,n2_CN3_relaxed_r2SCAN,n=2 CN=3 relaxed r2SCAN,,,,,,NOT_COMPUTED_NO_CUBES,RCI03 manual audit
+additional_state,n2_CN4_vertical_wB97X_TZVPD_120,n=2 CN=4 vertical wB97X-D4/def2-TZVPD,,,,,,NOT_ESTIMABLE_MISSING_CATION_CUBE,RCI03 manual audit
+additional_state,EC2_trans_relaxed,n=2 EC2 trans-derived relaxed radical,,,,,,NOT_ESTIMABLE_MISSING_CATION_CUBE,RCI03 manual audit
+additional_state,EC2_cis_relaxed,n=2 EC2 cis-derived relaxed radical,,,,,,NOT_ESTIMABLE_MISSING_CATION_CUBE,RCI03 manual audit
+additional_state,CFM09_A_dissociated,n=3 A dissociated [Li(DME)2]*+DME relaxed radical,,,,,,NOT_ESTIMABLE_MISSING_CATION_CUBE,RCI03 manual audit
+additional_state,CFM09_B_retained_CN6,n=3 B retained CN=6 relaxed radical,,,,,,NOT_COMPUTED_NO_CUBES,RCI03 manual audit

@@ -50,8 +50,9 @@ def main():
     rows.append({"state": "n=2 CN=3 bidentate+monodentate relaxed", "method": "r2SCAN-3c/SMD",
                  "mulliken_li": ea20.get("relaxed_spin_fraction_on_Li_mulliken"), "loewdin_li": ea20.get("relaxed_spin_fraction_on_Li_loewdin"),
                  "attachment_li_loewdin": ea20.get("relaxed_attachment_fraction_on_Li_loewdin"),
-                 "voronoi_li": 0.3851, "rms_A": 2.842, "stab_stable": True, "freq_verified": True,
-                 "ea13_verdict": ea20.get("status"), "threshold_sensitive": ea20.get("threshold_sensitive_relaxed")})
+                 "voronoi_li": None, "rms_A": None, "stab_stable": True, "freq_verified": True,
+                 "ea13_verdict": ea20.get("status"), "threshold_sensitive": ea20.get("threshold_sensitive_relaxed"),
+                 "note_rci03": "RCI03: real-space spin density of the relaxed r2SCAN CN=3 radical was NOT computed; earlier voronoi_li=0.3851 / rms=2.842 were copied from the CN=4 relaxed row in error. wB97X CN=3 relaxed density exists separately (VorLi 0.5429, rms 2.516 A)."})
     b = [r for r in ctrl["rows"] if r["control"].startswith("B_")][0]
     rows.append({"state": "n=2 CN=4 two-bidentate vertical", "method": "r2SCAN-3c/SMD",
                  "mulliken_li": b.get("spin_fraction_on_Li_mulliken"), "loewdin_li": b.get("spin_fraction_on_Li_loewdin"),

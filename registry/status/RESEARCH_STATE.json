@@ -3,22 +3,22 @@
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
   "head": "1433d7f7 (CONFIRMATION close-out: CFM01-CFM30 each with final status or documented not-identifiable/blocked; CFM12 CN=3 wB97X complete; CN=4 ZPE-corrected EA +0.5869 eV; ledger 404.03 core-h/284, queue empty; tests 227, assets 247/262; prior e7ee552c CFM12 results, 3a48ce42 CFM12 doc, 7173353f, 362997a3, e9bd7cf5 CFM16/18, ca75faf4 CFM08 wB97X AnFreq, 3c2ed299 FAQ)",
-  "last_sync": "2026-12-23T04:26+08:00",
-  "status": "active",
+  "last_sync": "2026-12-23T15:00+08:00",
+  "status": "active (CONFIRMATION execution closeout CONDITIONALLY_ACCEPTED; RECOVERY & INTEGRATION in progress; overall scientific closeout NOT_ACCEPTED)",
   "tests": {
-    "unified": 227,
-    "total": 227,
-    "verified_at": "2026-12-23",
+    "unified": 236,
+    "total": 236,
+    "verified_at": "2026-12-23T15:02+08:00",
     "command": "pytest tests/unified -q -p no:cacheprovider",
-    "note": "227 passed (unified); test_cfm12_cn3_wb97x.py added; legacy contract count retained as metadata only"
+    "note": "236 passed (227 + 9 RCI recovery tests) before commit; re-run after state sync"
   },
   "assets": {
-    "registered": 247,
-    "wp_links": 262,
+    "registered": 257,
+    "wp_links": 282,
     "canonical_errors": 0,
     "hash_mismatches": 0,
-    "verified_at": "2026-12-23",
-    "note": "register_v11_assets.py refreshed 168 assets; counts from registry CSV files"
+    "verified_at": "2026-12-23T15:02+08:00",
+    "note": "RCI13 asset registered; total 257, links 282"
   },
   "wp_register": {
     "v1_0_total": 130,
@@ -261,12 +261,14 @@
     ]
   },
   "ledger": {
-    "total_core_hours": 404.03,
-    "job_records": 284,
-    "hpc_queue": "empty",
+    "total_core_hours": 404.1,
+    "job_records": 285,
+    "hpc_queue": "1 RUNNING: 5322095 RCI14 CN=3 cation wB97X AnFreq",
     "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
-    "verified_at": "2026-12-23T04:12+08:00",
-    "not_yet_booked": [],
+    "verified_at": "2026-12-23T15:02+08:00",
+    "not_yet_booked": [
+      "5322095 RCI14 CN=3 cation wB97X AnFreq running"
+    ],
     "note": "adds CFM12 CN=3 wB97X: radical Opt 3.3111, density 0.6289, radical AnFreq 4.1322, cation Opt 9.3056; CFM08 CN=4 cation AnFreq 2.4922; CFM08 wB97X AnFreq 4.5678, relaxed-radical density SP 0.2633 + 0.5422, CFM08 wB97X radical Opt 10.1811, CFM09 B radical Opt+AnFreq 9.4111 (verified minimum), CFM09 A radical Opt+AnFreq 14.3333 (Opt valid, AnFreq crashed), CFM10 relaxed density 0.0989+0.14, CFM03 tight NumFreq 16.3678 + final density 0.1344 + input-geometry density 0.14, CFM10 EC2 cations 0.3667+2.3167, radical SP 0.0967+0.1056, STAB 0.1244+0.1178, radical Opt AnFreq 3.4747+3.3989, CFM09 cations 3.2356+1.96, radical SP 0.2711+0.2311, STAB 0.2911(failed waste)+0.3033, n=1 redo 0.0467+0.0011, cancelled tight attempt 1.0656"
   },
   "freeze_manifest": {
@@ -292,29 +294,46 @@
       "CFM05": "DONE_FIRST_PASS + REDO: n=1 TRUE vertical same-grid Delta-rho now ESTIMABLE (integral 0.998394, error -1.606e-3; VorLi(Delta-rho) 0.7505); first-pass relaxed pair remains refused (cross-geometry + grid mismatch); n=2 valid",
       "CFM06": "DONE_FIRST_PASS_PLUS_N1 + REDO: true vertical n=1 SOMO 5286295 computed (VorLi 0.6835, rms 2.140 A, PR 307.4); relaxed n=1 SOMO 0.6983/2.135/307.0; both compact",
       "CFM07": "DONE_FIRST_PASS",
-      "CFM20": "NOT_RECOVERED: 5 candidate independent dielectric data sources screened (U11_E01) but no raw numbers obtained; zero data used",
-      "CFM21": "DONE_L0_BENCHMARK",
-      "CFM22": "PAIR_FEATURES_ONLY_MODEL_GAIN_NOT_ESTIMABLE",
+      "CFM20": "RCI05 CORRECTED: RECOVERED (BR02 propanol-formamide, DOI 10.18596/jotcsa.1349140, 33 eps points = 11 comp x 3 T + 11 V^E points; DOI and pair absent from design06); retrospective single-system external check only; other 5 E01 candidates not acquired.",
+      "CFM21": "SCOPE CORRECTED (RCI07/RCI09): pure-liquid 100-system panel ONLY (target log10 eps_mean), NOT a binary-mixture L0 baseline. 43/100 molecules have >1 DOI; dominant-DOI LODO leaks for 43/100 molecules; full molecule-DOI graph has 7 components; leave-one-component-out Ridge R2 -2.9718, ExtraTrees +0.1941, RF +0.1429. Original +0.329/+0.347 is dominant-DOI-grouped validation, not strict source independence. Mixture L0 baseline separately in RCI10.",
+      "CFM22": "RCI06/RCI11 CORRECTED: historical n=9 L1 table recovered from U11_C10_SYNERGY_VS_NONIDEALITY.csv (9 verified_minimum pairs, ethanol+formamide saddle excluded); LOO R2 0.2107 -> 0.6959, delta R2 +0.4852 reproduced; shared-solvent group validation (2 components; 9 pairs share 7 solvents): leave-one-solvent-out delta R2 +0.4048, drop-one-solvent LOO delta -0.192 to +0.8635, bootstrap 95% CI [-0.126,0.901] contains 0 -> EXPLORATORY_POSITIVE_ON_LOO_ONLY / NOT_SOURCE_INDEPENDENT. Old 'labels missing' void.",
       "CFM15": "DONE_FROM_EXISTING_MD_SUMMARIES_NOT_CONVERGED",
-      "CFM08": "DONE at wB97X-D4/def2-TZVP/SMD (TZVPD state remains ABSTAIN): TZVP vertical diffuse persists; TZVPD EA sign reversal + STAB numerically divergent; wB97X/TZVP CN=4 radical Opt 5293824 (27 cycles, CN=4 retained, Li-O 2.096-2.211 A) -> electronic adiabatic EA +0.6015 eV (vertical -0.0408 eV, relaxation gain +0.6423 eV), close to r2SCAN +0.6248 eV; real-space spin density 5298169: Voronoi Li 0.500826, rms 2.660 A, Loewdin 0.8886, Mulliken 1.0963 -> LI_CENTERED_COMPACT (vertical wB97X VorLi 0.042, rms 3.375 A diffuse); analytical AnFreq 5298796 COMPLETED NORMALLY: 93 vibrational modes, 0 imaginary, lowest real 36.17/41.34/48.75/73.39/89.52 cm-1, ZPE 0.29017932 Eh, H -625.43615608 Eh, G -625.49966056 Eh -> FREQUENCY-VERIFIED MINIMUM at wB97X-D4/def2-TZVP/SMD. ZPE-corrected EA at wB97X-D4/def2-TZVP/SMD = +0.5869 eV (cation AnFreq 5301372: 93 modes, 0 imaginary, lowest real 36.16 cm-1, ZPE 0.29071485 Eh; delta-ZPE -0.0146 eV; H-based 0.6125 eV; G-based 0.6394 eV); r2SCAN ZPE-corrected EA remains NOT_ESTIMABLE.",
+      "CFM08": "DONE at wB97X-D4/def2-TZVP/SMD (TZVPD state ABSTAIN): ... ZPE-corrected adiabatic EA at wB97X/TZVP = +0.6161 eV (RCI01 correction: EA_elec 0.6015 + ZPE_cat-ZPE_rad 0.0146; earlier +0.5869 had the ZPE sign reversed); H-based 0.6125 eV; G-based 0.6394 eV; r2SCAN ZPE-corrected EA NOT_ESTIMABLE.",
       "CFM11": "DONE_ELECTRONIC_ONLY",
       "CFM17": "DONE_FROM_EXISTING_MD_DESCRIPTIVE",
-      "CFM19": "NOT_ESTIMABLE (requested DOI absent; archive metadata-only)",
-      "CFM26": "REGENERATED after CFM03 corrigendum: 13 states -> ACCEPT 5 (4 n=1 relaxed + n=2 CN=2 relaxed tight-settings), ESCALATE 7 (all other n=2), ABSTAIN 1 (CN=4 vertical TZVPD); n=2 CN=2 relaxed row upgraded from ABSTAIN to ACCEPT with Loewdin Li 0.9124",
+      "CFM19": "RCI05 CORRECTED: V^E ESTIMABLE_FROM_BR02_ASSETS (11 compositions, 293.15 K; Table 4 min -2.99, density-derived min -4.733 cm3/mol, max diff 1.801); old NOT_ESTIMABLE claim was based on ThermoML-only search and ignored registered BR02 transcription.",
+      "CFM26": "REGENERATED: 13 states -> ACCEPT 5 / ESCALATE 7 / ABSTAIN 1. RCI03: CN=3 relaxed r2SCAN row had copied VorLi 0.3851/rms 2.842 from CN=4 relaxed; no r2SCAN CN=3 relaxed density cube exists -> fields set to None with note; decisions unchanged.",
       "CFM28": "PARTIAL_TASK_A_SUFFICIENCY_NOT_IDENTIFIABLE",
       "CFM29": "COUNTEREXAMPLES_DOCUMENTED",
-      "CFM27": "DONE_COST_RISK_PARETO_ZERO_NEW_COMPUTE",
-      "CFM09": "DONE (r2SCAN-3c/SMD): cation minima CN=5 (2bi+1mono) & CN=6 (3bi, lower 0.2086 eV); vertical radical EAs negative; radical relaxation: A ejects monodentate DME -> [Li(DME)2]* CN=4 + free DME, electronic dissociative adiabatic EA +0.4748 eV (AnFreq crashed -> 49-atom frequency not verified), real-space density at A relaxed geometry (5298168): VorLi 0.373626, rms 2.867 A, Loewdin 0.8293 -> LI_CENTERED_COMPACT, essentially identical to the frequency-verified n=2 CN=4 relaxed radical; B retains CN=6 (three bidentate) -> analytical AnFreq completed: 141 modes, 0 imaginary, lowest real 19.29 cm-1, ZPE 0.42248521 Eh -> FREQUENCY-VERIFIED MINIMUM, but electronic adiabatic EA -0.1717 eV. A-derived radical 0.4378 eV lower than B-derived -> preferred n=3 reduction channel DISSOCIATIVE.",
-      "CFM10": "RESOLVED (r2SCAN-3c/SMD): both relaxed radicals are frequency-verified minima. trans-derived (lower by 0.371 eV; adiabatic electronic EA +1.6845 eV) is LIGAND-CENTRED (Loewdin Li 0.0329, Voronoi Li 0.0142, rms 3.290 A) -> NOT_LI_CENTERED; cis-derived (EA +1.2866 eV) is LI_CENTRED COMPACT (Loewdin Li 0.9463, Voronoi Li 0.8018, rms 2.485 A) but metastable +0.371 eV. ZPE-corrected EA NOT_ESTIMABLE (no cation frequency).",
-      "CFM30": "DONE: independent audit (11 EA states reproduced with 0.0000 eV deviation, NumFreq frequencies/thermochemistry, 6 STAB, 13 cubes, 5 Delta-rho, 9-state population audit, geometry-provenance audit incl. n=1 correction) + 20-question Chinese FAQ (docs/CFM30_20QUESTIONS_ANSWERS.md; verbatim question list not in workspace, answered by topic).",
-      "CFM23": "NOT_ESTIMABLE_FOR_MODEL_GAIN (L2: 24 trimer parent clusters, 16 converged, 4 binary pairs; no per-system L2 features for the 100-system panel)",
-      "CFM24": "NOT_ESTIMABLE_FOR_MODEL_GAIN (L3: MD pure-liquid summaries for 7 solvents, 6/100 in panel; CFM15 NOT_CONVERGED)",
-      "CFM25": "NOT_APPLICABLE_ON_FROZEN_PANEL (L4: frozen panel has pure-liquid targets only, no mixture compositions)",
+      "CFM27": "DONE (zero new ORCA): Pareto + risk rows updated with RCI05/RCI06/RCI09/RCI10 findings; ledger unchanged 404.03 core-h/284 jobs; 2 new running jobs unbooked (5322095, 5322096).",
+      "CFM09": "DONE (r2SCAN-3c/SMD): cation minima CN=5 and CN=6 (CN=6 lower 0.2086 eV); A radical relaxation ejects monodentate DME -> [Li(DME)2]* CN=4 + free DME (electronic EA vs CN=5 +0.4748 eV; vs CN=6 +0.2661 eV), AnFreq crashed (frequency not verified), STAB numerically failed, separated-fragment limit not computed -> lowest electronic-energy radical candidate, not a confirmed preferred pathway; B retains CN=6 and is a frequency-verified minimum, EA -0.1717 eV vs CN=6 (CN=5->B +0.0370 eV); A 0.4378 eV lower than B (electronic). RCI02 unified reference recorded.",
+      "CFM10": "RESOLVED (r2SCAN-3c/SMD): both relaxed radicals are frequency-verified minima. trans-derived (lower by 0.371 eV; adiabatic electronic EA +1.6845 eV) is LIGAND-CENTRED (Loewdin Li 0.0329, Voronoi Li 0.0142, rms 3.290 A) -> NOT_LI_CENTERED; cis-derived (EA +1.2866 eV) is LI_CENTRED COMPACT (Loewdin Li 0.9463, Voronoi Li 0.8018, rms 2.485 A) but metastable +0.371 eV. ZPE-corrected EA NOT_ESTIMABLE (no cation frequency). RCI13: relaxed trans-derived ligand-centred radical STAB (5322096) lowest eigenvalue +7.611e-02, stable.",
+      "CFM30": "DONE: independent audit + FAQ; RCI01/02/03/05/06/07 corrections applied to FAQ; original 20-question verbatim text still not found (RCI08 blocked input).",
+      "CFM23": "SCOPE CORRECTED (RCI07/RCI12): NOT_ESTIMABLE only for pure-liquid 100-system panel A (L2 = 4 binary-pair cluster models, not per-system). On recovered design06 mixture panel B: L2 trimer E3 covers 4/124 pairs; common L1-L2-L3-L4 sample 2 pairs -> incremental value still NOT_ESTIMABLE due tiny common sample.",
+      "CFM24": "SCOPE CORRECTED: NOT_ESTIMABLE only for pure-liquid 100 panel (L3 6/100, NOT_CONVERGED). On design06 mixture panel: L3 (both endpoints in 7-solvent MD set) covers 6/124 pairs.",
+      "CFM25": "SCOPE CORRECTED: NOT_APPLICABLE only for pure-liquid 100 panel (no mixture targets). On design06 mixture panel L4 mixture measurements cover 124/124 pairs; common L1-L2-L3-L4 sample 2 pairs.",
       "CFM12": "DONE for n=2 CN=3 at wB97X-D4/def2-TZVP/SMD: radical Opt 5300338 (10 cycles, CN=3 retained Li-O 2.009/2.016/2.019 A, E=-625.740141193703 Eh, +0.1423 eV above the wB97X CN=4 relaxed radical); real-space density 5301726 LI_CENTERED_COMPACT (VorLi 0.542940, rms 2.515931 A, Mulliken Li 1.064268, Loewdin Li 0.890020); radical AnFreq 5301725 COMPLETED NORMALLY (93 modes, 0 imaginary, lowest real 13.46 cm-1, ZPE 0.28930366 Eh, H -625.43138535, G -625.49614152) -> FREQUENCY-VERIFIED MINIMUM; cation Opt 5301368 (37 cycles, E=-625.705252822806 Eh, CN=3) -> electronic adiabatic EA +0.9494 eV (vertical at r2SCAN geometries +0.7435 eV, relaxation gain +0.2059 eV; r2SCAN adiabatic +1.0202 eV). CN=3 ZPE-corrected EA NOT_ESTIMABLE (no CN=3 cation frequency). Other states (CN=2, n=1, EC2, n=3) not done at higher level.",
       "CFM13": "BLOCKED_INPUT: no validated ion force-field parameters/topology in workspace (MD capability covers 11 neutral solvents only: openff-2.1.0 + NAGL AM1-BCC)",
       "CFM14": "BLOCKED_INPUT: same as CFM13 (salt-containing MD not started; zero cost spent)",
       "CFM16": "DONE (zero new MD): force-field error one-factor decomposition of the 600 ps fixed-charge epsilon bias -> NOT_IDENTIFIABLE (g_needed/g_MD 0.94-2.65 OR mu_needed/mu_MD 0.97-1.63; run-length/seed dispersion comparable to the bias)",
-      "CFM18": "DONE (zero new MD): mixture composition dependence (DMSO-water x_A=0.25/0.50/0.75) -> DESCRIPTIVE_ONLY / NOT_CONVERGED (epsilon 22.99/14.05/19.83 non-monotonic; AB cross-term share 0.371/0.273/0.038; corr 0.655/0.388/0.053)"
+      "CFM18": "DONE (zero new MD): mixture composition dependence (DMSO-water x_A=0.25/0.50/0.75) -> DESCRIPTIVE_ONLY / NOT_CONVERGED (epsilon 22.99/14.05/19.83 non-monotonic; AB cross-term share 0.371/0.273/0.038; corr 0.655/0.388/0.053)",
+      "RCI01": "DONE: ZPE-corrected CN=4 wB97X/TZVP EA corrected +0.5869 -> +0.6161 eV (EA_elec 0.6015 + ZPE_cat-ZPE_rad 0.0146); H 0.6125, G 0.6394 unchanged",
+      "RCI02": "DONE: n=3 unified initial-state reference: CN=5->A diss +0.4748, CN=6->A diss +0.2661, CN=6->B retained -0.1717, CN=5->B +0.0370; caveats frequency/STAB/fragment limit",
+      "RCI03": "DONE: Delta-rho estimability reconciled (see RCI03 audit); CFM26 CN3 relaxed copied VorLi/rms cleared; decisions unchanged",
+      "RCI04": "DONE: design06 panel recovered (5190 pts, 368 curves, 124 pairs, 37 DOIs, 36 components; 119 non-external, 118 n>=8 train subset); hash check raw-or-CRLF all match",
+      "RCI05": "DONE: BR02 recovered/validated (8 assets, 33 eps + 11 V^E, independent); CFM19/20 corrected",
+      "RCI06": "DONE: n=9 L1 table recovered; H01 LOO R2 0.2107->0.6959, delta 0.4852 reproduced",
+      "RCI07": "DONE: pure-liquid vs design06 mixture vs BR02 panels separated; scope corrections to CFM19-25",
+      "RCI08": "BLOCKED_INPUT / NOT_RECOVERED_VERBATIM: original 20-question text not found in workspace; need user to provide it",
+      "RCI09": "DONE: full DOI/shared-solvent grouping audit (pure-liquid 7 DOI components, dominant-DOI leak 43/100; design06 36 pair-DOI components but 37 solvents cross folds; +solvent edges -> 1 component)",
+      "RCI10": "DONE: mixture L0 baseline on design06 119 pairs: L0a Ridge R2 0.3064, ElasticNet 0.3079, RF 0.0076, ET 0.0208; L0b Ridge 0.4793, ElasticNet 0.4890, RF -0.0541, ET -0.0067; BR02 external eps-only pred 4.38-5.66 vs obs 11.569",
+      "RCI11": "DONE (exploratory): n=9 LOO delta 0.4852; LOSO delta 0.4048; drop-one-solvent range -0.192 to +0.864; CI contains 0 -> not source-independent",
+      "RCI12": "DONE: coverage matrix; design06 L1 9/124, L2 4/124, L3 6/124, L4 124/124; common L1-L2-L3-L4 = 2 pairs; pure-liquid L3 6/100",
+      "RCI13": "DONE for r2SCAN-3c/SMD STAB: job 5322096 COMPLETED at trans-derived ligand-centred relaxed EC2 radical geometry, lowest stability eigenvalue +7.611e-02 -> wavefunction stable; E=-692.267320806796 Eh, S2=0.753746, 00:01:07 (0.0744 core-h). Higher-level wB97X/TZVP EC2 trans Opt+AnFreq NOT yet done.",
+      "RCI14": "IN_PROGRESS: CN=3 cation wB97X AnFreq job 5322095 submitted (33 atoms, charge 1 mult 1) for cation ZPE -> ZPE-corrected EA",
+      "RCI15": "PENDING: Hirshfeld and natural difference orbital analysis not done",
+      "RCI16": "BLOCKED_INPUT: no validated Li-salt ion force-field parameters/topology in workspace",
+      "RCI17": "PENDING: multi-seed MD convergence/error separation requires new MD runs"
     },
     "evidence_status": {
       "real_space_spin_density": "4 states integrated (real cube files)",
@@ -386,7 +405,10 @@
       "CFM12_cn3_wb97x_results": "CFM12 (wB97X-D4/def2-TZVP/SMD, n=2 CN=3 bidentate+monodentate DME reduced state, started from the r2SCAN relaxed radical geometry): radical Opt 5300338 (00:49:40, 3.3111 core-h) COMPLETED in 10 cycles to E=-625.740141193703 Eh, S2=0.750120, TERMINATED NORMALLY, CN=3 retained (Li-O 2.009, 2.016, 2.019 A; fourth O 4.651 A), no rearrangement to CN=4. It is +0.1423 eV above the wB97X-relaxed CN=4 radical (-625.745371643794 Eh); r2SCAN gap was +0.1452 eV -> same ordering. Real-space spin density at the relaxed CN=3 geometry (5301726, 00:09:26, 0.6289 core-h, 120^3): spin integral 0.999422, Voronoi Li 0.542940, rms 2.515931 A, <=2A 0.385665, >4A 0.045694, Mulliken Li 1.064268, Loewdin Li 0.890020 -> LI_CENTERED_COMPACT; compare wB97X vertical CN=3 at the r2SCAN geometry: VorLi 0.329, rms 2.727 A, Loewdin 0.8063 -> relaxation makes the CN=3 state MORE compact and Li-centred at wB97X. Still running: CN=3 radical AnFreq (5301725), CN=3 cation Opt (5301368), CN=4 cation AnFreq (5301372).",
       "CFM08_cn4_wb97x_zpe_corrected_ea": "CN=4 cation wB97X-D4/def2-TZVP/SMD AnFreq (job 5301372, 00:37:23, 2.4922 core-h) COMPLETED NORMALLY: 93 modes, 0 imaginary, lowest real 36.16 cm-1, E=-625.723266651146 Eh, ZPE 0.29071485 Eh, H -625.41364637 Eh, G -625.47616386 Eh. With the radical (5298796: ZPE 0.29017932, H -625.43615608, G -625.49966056; E=-625.745371643794): ZPE-corrected adiabatic EA for the CN=4 two-bidentate DME reduced state at wB97X-D4/def2-TZVP/SMD = +0.5869 eV (electronic 0.6015 + delta-ZPE -0.0146 eV); H-based 0.6125 eV; G-based 0.6394 eV. CONFIRMED final: ZPE-corrected adiabatic EA +0.5869 eV; this supersedes the earlier 'ZPE-corrected EA NOT_ESTIMABLE' for this state at the wB97X level (r2SCAN ZPE-corrected EA remains NOT_ESTIMABLE).",
       "CFM12_cn3_wb97x_freq": "CFM12 CN=3 radical AnFreq (job 5301725, 01:01:59, 4.1322 core-h) TERMINATED NORMALLY (1h 01m 57.346s): 93 modes, 0 imaginary, lowest real 13.46, 44.77, 57.94, 68.95, 73.83 cm-1; E=-625.740142702611 Eh, S2=0.750120, ZPE 0.28930366 Eh, H -625.43138535 Eh, G -625.49614152 Eh -> FREQUENCY-VERIFIED MINIMUM at wB97X-D4/def2-TZVP/SMD for the CN=3 (bidentate+monodentate DME) reduced state. Real-space density LI_CENTERED_COMPACT. ZPE-corrected EA pending the CN=3 cation ZPE (cation Opt 5301368 still running).",
-      "CFM12_cn3_wb97x_final": "CFM12 CN=3 wB97X-D4/def2-TZVP/SMD complete: cation Opt 5301368 (02:19:35, 9.3056 core-h, 37 cycles, TERMINATED NORMALLY) E=-625.705252822806 Eh, CN=3 retained (Li-O 1.902/1.939/1.940 A, fourth O 4.445 A). With radical Opt 5300338 (E=-625.740141193703 Eh): electronic adiabatic EA = +0.9494 eV (vertical at r2SCAN geometries +0.7435 eV; relaxation gain +0.2059 eV; r2SCAN adiabatic +1.0202 eV). At wB97X/TZVP the CN=3 (bidentate+monodentate DME) reduced state is a FREQUENCY-VERIFIED MINIMUM (93 modes, 0 imaginary, lowest real 13.46 cm-1 - soft), LI_CENTERED_COMPACT in real space (VorLi 0.542940, rms 2.515931 A, <=2A 0.385665, >4A 0.045694, Mulliken Li 1.064268, Loewdin Li 0.890020), and lies +0.1423 eV (electronic) above the wB97X CN=4 two-bidentate relaxed radical (r2SCAN gap +0.1452 eV). ZPE-corrected EA for CN=3 NOT_ESTIMABLE (no CN=3 cation frequency). ZPE-corrected adiabatic EA for CN=4 at wB97X: +0.5869 eV (H 0.6125, G 0.6394)."
+      "CFM12_cn3_wb97x_final": "CFM12 CN=3 wB97X-D4/def2-TZVP/SMD complete: cation Opt 5301368 (02:19:35, 9.3056 core-h, 37 cycles, TERMINATED NORMALLY) E=-625.705252822806 Eh, CN=3 retained (Li-O 1.902/1.939/1.940 A, fourth O 4.445 A). With radical Opt 5300338 (E=-625.740141193703 Eh): electronic adiabatic EA = +0.9494 eV (vertical at r2SCAN geometries +0.7435 eV; relaxation gain +0.2059 eV; r2SCAN adiabatic +1.0202 eV). At wB97X/TZVP the CN=3 (bidentate+monodentate DME) reduced state is a FREQUENCY-VERIFIED MINIMUM (93 modes, 0 imaginary, lowest real 13.46 cm-1 - soft), LI_CENTERED_COMPACT in real space (VorLi 0.542940, rms 2.515931 A, <=2A 0.385665, >4A 0.045694, Mulliken Li 1.064268, Loewdin Li 0.890020), and lies +0.1423 eV (electronic) above the wB97X CN=4 two-bidentate relaxed radical (r2SCAN gap +0.1452 eV). ZPE-corrected EA for CN=3 NOT_ESTIMABLE (no CN=3 cation frequency). ZPE-corrected adiabatic EA for CN=4 at wB97X: +0.5869 eV (H 0.6125, G 0.6394).",
+      "RCI01_RCI03_corrigenda": "RCI01: CN=4 ZPE-corrected EA +0.6161 eV (was +0.5869); RCI02: n=3 unified reference (CN=6 lowest cation): A diss +0.2661 eV vs B retained -0.1717 eV; A not confirmed preferred (frequency/STAB/fragment limit unverified); RCI03: Delta-rho valid for n2 CN3 vertical 0.99965, n2 CN4 vertical 0.99974, n2 CN4 relaxed 0.99962, n1 true vertical 0.998394 + grid variants 0.999544/0.999574; CFM26 CN3 relaxed copied values cleared.",
+      "RCI05_RCI06_RCI09_RCI10_recovery": "BR02 recovered (33 eps + 11 V^E, independent); design06 recovered (124 pairs/368 curves/5190 points/37 DOIs/36 pair-DOI components; 118 n>=8 train subset); n=9 L1 recovered (LOO delta 0.4852; source-shared, exploratory); pure-liquid DOI graph 7 components with dominant-DOI leakage 43/100; design06 solvent graph 1 component; mixture L0 baseline R2 0.31-0.49, BR02 external underprediction.",
+      "RCI13_ec2_ligand_stab": "r2SCAN-3c/SMD STAB on the trans-derived ligand-centred relaxed EC2 radical minimum (job 5322096, 00:01:07, 0.0744 core-h): lowest stability eigenvalue +7.611e-02 (stable), E=-692.267320806796 Eh, S2=0.753746, TERMINATED NORMALLY. Higher-level wB97X/TZVP EC2 trans Opt+AnFreq not yet done."
     },
     "validation_status": {
       "electron_number_conservation": "PASS (<=3.8e-4)",
@@ -471,6 +493,48 @@
       "item": "CN=2 reduced state saddle label",
       "issue": "Standard-grid NumFreq 5281710 produced two soft imaginary modes (-43.90, -30.86 cm-1) and the n=2 CN=2 reduced state was recorded as NOT_ACCEPTED_SADDLE_POINT, with the adiabatic EA 1.3221 eV flagged as a saddle-geometry value.",
       "action": "Tight NumFreq 5285862 (VeryTightSCF TightSCF SlowConv DefGrid3, same geometry) gives 0 imaginary modes (lowest real 15.06 cm-1) -> the 'imaginary modes' were numerical noise. Saddle label WITHDRAWN; the state is a frequency-verified local minimum and the adiabatic electronic EA +1.3221 eV stands on a verified minimum. ZPE-corrected EA remains NOT_ESTIMABLE (no cation frequency). Reported ZPE/H/G superseded by the tight values; CFM27 costs and CFM26/CFM03 status text updated accordingly."
+    },
+    {
+      "date": "2026-12-23",
+      "item": "RCI01 ZPE-corrected EA sign",
+      "issue": "CFM08/CFM12 reported CN=4 wB97X/TZVP ZPE-corrected adiabatic EA +0.5869 eV using delta-ZPE = ZPE_rad - ZPE_cat (-0.0146 eV).",
+      "action": "Corrected to EA_ZPE = EA_elec + (ZPE_cat - ZPE_rad) = 0.6015 + 0.0146 = +0.6161 eV in all JSON/docs/scripts/state/tests. H-based +0.6125 eV and G-based +0.6394 eV unchanged."
+    },
+    {
+      "date": "2026-12-23",
+      "item": "RCI02 n=3 channel initial-state reference",
+      "issue": "A dissociated channel EA +0.4748 eV used the CN=5 cation as reference while CN=6 cation is 0.2086 eV lower; wording called it the preferred pathway.",
+      "action": "Report both references: +0.4748 eV vs CN=5; +0.2661 eV vs CN=6; B retained -0.1717 eV vs CN=6 (+0.0370 vs CN=5). A is lowest electronic-energy candidate, not confirmed preferred pathway (frequency/STAB/separated-fragment limit unverified)."
+    },
+    {
+      "date": "2026-12-23",
+      "item": "RCI03 Delta-rho estimability list and CFM26 CN3 relaxed copy error",
+      "issue": "FAQ/stage summary wrongly listed n=2 CN=3 and n=2 CN=4 Delta-rho as NOT_ESTIMABLE; CFM26 CN=3 relaxed row had VorLi/rms copied from CN=4 relaxed without a cube.",
+      "action": "Reconciled against manifest and CFM30 audit: valid Delta-rho for n2 CN3 vertical, n2 CN4 vertical/relaxed, n1 true vertical, plus 150^3 and wB97X 120^3 variants; CFM26 CN3 relaxed fields set to None with note; decisions unchanged."
+    },
+    {
+      "date": "2026-12-23",
+      "item": "RCI05 CFM19/CFM20 BR02 recovery",
+      "issue": "CFM19 declared V^E NOT_ESTIMABLE and CFM20 no independent dielectric data, ignoring registered BR02 assets for DOI 10.18596/jotcsa.1349140.",
+      "action": "V^E ESTIMABLE_FROM_BR02_ASSETS (11 comps, 293.15 K; Table 4 min -2.99 vs density-derived -4.733 cm3/mol, max diff 1.801); BR02 RECOVERED (33 eps points + 11 V^E; retrospective single-system external check). Other E01 candidates still not acquired."
+    },
+    {
+      "date": "2026-12-23",
+      "item": "RCI06/RCI11 CFM22 n=9 L1 table recovery",
+      "issue": "CFM22 claimed historical n=9 label table missing and L1 delta-R2 NOT_ESTIMABLE.",
+      "action": "n=9 table exists in U11_C10_SYNERGY_VS_NONIDEALITY.csv (9 verified-minimum pairs); LOO R2 0.2107->0.6959, delta 0.4852 reproduced; shared-solvent groups (2 components, 7 solvents) -> exploratory only, not source-independent confirmation."
+    },
+    {
+      "date": "2026-12-23",
+      "item": "RCI07/RCI09 CFM21 scope and DOI grouping",
+      "issue": "CFM21 used pure-liquid 100 panel instead of design06 118/124 mixture panel; leave-one-DOI-out was actually dominant-DOI grouping with leakage for 43/100 multi-DOI molecules.",
+      "action": "Separated panels A/B/C/D; CFM21 limited to pure-liquid panel; dominant-DOI results renamed dominant-DOI-grouped validation; 7 DOI graph components give Ridge -2.9718, ExtraTrees +0.1941; design06 main folds are pair-DOI graph components (36) but not solvent-disjoint (37 solvents cross folds; +solvent edges -> 1 component)."
+    },
+    {
+      "date": "2026-12-23",
+      "item": "RCI10/RCI12 mixture L0 baseline and coverage",
+      "issue": "No mixture L0 baseline existed; L1-L4 NOT_ESTIMABLE was generalized from pure-liquid panel.",
+      "action": "Mixture L0 baseline on design06 119 pairs: L0a Ridge R2 0.3064/ElasticNet 0.3079/RF 0.0076/ET 0.0208; L0b Ridge 0.4793/ElasticNet 0.4890/RF -0.0541/ET -0.0067; BR02 external eps-only pred 4.38-5.66 vs obs 11.569. design06 coverage L1 9/124, L2 4/124, L3 6/124, L4 124/124; common L1-L2-L3-L4 2 pairs -> still NOT_ESTIMABLE, but due tiny common sample."
     }
   ],
   "confirmation_closeout": {
@@ -538,6 +602,69 @@
       "unified_theory": "NOT_ESTABLISHED",
       "overall": "NOT_ACCEPTED",
       "note": "marking the CONFIRMATION work package complete does not assert the theory; negative/inconclusive results are recorded as such"
+    }
+  },
+  "recovery_integration": {
+    "date": "2026-12-23",
+    "status": "IN_PROGRESS (first round P0 + zero-compute P1 done; RCI13/14 running; RCI08 blocked by missing original text; RCI15-17 pending)",
+    "tasks": {
+      "RCI01": "DONE: ZPE-corrected CN=4 wB97X/TZVP EA corrected +0.5869 -> +0.6161 eV (EA_elec 0.6015 + ZPE_cat-ZPE_rad 0.0146); H 0.6125, G 0.6394 unchanged",
+      "RCI02": "DONE: n=3 unified initial-state reference: CN=5->A diss +0.4748, CN=6->A diss +0.2661, CN=6->B retained -0.1717, CN=5->B +0.0370; caveats frequency/STAB/fragment limit",
+      "RCI03": "DONE: Delta-rho estimability reconciled (see RCI03 audit); CFM26 CN3 relaxed copied VorLi/rms cleared; decisions unchanged",
+      "RCI04": "DONE: design06 panel recovered (5190 pts, 368 curves, 124 pairs, 37 DOIs, 36 components; 119 non-external, 118 n>=8 train subset); hash check raw-or-CRLF all match",
+      "RCI05": "DONE: BR02 recovered/validated (8 assets, 33 eps + 11 V^E, independent); CFM19/20 corrected",
+      "RCI06": "DONE: n=9 L1 table recovered; H01 LOO R2 0.2107->0.6959, delta 0.4852 reproduced",
+      "RCI07": "DONE: pure-liquid vs design06 mixture vs BR02 panels separated; scope corrections to CFM19-25",
+      "RCI08": "BLOCKED_INPUT / NOT_RECOVERED_VERBATIM: original 20-question text not found in workspace; need user to provide it",
+      "RCI09": "DONE: full DOI/shared-solvent grouping audit (pure-liquid 7 DOI components, dominant-DOI leak 43/100; design06 36 pair-DOI components but 37 solvents cross folds; +solvent edges -> 1 component)",
+      "RCI10": "DONE: mixture L0 baseline on design06 119 pairs: L0a Ridge R2 0.3064, ElasticNet 0.3079, RF 0.0076, ET 0.0208; L0b Ridge 0.4793, ElasticNet 0.4890, RF -0.0541, ET -0.0067; BR02 external eps-only pred 4.38-5.66 vs obs 11.569",
+      "RCI11": "DONE (exploratory): n=9 LOO delta 0.4852; LOSO delta 0.4048; drop-one-solvent range -0.192 to +0.864; CI contains 0 -> not source-independent",
+      "RCI12": "DONE: coverage matrix; design06 L1 9/124, L2 4/124, L3 6/124, L4 124/124; common L1-L2-L3-L4 = 2 pairs; pure-liquid L3 6/100",
+      "RCI13": "DONE for r2SCAN-3c/SMD STAB: job 5322096 COMPLETED at trans-derived ligand-centred relaxed EC2 radical geometry, lowest stability eigenvalue +7.611e-02 -> wavefunction stable; E=-692.267320806796 Eh, S2=0.753746, 00:01:07 (0.0744 core-h). Higher-level wB97X/TZVP EC2 trans Opt+AnFreq NOT yet done.",
+      "RCI14": "IN_PROGRESS: CN=3 cation wB97X AnFreq job 5322095 submitted (33 atoms, charge 1 mult 1) for cation ZPE -> ZPE-corrected EA",
+      "RCI15": "PENDING: Hirshfeld and natural difference orbital analysis not done",
+      "RCI16": "BLOCKED_INPUT: no validated Li-salt ion force-field parameters/topology in workspace",
+      "RCI17": "PENDING: multi-seed MD convergence/error separation requires new MD runs"
+    },
+    "artifacts": [
+      "docs/RCI01_RCI03_CORRIGENDUM.md",
+      "docs/RCI03_DRHO_ESTIMABILITY_AUDIT.md",
+      "RCI03_DRHO_ESTIMABILITY_AUDIT.json",
+      "RCI04_DESIGN06_PANEL_RECOVERY.json",
+      "docs/RCI04_DESIGN06_PAIR_PANEL.csv",
+      "RCI05_BR02_RECOVERY.json",
+      "RCI06_RCI11_N9_L1_RECOVERY.json",
+      "docs/RCI06_N9_L1_TABLE.csv",
+      "docs/RCI07_PANEL_SEPARATION.md",
+      "RCI07_PANEL_SEPARATION.json",
+      "docs/RCI08_ORIGINAL_QUESTIONS_STATUS.md",
+      "RCI09_SOURCE_GROUPING_AUDIT.json",
+      "docs/RCI09_PURE_PANEL_DOI_COMPONENTS.csv",
+      "RCI10_MIXTURE_L0_BASELINE.json",
+      "docs/RCI10_L0_PAIR_METRICS.csv",
+      "RCI12_COVERAGE_MATRIX.json",
+      "docs/RCI12_COVERAGE_MATRIX.csv",
+      "docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md",
+      "RCI18_RECOVERY_INTEGRATION_AUDIT.json",
+      "RCI13_EC2_LIGAND_STAB.json"
+    ],
+    "ledger": {
+      "total_core_hours": 404.1,
+      "job_records": 285,
+      "cfm_phase_core_hours": 119.67,
+      "cfm_phase_jobs": 70,
+      "waste_core_hours": 3.9268
+    },
+    "hpc_running_unbooked": [
+      "5322095 RCI14 CN=3 cation wB97X AnFreq"
+    ],
+    "verdict": {
+      "CONFIRMATION_execution": "CONDITIONALLY_ACCEPTED",
+      "DME_vertical_diffuse_relaxed_compact": "CONDITIONALLY_SUPPORTED",
+      "EC_ligand_centred_reduced_state": "IMPORTANT_NEW_EVIDENCE_PENDING_HIGHER_LEVEL_CONFIRMATION",
+      "multiscale_information_independent_gain": "NOT_ESTABLISHED",
+      "MPIST": "NOT_IDENTIFIABLE",
+      "overall_scientific_closeout": "NOT_ACCEPTED"
     }
   }
 }
