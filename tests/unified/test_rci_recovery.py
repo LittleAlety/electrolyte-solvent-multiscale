@@ -113,3 +113,26 @@ def test_rci08_and_rci18_statuses_honest():
     assert d["tasks"]["RCI01"].startswith("DONE") and d["tasks"]["RCI10"].startswith("DONE")
     assert d["tasks"]["RCI16"].startswith("BLOCKED_INPUT")
     assert d["verdict"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and d["verdict"]["MPIST"] == "NOT_IDENTIFIABLE"
+
+
+def test_rci13_rci14_rci15_results_honest():
+    r13 = _j("RCI13_EC2_LIGAND_STAB.json")
+    assert r13["result"]["wavefunction_stable"] is True
+    assert abs(r13["result"]["lowest_stability_eigenvalue"] - 0.07611) < 1e-9
+    r14 = _j("RCI14_CN3_CATION_FREQ.json")
+    assert r14["result"]["n_vibrational_modes"] == 93
+    assert r14["result"]["n_imaginary_below_minus_0.5"] == 1
+    assert abs(r14["result"]["imaginary_modes_cm-1"][0] - (-11.13)) < 1e-9
+    assert r14["result"]["frequency_verified"] is False
+    ea = r14["cn3_zpe_corrected_ea"]
+    assert abs(ea["EA_ZPE_corrected_eV"] - 0.9779) < 5e-4
+    assert abs(ea["delta_ZPE_cation_minus_radical_eV"] - 0.0287) < 5e-4
+    assert "PROVISIONAL" in ea["status"]
+    r15 = _j("RCI15_HIRSHFELD_PARTITION.json")
+    v = r15["results"]["n2_CN4_vertical"]; r = r15["results"]["n2_CN4_relaxed"]
+    assert abs(v["li_hirshfeld_spin"] - 0.273613) < 1e-5 and abs(r["li_hirshfeld_spin"] - 0.627392) < 1e-5
+    assert v["total_spin"] > 0.999 and r["total_spin"] > 0.999
+    assert v["li_hirshfeld_spin"] < v["reference_populations"]["loewdin_li"]
+    d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert d["tasks"]["RCI13"].startswith("DONE") and d["tasks"]["RCI14"].startswith("DONE_WITH_LIMITATION")
+    assert d["tasks"]["RCI15"].startswith("PARTIAL_DONE")

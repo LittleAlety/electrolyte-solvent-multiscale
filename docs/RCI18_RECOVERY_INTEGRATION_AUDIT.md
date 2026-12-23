@@ -26,7 +26,7 @@
 
 ## 3. RCI13–RCI17（P1，需计算/数据）状态
 
-- **RCI14（CN=3 阳离子频率及 ZPE 校正）— IN PROGRESS**：已提交 `rci14_cn3_wb97x_cation_freq`（job **5322095**，wB97X-D4/def2-TZVP/SMD AnFreq，33 原子，电荷 1 多重度 1，几何来自 5301368 CN=3 阳离子 Opt）→ 完成后可给 CN=3 阳离子 ZPE，从而得 CN=3 的 ZPE 校正绝热 EA（此前 NOT_ESTIMABLE）。
+- **RCI14（CN=3 阳离子频率及 ZPE 校正）— DONE_WITH_LIMITATION**：job **5322095** 完成（00:32:30，2.1667 core-h，TERMINATED NORMALLY）：93 模式，但**有 1 条虚频 −11.13 cm⁻¹**（最低实频 19.00、48.55、55.78、57.75、80.58）→ wB97X 下 **CN=3 阳离子是浅鞍点，不是频率验证极小**。**暂定**值：电子绝热 EA +0.9492 eV（AnFreq 能量）/ +0.9494 eV（Opt 能量）；**ZPE 校正 EA +0.9779 eV**（ΔZPE = +0.0287 eV）；H 基 +0.9508 eV；G 基 +1.0187 eV。→ CN=3 的 ZPE 校正 EA 由 NOT_ESTIMABLE 变为**可估但暂定**；需在 wB97X 下重优化阳离子（或调整收敛判据）才是验证极小。证据 `RCI14_CN3_CATION_FREQ.json`。
 - **RCI13（EC 配体中心弛豫态 STAB 及高层级补证）— DONE for r2SCAN STAB / PENDING higher level**：job **5322096** 已完成（00:01:07，0.0744 core-h，TERMINATED NORMALLY）：在 trans 派生配体中心松弛极小几何上，最低稳定性本征值 **+7.611e-02 → 波函数稳定**；E=−692.267320806796 Eh，S²=0.753746。高层级（wB97X/TZVP）EC2 trans Opt/AnFreq 尚未提交。证据 `RCI13_EC2_LIGAND_STAB.json`。
 - **RCI15（Hirshfeld 与自然差分轨道）— PARTIAL_DONE**：已完成 CN=4 两双齿 DME 还原态（垂直/弛豫两形态）的 **Hirshfeld（stockholder）自旋布居**（jobs 5322556/5322557，r2SCAN-3c/SMD，共 0.1978 core-h）：**Li Hirshfeld 自旋 0.2736（垂直）vs 0.6274（弛豫）**，总自旋 0.9997。分区层级 Mulliken > Hirshfeld/Loewdin > Voronoi 保持；垂直态在所有分区下都不是 Li 定域 → Mulliken>1 是分区伪影，弥散性质对分区稳健。**未做**：自然差分轨道（需波函数/密度矩阵级分析，不能仅凭 cube 完成）；n=1/CN=2/CN=3/EC2 的 Hirshfeld 未跑。证据 `RCI15_HIRSHFELD_PARTITION.json`。
 - **RCI16（合法 Li 盐力场参数与最小 MD 试点）— BLOCKED_INPUT（未见合法参数）**：工作区仍只有 11 个中性溶剂的 openff-2.1.0 + NAGL AM1-BCC 能力，无 Li 盐离子参数/拓扑/验证协议；未启动。
@@ -46,13 +46,13 @@
 
 ## 5. 计算成本、测试与 Git
 
-- 台账：**404.30 core-h / 287 条**（新增 5322096 RCI13 STAB 0.0744、5322556/5322557 RCI15 Hirshfeld 0.1978 core-h）；CFM 阶段 119.67 core-h / 70 作业，29.6%；浪费 3.9268 core-h，3.3%。
-- 仍运行未记账：5322095（RCI14 CN=3 阳离子 wB97X AnFreq）。
+- 台账：**406.47 core-h / 288 条**（新增 5322096 RCI13 STAB 0.0744、5322556/5322557 RCI15 Hirshfeld 0.1978、5322095 RCI14 CN=3 阳离子 AnFreq 2.1667 core-h）；HPC 队列为空；CFM 阶段 119.67 core-h / 70 作业，29.6%；浪费 3.9268 core-h，3.3%。
+- 已无运行中作业（HPC 队列为空）。
 - 测试与资产在提交前由 register_v11_assets.py 刷新并用 `pytest tests/unified -q -p no:cacheprovider` 验证（见 git 提交信息与 state）。
 
 ## 6. 仍需用户/后续轮次
 
 1. **RCI08**：请提供原始 20 问逐字文本或文件路径；否则只能保留按主题重建的 FAQ（不冒充原文）。
-2. **RCI13/RCI14**：等 5322096、5322095 完成后解析；RCI13 的高层级 EC2 trans Opt/AnFreq 若要做需再排核时。
+2. **RCI13/RCI14**：已完成解析（RCI13 STAB 稳定；RCI14 阳离子含 1 条 −11.13 cm⁻¹ 虚频 → CN=3 阳离子浅鞍点，CN=3 ZPE 校正 EA 暂定 +0.9779 eV）。若需验证的 CN=3 极小，应在 wB97X 下重优化阳离子并重跑 AnFreq；EC2 的高层级 wB97X trans Opt/AnFreq 若要做需再排核时。
 3. **RCI15/RCI16/RCI17**：Hirshfeld/NDO、Li 盐合法参数、多种子 MD 收敛仍开放；RCI16 受输入阻塞。
 4. **RCI18**：本文件为首轮审计；完成后更新状态。
