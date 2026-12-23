@@ -2,8 +2,8 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "6733f16d (RECOVERY & INTEGRATION round 1: RCI01 ZPE EA +0.6161 eV; RCI02 unified n=3 ref; RCI03 Delta-rho reconciliation; RCI04 design06 panel; RCI05 BR02 recovered; RCI06/RCI11 n=9 L1; RCI07/RCI09 panel+DOI audit; RCI10 mixture L0 baseline; RCI12 coverage; RCI13 EC2 STAB stable; RCI14 CN=3 cation AnFreq running; RCI08 blocked; 236 tests; ledger 404.10 core-h/285; prior d0b089bf CONFIRMATION close-out)",
-  "last_sync": "2026-12-23T15:00+08:00",
+  "head": "b2827d27 (RECOVERY round 2: RCI13 EC2 ligand STAB stable; RCI14 CN=3 cation shallow saddle -11.13 cm-1, ZPE-corrected EA provisional +0.9779 eV; RCI15 Hirshfeld Li 0.2736/0.6274; ledger 406.47 core-h/288; 237 tests; prior 6733f16d RECOVERY round 1)",
+  "last_sync": "2026-12-23T15:33+08:00",
   "status": "active (CONFIRMATION execution closeout CONDITIONALLY_ACCEPTED; RECOVERY & INTEGRATION in progress; overall scientific closeout NOT_ACCEPTED)",
   "tests": {
     "unified": 237,
