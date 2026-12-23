@@ -139,6 +139,38 @@ def test_rci13_rci14_rci15_results_honest():
     assert d["tasks"]["RCI15"].startswith("PARTIAL_DONE")
 
 
+def test_rci13_higher_level_wb97x_minimum_confirmed_after_follow_up():
+    h = _j("RCI13_EC2_HIGHER_LEVEL.json")
+    assert "0 imaginary modes" in h["status"]
+    o = h["optimization"]
+    assert o["job_id"] == "5325047" and o["terminated_normally"] is True and o["opt_converged"] is True
+    assert o["n_opt_cycles"] == 72 and abs(o["E_Eh"] - (-692.844282211021)) < 1e-9
+    assert abs(o["relaxation_E_eV"] - (-0.1725)) < 1e-9 and abs(o["S2_last"] - 0.753241) < 1e-6
+    assert o["final_geometry"]["Li_O_sorted_A"][:3] == [1.891, 1.898, 2.052] and o["final_geometry"]["CN_Li_O_le_2.3A"] == 3
+    f = h["frequency"]
+    assert f["job_id"] == "5329584" and f["n_vibrational_modes"] == 57 and f["n_imaginary_below_minus_0.5"] == 1
+    assert f["imaginary_modes_cm-1"] == [-8.31] and f["frequency_verified"] is False
+    assert abs(f["ZPE_Eh"] - 0.15258675) < 1e-9 and f["lowest_five_real_cm-1"][0] == 14.79
+    fu = h["follow_up_imaginary_mode"]
+    assert fu["displacement"]["mode"] == 6 and abs(fu["displacement"]["max_disp_A"] - 0.15) < 1e-9
+    o2 = fu["optimization2"]
+    assert o2["job_id"] == "5330237" and o2["opt_converged"] is True and o2["n_opt_cycles"] == 9
+    assert abs(o2["E_Eh"] - (-692.844278555688)) < 1e-9 and abs(o2["S2_last"] - 0.753243) < 1e-6
+    assert o2["final_geometry"]["Li_O_sorted_A"][:3] == [1.89, 1.898, 2.053] and o2["final_geometry"]["CN_Li_O_le_2.3A"] == 3
+    f2 = fu["frequency2"]
+    assert f2["job_id"] == "5331720" and f2["terminated_normally"] is True and f2["frequency_verified"] is True
+    assert f2["n_vibrational_modes"] == 57 and f2["imaginary_modes_cm-1"] == [] and f2["n_imaginary_below_minus_0.5"] == 0
+    assert f2["lowest_five_real_cm-1"][0] == 12.59 and abs(f2["ZPE_Eh"] - 0.15266344) < 1e-9
+    r13 = _j("RCI13_EC2_LIGAND_STAB.json")
+    assert r13["higher_level_wb97x"]["status"] == h["status"] and r13["result"]["wavefunction_stable"] is True
+    d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert d["tasks"]["RCI13"].startswith("DONE (with limitations)")
+    assert "RCI13_EC2_HIGHER_LEVEL.json" in d["artifacts"]["RCI13"]
+    assert d["ledger"]["total_core_hours"] == 425.42 and d["ledger"]["job_records"] == 292
+    t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
+    assert "0 虚频" in t and "−8.31 cm⁻¹" in t and "425.42 core-h / 292 条" in t
+
+
 def test_rci16_li_salt_ff_audit_and_exploratory_pilot():
     a = _j("RCI16_LI_SALT_FF_AUDIT.json")
     ff = a["checks"]["forcefields"]
