@@ -2,23 +2,23 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "b2827d27 (RECOVERY round 2: RCI13 EC2 ligand STAB stable; RCI14 CN=3 cation shallow saddle -11.13 cm-1, ZPE-corrected EA provisional +0.9779 eV; RCI15 Hirshfeld Li 0.2736/0.6274; ledger 406.47 core-h/288; 237 tests; prior 6733f16d RECOVERY round 1)",
-  "last_sync": "2026-12-23T15:33+08:00",
+  "head": "bf8187ec (RECOVERY round 3: RCI16 Li-salt audit corrected + exploratory LiPF6-in-EC MD pilot (EXPLORATORY ONLY, parameter validation BLOCKED_INPUT); RCI17 MD incident record + --tag guard; 239 tests; prior 04505bbc)",
+  "last_sync": "2026-12-23T16:15+08:00",
   "status": "active (CONFIRMATION execution closeout CONDITIONALLY_ACCEPTED; RECOVERY & INTEGRATION in progress; overall scientific closeout NOT_ACCEPTED)",
   "tests": {
-    "unified": 237,
-    "total": 237,
-    "verified_at": "2026-12-23T15:32+08:00",
+    "unified": 239,
+    "total": 239,
+    "verified_at": "2026-12-23T16:10+08:00",
     "command": "pytest tests/unified -q -p no:cacheprovider",
-    "note": "237 passed (227 + 10 RCI recovery tests)"
+    "note": "239 passed (227 + 12 RCI recovery tests; added RCI16 audit/pilot and RCI17 incident/tag-guard tests)"
   },
   "assets": {
-    "registered": 259,
-    "wp_links": 286,
+    "registered": 261,
+    "wp_links": 290,
     "canonical_errors": 0,
     "hash_mismatches": 0,
-    "verified_at": "2026-12-23T15:30+08:00",
-    "note": "RCI14 asset registered; total 259, links 286"
+    "verified_at": "2026-12-23T16:10+08:00",
+    "note": "RCI16 assets registered (RCI16_LI_SALT_FF_AUDIT, RCI16_SALT_MD_PILOT); total 261, links 290; re-registered after audit v2.1 fix (system_builds recorded True separately from optional nb readout)"
   },
   "wp_register": {
     "v1_0_total": 130,
@@ -330,7 +330,7 @@
       "RCI13": "DONE for r2SCAN-3c/SMD STAB: job 5322096 COMPLETED at trans-derived ligand-centred relaxed EC2 radical geometry, lowest stability eigenvalue +7.611e-02 -> wavefunction stable; E=-692.267320806796 Eh, S2=0.753746, 00:01:07 (0.0744 core-h). Higher-level wB97X/TZVP EC2 trans Opt+AnFreq NOT yet done.",
       "RCI14": "DONE_WITH_LIMITATION: CN=3 cation wB97X-D4/def2-TZVP/SMD AnFreq (5322095, 00:32:30, 2.1667 core-h) completed: 93 modes with ONE imaginary mode -11.13 cm-1 -> cation geometry is a shallow saddle, not a verified minimum. Provisional: electronic adiabatic EA +0.9492 eV (AnFreq energy)/+0.9494 (Opt); ZPE-corrected EA +0.9779 eV (dZPE +0.0287); H-based +0.9508; G-based +1.0187. Cation re-optimization at wB97X needed for verification.",
       "RCI15": "PARTIAL_DONE: Hirshfeld spin populations for n2 CN4 vertical (Li 0.2736) and relaxed (Li 0.6274) two-bidentate DME reduced state (jobs 5322556/5322557, r2SCAN-3c/SMD, 0.1978 core-h); partition hierarchy Mulliken>Hirshfeld/Loewdin>Voronoi; vertical non-Li-localized in all schemes. NDO not done (needs wavefunction-level analysis).",
-      "RCI16": "BLOCKED_INPUT: no validated Li-salt ion force-field parameters/topology in workspace",
+      "RCI16": "PARAMETERS_AVAILABLE_BUT_UNVALIDATED + EXPLORATORY MD PILOT DONE: earlier claim 'no Li parameters' was wrong (SMIRKS use atomic-number syntax [#3+1:1]). openff-2.1.0 has Li+ LibraryCharge +1 e, vdW sigma 1.826 A eps 0.02799 kcal/mol, halide params; NAGL assigns PF6-/TFSI-/FSI- charges summing -1.0. Pilot: 100 EC + 6 Li+ + 6 PF6- (1048 atoms, box 2.3458 nm, 1.25 g/cm3, 298.15 K), 3 seeds x (10 ps equil + 40 ps prod) + 1 seed x (20 ps equil + 120 ps production) on CPU. Li-O first peak 0.195-0.205 nm, Li-O coordination 2.09/2.13/2.34/2.49 (mean 2.26, sd 0.18); Li-F first peak 0.215 nm, Li-F coordination 5.33/4.97/4.83/4.64 (mean 4.94, sd 0.30) -> contact ion pairs. EXPLORATORY ONLY: ion parameters are generic SAGE, not validated against experiment; runs short and not convergence-checked; no NPT. RCI16 validation status remains BLOCKED_INPUT.",
       "RCI17": "PENDING: multi-seed MD convergence/error separation requires new MD runs"
     },
     "evidence_status": {
@@ -415,7 +415,7 @@
       "spin_integral": "PASS (0.9997)",
       "grid_convergence": "PASS",
       "independent_audit": "NOT_YET",
-      "tests": "174 passed"
+      "tests": "239 passed"
     },
     "resource_status": {
       "hpc_queue": "1 running (cfm03 tight NumFreq 5285504)",
@@ -541,6 +541,18 @@
       "item": "RCI14 CN=3 cation is a shallow saddle at wB97X/TZVP",
       "issue": "The CN=3 cation geometry (5301368 Opt, ORCA default criteria) was used as the cation reference for the CN=3 adiabatic EA (+0.9494 eV) and ZPE-corrected EA.",
       "action": "AnFreq 5322095 shows 1 imaginary mode -11.13 cm-1 -> cation is a shallow saddle, not a verified minimum. CN=3 ZPE-corrected EA recorded as provisional +0.9779 eV (H 0.9508, G 1.0187); electronic adiabatic EA +0.9492/+0.9494 eV carries ~0.01-0.03 eV geometry uncertainty. CN=3 radical minimum (5301725, 0 imaginary) unaffected. Need wB97X cation re-optimization."
+    },
+    {
+      "date": "2026-12-23",
+      "item": "RCI16 earlier 'no Li parameters' claim was wrong",
+      "issue": "Audit v1 searched SMIRKS for the element symbol 'Li' and concluded the workspace had no Li-salt parameters.",
+      "action": "SMIRKS use atomic-number syntax [#3+1:1]: openff-2.1.0/unconstrained-2.1.0/2.2.1 LibraryCharges give Li+ +1.0 e and vdW has [#3+1:1] sigma 1.826342 A / epsilon 0.0279896 kcal/mol; halides [#9X0-1]/[#17X0-1]/[#35X0-1]/[#53X0-1] exist. NAGL assigns PF6-/TFSI-/FSI- charge sums -1.0 and openff systems build (Li+ 1, Li++PF6- 8, Li++PF6-+EC+DME 34 particles). But these are generic neutral-organic SAGE parameters with no Li+/anion experimental validation in the workspace -> validation status stays BLOCKED_INPUT. Audit evidence corrected (system_builds was mis-recorded False because the optional particle readout raised TypeError; now recorded True with separate nb_params_extract_error). Exploratory pilot only: 100 EC + 6 Li+ + 6 PF6-, 4 seeds 40-120 ps, Li-O CN 2.26 (sd 0.19), Li-F CN 4.94 (sd 0.29); NOT usable as evidence on real LiPF6/EC."
+    },
+    {
+      "date": "2026-12-23",
+      "item": "RCI17: historical methanol dipole-decomposition output overwritten; reconstructed partially",
+      "issue": "Timing benchmark of md_dipole_decomposition.py (--n-mol 64 --equil-ps 2 --prod-ps 10 --seed 991) wrote to the fixed filename U11_D04_methanol_dipole_decomp.json and overwrote the historical 216-molecule / 30 ps + 200 ps run (data source of CFM15 run_length_sensitivity.methanol and CFM16).",
+      "action": "File rebuilt from registered CFM15_PURE_MD_CONVERGENCE.json (cross-checked with U11_D04_METHANOL_LENGTH_CONVERGENCE.json, U11_L3_GK_LEDGER.json, U11_STATUS_SNAPSHOT.json): n_molecules 216, equil 30.0, prod 200.0, n_samples 10000, box 2.439, kirkwood_g 2.946, block_se 0.533, epsilon_same_run 15.213, cross_over_total 0.6606004705486984. Lost raw fields set to null (self_term_sum_mu2, cross_term, total_M2, mean_mu2_per_molecule, timing_s); provenance_RCI17_RECOVERY block added. Overwritten benchmark output (n=64, 10 ps, eps 2.832, g 2.364) invalid and discarded (session log only). Re-ran CFM16 script: methanol row unchanged (-2.65%). md_dipole_decomposition.py now has --tag writing U11_D04_<solvent>_<tag>_dipole_decomp.json (never overwrite frozen historical files) + fixed switching distance + CPU threads. 07_runs is not in git: reconstruction is local-only. No registered evidence or conclusion was changed; see docs/RCI17_MD_INCIDENT_RECORD.md."
     }
   ],
   "confirmation_closeout": {
@@ -612,7 +624,7 @@
   },
   "recovery_integration": {
     "date": "2026-12-23",
-    "status": "IN_PROGRESS (P0 + zero-compute P1 done; RCI13/14/15 done with limitations; RCI08 blocked by missing original text; RCI16 blocked by missing ion parameters; RCI17 pending)",
+    "status": "IN_PROGRESS (P0 + zero-compute P1 done; RCI13/14/15 done with limitations; RCI16: generic Li+ nonbonded parameters + halide parameters exist but are NOT validated -> validation BLOCKED_INPUT, exploratory LiPF6/EC pilot done (NOT a scientific result); RCI08 blocked by missing original text; RCI17: incident recorded (historical methanol dipole file overwritten, reconstructed partially), new multi-seed DMSO MD running)",
     "tasks": {
       "RCI01": "DONE: ZPE-corrected CN=4 wB97X/TZVP EA corrected +0.5869 -> +0.6161 eV (EA_elec 0.6015 + ZPE_cat-ZPE_rad 0.0146); H 0.6125, G 0.6394 unchanged",
       "RCI02": "DONE: n=3 unified initial-state reference: CN=5->A diss +0.4748, CN=6->A diss +0.2661, CN=6->B retained -0.1717, CN=5->B +0.0370; caveats frequency/STAB/fragment limit",
@@ -629,7 +641,7 @@
       "RCI13": "DONE for r2SCAN-3c/SMD STAB: job 5322096 COMPLETED at trans-derived ligand-centred relaxed EC2 radical geometry, lowest stability eigenvalue +7.611e-02 -> wavefunction stable; E=-692.267320806796 Eh, S2=0.753746, 00:01:07 (0.0744 core-h). Higher-level wB97X/TZVP EC2 trans Opt+AnFreq NOT yet done.",
       "RCI14": "DONE_WITH_LIMITATION: CN=3 cation wB97X-D4/def2-TZVP/SMD AnFreq (5322095, 00:32:30, 2.1667 core-h) completed: 93 modes with ONE imaginary mode -11.13 cm-1 -> cation geometry is a shallow saddle, not a verified minimum. Provisional: electronic adiabatic EA +0.9492 eV (AnFreq energy)/+0.9494 (Opt); ZPE-corrected EA +0.9779 eV (dZPE +0.0287); H-based +0.9508; G-based +1.0187. Cation re-optimization at wB97X needed for verification.",
       "RCI15": "PARTIAL_DONE: Hirshfeld spin populations for n2 CN4 vertical (Li 0.2736) and relaxed (Li 0.6274) two-bidentate DME reduced state (jobs 5322556/5322557, r2SCAN-3c/SMD, 0.1978 core-h); partition hierarchy Mulliken>Hirshfeld/Loewdin>Voronoi; vertical non-Li-localized in all schemes. NDO not done (needs wavefunction-level analysis).",
-      "RCI16": "BLOCKED_INPUT: no validated Li-salt ion force-field parameters/topology in workspace",
+      "RCI16": "PARAMETERS_AVAILABLE_BUT_UNVALIDATED + EXPLORATORY MD PILOT DONE: earlier claim 'no Li parameters' was wrong (SMIRKS use atomic-number syntax [#3+1:1]). openff-2.1.0 has Li+ LibraryCharge +1 e, vdW sigma 1.826 A eps 0.02799 kcal/mol, halide params; NAGL assigns PF6-/TFSI-/FSI- charges summing -1.0. Pilot: 100 EC + 6 Li+ + 6 PF6- (1048 atoms, box 2.3458 nm, 1.25 g/cm3, 298.15 K), 3 seeds x (10 ps equil + 40 ps prod) + 1 seed x (20 ps equil + 120 ps production) on CPU. Li-O first peak 0.195-0.205 nm, Li-O coordination 2.09/2.13/2.34/2.49 (mean 2.26, sd 0.18); Li-F first peak 0.215 nm, Li-F coordination 5.33/4.97/4.83/4.64 (mean 4.94, sd 0.30) -> contact ion pairs. EXPLORATORY ONLY: ion parameters are generic SAGE, not validated against experiment; runs short and not convergence-checked; no NPT. RCI16 validation status remains BLOCKED_INPUT.",
       "RCI17": "PENDING: multi-seed MD convergence/error separation requires new MD runs"
     },
     "artifacts": [
@@ -654,7 +666,10 @@
       "RCI18_RECOVERY_INTEGRATION_AUDIT.json",
       "RCI13_EC2_LIGAND_STAB.json",
       "RCI15_HIRSHFELD_PARTITION.json",
-      "RCI14_CN3_CATION_FREQ.json"
+      "RCI14_CN3_CATION_FREQ.json",
+      "RCI16_LI_SALT_FF_AUDIT.json",
+      "RCI16_SALT_MD_PILOT.json",
+      "docs/RCI17_MD_INCIDENT_RECORD.md"
     ],
     "ledger": {
       "total_core_hours": 406.47,
