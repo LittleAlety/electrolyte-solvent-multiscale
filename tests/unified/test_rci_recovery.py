@@ -280,6 +280,23 @@ def test_rci15_ndo_analysis_vertical_vs_relaxed():
     assert any(j["job_id"] == "5333682" and j["core_hours"] == 0.1056 for j in led["jobs"])
 
 
+def test_rci14_dme_cn3_cn4_unified_thermochemistry():
+    t = _j("RCI14_DME_CN3_CN4_THERMO.json")
+    rel = t["relative_energy_CN3_minus_CN4_eV"]
+    assert rel["radical"] == {"dE": 0.1423, "dZPE": -0.0238, "dH": 0.1298, "dG": 0.0958}
+    assert rel["cation"] == {"dE": 0.4896, "dZPE": -0.0084, "dH": 0.4937, "dG": 0.4434}
+    ea = t["electron_affinities_eV"]
+    assert ea["CN4"]["electronic_eV"] == 0.6015 and ea["CN4"]["ZPE_corrected_eV"] == 0.6161 and ea["CN4"]["G_based_eV"] == 0.6394
+    assert ea["CN3"]["electronic_eV"] == 0.9488 and ea["CN3"]["ZPE_corrected_eV"] == 0.9789 and ea["CN3"]["G_based_eV"] == 0.9871
+    assert ea["CN4"]["H_based_eV"] == 0.6125 and ea["CN3"]["H_based_eV"] == 0.9764
+    assert t["EA_difference_CN3_minus_CN4_eV"] == {"electronic_eV": 0.3473, "ZPE_corrected_eV": 0.3628, "H_based_eV": 0.3639, "G_based_eV": 0.3477}
+    assert "CN=4 remains the lowest reduced isomer" in t["findings"]["verdict"]
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert "RCI14_DME_CN3_CN4_THERMO.json" in r18["tasks"]["RCI14"] and "0.0958" in r18["tasks"]["RCI14"]
+    doc = (WS / "05_code/electrolyte-solvent-multiscale/docs/CFM_ORIGINAL_20_QUESTIONS.md").read_text(encoding="utf-8")
+    assert "ΔG=+0.0958 eV" in doc and "EA_G：CN=4 0.6394、CN=3 0.9871 eV" in doc
+
+
 def test_rci16_li_salt_ff_audit_and_exploratory_pilot():
     a = _j("RCI16_LI_SALT_FF_AUDIT.json")
     ff = a["checks"]["forcefields"]
