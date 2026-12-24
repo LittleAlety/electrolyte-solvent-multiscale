@@ -1,6 +1,6 @@
 # UER v1.1 — RECOVERY & INTEGRATION 统一证据审计（RCI18；2026-12-23 首轮进展）
 
-本文件汇总用户验收意见列出的 RCI01–RCI18 的执行状态、更正内容、证据文件与仍开放项。**不宣布 UER 整体科学结题**：CONFIRMATION 执行阶段 CONDITIONALLY_ACCEPTED；DME 垂直弥散—弛豫集中 CONDITIONALLY_SUPPORTED；EC 配体中心还原态为重要新证据、待高层级确认；多尺度信息独立增益 NOT_ESTABLISHED；MPIST NOT_IDENTIFIABLE；整体 NOT_ACCEPTED。
+本文件汇总用户验收意见列出的 RCI01–RCI18 的执行状态、更正内容、证据文件与仍开放项。**不宣布 UER 整体科学结题**：CONFIRMATION 执行阶段 CONDITIONALLY_ACCEPTED；DME 垂直弥散—弛豫集中 CONDITIONALLY_SUPPORTED；EC 配体中心还原态 CONDITIONALLY_SUPPORTED（r2SCAN + wB97X 自旋密度均配体中心；wB97X 自由基与阳离子均频率验证极小、EA 极小到极小为正；单构象/SMD/RRHO，未认证中心切换）；多尺度信息独立增益 NOT_ESTABLISHED；MPIST NOT_IDENTIFIABLE；整体 NOT_ACCEPTED。
 
 ## 1. RCI01–RCI09（P0）状态
 

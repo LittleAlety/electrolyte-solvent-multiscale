@@ -721,7 +721,7 @@
     "verdict": {
       "CONFIRMATION_execution": "CONDITIONALLY_ACCEPTED",
       "DME_vertical_diffuse_relaxed_compact": "CONDITIONALLY_SUPPORTED",
-      "EC_ligand_centred_reduced_state": "IMPORTANT_NEW_EVIDENCE_PENDING_HIGHER_LEVEL_CONFIRMATION",
+      "EC_ligand_centred_reduced_state": "CONDITIONALLY_SUPPORTED (ligand-centred reduced state): r2SCAN-3c/SMD (VorLi 0.0142, Loewdin Li 0.0329) and wB97X-D4/def2-TZVP/SMD spin density (job 5351141: VorLi 0.0140, rms 2.788 A, Loewdin Li 0.0407) both place the trans-derived reduced state on the ligands; both the wB97X radical and the wB97X cation are frequency-verified minima; wB97X adiabatic EA is positive minimum-to-minimum (electronic +1.7600, ZPE-corrected +1.8427 eV). Limits: single conformer, SMD continuum, RRHO 298.15 K; no certified centre SWITCHING (cis/trans centre differences remain; no path/barrier between two centres computed).",
       "multiscale_information_independent_gain": "NOT_ESTABLISHED",
       "MPIST": "NOT_IDENTIFIABLE",
       "overall_scientific_closeout": "NOT_ACCEPTED"
