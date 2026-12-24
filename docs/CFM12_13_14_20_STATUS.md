@@ -15,7 +15,7 @@
 - **为何未启动**：wB97X-D4/def2-TZVP 单个 33 原子自由基的 Opt+AnFreq+密度实测 15.29 core-h（约 2.5–3.5 h 墙钟）；对剩余 6–8 个态（部分需重新 Opt 才有 wB97X 驻点）估计 60–120 core-h，且 49 原子体系的解析 Hessian 已出现数值崩溃（CFM09 A）。本阶段预算优先给了 CFM03/08/09/10 的关键闭环；CFM12 未在剩余预算内执行。**未做任何 CFM12 作业。**
 - **解锁条件**：先对目标态在 wB97X/TZVP 重优化（每个 ~10 core-h），再做 AnFreq（每个 ~4–10 core-h）；或对选定的 1–2 个态定向验证（约 15–30 core-h）。
 
-## CFM13 / CFM14 — 含盐体系的液相 MD（RCI16 更正：参数存在但未验证；仅探索性试点）
+## CFM13 / CFM14 — 含盐体系的液相 MD（RCI16：2026-12-24 转入主动文献恢复；OpenFF+NAGL 试点仅探索性）
 
 - **目标（既有计划）**：在含 Li⁺ 盐（如 LiPF6/LiTFSI/LiBF4/LiFSI/LiClO4）的电解液中做 MD，检验离子对溶剂化/介电的影响。
 - **输入核查（工作区）**：
@@ -32,3 +32,5 @@
 - **BR02 回顾性外部检查**：冻结 design06-only L0 模型（point-level MAE：Ridge 12.62、GPR 11.57、零基线 11.57；system dev_mean：observed 11.569、Ridge 8.087、GPR 2.121）——L0 端点模型对强非理想体系明显低估（RCI10 进一步：以 119 对 design06 训练的 eps 端点模型预测 BR02 dev_mean 仅 4.38–5.66，误差 −6 ~ −7）。这是**回顾性、单体系**检查，不是盲测，也不是广泛外部基准。
 - **仍未恢复**：E01 筛查的另外 5 个候选（2022–2024 年二元/混合物介电研究）未取得原始数值，仍为候选、未进入分析。
 - **影响**：CFM21 的纯液体 L0 结论只适用于 100 纯液体面板（见 RCI07）；CFM22 的 n=9 L1 表已恢复（RCI06/RCI11：历史 LOO ΔR² +0.485 可复现，但共享溶剂分组后仍为探索性，非独立确认）；CFM23–25 的旧 NOT_ESTIMABLE 只针对纯液体面板，混合物面板覆盖与共同样本见 RCI12；K6（L0 跨家族不足）仍开放。
+
+**2026-12-24 追加（RCI16 文献恢复）**：已从开放获取文献恢复并登记两套电解液力场的非键参数与协议——TraPPE 扩展（Luo et al. JPCB 2023, 127, 2224；LiPF6 + EC/PC/DMC/DEC/DME，UA，σ/ε/q 完整）与 OPLS-AA 调参（Tripathi & Milner Chem Sci 2024, 15, 16176；LiPF6 + DMC，含 5 个特殊交叉对、背景介电 ε=2）。仍缺 SI/GitHub 键合文件、组合规则显式声明、OPLS-TM 的 EC 参数及 Lehnert 2025 的缩放/参数表 → 尚无完整可复现力场；验证限电荷中性算术校验，MD 复现/验证未运行。**OpenFF-2.1.0 + NAGL 盐 MD 试点保持 EXPLORATORY ONLY**，不追认。详见 `docs/ELECTROLYTE_FORCE_FIELD_COMPATIBILITY.md`、`08_evidence/07_分子间相互作用/ELECTROLYTE_FORCE_FIELD_*`。

@@ -1,0 +1,88 @@
+# ELECTROLYTE_FORCE_FIELD_COMPATIBILITY — 电解液力场家族兼容性、恢复状态与验证协议（RCI16，2026-12-24）
+
+> 本文件是 RCI16「主动文献恢复」阶段的兼容性与验证协议审计。配套文件：
+> - 参数登记表：`08_evidence/07_分子间相互作用/ELECTROLYTE_FORCE_FIELD_REGISTRY.csv`
+> - 出处/许可/恢复范围：`08_evidence/07_分子间相互作用/ELECTROLYTE_FORCE_FIELD_PROVENANCE.json`
+> - 实验验证对照：`08_evidence/07_分子间相互作用/ELECTROLYTE_EXPERIMENTAL_VALIDATION.csv`
+>
+> **总状态**：文献检索与零新增生产计算的参数/兼容性审计已执行；**尚未**得到一套在本工作区中完整到可直接复现（含全部 bonded 项）的文献力场。**不把不同力场的离子与溶剂参数任意拼接**；未从原文取得的数值一律标 `NOT_RECOVERED`，不做推测填充。
+
+## 1. 五篇指定文献的恢复结果
+
+| source_id | 文献 | 获取情况 | 恢复到的内容 | 仍缺 |
+|---|---|---|---|---|
+| `TRA-2023` | Luo Z. et al., *Extension of the TraPPE Force Field for Battery Electrolyte Solvents*, J. Phys. Chem. B 2023, 127, 2224–2236. DOI [10.1021/acs.jpcb.2c06993](https://doi.org/10.1021/acs.jpcb.2c06993), PMC10026065，开放获取 | 正文 HTML 已取；SI Table S1 通过检索片段核实；SI PDF 与 GitHub 仓库 `SB8/trappe-electrolyte` 未能取回（下载页/SI PDF 不可解析、GitHub 连接被重置） | **LiPF6 的 Li⁺/P/F 的 σ、ε、电荷**（OPLS-AA 盐参数，原文明确与 TraPPE 扩展溶剂配套使用）；**EC、PC、DMC、DEC、DME 的 UA 位点 σ、ε、电荷**（Table 1，DME 的 C3/C4 行由检索片段补齐）；模拟协议（见 §4） | SI/GitHub 中的 `ffbonded.itp`、`itp/`、`ffnonbonded.itp`（键/角/二面角数值、组合规则显式声明）；Table 2 逐项数值（仅得摘要 ~15% 平均绝对误差） |
+| `OPLS-TM-2024` | Tripathi P., Milner S.T., *Efficient simulations of mobility matrices for electrolytes by applying forces*, Chem. Sci. 2024, 15, 16176–16185. DOI [10.1039/d4sc03325f](https://doi.org/10.1039/d4sc03325f), PMC11409910，开放获取 | 正文 HTML 已取（含 Table 1、Table 2、Table 3） | **OPLS-AA（经作者针对 LiPF6/DMC 调参）的非键参数**：Li⁺、P、F 的 σ/ε/q；DMC 的 Ox、Cx、Os、C、H 的 σ/ε/q；**特殊交叉对** Li–Ox、Li–P、Li–Os、F–H、F–Cx；**背景介电常数 ε=2**（全部电荷被屏蔽，作者称约 0.71 缩放）；协议（0.75 M、8 nm 立方、4 ns NVT + 10 ns NPT + 500 ns NVT、300 K、聚类判据 Li–P 首谷 0.4 nm）；Table 2 电导/迁移数与 Table 3 自扩散对照 | **EC 的 LJ/电荷**（原文说取自 Kumar et al. 的 EC 参数并依结构相似移用于 DMC；该 EC 表未在恢复到的正文中出现）；OPLS-AA 键合项；混合规则显式声明 |
+| `OPLS-HAN-2019` | Han S., *Structure and dynamics in the lithium solvation shell of nonaqueous electrolytes*, Sci. Rep. 2019, 9, 5555. DOI [10.1038/s41598-019-42050-y](https://doi.org/10.1038/s41598-019-42050-y), PMC6447571，开放获取 | 正文 HTML 已取（Methods、结构/动力学结果） | 方法学：LAMMPS；溶剂用 OPLS/AA（原文引 refs 15,48）；**Lorentz–Berthelot 组合规则**；LJ 截断 10 Å；PPPM；NVT；1 M LiPF6 / EC:DMC（χ_EC 10%–60%）、300 K。结果：Li–O_c 首峰 2.06 Å（EC）/2.09 Å（DMC）；第一溶剂壳配位总数 5.1→5.6；EC/DMC 停留时间数十 ps（与 2D-IR 定性一致）；PF6⁻ 数 ns | **无任何数值型 LJ/电荷参数表**（原文未列，仅引 refs 15,48，本 pass 未追回）→ 不能据此单独复现 |
+| `LEH-2025` | Lehnert L. et al., *Combining Molecular Dynamics and Experimental Methods for the Parametrization of Binary Carbonate-Based Electrolytes*, J. Electrochem. Soc. 2025, 172, 050523. DOI [10.1149/1945-7111/add381](https://doi.org/10.1149/1945-7111/add381)（另 arXiv:2512.13225），开放获取 | 正文首页/摘要/理论段已取；PDF 与 SI 未能解析 | 方法框架：**不可极化 OPLS + 经优化的常数离子电荷缩放因子**；体系 LiPF6 / EC:EMC（3:7 wt）、EC:DMC:PC（27:63:10 vol）、EC:EMC:MP（2:6:2 vol）；c=0.1–3.0 M、T=−20…20 °C；电导、浓差电池、eNMR、Green–Kubo Onsager 系数；高浓度 3.0 M 时电导被高估（检索片段） | **电荷缩放因子具体数值、全部 LJ/电荷/键合参数表、逐项验证数值** 未提取 → 仅「已识别」 |
+| `FAT-2024` | Fattebert J.-L., Alzate-Vargas L., *Communication—First-Principles Simulations of LiPF6 Decomposition in Ethylene Carbonate-Based Electrolytes*, J. Electrochem. Soc. 2024, 171, 080505. DOI [10.1149/1945-7111/ad69ca](https://doi.org/10.1149/1945-7111/ad69ca)，开放获取 CC BY 4.0 | 正文已取（摘要、理论段） | **不是经典力场参数来源**：FPMD（PBE/ONCV 赝势/MGmol）研究 LiPF6→LiF+PF5 分解势垒；经典 MD 预处理用 LAMMPS + OPLS（系数引自其 ref [5]）；条件 13 EC + 1 LiPF6（约 1 M）、初始密度 1.26 g/cm³、NPT 1 ns @ 400 K + 2 ns NVT。结论：更高的连续介电常数与**显式溶剂**都降低势垒 | 经典参数值（不适用）；势垒具体数值未提取 |
+
+> 检索工具限制说明：本环境 `web_fetch` 对 PDF（IOP、arXiv、SI）返回「unsupported content type / preparing to download」，GitHub 页面连接被重置（ECONNRESET）；因此只得到了 HTML 正文与搜索引擎索引片段能覆盖的部分。未恢复的内容已逐项列入 provenance 的 `not_recovered`，未做任何数值猜测。
+
+## 2. 参数完整性与可复现性分级
+
+| source_id | 非键（σ, ε, q） | 特殊交叉对 | 键/角/二面角 | 组合规则 | 1–4 缩放 | 长程静电 | 电荷缩放 | 综合状态 |
+|---|---|---|---|---|---|---|---|---|
+| `TRA-2023` | **完整**（LiPF6 + EC/PC/DMC/DEC/DME） | 未声明特殊对（是否为零需看 repo） | **仅指针**（LINCS 约束键长；SI/GitHub 未取回） | 未从正文取得（需在 GROMACS/Opls 约定下核对 repo 的 `[defaults]`） | 1–4 库仑 ×0.5；1–4 LJ 排除（已从 Methods 取得） | Ewald | 无缩放（ESP 电荷，B3LYP-D3/aug-cc-pVTZ，r_p=0.08 nm；UA 中 H 电荷为 0） | **非键完整、键合缺失 → 不能直接复现** |
+| `OPLS-TM-2024` | **LiPF6 + DMC 完整**；EC 缺 | **有**（5 对，已登记） | 仅标准 OPLS-AA 约定，无数值 | 未声明（OPLS-AA 惯例为几何平均，须核对） | 未从正文取得（OPLS-AA 惯例 0.5，须核对） | PPPM（GROMACS 单位） | **背景介电 ε=2**（全部电荷约 0.71 倍屏蔽） | **LiPF6/DMC 非键完整，EC/键合缺 → 不能直接复现** |
+| `OPLS-HAN-2019` | **缺失**（未列表） | 无 | 无 | **Lorentz–Berthelot（已取得）** | 未取得 | PPPM | 未取得 | **仅方法/结果 → 不可复现** |
+| `LEH-2025` | 未提取 | 未提取 | 未提取 | 未提取 | 未提取 | 未提取 | 常数离子缩放因子（数值未提取） | **已识别 → 不可复现** |
+| `FAT-2024` | 不适用 | — | — | — | — | PPPM | — | **非参数来源** |
+| OpenFF-2.1.0 + NAGL（工作区） | 有（通用 SAGE 参数） | 无 | OpenFF/Interchange | OpenFF 默认 | OpenFF 默认 | PME | 固定电荷（NAGL） | **探索性对照；未经验证，不得追认** |
+
+**零新增生产计算的核查**（已执行，见 provenance 的 `consistency_checks`）：
+- 电荷求和：TRA-2023 的 LiPF6 总电荷 0（Li⁺ +1.00、P +1.34、F −0.39×6 → 阴离子 −1.00）；EC/PC/DMC/DEC/DME 各位点按多重度求和均为 0；OPLS-TM-2024 的 LiPF6 总电荷 0（阴离子 −1.00）、DMC 总电荷 0 → `all_charge_sums_neutral = true`。
+- 这只是**电荷中性算术**校验；没有做能量/力的数值验证，也没有拟合/调整任何参数。
+
+## 3. 兼容性规则（禁止任意拼接）
+
+1. **同一 `source_id` 内自洽使用**：`TRA-2023` 的 LiPF6 盐参数与 TRA-2023 的 EC/PC/DMC/DEC/DME 参数是原文实际配套使用的一套（原文明确：LiPF6 的 LJ/电荷取自 OPLS-AA 并同时被 Canongia Lopes & Padua 离子液体力场使用；溶剂为 TraPPE 扩展 + 优化电荷）。不得把 `TRA-2023` 的盐与 `OPLS-TM-2024` 的 DMC 或 `OPLS-HAN-2019` 的溶剂混用。
+2. **`OPLS-TM-2024` 的电荷处于 ε=2 的背景屏蔽下**（作者称约 0.71 倍）。不能把它的 Li/P/F 或 DMC 电荷与未屏蔽的 TRA-2023 电荷混用，也不能再叠加另一套电荷缩放。
+3. **`TRA-2023` 的溶剂是联合原子（UA）模型**：H 并入 CH₂/CH₃ 位点、H 电荷为 0；不得与全原子 OPLS-AA 的显式 H 参数混用，也不得把 UA 位点的 σ/ε 当作原子参数重新分配。
+4. **DME 在 TRA-2023 中是含醚氧的 TraPPE 模型**；OpenFF 的 DME 与之无关。
+5. **`TRA-2023` 与 `OPLS-TM-2024` 的 Li⁺ σ/ε 截然不同**（0.2126 nm/0.0765 kJ/mol vs 0.14424 nm/0.43154 kJ/mol）：说明 Li⁺ 参数高度依赖配套的阴离子/溶剂参数化，绝不能跨家族借换。
+6. **组合规则**：`OPLS-HAN-2019` 明确 Lorentz–Berthelot；TRA-2023 与 OPLS-TM-2024 在已恢复正文中未声明。使用前必须从原始 GROMACS `[defaults]`/`ffnonbonded.itp` 核对，不得用默认值猜测后宣称复现。
+7. **1–4 相互作用**：`TRA-2023` 明确 1–4 库仑 ×0.5、1–4 LJ 排除；其他家族未从正文取得，使用时必须按各自原始文件核对。
+8. **长程静电**：TRA-2023 = Ewald（LJ 截断 1.4 nm + `DispCorr=EnerPres`）；OPLS-TM-2024 = PPPM；OPLS-HAN-2019 = PPPM（LJ 截断 10 Å）；不同截断/长程方案会改变密度、ε、扩散与电导，验证时必须匹配原文。
+9. **极化处理**：TRA-2023、OPLS-TM-2024、OPLS-HAN-2019、LEH-2025 均为不可极化模型；OPLS-TM-2024 以背景 ε=2 近似电子极化；LEH-2025 用常数离子电荷缩放。不得把它们称为「极化力场」。
+10. **特殊交叉对**：`OPLS-TM-2024` 有 5 个偏离混合规则的 Li–Ox/Li–P/Li–Os/F–H/F–Cx 对，必须原样保留；其他家族在已恢复正文中未列特殊对。
+11. **EC 的相态**：纯 EC 熔点约 36–37 °C。TRA-2023 纯 EC 模拟在 **313 K**（高于熔点）进行；298 K 只用于**含盐体系**。不得默认 298.15 K 纯 EC 为稳定液相；用 298 K 纯 EC「复现密度」时须先确认相态/过冷协议。
+12. **许可/使用范围**：TRA-2023 为 ACS AuthorChoice/PMC 开放获取；OPLS-TM-2024 为 PMC 开放获取；OPLS-HAN-2019 为 Sci Rep 开放获取；add381 为 IOP 开放获取；ad69ca 明确 CC BY 4.0。恢复到的抓取未逐字捕获每个许可文本，再分发前须核对出版方页面；本工作区只在内部研究中引用/登记，不重分发原文或 SI 文件。
+
+## 4. 原文模拟协议（用于复现）
+
+- **TRA-2023**：GROMACS 2019.3（单精度）；TraPPE UA；所有键长用 LINCS 约束；LJ 截断 1.4 nm + EnerPres 尾校正；1–4 库仑 ×0.5、1–4 LJ 排除；Ewald。立方盒 ~8 nm；能量最小化 + NPT 4 ns（Berendsen，τ=1 ps，压缩率 5×10⁻⁵ bar⁻¹）平衡 + NPT 12 ns（Parrinello–Rahman）取数；v-rescale 恒温 τ=0.1 ps；P=1 bar；纯 PC/DMC/DME **303 K**，纯 EC **313 K**（高于熔点）；含盐 1 M LiPF6、**298 K**；每体系 5 个独立速度种子。电荷：B3LYP-D3/aug-cc-pVTZ（NWChem）ESP 拟合，r_p=0.08 nm，UA 中 H 电荷 0。
+- **OPLS-TM-2024**：GROMACS；OPLS-AA 调参 + 背景介电常数 ε=2；0.75 M LiPF6 / DMC 或 DMC:EC 等质量；8 nm 立方；最小化 + 4 ns NVT + 10 ns NPT + 500 ns NVT（300 K）；簇判据：Li⁺–PF6⁻ 的 **Li⁺–P RDF 第一极小 R=0.4 nm**；力大小 0.25 kT/Å/粒子（线性响应）；6 个重复 × 120 ns 做方法学比较。
+- **OPLS-HAN-2019**：LAMMPS；OPLS/AA 溶剂；PPPM；LJ 10 Å；Lorentz–Berthelot；NVT；1 M LiPF6、EC:DMC χ_EC 10%–60%、300 K；第一溶剂壳定义：碳环 O_c 半径 0.3 nm、PF6⁻ 的 P 原子半径 0.45 nm。
+- **LEH-2025 / FAT-2024**：见 provenance；LEH-2025 的 MD 细节未从正文全部取得；FAT-2024 的经典 MD 只是 FPMD 预处理（400 K、1 ns NPT + 2 ns NVT），不是力场验证协议。
+
+## 5. 验证协议（五步）执行状态
+
+| 步骤 | 内容 | 状态 | 说明 |
+|---|---|---|---|
+| 1 | 零新增生产计算：参数完整性与兼容性审计 | **DONE（本轮）** | 三份 CSV/JSON + 本文件；TRA-2023 非键完整、bonded 缺；OPLS-TM-2024 LiPF6+DMC 非键完整、EC/bonded 缺；OPLS-HAN-2019 无数值；LEH-2025 未提取；ad69ca 非参数来源 |
+| 2 | 小体系：能量、力、单位、组合规则与电荷验证 | **PARTIAL** | 已做电荷中性算术校验（全部通过）；**未做**能量/力数值校验（缺 bonded 拓扑与组合规则显式声明，且无 GROMACS 拓扑文件）。不用 OpenFF 的拓扑冒充文献力场 |
+| 3 | 复现原文纯液体/混合溶剂密度 | **NOT_RUN**（缺完整可复现拓扑；无 GROMACS；本轮不盲目扩算） | 原文报告 TRA-2023 的密度等五项平均绝对误差 ~15%；OPLS-TM-2024 的自扩散/电导有实验对照；但复现需要原始 itp/ffbonded |
+| 4 | 复现原文含盐体系配位结构与密度 | **NOT_RUN**（同上） | 原文报告：TRA-2023 的 EC/PC 完整溶剂壳、DMC 链状、DME 球状聚集体；OPLS-TM-2024 的 Li–O_c RDF；Han 2019 的 Li–O_c 峰 2.06/2.09 Å、配位总数 5.1→5.6 |
+| 5 | 实际资源允许时：扩散与电导验证 | **NOT_RUN**（依赖 2–4） | OPLS-TM-2024 有电导/自扩散对照（见 validation CSV）；LEH-2025 以电导拟合电荷缩放因子，不属独立验证 |
+
+**独立验证的界定**（写入 `ELECTROLYTE_EXPERIMENTAL_VALIDATION.csv` 的 `used_in_parameter_fit` / `independent_validation` 列）：
+- TRA-2023：电荷拟合使用了扩散系数/介电常数（用于选 r_p），因此扩散/ε 对比**不是完全独立**；密度/黏度/表面张力对照更独立；SI 中具体逐项数值未取回。
+- OPLS-TM-2024：渗透压数据被**直接用于调参**（Li–O_x LJ 与电荷），渗透压对照**不是独立验证**；电导（refs 51,52）与自扩散（ref 54）对照是独立实验比较（但仍需匹配浓度/温度）。
+- OPLS-HAN-2019：恢复到的正文没有给出定量实验对照，只有停留时间与 2D-IR 的定性一致性。
+- LEH-2025：常数离子电荷缩放因子以电导实验校准 → 电导不能作为独立验证；eNMR 迁移数对照是部分的独立比较（具体数值未提取）。
+- FAT-2024：非经典力场验证。
+
+## 6. CIP / SSIP / AGG 统计规范（写入后续含盐 MD 分析协议）
+
+- **禁止**用 Li–F 原子配位数替代离子对分类（旧探索性试点 RCI16_SALT_MD_PILOT.json 的 Li–F 配位数 4.94 只是最短程接触的原子计数，不是 CIP/SSIP/AGG 标签；该试点仍保持 `EXPLORATORY ONLY`）。
+- **按独立阴离子身份**分类：对每个 Li⁺，统计与其处于第一配位壳的**不同阴离子（PF6⁻ 按分子身份，不是按 F 原子）**数目；需要显式阴离子身份与归属（每个 F/P 属于哪个 PF6⁻）。
+- **预先定义的距离规则**：例如（待预注册，不在此处拍板数值）以 Li⁺–P（或 Li⁺–阴离子质心，或 Li⁺–最近两个 F 的联合条件）定义 Li⁺–阴离子接触判据；距离阈值须从相应力场的 Li–阴离子 RDF 首谷确定，并全程固定、不得数据驱动调参。OPLS-TM-2024 原文的 Li–P 第一极小 R=0.4 nm 可作为其**自身**的参考；TRA-2023 的盐配位尚未恢复阈值，需由该力场的 Li–P RDF 决定。
+- **分类**：CIP = 1 个接触阴离子且无溶剂隔开（按预定义）；SSIP = 阴离子不直接接触 Li⁺（被至少一个溶剂分子隔开）；AGG = ≥2 个阴离子/多个离子形成的聚集体。需同时报告各态比例及不确定度（多种子/块平均）。
+- 阈值、RDF 首谷来源、阴离子身份归属规则须在 MD 运行前写入预注册协议，而不是事后选择。
+
+## 7. 结论与下一步
+
+- **本轮完成**：五篇指定来源的主动恢复（3 篇开放正文取到方法/结果；1 篇取到非键参数表；1 篇为 FPMD 非参数来源）；生成 4 个交付文件；电荷中性自检通过；明确禁止拼接规则与 EC 相态/CIP-SSIP-AGG 规范。
+- **仍未完成（子任务级 BLOCKED_INPUT，不阻塞其他研究路线）**：TRA-2023 的 SI/GitHub bonded 与组合规则；OPLS-TM-2024 的 EC 参数与 bonded；OPLS-HAN-2019 的数值参数（经 refs 15,48）；LEH-2025 的电荷缩放因子与参数表；随后步骤 2 的数值能量/力检查与步骤 3–5 的 MD 复现/验证。
+- 工作区现有 OpenFF 2.1.0 + NAGL 盐 MD 试点保留为**探索性对照**，不追认为已验证模型。

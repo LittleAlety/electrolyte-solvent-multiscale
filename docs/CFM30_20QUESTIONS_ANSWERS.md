@@ -1,5 +1,7 @@
 # CFM30 — CONFIRMATION 阶段关键问题中文回答（20 条 FAQ；截至 2026-12-22 23:59）
 
+> **2026-12-24 更新**：用户已提供原始 CONFIRMATION Prompt 第十五部分的 20 问逐字权威版本；权威原文与基于真实证据的重新回答见 [CFM_ORIGINAL_20_QUESTIONS.md](CFM_ORIGINAL_20_QUESTIONS.md)（RCI08 = RECOVERED_VERBATIM）。本文件是按主题自拟的早期 FAQ，编号与原文不对应，不再作为验收依据，仅保留为历史主题索引。
+
 > 说明：本文件按 CONFIRMATION 阶段的核心科学问题（电子密度/自旋定位、方法与基组、构型竞争、n=3 与 EC 对照、MD/mixture、L0–L4 信息价值、MPIST/可辨识性）逐条给出**中文回答与状态**，每条均指向已登记证据。所有"更高层级/液相占比/自由能"等外推均明确标注为未做或 NOT_ESTIMABLE。**MPIST 的统一理论：NOT_ESTABLISHED；整体结题：NOT_ACCEPTED。** 原始任务书若列有逐字 20 问，请以本文件按主题对应引用。
 
 ## 一、电子密度、自旋与定域

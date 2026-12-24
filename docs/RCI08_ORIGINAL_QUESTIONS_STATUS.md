@@ -1,31 +1,45 @@
-# RCI08 — 原始 20 问逐字恢复状态（诚实结果：NOT_RECOVERED_VERBATIM）
+# RCI08 — 原始 20 问逐字恢复状态（已解除阻塞：RECOVERED_VERBATIM）
 
-日期：2026-12-23。状态：**原始逐字 20 问未在工作区找到；需要用户提供原始问题清单或原始任务书文件。** 本文件记录检索范围、找到的替代物及其局限，不用重建文本冒充原文。
+日期：2026-12-24。状态：**RECOVERED_VERBATIM** —— 用户于 2026-12-24 提供了 UER v1.1 — CONFIRMATION 原始执行 Prompt 第十五部分「最终科学问题」的 20 问逐字权威文本；本仓库已按原文保存并重新回答。
 
-## 1. 已执行的检索（2026-12-23，零计算）
+## 1. 权威逐字文本与交付物
 
-检索词（含中文/英文，覆盖大小写与变体）：`20 个问题`、`20个问题`、`20 问`、`20问`、`二十问`、`二十个问题`、`20 questions`、`twenty questions`、`Q20`、`Q01`、`Q1.`；以及 `CFM30`、`CFM01`、`CFM27`、`CONFIRMATION`、`UER v1.1`、`电子亲和能`。
+- **逐字原文 + 基于真实证据的重新回答**：`docs/CFM_ORIGINAL_20_QUESTIONS.md`
+  - 每条包含：原文（逐字，不改写编号 1–20）→ 直接回答 → 定量科学证据 → 数据与证据 ID → 竞争解释 → 适用域 → 尚未解决的问题 → 最终科学判定。
+- **机器可读证据**：`08_evidence/07_分子间相互作用/RCI08_ORIGINAL_20_QUESTIONS_RECOVERED.json`（逐字 questions 数组 + answers_summary 判定）。
+- 此前的 `docs/CFM30_20QUESTIONS_ANSWERS.md` 是按主题自拟的 FAQ，**不再作为验收依据**，仅保留为历史主题索引（文件头已注明）。
 
-检索位置与结果：
-- `05_code/electrolyte-solvent-multiscale/docs/**`：仅发现阶段总结、CFM30 独立审计与 `CFM30_20QUESTIONS_ANSWERS.md`（这些是本阶段自己写的回答/摘要，不是原始 20 问来源）。
-- `00_project_management/**`：未发现 CFM 任务书或 20 问清单；命中的是更早期 ML/HB 计划文件中的"20 个"无关表述（如 20 个新体系、20 个 salt/ion pair）。
-- `01_literature/**`、`02_literature_search/**`、`04_research_topics/**`、`09_papers/**`：未发现 UER v1.1 CONFIRMATION 的 20 问文本。
-- `03_ai_logs/**`（含 `01_原始会话/HB/DSH会话归档-2026-11-22-LEAD与lead2.md`、`DSH会话归档-2026-12-18-全部会话.md`、`05_会话摘要与交接/**`）：检索 `CFM30/CFM01/20问/20 questions/Q20/...` 无相关命中；这些归档属于 HB/ML 旧阶段。
-- `05_code/electrolyte-solvent-multiscale/scripts/**`、`tests/**`、`outputs/**`：只有本阶段的 `cfm*`/`rci*` 脚本与测试，没有问题清单文件。
-- 文件名检索：`*question*`、`*20问*`、`*cfm*` 等：未发现原始 20 问文件。
+## 2. 原检索与阻塞历史（保留以备审计）
 
-## 2. 现有替代物及其局限
+- 2026-12-23 曾全面检索工作区（`docs/`、`00_project_management/`、`01_literature/`、`02_literature_search/`、`04_research_topics/`、`09_papers/`、`03_ai_logs/`、`scripts/`、`tests/`、`outputs/` 及文件名），未找到原始 20 问；当时唯一替代物是自拟 FAQ，故如实标为 `NOT_RECOVERED_VERBATIM / BLOCKED_INPUT`。
+- 2026-12-24 用户在恢复指令中给出逐字 20 问 → 阻塞解除，状态更新为 `RECOVERED_VERBATIM`。
 
-- `docs/CFM30_20QUESTIONS_ANSWERS.md`（已在前一轮编写）：20 条按主题自拟的问答（电子结构定域、方法/基组、构型竞争、n=3/EC2、液相/MD、L0–L4、MPIST/可辨识性）。它不是逐字原文，问题措辞与顺序由作者按阶段主题组织；**不能当作原始 20 问的逐字恢复**。
-- `docs/CFM_CONFIRMATION_STAGE_SUMMARY.md`、`CFM30_INDEPENDENT_AUDIT.md`：阶段级审计与结论，不是问题清单。
+## 3. 20 问判定速览（详见 `CFM_ORIGINAL_20_QUESTIONS.md`）
 
-## 3. 判定与所需输入
+| # | 问题（逐字原文见交付文件） | 最终判定（简） |
+|---|---|---|
+| 1 | CN=4 电子附着后真实电子密度变化发生在哪里 | 支持（含分区依赖）：垂直弥散（VorLi 0.0207、rms 3.636 Å）→ 弛豫向 Li 收缩但仍扩展（VorLi 0.3851、rms 2.842 Å）；非 Li 定域、非单溶剂定域 |
+| 2 | 自旋密度与片段净电子数变化为何给出不同判定 | 已解释：不同物理量（α−β 自旋 vs 总电子变化）；CN=4 弛豫自旋 Löwdin 0.830 vs 附着 0.715；两者都真实，另有分区/阈值依赖 |
+| 3 | 差异属于电子重排还是电子接受中心改变 | 尚未验证 / NOT_ESTABLISHED：观测为几何弛豫驱动的连续电子重排；EC2 cis/trans 仅示构型依赖的中心差异 |
+| 4 | 增广基组是否改变电子态身份 | 基组敏感：TZVPD 使垂直 EA −0.0429→+0.8821 eV、密度更弥散（VorLi 0.040→0.0018、rms 3.384→4.474 Å）；STAB 数值发散→ABSTAIN，身份尚未验证 |
+| 5 | 更高层级方法是否保持 CN=4 的 EA 边界现象 | 结果不支持：wB97X 绝热 EA +0.6015（ZPE +0.6161）vs r2SCAN +0.6248；负 EA 边界仅垂直/冻结几何/TZVP 特异；TZVPD 垂直 +0.8821 |
+| 6 | 还原前后不同配位构型的竞争是否改变 | 单构象电子能层面会改变：CN=4 仍最低但优势 0.54/1.14→0.15/0.44 eV；n=3 A 解离（CN=4+DME）vs B 保留 CN=6（A 派生低 0.4378 eV）；EC2 排序反转 |
+| 7 | 现有人工团簇是否具有液相结构代表性 | 尚未验证：无验证力场的显式溶剂配位统计；RCI16 盐试点仅探索性；纯液体 MD 未收敛 |
+| 8 | DME 中的现象是否可以迁移至 EC | 不可直接迁移：EC2 trans 派生 r2SCAN 为配体中心（VorLi 0.0142、Loewdin 0.0329、EA +1.6845 eV），与 DME 相反；RCI13 wB97X 频率验证极小但未算密度 |
+| 9 | 是否存在可认证的电子接受中心转换 | 不存在 / NOT_ESTABLISHED |
+| 10 | 是否存在足够证据建立临界配位数 | NOT_IDENTIFIABLE：仅离散 CN 的少数构象；EA 随 CN 单调下降但无阈值/自由能/系综 |
+| 11 | 代表性纯液体介电常数能否实现收敛 | NOT_CONVERGED：600 ps 5-seed ε 44.49±10.82；新 100 ps 5-seed ε 32.284±8.9011、g 3.428±1.2365；种子间离散主导（ε sd/block SE 10.4×） |
+| 12 | 固定电荷模型的主要误差来源是什么 | NOT_IDENTIFIABLE：μ 或 g 各自可闭合偏差；采样离散同量级；固定电荷/极化/Kirkwood 近似共同作用 |
+| 13 | 二元混合物的 AA/AB/BB 贡献如何改变 | 描述性：AB 份额随组成 0.371→0.273→0.038（DMSO–水）；AA −0.065 到 +0.080；BB 正 0.081–0.321；80 ps 无误差棒/未收敛→定量证据不足 |
+| 14 | 二体交换能的增益是否仍依赖甲酰胺 | 是：n=9 LOO ΔR² +0.4852（p=0.0075）但去甲酰胺 −0.192；bootstrap CI [−0.126, 0.901]；探索性、非来源独立 |
+| 15 | 三体非加和响应是否具有独立预测价值 | 当前证据不足 / NOT_ESTIMABLE：L2 4/124，共同样本 2 对 |
+| 16 | 液相信息能否修复纯组分信息造成的预测失败 | 尚未验证：L0 在 BR02 外部失败（预测 4.38–5.66 vs 观测 11.569）；L1 仅 9 对探索性；BR02 无液体特征无法检验 |
+| 17 | 是否存在获得新物理信息却降低预测性能的情况 | 是：去甲酰胺 ΔR² −0.192；L0b 使 RF 0.0076→−0.0541、ET 0.0208→−0.0067；严格来源分组下 Ridge −2.9718 |
+| 18 | 对不同任务，最低充分信息集合是什么 | NOT_ESTABLISHED：L1 9/124、L2 4/124、L3 6/124、共同 2 对；纯液体 L3 6/100 且未收敛 |
+| 19 | MPIST 是否具有跨任务、跨体系的真实预测或决策价值 | NOT_IDENTIFIABLE / NOT_ESTABLISHED：13 态 ACCEPT 5/ESCALATE 7/ABSTAIN 1；整体 NOT_ACCEPTED |
+| 20 | 哪些核心科学问题目前仍然不可辨识 | 15 项清单：不可辨识（临界 CN、固定电荷误差归因、MPIST 价值）；尚未验证（中心转换、团簇代表性、DME→EC、增广基组身份、液相修复、最低充分集合、EC2 wB97X EA/密度、其他态 NDO、验证离子力场）；不可估/证据不足（三体/L2–L4 增量价值、Q13 收敛定量） |
 
-- **RCI08 status = NOT_RECOVERED_VERBATIM（blocked by missing input）**。
-- 请用户提供以下任意之一：(a) 原始 20 问的逐字文本（聊天记录/任务书粘贴）；(b) 包含原始 20 问的文件路径（若在受管工作区之外，请给出可读路径）；(c) 原始提示的 PDF/Markdown 附件。
-- 收到原文后，将逐条建立 `Q原始编号 → 原文 → 当前证据/裁定 → 是否已由真实证据回答或 NOT_ESTIMABLE → 对应 RCI/CFM 产物` 的对照表，并重新验收；在此之前不宣称 RCI08 完成。
+## 4. 备注
 
-## 4. 当前可交付的临时映射（非逐字）
-
-以下 20 个主题取自 `CFM30_20QUESTIONS_ANSWERS.md`，仅作为**占位索引**，等待原文后替换/重排：
-Q1 n=1/n=2 还原密度与自旋变化；Q2 Mulliken/Loewdin 与实空间冲突；Q3 高层级下 CN=4 垂直弥散是否持续；Q4 垂直/绝热 EA 与基组符号反转；Q5 n=2 CN=2 是否极小；Q6 n=1 密度/SOMO 可靠性；Q7 n=1 同几何 Δρ；Q8 SOMO 单判据；Q9 多判据规则与 13 态表；Q10 哪些态 ACCEPT；Q11 构型竞争排序；Q12 n=3 配位数与还原产物；Q13 EC2 电子落点；Q14 垂直 vs 绝热差异；Q15 EA 随 n 的趋势；Q16 纯液体 MD 收敛；Q17 混合物偶极交叉项；Q18 L0 纯液体基线；Q19 L1–L4 增量价值；Q20 MPIST/统一理论状态。
+- RCI08 的逐字恢复不改变总体科学裁定：CONFIRMATION CONDITIONALLY_ACCEPTED；DME 垂直弥散—弛豫集中 CONDITIONALLY_SUPPORTED；EC 配体中心还原态为重要新证据待高层级确认；多尺度信息独立增益 NOT_ESTABLISHED；MPIST NOT_IDENTIFIABLE；overall scientific closeout NOT_ACCEPTED。
+- 本文件不再标 BLOCKED_INPUT；RCI16 的文献参数恢复属于独立子任务（见 `ELECTROLYTE_FORCE_FIELD_*` 与 RCI18）。

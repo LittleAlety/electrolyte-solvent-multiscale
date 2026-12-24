@@ -107,13 +107,54 @@ def test_rci10_rci12_mixture_baseline_and_coverage():
 
 def test_rci08_and_rci18_statuses_honest():
     t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI08_ORIGINAL_QUESTIONS_STATUS.md").read_text(encoding="utf-8")
-    assert "NOT_RECOVERED_VERBATIM" in t
+    assert "RECOVERED_VERBATIM" in t and "BLOCKED_INPUT" not in t.split("## 1.")[0]
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
-    assert d["tasks"]["RCI08"].startswith("BLOCKED_INPUT")
+    assert d["tasks"]["RCI08"].startswith("RECOVERED_VERBATIM")
     assert d["tasks"]["RCI01"].startswith("DONE") and d["tasks"]["RCI10"].startswith("DONE")
-    assert d["tasks"]["RCI16"].startswith("PARAMETERS_AVAILABLE_BUT_UNVALIDATED")
-    assert "EXPLORATORY MD PILOT DONE" in d["tasks"]["RCI16"]
+    assert d["tasks"]["RCI16"].startswith("LITERATURE_RECOVERY_IN_PROGRESS")
+    assert "no complete reproducible literature FF yet" in d["tasks"]["RCI16"]
     assert d["verdict"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and d["verdict"]["MPIST"] == "NOT_IDENTIFIABLE"
+
+
+VERBATIM_20 = [
+    "CN=4 电子附着后，真实电子密度变化发生在哪里？",
+    "自旋密度与片段净电子数变化为什么给出不同判定？",
+    "这种差异属于电子重排还是电子接受中心改变？",
+    "增广基组是否改变电子态身份？",
+    "更高层级方法是否保持 CN=4 的 EA 边界现象？",
+    "还原前后不同配位构型的竞争是否发生改变？",
+    "现有人工团簇是否具有液相结构代表性？",
+    "DME 中的现象是否可以迁移至 EC？",
+    "是否存在可认证的电子接受中心转换？",
+    "是否存在足够证据建立临界配位数？",
+    "代表性纯液体介电常数能否实现收敛？",
+    "固定电荷模型的主要误差来源是什么？",
+    "二元混合物的 AA/AB/BB 贡献如何改变？",
+    "二体交换能的增益是否仍依赖甲酰胺？",
+    "三体非加和响应是否具有独立预测价值？",
+    "液相信息能否修复纯组分信息造成的预测失败？",
+    "是否存在获得新物理信息却降低预测性能的情况？",
+    "对不同任务，最低充分信息集合是什么？",
+    "MPIST 是否具有跨任务、跨体系的真实预测或决策价值？",
+    "哪些核心科学问题目前仍然不可辨识？",
+]
+
+
+def test_rci08_original_20_questions_verified_verbatim():
+    ev = _j("RCI08_ORIGINAL_20_QUESTIONS_RECOVERED.json")
+    assert ev["status"] == "RECOVERED_VERBATIM" and len(ev["questions"]) == 20 and len(ev["answers_summary"]) == 20
+    assert [q["text"] for q in ev["questions"]] == VERBATIM_20
+    assert [a["id"] for a in ev["answers_summary"]] == list(range(1, 21))
+    doc = (WS / "05_code/electrolyte-solvent-multiscale/docs/CFM_ORIGINAL_20_QUESTIONS.md").read_text(encoding="utf-8")
+    for i, q in enumerate(VERBATIM_20, 1):
+        assert f"> {i}. {q}" in doc, f"question {i} not verbatim in doc"
+    for label in ("- **直接回答**", "- **定量科学证据**", "- **数据与证据 ID**", "- **竞争解释**", "- **适用域**", "- **尚未解决的问题**", "- **最终科学判定**"):
+        assert doc.count(label) == 20, (label, doc.count(label))
+    assert "NOT_ESTABLISHED" in doc and "NOT_CONVERGED" in doc and "NOT_IDENTIFIABLE" in doc and "NOT_ESTIMABLE" in doc
+    assert "DMSO–水 x=0.5 −0.065" not in doc or "有误" in doc  # corrected AA sign note retained
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert r18["tasks"]["RCI08"].startswith("RECOVERED_VERBATIM")
+    assert "CFM_ORIGINAL_20_QUESTIONS.md" in r18["artifacts"]["RCI08"]
 
 
 def test_rci13_rci14_rci15_results_honest():
@@ -244,6 +285,48 @@ def test_rci16_li_salt_ff_audit_and_exploratory_pilot():
     t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
     assert "均值 2.26，sd 0.19" in t and "均值 4.94，sd 0.29" in t
     assert "RCI17_MD_INCIDENT_RECORD.md" in t
+
+
+def test_rci16_electrolyte_force_field_literature_registry():
+    import csv as _csv
+    ev = WS / "08_evidence/07_分子间相互作用"
+    with open(ev / "ELECTROLYTE_FORCE_FIELD_REGISTRY.csv", encoding="utf-8") as f:
+        rows = list(_csv.DictReader(f))
+    assert len(rows) == 52
+    by = {(r["source_id"], r["component"], r["site"]): r for r in rows}
+    li = by[("TRA-2023", "LiPF6", "Li+")]
+    assert abs(float(li["sigma_nm"]) - 0.2126) < 1e-9 and abs(float(li["epsilon_kJ_mol"]) - 0.0765) < 1e-9 and abs(float(li["charge_e"]) - 1.0) < 1e-9
+    pf = by[("TRA-2023", "LiPF6", "F")]
+    assert abs(float(pf["sigma_nm"]) - 0.3118) < 1e-9 and abs(float(pf["charge_e"]) + 0.39) < 1e-9
+    ec_o1 = by[("TRA-2023", "EC", "O1")]; dmc_o1 = by[("TRA-2023", "DMC", "O1")]; dme_c3 = by[("TRA-2023", "DME", "C3,C4(CH2)")]
+    assert abs(float(ec_o1["charge_e"]) + 0.547) < 1e-9 and abs(float(dmc_o1["charge_e"]) + 0.614) < 1e-9 and abs(float(dme_c3["charge_e"]) - 0.224) < 1e-9
+    li2 = by[("OPLS-TM-2024", "LiPF6", "Li+")]; f2 = by[("OPLS-TM-2024", "LiPF6", "F")]
+    assert abs(float(li2["sigma_nm"]) - 0.14424) < 1e-9 and abs(float(f2["charge_e"]) + 0.345) < 1e-9
+    x = by[("OPLS-TM-2024", "cross-pair", "Li-Ox")]
+    assert abs(float(x["sigma_nm"]) - 0.213) < 1e-9 and abs(float(x["epsilon_kJ_mol"]) - 0.51314) < 1e-9
+    assert any(r["recovery_status"] == "IDENTIFIED_ONLY_PARAMETERS_NOT_EXTRACTED" for r in rows)
+    prov = json.loads((ev / "ELECTROLYTE_FORCE_FIELD_PROVENANCE.json").read_text(encoding="utf-8"))
+    assert prov["consistency_checks"]["all_charge_sums_neutral"] is True
+    ids = {s["source_id"] for s in prov["sources"]}
+    assert {"TRA-2023", "OPLS-TM-2024", "OPLS-HAN-2019", "LEH-2025", "FAT-2024"} <= ids
+    tra = [s for s in prov["sources"] if s["source_id"] == "TRA-2023"][0]
+    assert len(tra["not_recovered"]) >= 3
+    with open(ev / "ELECTROLYTE_EXPERIMENTAL_VALIDATION.csv", encoding="utf-8") as f:
+        vr = list(_csv.DictReader(f))
+    assert len(vr) == 13
+    vd = {r["property"]: r for r in vr if r["source_id"] == "OPLS-TM-2024"}
+    cond = [r for r in vr if r["property"] == "ionic conductivity" and r["source_id"] == "OPLS-TM-2024"]
+    assert len(cond) == 2 and cond[0]["experimental_value"] == "5.16" and cond[1]["experimental_value"] == "12.08"
+    osm = [r for r in vr if "osmotic pressure" in r["property"]][0]
+    assert osm["used_in_parameter_fit"].startswith("YES") and osm["independent_validation"].startswith("NO")
+    assert any("osmotic pressure" in r["note"] for r in vr)
+    md = (WS / "05_code/electrolyte-solvent-multiscale/docs/ELECTROLYTE_FORCE_FIELD_COMPATIBILITY.md").read_text(encoding="utf-8")
+    assert "禁止任意拼接" in md and "Lorentz–Berthelot" in md and "CIP" in md and "SSIP" in md and "AGG" in md
+    assert "313 K" in md and "36–37" in md and "EXPLORATORY" in md
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert r18["tasks"]["RCI16"].startswith("LITERATURE_RECOVERY_IN_PROGRESS")
+    assert "ELECTROLYTE_FORCE_FIELD_REGISTRY.csv" in r18["artifacts"]["RCI16"]
+    assert "no complete reproducible literature FF yet" in r18["tasks"]["RCI16"]
 
 
 def test_rci17_md_incident_record_and_tag_guard():
