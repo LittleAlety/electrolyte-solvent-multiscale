@@ -62,15 +62,15 @@
   - DME n=2 定位随构型/弛豫的连续变化：CN=2 弛豫 VorLi **0.6563**、rms 2.465 Å；CN=3 垂直 VorLi **0.299**、rms 2.843 Å；CN=4 垂直 VorLi **0.0207**、rms 3.636 Å；CN=4 弛豫 VorLi **0.3851**、rms 2.842 Å。
   - 能量与 EA：r2SCAN 绝热 EA CN=2 **+1.3221**、CN=3 **+1.0202**、CN=4 **+0.6248 eV**；wB97X-D4/def2-TZVP/SMD CN=4 绝热 **+0.6015**（ZPE 校正 **+0.6161 eV**）、CN=3 绝热电子 **+0.9488**（ZPE 校正 **+0.9789 eV**）。EA 随配位增加单调下降，无跳变。
   - EC2（r2SCAN-3c/SMD）：cis 派生自由基 VorLi **0.8018**、rms 2.485 Å、Loewdin Li 0.9463（LI_CENTERED_COMPACT），EA +1.2866 eV；trans 派生自由基 VorLi **0.0142**、rms 3.290 Å、Loewdin Li 0.0329、Mulliken 0.0315（NOT_LI_CENTERED，配体中心），EA +1.6845 eV；trans 比 cis 低 **0.3710 eV**。这是构型依赖的中心差异，不是动态转换。
-  - RCI13（EC2 trans 配体中心弛豫态）：r2SCAN STAB 最低稳定性本征值 **+7.611e-02**（波函数稳定）；wB97X-D4/def2-TZVP/SMD 从 r2SCAN 几何重优化到 **不同几何**（Li–O 1.891/1.898/2.052 Å，CN=3；r2SCAN 为 1.735/1.881 Å，CN=2），弛豫 **−0.1725 eV**，E=−692.844282211021 Eh；首次 AnFreq 57 模式、1 条虚频 −8.31 cm⁻¹，沿该模式位移 0.15 Å 重优化后第二次 AnFreq **0 虚频**（最低实频 12.59 cm⁻¹，E=−692.844278556 Eh，ZPE 0.15266344 Eh）→ wB97X 极小由频率确认。**但 wB97X 层级未重算自旋/电子密度**，因此配体中心身份在 wB97X 下尚未确认。
+  - RCI13（EC2 trans 配体中心弛豫态）：r2SCAN STAB 最低稳定性本征值 **+7.611e-02**（波函数稳定）；wB97X-D4/def2-TZVP/SMD 从 r2SCAN 几何重优化到 **不同几何**（Li–O 1.891/1.898/2.052 Å，CN=3；r2SCAN 为 1.735/1.881 Å，CN=2），弛豫 **−0.1725 eV**，E=−692.844282211021 Eh；首次 AnFreq 57 模式、1 条虚频 −8.31 cm⁻¹，沿该模式位移 0.15 Å 重优化后第二次 AnFreq **0 虚频**（最低实频 12.59 cm⁻¹，E=−692.844278556 Eh，ZPE 0.15266344 Eh）→ wB97X 极小由频率确认。**wB97X 层级的自旋密度（2026-12-24 补算，job 5351141）已确认：在 wB97X 弛豫极小几何上，自旋积分 1.0008、Voronoi Li 0.0140、rms 2.788 Å、≤2 Å 0.137、>4 Å 0.030；Mulliken Li 自旋 0.0471、Loewdin Li 自旋 0.0407 → NOT_LI_CENTERED（配体中心）在 wB97X 层级保持**（`RCI13_EC2_WB97X_DENSITY.json`）。
 - **数据与证据 ID**：`CFM04`/`CFM05`、`CFM_RELAXED_RADICAL_DENSITIES.json`、`CFM10_RELAXED_DENSITY.json`、`CFM11`（构型竞争）、`CFM26_STATE_DECISION_TABLE.json`、`RCI13_EC2_LIGAND_STAB.json`、`RCI13_EC2_HIGHER_LEVEL.json`、`RCI14_CN3_CATION_FREQ.json`、`RESEARCH_STATE.json` 的 `scientific_status.electron_accepting_center_switch = NOT_ESTABLISHED`。
 - **竞争解释**：
   1. "同一接受中心内的电子重排（几何弛豫）"——**与 DME 数据一致**：定位指标连续变化、无交叉、无跃迁证据。
-  2. "真的发生接受中心改变（Li ↔ 配体）"——**未被认证**：只有 EC2 cis/trans 两个构型的差异，且 trans 的配体中心身份只在 r2SCAN 层级由密度证明；wB97X 密度未算。
+  2. "真的发生接受中心改变（Li ↔ 配体）"——**未被认证**：只有 EC2 cis/trans 两个构型的差异，且 trans 的配体中心身份在 r2SCAN 与 wB97X 两个层级都由实空间自旋密度证明（wB97X job 5351141：VorLi 0.0140、rms 2.788 Å、Mulliken/Loewdin Li 0.0471/0.0407）。
   3. "两种解释都只是分区伪影"——**部分**：垂直态所有分区都显示非 Li 定域（Voronoi 0.02、Hirshfeld 0.27、NDO 0.66 且配体仍有 ~1/3），故弥散性对分区稳健；但中心切换的认证需要动力学/双稳态证据，目前没有。
-- **适用域**：r2SCAN-3c/SMD(乙腈) 单构象电子结构；wB97X-D4/def2-TZVP/SMD 仅 EC2 trans 自由基 Opt+AnFreq（无密度）；不含温度、溶剂动力学、自由能。
-- **尚未解决的问题**：wB97X/def2-TZVP 下 EC2 trans/cis 自由基的自旋密度与实空间定位；EC2 的 wB97X 阳离子参考（绝热 EA 需要）；DME 体系的 wB97X 垂直态/弛豫态 NDO 与 Δρ；是否存在同一势能面上两个中心极小的交换路径与自由能垒。
-- **最终科学判定**：**尚无认证的"电子接受中心转换"。已观测到的差异属于几何弛豫驱动的电子重排（连续、可逆性未测）；EC2 cis/trans 显示构型依赖的中心差异，但高层级身份未确认。判定：尚未验证 / NOT_ESTABLISHED。**
+- **适用域**：r2SCAN-3c/SMD(乙腈) 单构象电子结构；wB97X-D4/def2-TZVP/SMD 为 EC2 trans 自由基 Opt+AnFreq+实空间自旋密度（job 5351141，120³）；不含温度、溶剂动力学、自由能。
+- **尚未解决的问题**：wB97X/def2-TZVP 下 EC2 cis 自由基的自旋密度（trans 已完成，见 RCI13_EC2_WB97X_DENSITY.json）；EC2 的 wB97X 阳离子参考（绝热 EA 需要）；DME 体系的 wB97X 垂直态/弛豫态 NDO 与 Δρ；是否存在同一势能面上两个中心极小的交换路径与自由能垒。
+- **最终科学判定**：**尚无认证的"电子接受中心转换"。已观测到的差异属于几何弛豫驱动的电子重排（连续、可逆性未测）；EC2 cis/trans 显示构型依赖的中心差异，wB97X 层级的自旋密度（job 5351141）已确认 EC2 trans 自由基为配体中心（VorLi 0.0140、Loewdin Li 0.0407）。判定：尚未验证 / NOT_ESTABLISHED。**
 
 ---
 
@@ -157,16 +157,16 @@
 
 > 8. DME 中的现象是否可以迁移至 EC？
 
-- **直接回答**：**不能直接迁移；EC 给出不同且部分相反的结果。** r2SCAN-3c/SMD 下 [Li(EC)2] 的两个构型：**trans 派生还原态**（能量最低，比 cis 派生低 0.3710 eV）是**配体（碳酸酯）中心**自由基（Voronoi Li **0.0142**、rms 3.290 Å、≤2 Å 0.135、>4 Å 0.129、Mulliken Li 0.0315、Loewdin Li **0.0329** → NOT_LI_CENTERED），绝热 EA **+1.6845 eV**；**cis 派生**是 Li 中心紧凑（VorLi **0.8018**、rms 2.485 Å、Loewdin Li 0.9463、Mulliken 1.0120），EA +1.2866 eV。这与 DME n=2 CN=4 的"垂直弥散 → 弛豫向 Li 集中（VorLi 0.3851，wB97X 0.5008）"方向相反。更高层级：RCI13 对 trans 配体中心自由基完成了 wB97X-D4/def2-TZVP/SMD Opt+AnFreq（见 Q3/Q9 数值）→ wB97X 极小频率验证，但**wB97X 层级未重算自旋/电子密度**，配体中心身份在高层级尚未确认；且**无 wB97X EC2 阳离子参考**，不能给出 wB97X 绝热 EA。
+- **直接回答**：**不能直接迁移；EC 给出不同且部分相反的结果。** r2SCAN-3c/SMD 下 [Li(EC)2] 的两个构型：**trans 派生还原态**（能量最低，比 cis 派生低 0.3710 eV）是**配体（碳酸酯）中心**自由基（Voronoi Li **0.0142**、rms 3.290 Å、≤2 Å 0.135、>4 Å 0.129、Mulliken Li 0.0315、Loewdin Li **0.0329** → NOT_LI_CENTERED），绝热 EA **+1.6845 eV**；**cis 派生**是 Li 中心紧凑（VorLi **0.8018**、rms 2.485 Å、Loewdin Li 0.9463、Mulliken 1.0120），EA +1.2866 eV。这与 DME n=2 CN=4 的"垂直弥散 → 弛豫向 Li 集中（VorLi 0.3851，wB97X 0.5008）"方向相反。更高层级：RCI13 对 trans 配体中心自由基完成了 wB97X-D4/def2-TZVP/SMD Opt+AnFreq（见 Q3/Q9 数值）→ wB97X 极小频率验证；**2026-12-24 补算 wB97X 自旋密度（job 5351141）**：在 wB97X 极小几何上 Voronoi Li 0.0140、rms 2.788 Å、≤2 Å 0.137、>4 Å 0.030、积分 1.0008；Mulliken Li 自旋 0.0471、Loewdin Li 自旋 0.0407 → **配体中心在 wB97X 层级保持**。仍**无 wB97X EC2 阳离子参考**，不能给出 wB97X 绝热 EA。
 - **定量科学证据**：见上；补充：EC2 两个阳离子（cis/trans）垂直 EA 均正（+1.0651/+0.9394 eV）、垂直 STAB 均稳定（+1.204e-2/+9.143e-3）；两个自由基 r2SCAN Opt+AnFreq 均为频率验证极小（57 模式、0 虚频）；trans 派生 r2SCAN STAB 最低本征值 +7.611e-02（稳定）；wB97X trans 自由基：从 r2SCAN 几何出发重优化到 Li CN=3 的不同极小（E=−692.844278556 Eh，r2SCAN 几何处 wB97X 单点弛豫 −0.1725 eV），freq2 57 模式 0 虚频（最低实频 12.59 cm⁻¹，ZPE 0.15266344 Eh，H −692.67761366，G −692.73272114）。wB97X 极小与 r2SCAN 松弛几何不同（Li CN 2→3）→ 几何本身对方法敏感。
 - **数据与证据 ID**：`CFM10_EC2_CAMPAIGN.json`、`CFM10_RELAXED_DENSITY.json`、`CFM10_RADICAL_OPT_RESULTS.json`、`CFM10_EC2_CAMPAIGN.json`、`RCI13_EC2_LIGAND_STAB.json`、`RCI13_EC2_HIGHER_LEVEL.json`、`RCI14_CN3_CATION_FREQ.json`、`CFM08_STAGE3_WB97X_RADICAL_OPT.json`、`CFM12_CN3_WB97X_RESULTS.json`。
 - **竞争解释**：
   1. "DME 的垂直弥散—弛豫 Li 集中是普遍规律"——**与 EC2 trans 矛盾**：EC2 trans 弛豫后是配体中心。
   2. "EC2 trans 是配体中心是因为 Li 中心态亚稳"——**可能是**：cis 派生 Li 中心态存在但高 0.3710 eV（r2SCAN 电子能）；但需要自由能与动力学确认。
-  3. "EC2 配体中心是 r2SCAN 伪影"——**尚未排除**：wB97X 只验证了极小几何/频率，未算密度；wB97X 弛豫几何把 Li 配位数从 2 变 3，暗示电子结构可能不同。
+  3. "EC2 配体中心是 r2SCAN 伪影"——**已被 wB97X 自旋密度否定**：在 wB97X 极小几何上 Voronoi Li 0.0140、rms 2.788 Å、Mulliken/Loewdin Li 0.0471/0.0407，配体中心保持（RCI13_EC2_WB97X_DENSITY.json）。
 - **适用域**：r2SCAN-3c/SMD(乙腈) 单构象 [Li(EC)2]（cis/trans）；wB97X-D4/def2-TZVP/SMD 仅 trans 自由基 Opt+AnFreq；不含液相构象、EC 的相态/温度、自由能与 ZPE（r2SCAN 阳离子频率缺）。
-- **尚未解决的问题**：wB97X（或更高）层级 EC2 trans/cis 自由基的自旋/电子密度与 Hirshfeld/NDO/实空间定位；wB97X EC2 阳离子参考（Opt+AnFreq）以给出高层级绝热 EA；cis 派生的 wB97X 结构与能量；温度/熵/液相占比。
-- **最终科学判定**：**DME 的现象不能直接迁移到 EC。EC2 trans 派生还原态在 r2SCAN-3c/SMD 下是配体中心（低能 0.3710 eV），与 DME 方向相反；wB97X 频率验证了 trans 自由基极小但未重算密度，故"EC 配体中心"仍是重要新证据、待高层级确认；不给出 wB97X EA。**
+- **尚未解决的问题**：wB97X EC2 阳离子参考（Opt+AnFreq）以给出高层级绝热 EA；wB97X 层级 cis 自由基的密度与 cis 极小；wB97X Hirshfeld/NDO；温度/熵/液相占比。（wB97X 层级 trans 自由基的实空间自旋密度已完成，见 RCI13_EC2_WB97X_DENSITY.json。）
+- **最终科学判定**：**DME 的现象不能直接迁移到 EC。EC2 trans 派生还原态在 r2SCAN-3c/SMD 下是配体中心（低能 0.3710 eV），与 DME 方向相反；wB97X 频率验证了 trans 自由基极小，且 wB97X 实空间自旋密度（job 5351141：VorLi 0.0140、rms 2.788 Å、≤2 Å 0.137、>4 Å 0.030、积分 1.0008；Mulliken/Loewdin Li 0.0471/0.0407）确认配体中心在 wB97X 层级保持；仍不给出 wB97X EA（缺 wB97X 阳离子参考）。**
 
 ---
 
@@ -175,14 +175,14 @@
 > 9. 是否存在可认证的电子接受中心转换？
 
 - **直接回答**：**不存在已认证的电子接受中心转换（NOT_ESTABLISHED / 尚未验证）。** 现有证据只支持：(a) 同一 DME CN=4 络合物在几何弛豫时，自旋/密度从垂直弥散态向 Li 周围收缩（连续变化，无交叉/双稳态）；(b) DME CN=2→CN=4 的定位随配位连续变化；(c) EC2 的 cis 与 trans 两个不同构型分别呈 Li 中心与配体中心，但那是两个不同构型/极小，不是同一体系内的动态转换；(d) 没有观察到同一势能面上两个"接受中心"极小之间的跃迁或势垒数据。因此"可认证的转换"尚无证据。
-- **定量科学证据**：DME n=2：垂直 CN=4 VorLi 0.0207 / rms 3.636 Å / Loewdin 0.662 → 弛豫 VorLi 0.3851 / rms 2.842 / Loewdin 0.830；CN=2 弛豫 VorLi 0.6563 / rms 2.465；wB97X：垂直 VorLi 0.042 / rms 3.375 → 弛豫 VorLi 0.5008 / rms 2.660。EC2：cis VorLi 0.8018（Li 中心）vs trans VorLi 0.0142（配体中心），能量差 0.3710 eV（trans 更低）。RCI13：EC2 trans 配体中心 r2SCAN STAB 稳定（+7.611e-02），wB97X 极小频率验证（57 模式 0 虚频）但无 wB97X 密度。状态表：`electron_accepting_center_switch = NOT_ESTABLISHED`；EA13 判定 13 态 ACCEPT 5 / ESCALATE 7 / ABSTAIN 1。
+- **定量科学证据**：DME n=2：垂直 CN=4 VorLi 0.0207 / rms 3.636 Å / Loewdin 0.662 → 弛豫 VorLi 0.3851 / rms 2.842 / Loewdin 0.830；CN=2 弛豫 VorLi 0.6563 / rms 2.465；wB97X：垂直 VorLi 0.042 / rms 3.375 → 弛豫 VorLi 0.5008 / rms 2.660。EC2：cis VorLi 0.8018（Li 中心）vs trans VorLi 0.0142（配体中心），能量差 0.3710 eV（trans 更低）。RCI13：EC2 trans 配体中心 r2SCAN STAB 稳定（+7.611e-02），wB97X 极小频率验证（57 模式 0 虚频），且 wB97X 自旋密度（job 5351141）确认 Voronoi Li 0.0140、rms 2.788 Å、Mulliken Li 0.0471、Loewdin Li 0.0407（NOT_LI_CENTERED，配体中心在 wB97X 保持）。状态表：`electron_accepting_center_switch = NOT_ESTABLISHED`；EA13 判定 13 态 ACCEPT 5 / ESCALATE 7 / ABSTAIN 1。
 - **数据与证据 ID**：`CFM04`/`CFM05`/`CFM06`、`CFM10_RELAXED_DENSITY.json`、`CFM26_STATE_DECISION_TABLE.json`、`RCI13_EC2_LIGAND_STAB.json`、`RCI13_EC2_HIGHER_LEVEL.json`、`RCI15_HIRSHFELD_PARTITION.json`、`RCI15_NDO_ANALYSIS.json`、`RESEARCH_STATE.json`（`scientific_status.electron_accepting_center_switch`）。
 - **竞争解释**：
   1. "弛豫把弥散态变成 Li 局域态 = 中心转换"——**不充分**：这只是同一络合物的几何弛豫响应，缺少双稳态/跃迁/势垒证据。
-  2. "EC2 trans 与 cis 是同一体系的两个中心态，故存在转换"——**未认证**：cis/trans 是不同构型（O–Li–O 角度等），且 trans 配体中心只在 r2SCAN 有密度证据。
+  2. "EC2 trans 与 cis 是同一体系的两个中心态，故存在转换"——**未认证**：cis/trans 是不同构型（O–Li–O 角度等），且 trans 配体中心在 r2SCAN 与 wB97X 两个层级都有密度证据（wB97X job 5351141）；cis 的 wB97X 密度未算。
   3. "没有中心转换，只有连续重排"——**与现有数据最一致**，但不能排除在未采样构型/高层级上存在交叉。
 - **适用域**：r2SCAN-3c/SMD 与 wB97X-D4/def2-TZVP/SMD 单构象电子结构；n=1–3 DME 与 EC2；不含动力学/温度/自由能。
-- **尚未解决的问题**：wB97X 层级 EC2 trans/cis 的密度与定位；是否存在两个中心极小的交换路径/自由能垒；液相中溶剂交换能否诱导中心切换；更高层级与更大构型空间的采样。
+- **尚未解决的问题**：wB97X 层级 EC2 cis 的密度与定位（trans 已完成，job 5351141：配体中心保持）；是否存在两个中心极小的交换路径/自由能垒；液相中溶剂交换能否诱导中心切换；更高层级与更大构型空间的采样。
 - **最终科学判定**：**尚无认证的电子接受中心转换；只观测到态依赖/构型依赖的定位差异与几何弛豫驱动的连续重排。判定：NOT_ESTABLISHED（尚未验证）。**
 
 ---
@@ -392,11 +392,11 @@
 **B. 尚未验证 / NOT_ESTABLISHED（缺少关键计算或外部数据）**
 4. **电子接受中心转换**：仅有几何弛豫驱动的连续重排与 EC2 cis/trans 构型差异；无动态转换/双稳态证据 → NOT_ESTABLISHED（Q3、Q9）。
 5. **人工团簇的液相结构代表性**：没有验证力场下的显式溶剂配位分布对照；RCI16 探索性试点不可用 → 尚未验证（Q7）。
-6. **DME 现象向 EC 的迁移**：EC2 trans 在 r2SCAN 下为配体中心（与 DME 相反）；wB97X 频率验证了极小但未重算密度；无 wB97X 阳离子参考 → 不可迁移 / 高层级身份尚未验证（Q8）。
+6. **DME 现象向 EC 的迁移**：EC2 trans 在 r2SCAN 下为配体中心（与 DME 相反）；wB97X 频率验证了极小，且 wB97X 自旋密度（job 5351141）确认配体中心保持（VorLi 0.0140、Loewdin Li 0.0407）；无 wB97X 阳离子参考 → 不可迁移 / wB97X 绝热 EA NOT_ESTIMABLE（Q8）。
 7. **CN=4 增广基组下的电子态身份**：TZVPD STAB 数值发散（ABSTAIN）、缺阳离子 cube → 尚未验证（Q4）。
 8. **液相信息能否修复纯组分预测失败**：仅 9 对 LOO 探索性增益（依赖甲酰胺、CI 含 0）；BR02 外部失败无法检验液相对应特征 → 尚未验证（Q16）。
 9. **不同任务的最低充分信息集合**：覆盖率 ≤7.3%、共同样本 2 对 → NOT_ESTABLISHED（Q18）。
-10. **EC2 的 wB97X 绝热 EA 与自旋密度定位**：缺 wB97X 阳离子参考与 wB97X 自由基密度 → NOT_ESTIMABLE / 尚未验证（RCI13）。
+10. **EC2 的 wB97X 绝热 EA**：自旋密度定位已在 wB97X 完成（job 5351141：配体中心保持，VorLi 0.0140、Loewdin Li 0.0407）；但缺 wB97X 阳离子参考 → wB97X 绝热 EA NOT_ESTIMABLE / 尚未验证（RCI13）。
 11. **其他态的 NDO/Hirshfeld/实空间 Δρ**（n=1、n=2 CN=2、CN=3 弛豫、EC2、n=3）：仅 CN=4 两态完成 → 尚未验证（RCI15）。
 12. **经文献验证的 Li⁺/阴离子力场**：工作区只有未验证的通用 OpenFF SAGE 参数；RCI16 的文献恢复与验证协议正在启动 → 当前 BLOCKED_INPUT（子任务级；不阻塞其他研究路线）。
 

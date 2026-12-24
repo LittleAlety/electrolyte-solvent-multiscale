@@ -218,9 +218,31 @@ def test_rci13_higher_level_wb97x_minimum_confirmed_after_follow_up():
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert d["tasks"]["RCI13"].startswith("DONE (with limitations)")
     assert "RCI13_EC2_HIGHER_LEVEL.json" in d["artifacts"]["RCI13"]
-    assert d["ledger"]["total_core_hours"] == 432.32 and d["ledger"]["job_records"] == 302
+    assert d["ledger"]["total_core_hours"] == 432.65 and d["ledger"]["job_records"] == 303
     t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
-    assert "0 虚频" in t and "−8.31 cm⁻¹" in t and "432.32 core-h / 302 条" in t
+    assert "0 虚频" in t and "−8.31 cm⁻¹" in t and "432.65 core-h / 303 条" in t
+
+
+def test_rci13_ec2_wb97x_spin_density_ligand_centred():
+    d = _j("RCI13_EC2_WB97X_DENSITY.json")
+    assert d["job_id"] == "5351141" and d["terminated_normally"] is True
+    assert abs(d["energy_Eh"] - (-692.844273615789)) < 1e-9 and abs(d["s2_last"] - 0.753243) < 1e-6
+    sd = d["spin_density_cube"]
+    assert abs(sd["integral"] - 1.000798) < 1e-6 and abs(sd["voronoi_li_fraction"] - 0.014033) < 1e-9
+    assert abs(sd["rms_radius_A"] - 2.787912) < 1e-6 and abs(sd["fraction_within_2A"] - 0.137329) < 1e-6
+    assert abs(sd["fraction_beyond_4A"] - 0.030153) < 1e-6
+    pw = d["atomic_spin_populations"]
+    assert abs(pw["mulliken"]["spin_li"] - 0.047136) < 1e-6 and abs(pw["loewdin"]["spin_li"] - 0.04072) < 1e-6
+    assert d["verdict"].startswith("NOT_LI_CENTERED")
+    h = _j("RCI13_EC2_HIGHER_LEVEL.json"); r13 = _j("RCI13_EC2_LIGAND_STAB.json")
+    assert h["higher_level_wb97x"]["density"]["job_id"] == "5351141" and r13["higher_level_wb97x"]["density"]["verdict"].startswith("NOT_LI_CENTERED")
+    assert "LIGAND-CENTRED" in r13["status"]
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert "5351141" in r18["tasks"]["RCI13"] and r18["ledger"]["total_core_hours"] == 432.65 and r18["ledger"]["job_records"] == 303
+    doc = (WS / "05_code/electrolyte-solvent-multiscale/docs/CFM_ORIGINAL_20_QUESTIONS.md").read_text(encoding="utf-8")
+    assert "5351141" in doc and "配体中心在 wB97X 层级保持" in doc and "未重算密度" not in doc
+    led = json.loads((WS / "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
+    assert any(j["job_id"] == "5351141" and j["core_hours"] == 0.3233 for j in led["jobs"])
 
 
 def test_rci15_ndo_analysis_vertical_vs_relaxed():
@@ -249,7 +271,7 @@ def test_rci15_ndo_analysis_vertical_vs_relaxed():
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert r18["tasks"]["RCI15"].startswith("DONE (Hirshfeld + NDO")
     assert "RCI15_NDO_ANALYSIS.json" in r18["artifacts"]["RCI15"]
-    assert r18["ledger"]["total_core_hours"] == 432.32 and r18["ledger"]["job_records"] == 302
+    assert r18["ledger"]["total_core_hours"] == 432.65 and r18["ledger"]["job_records"] == 303
     t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
     assert "自然差分轨道" in t and "0.6647" in t and "0.8302" in t
     led = json.loads((WS / "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
