@@ -112,7 +112,7 @@ def test_rci08_and_rci18_statuses_honest():
     assert d["tasks"]["RCI08"].startswith("RECOVERED_VERBATIM")
     assert d["tasks"]["RCI01"].startswith("DONE") and d["tasks"]["RCI10"].startswith("DONE")
     assert d["tasks"]["RCI16"].startswith("LITERATURE_RECOVERY_IN_PROGRESS")
-    assert "no complete reproducible literature FF yet" in d["tasks"]["RCI16"]
+    assert "TraPPE-2023 is therefore the first COMPLETE reproducible literature force field" in d["tasks"]["RCI16"]
     assert d["verdict"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and d["verdict"]["MPIST"] == "NOT_IDENTIFIABLE"
 
 
@@ -331,7 +331,7 @@ def test_rci16_electrolyte_force_field_literature_registry():
     ev = WS / "08_evidence/07_分子间相互作用"
     with open(ev / "ELECTROLYTE_FORCE_FIELD_REGISTRY.csv", encoding="utf-8") as f:
         rows = list(_csv.DictReader(f))
-    assert len(rows) == 52
+    assert len(rows) == 59
     by = {(r["source_id"], r["component"], r["site"]): r for r in rows}
     li = by[("TRA-2023", "LiPF6", "Li+")]
     assert abs(float(li["sigma_nm"]) - 0.2126) < 1e-9 and abs(float(li["epsilon_kJ_mol"]) - 0.0765) < 1e-9 and abs(float(li["charge_e"]) - 1.0) < 1e-9
@@ -344,8 +344,26 @@ def test_rci16_electrolyte_force_field_literature_registry():
     x = by[("OPLS-TM-2024", "cross-pair", "Li-Ox")]
     assert abs(float(x["sigma_nm"]) - 0.213) < 1e-9 and abs(float(x["epsilon_kJ_mol"]) - 0.51314) < 1e-9
     assert any(r["recovery_status"] == "IDENTIFIED_ONLY_PARAMETERS_NOT_EXTRACTED" for r in rows)
+    # TraPPE repo recovery: 85% ion variants + defaults row + bonded rows
+    by2 = {(r["source_id"], r["component"], r["site"]): r for r in rows}
+    li85 = by2[("TRA-2023", "LiPF6", "Li+ (85% charge variant)")]
+    assert abs(float(li85["charge_e"]) - 0.85) < 1e-9
+    f85 = by2[("TRA-2023", "LiPF6", "F (85% charge variant)")]
+    assert abs(float(f85["charge_e"]) + 0.3315) < 1e-9
+    drow = by2[("TRA-2023", "ALL", "defaults")]
+    assert "comb-rule 2" in drow["note"] and "fudgeLJ 0.0" in drow["note"] and "fudgeQQ 0.5" in drow["note"]
+    assert by2[("TRA-2023", "EC", "ALL")]["recovery_status"] == "RECOVERED_FROM_REPO"
+    with open(ev / "ELECTROLYTE_FORCE_FIELD_BONDED_PARAMETERS.csv", encoding="utf-8") as f:
+        br = list(_csv.DictReader(f))
+    assert len(br) == 64 and sum(1 for r in br if r["section"] == "bond") == 18 and sum(1 for r in br if r["section"] == "angle") == 23 and sum(1 for r in br if r["section"] == "dihedral") == 23
+    man = json.loads((ev / "ELECTROLYTE_FF_FILES/trappe-2023/MANIFEST.json").read_text(encoding="utf-8"))
+    assert man["repo"] == "SB8/trappe-electrolyte" and man["commit"].startswith("0be1f6a1891e") and len(man["files"]) == 23
+    assert "forcefield/ffbonded_TraPPE.itp" in man["files"] and "itp/Li_85pc_q.itp" in man["files"]
     prov = json.loads((ev / "ELECTROLYTE_FORCE_FIELD_PROVENANCE.json").read_text(encoding="utf-8"))
     assert prov["consistency_checks"]["all_charge_sums_neutral"] is True
+    assert prov["consistency_checks"]["TRA-2023_LiPF6_85pc_charge_sum"] == 0.0
+    tra0 = [s for s in prov["sources"] if s["source_id"] == "TRA-2023"][0]
+    assert tra0["github_repo"]["commit"].startswith("0be1f6a1891e") and tra0["github_repo"]["files_recovered"] == 23
     ids = {s["source_id"] for s in prov["sources"]}
     assert {"TRA-2023", "OPLS-TM-2024", "OPLS-HAN-2019", "LEH-2025", "FAT-2024"} <= ids
     tra = [s for s in prov["sources"] if s["source_id"] == "TRA-2023"][0]
@@ -365,7 +383,8 @@ def test_rci16_electrolyte_force_field_literature_registry():
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert r18["tasks"]["RCI16"].startswith("LITERATURE_RECOVERY_IN_PROGRESS")
     assert "ELECTROLYTE_FORCE_FIELD_REGISTRY.csv" in r18["artifacts"]["RCI16"]
-    assert "no complete reproducible literature FF yet" in r18["tasks"]["RCI16"]
+    assert "TraPPE-2023 is therefore the first COMPLETE reproducible literature force field" in r18["tasks"]["RCI16"]
+    assert "OPLS-TM still nonbonded-only" in r18["tasks"]["RCI16"]
 
 
 def test_rci17_md_incident_record_and_tag_guard():
