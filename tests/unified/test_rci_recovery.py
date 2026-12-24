@@ -218,9 +218,9 @@ def test_rci13_higher_level_wb97x_minimum_confirmed_after_follow_up():
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert d["tasks"]["RCI13"].startswith("DONE (with limitations)")
     assert "RCI13_EC2_HIGHER_LEVEL.json" in d["artifacts"]["RCI13"]
-    assert d["ledger"]["total_core_hours"] == 450.05 and d["ledger"]["job_records"] == 321
+    assert d["ledger"]["total_core_hours"] == 456.82 and d["ledger"]["job_records"] == 324
     t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
-    assert "0 虚频" in t and "−8.31 cm⁻¹" in t and "450.05 core-h / 321 条" in t
+    assert "0 虚频" in t and "−8.31 cm⁻¹" in t and "456.82 core-h / 324 条" in t
 
 
 def test_rci13_ec2_wb97x_spin_density_ligand_centred():
@@ -238,7 +238,7 @@ def test_rci13_ec2_wb97x_spin_density_ligand_centred():
     assert h["higher_level_wb97x"]["density"]["job_id"] == "5351141" and r13["higher_level_wb97x"]["density"]["verdict"].startswith("NOT_LI_CENTERED")
     assert "LIGAND-CENTRED" in r13["status"]
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
-    assert "5351141" in r18["tasks"]["RCI13"] and r18["ledger"]["total_core_hours"] == 450.05 and r18["ledger"]["job_records"] == 321
+    assert "5351141" in r18["tasks"]["RCI13"] and r18["ledger"]["total_core_hours"] == 456.82 and r18["ledger"]["job_records"] == 324
     doc = (WS / "05_code/electrolyte-solvent-multiscale/docs/CFM_ORIGINAL_20_QUESTIONS.md").read_text(encoding="utf-8")
     assert "5351141" in doc and "配体中心在 wB97X 层级保持" in doc and "未重算密度" not in doc
     led = json.loads((WS / "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
@@ -271,7 +271,7 @@ def test_rci15_ndo_analysis_vertical_vs_relaxed():
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert r18["tasks"]["RCI15"].startswith("DONE (Hirshfeld + NDO")
     assert "RCI15_NDO_ANALYSIS.json" in r18["artifacts"]["RCI15"]
-    assert r18["ledger"]["total_core_hours"] == 450.05 and r18["ledger"]["job_records"] == 321
+    assert r18["ledger"]["total_core_hours"] == 456.82 and r18["ledger"]["job_records"] == 324
     t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
     assert "自然差分轨道" in t and "0.6647" in t and "0.8302" in t
     led = json.loads((WS / "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
@@ -465,7 +465,7 @@ def test_rci13_wb97x_ec2_cation_ea_stationary_point_and_followup():
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert "5351552" in r18["tasks"]["RCI13"] and "SADDLE" in r18["tasks"]["RCI13"] and "FREQUENCY-VERIFIED MINIMUM" in r18["tasks"]["RCI13"]
     assert "RCI13_EC2_WB97X_EA.json" in r18["artifacts"]["RCI13"]
-    assert r18["ledger"]["total_core_hours"] == 450.05 and r18["ledger"]["job_records"] == 321
+    assert r18["ledger"]["total_core_hours"] == 456.82 and r18["ledger"]["job_records"] == 324
     led = json.loads((WS / "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
     by = {j["job_id"]: j for j in led["jobs"]}
     assert by["5351371"]["core_hours"] == 1.2033 and by["5351552"]["core_hours"] == 1.1189
@@ -510,24 +510,70 @@ def test_rci13_wb97x_ec2_cation_minimum_to_minimum_ea():
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert "5351733" in r18["tasks"]["RCI13"] and "5352777" in r18["tasks"]["RCI13"] and "FREQUENCY-VERIFIED MINIMUM" in r18["tasks"]["RCI13"]
     assert "RCI13_EC2_WB97X_CATION_FOLLOWUP.json" in r18["artifacts"]["RCI13"]
-    assert r18["ledger"]["hpc_running_unbooked"] == [] and r18["ledger"]["total_core_hours"] == 450.05 and r18["ledger"]["job_records"] == 321
+    assert r18["ledger"]["hpc_running_unbooked"] == [] and r18["ledger"]["total_core_hours"] == 456.82 and r18["ledger"]["job_records"] == 324
     assert any(x.startswith("RCI13:") and "frequency-verified" in x and "minimum-to-minimum" in x for x in r18["open_items"])
     led = json.loads((WS / "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
     by = {j["job_id"]: j for j in led["jobs"]}
     assert by["5351733"]["core_hours"] == 8.3356 and by["5352777"]["core_hours"] == 1.35 and by["5351720"]["core_hours"] == 0.0
     assert led["by_kind"]["rci13_wb97x_cation_opt2"] == {"n": 2, "core_hours": 8.3356}
     assert led["by_kind"]["rci13_wb97x_cation_freq2"] == {"n": 1, "core_hours": 1.35}
-    assert led["total_core_hours_this_session"] == 450.05 and len(led["jobs"]) == 321
+    assert led["total_core_hours_this_session"] == 456.82 and len(led["jobs"]) == 324
     doc = (WS / "05_code/electrolyte-solvent-multiscale/docs/CFM_ORIGINAL_20_QUESTIONS.md").read_text(encoding="utf-8")
     assert "极小到极小" in doc and "+1.8427" in doc and "5351733" in doc and "5352777" in doc
     assert "wB97X 阳离子极小确认（opt2 5351720" not in doc and "驻点值" not in doc
     md = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
-    assert "5351733" in md and "5352777" in md and "450.05 core-h / 321 条" in md
+    assert "5351733" in md and "5352777" in md and "456.82 core-h / 324 条" in md
     e8 = [a for a in _j("RCI08_ORIGINAL_20_QUESTIONS_RECOVERED.json")["answers_summary"] if a["id"] == 8][0]
     assert "minimum-to-minimum" in e8["one_line"] and "1.7600" in e8["one_line"]
 
 
+def test_rci16_trappe_gromacs_authors_protocol_pure_dmc():
+    d = _j("RCI16_TRAPPE_GROMACS_PAPER_PROTOCOL.json")
+    assert d["status"].startswith("PAPER_PROTOCOL_SINGLE_SEED") and "NOT a full reproduction" in d["status"]
+    pr = d["protocol"]
+    assert "mdp_NPT_eq" in pr["equilibration"] and "mdp_NPT_data" in pr["production"] and "4 ns" in pr["equilibration"] and "12 ns" in pr["production"]
+    assert pr["system"].startswith("216 united-atom DMC")
+    den = d["density_kg_m3"]
+    assert den["production_12ns"]["mean"] == 1068.55 and den["production_12ns"]["err_est"] == 0.15
+    assert abs(den["production_12ns"]["rmsd"] - 6.15218) < 1e-9 and abs(den["production_12ns"]["total_drift"] - 0.76757) < 1e-9
+    assert den["equilibration_4ns"]["mean"] == 1067.32 and abs(den["equilibration_4ns"]["total_drift"] - 5.73675) < 1e-9
+    w = den["production_windows"]
+    assert w["2000-12000 ps"]["mean"] == 1068.58 and w["2000-12000 ps"]["se"] == 0.09 and w["2000-12000 ps"]["n"] == 5000
+    assert w["0-2000 ps"]["mean"] == 1068.35 and w["10000-12000 ps"]["mean"] == 1068.99
+    assert den["equilibration_windows"]["1000-2000 ps"]["mean"] == 1069.09
+    assert abs(d["thermo"]["production_temperature_K"]["mean"] - 297.92) < 1e-9
+    assert abs(d["thermo"]["production_pressure_bar"]["mean"] - 0.272299) < 1e-9
+    sd = d["self_diffusion"]
+    assert abs(sd["D_used_m2_s"] - 1.954777621010923e-09) < 1e-18
+    assert abs(sd["linear_fits"]["2000-10000 ps"]["D_m2_s"] - sd["D_used_m2_s"]) < 1e-18
+    assert 1.9e-09 < sd["linear_fits"]["1000-5000 ps"]["D_m2_s"] < 2.1e-09
+    ec = d["experimental_comparison"]
+    assert ec["density"]["difference_percent"] == 0.503 and ec["density"]["value_kg_m3"] == 1063.2
+    assert "not a quantitative validation" in ec["self_diffusion"]["statement"]
+    js = {j["job_id"]: j for j in d["jobs"]}
+    assert set(js) == {"5356381", "5358137", "5358160"}
+    assert js["5356381"]["core_hours"] == 6.7733 and js["5356381"]["sacct_elapsed"] == "01:41:36"
+    assert js["5358137"]["core_hours"] == 0.0008 and js["5358160"]["core_hours"] == 0.0011
+    assert d["total_hpc_core_hours"] == 6.7752
+    assert "step 3 remains PARTIAL" in d["verdict"]
+    led = json.loads((WS / "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
+    by = {j["job_id"]: j for j in led["jobs"]}
+    assert by["5356381"]["core_hours"] == 6.7733 and by["5358160"]["core_hours"] == 0.0011
+    assert led["by_kind"]["gromacs_trappe_paper_protocol"] == {"n": 3, "core_hours": 6.7752}
+    assert led["total_core_hours_this_session"] == 456.82 and len(led["jobs"]) == 324
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert "5356381" in r18["tasks"]["RCI16"] and "RCI16_TRAPPE_GROMACS_PAPER_PROTOCOL.json" in r18["tasks"]["RCI16"]
+    assert "1068.58 +/- 0.09 SE" in r18["tasks"]["RCI16"]
+    assert "RCI16_TRAPPE_GROMACS_PAPER_PROTOCOL.json" in r18["artifacts"]["RCI16"]
+    assert any(x.startswith("RCI16:") and "authors' own 4 ns + 12 ns protocol" in x for x in r18["open_items"])
+    doc = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
+    assert "5356381" in doc and "1068.55 kg/m³" in doc and "1068.58 ± 0.09 SE" in doc
+    md = (WS / "05_code/electrolyte-solvent-multiscale/docs/ELECTROLYTE_FORCE_FIELD_COMPATIBILITY.md").read_text(encoding="utf-8")
+    assert "mdp_NPT_data" in md and "1068.58 ± 0.09" in md
+
+
 def test_rci16_ff_numerical_verification_step2():
+
     d = _j("RCI16_FF_NUMERICAL_VERIFICATION.json")
     assert d["status"].startswith("PASS (step 2)") and "does NOT validate the force field against experiment" in d["status"]
     pc = d["parameter_checks"]
@@ -553,7 +599,7 @@ def test_rci16_ff_numerical_verification_step2():
     by = {j["job_id"]: j for j in led["jobs"]}
     assert by["5356278"]["core_hours"] == 0.0064 and by["5356305"]["core_hours"] == 0.0028
     assert led["by_kind"]["gromacs_ff_verification"] == {"n": 5, "core_hours": 0.0278}
-    assert led["total_core_hours_this_session"] == 450.05 and len(led["jobs"]) == 321
+    assert led["total_core_hours_this_session"] == 456.82 and len(led["jobs"]) == 324
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert "5356278" in r18["tasks"]["RCI16"] and "RCI16_FF_NUMERICAL_VERIFICATION.json" in r18["tasks"]["RCI16"]
     assert "RCI16_FF_NUMERICAL_VERIFICATION.json" in r18["artifacts"]["RCI16"]
@@ -589,7 +635,7 @@ def test_rci16_trappe_gromacs_salt_pilot_only():
     by = {j["job_id"]: j for j in led["jobs"]}
     assert by["5355477"]["core_hours"] == 3.4644 and by["5356080"]["core_hours"] == 0.0017
     assert led["by_kind"]["gromacs_trappe_salt_pilot"] == {"n": 2, "core_hours": 3.4661}
-    assert led["total_core_hours_this_session"] == 450.05 and len(led["jobs"]) == 321
+    assert led["total_core_hours_this_session"] == 456.82 and len(led["jobs"]) == 324
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert "5355477" in r18["tasks"]["RCI16"] and "RCI16_TRAPPE_GROMACS_SALT_PILOT.json" in r18["tasks"]["RCI16"]
     assert "RCI16_TRAPPE_GROMACS_SALT_PILOT.json" in r18["artifacts"]["RCI16"]
@@ -629,11 +675,11 @@ def test_rci16_trappe_gromacs_smoke_test_only():
     by = {j["job_id"]: j for j in led["jobs"]}
     assert all(k in by for k in ["5351497", "5351536", "5351560", "5351595", "5351611"])
     assert by["5351595"]["core_hours"] == 0.0933 and led["by_kind"]["gromacs_trappe_smoke"] == {"n": 5, "core_hours": 0.1213}
-    assert led["total_core_hours_this_session"] == 450.05 and len(led["jobs"]) == 321
+    assert led["total_core_hours_this_session"] == 456.82 and len(led["jobs"]) == 324
     md = (WS / "05_code/electrolyte-solvent-multiscale/docs/ELECTROLYTE_FORCE_FIELD_COMPATIBILITY.md").read_text(encoding="utf-8")
     assert "smoke test" in md and "1021.75" in md and "不是力场验证" in md and "PARTIAL" in md
     doc = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
-    assert "1021.75 kg/m³" in doc and "为数值 smoke test" in doc and "450.05 core-h / 321 条" in doc
+    assert "1021.75 kg/m³" in doc and "为数值 smoke test" in doc and "456.82 core-h / 324 条" in doc
 
 
 def test_rci16_trappe_gromacs_npt4ns_single_seed_convergence():
@@ -658,7 +704,7 @@ def test_rci16_trappe_gromacs_npt4ns_single_seed_convergence():
     led = json.loads((WS / "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json").read_text(encoding="utf-8"))
     by = {j["job_id"]: j for j in led["jobs"]}
     assert by["5353182"]["core_hours"] == 1.78 and led["by_kind"]["gromacs_trappe_npt4ns"] == {"n": 1, "core_hours": 1.78}
-    assert led["total_core_hours_this_session"] == 450.05 and len(led["jobs"]) == 321
+    assert led["total_core_hours_this_session"] == 456.82 and len(led["jobs"]) == 324
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert "5353182" in r18["tasks"]["RCI16"] and "RCI16_TRAPPE_GROMACS_NPT4NS.json" in r18["tasks"]["RCI16"]
     assert "RCI16_TRAPPE_GROMACS_NPT4NS.json" in r18["artifacts"]["RCI16"]
