@@ -2,13 +2,13 @@
   "project": "UER v1.1 Unified Electrolyte Research",
   "previous_version": "v1.0",
   "branch": "research/uer-v1.0",
-  "head": "3daf2764 (RECOVERY round 14: RCI13 wB97X EC2 trans cation SADDLE follow-up completed - opt2 5351733 (53 cycles, E -692.779595449781 Eh, Li CN 2) + AnFreq 5352777 (57 modes, 0 imaginary, lowest real 19.79/26.45/40.35/44.17/53.34 cm-1) -> frequency-verified MINIMUM; wB97X adiabatic EA now minimum-to-minimum: electronic +1.7600, ZPE-corrected +1.8427, H +1.8433, G +1.8596 eV; 5351720 failed 0.0 core-h; ledger 444.78 core-h/313 jobs; 276 assets/321 links; 249 tests; prior 13e6bb9d)",
-  "last_sync": "2026-12-24T15:43+08:00",
+  "head": "cc895d13 (RECOVERY round 14: RCI13 wB97X EC2 trans cation SADDLE follow-up completed - opt2 5351733 (53 cycles, E -692.779595449781 Eh, Li CN 2) + AnFreq 5352777 (57 modes, 0 imaginary, lowest real 19.79/26.45/40.35/44.17/53.34 cm-1) -> frequency-verified MINIMUM; wB97X adiabatic EA now minimum-to-minimum: electronic +1.7600, ZPE-corrected +1.8427, H +1.8433, G +1.8596 eV; 5351720 failed 0.0 core-h; ledger 444.78 core-h/313 jobs; 276 assets/321 links; 249 tests; prior 13e6bb9d)",
+  "last_sync": "2026-12-24T15:45+08:00",
   "status": "active (CONFIRMATION execution closeout CONDITIONALLY_ACCEPTED; RECOVERY & INTEGRATION in progress; overall scientific closeout NOT_ACCEPTED)",
   "tests": {
     "unified": 249,
     "total": 249,
-    "verified_at": "2026-12-24T15:43+08:00",
+    "verified_at": "2026-12-24T15:45+08:00",
     "command": "pytest tests/unified -q -p no:cacheprovider",
     "note": "249 passed; added wB97X EC2 cation minimum-to-minimum EA test and updated the stationary-point test after the saddle follow-up completed"
   },
@@ -17,7 +17,7 @@
     "wp_links": 321,
     "canonical_errors": 0,
     "hash_mismatches": 0,
-    "verified_at": "2026-12-24T15:43+08:00",
+    "verified_at": "2026-12-24T15:45+08:00",
     "note": "added ASSET-U11-RCI13-EC2-WB97X-CATION-FOLLOWUP; total 276, links 321"
   },
   "wp_register": {
@@ -265,7 +265,7 @@
     "job_records": 313,
     "hpc_queue": "empty",
     "source": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
-    "verified_at": "2026-12-24T15:43+08:00",
+    "verified_at": "2026-12-24T15:45+08:00",
     "not_yet_booked": [],
     "note": "adds CFM12 CN=3 wB97X: radical Opt 3.3111, density 0.6289, radical AnFreq 4.1322, cation Opt 9.3056; CFM08 CN=4 cation AnFreq 2.4922; CFM08 wB97X AnFreq 4.5678, relaxed-radical density SP 0.2633 + 0.5422, CFM08 wB97X radical Opt 10.1811, CFM09 B radical Opt+AnFreq 9.4111 (verified minimum), CFM09 A radical Opt+AnFreq 14.3333 (Opt valid, AnFreq crashed), CFM10 relaxed density 0.0989+0.14, CFM03 tight NumFreq 16.3678 + final density 0.1344 + input-geometry density 0.14, CFM10 EC2 cations 0.3667+2.3167, radical SP 0.0967+0.1056, STAB 0.1244+0.1178, radical Opt AnFreq 3.4747+3.3989, CFM09 cations 3.2356+1.96, radical SP 0.2711+0.2311, STAB 0.2911(failed waste)+0.3033, n=1 redo 0.0467+0.0011, cancelled tight attempt 1.0656 | 2026-12-23 RCI13 higher-level: adds 5325047 opt 13.9299, 5329584 AnFreq 1.5678, 5330237 opt2 1.6889, 5331720 AnFreq2 1.7678 core-h -> total 425.42 core-h / 292 jobs; HPC queue empty. | 2026-12-23 RCI15 NDO: adds 5333426 0.0622, 5333476 0.0, 5333511 0.0944, 5333512 0.0689, 5333517 0.1022, 5333524 0.0722, 5333682 0.1056, 5333683 0.0956 core-h -> total 426.02 core-h / 300 jobs; HPC queue empty. | 2026-12-23 RCI14 follow-up: adds 5334305 opt2 3.7656 core-h (00:56:29 x4) and 5336853 freq2 2.5322 core-h (00:37:59 x4) -> total 432.32 core-h / 302 jobs; HPC queue empty. | 2026-12-24 RCI13 wB97X EC2 spin-density SP job 5351141 (00:04:51 x4 = 0.3233 core-h) -> total 432.65 core-h / 303 jobs; queue empty. | 2026-12-24 Round 13: RCI13 wB97X EC2 cation Opt 5351371 (00:18:03 x4 = 1.2033 core-h) + AnFreq 5351552 (00:16:47 x4 = 1.1189 core-h); RCI16 GROMACS smoke test 5351497/5351536/5351560/5351595/5351611 = 0.1213 core-h (classical MD CPU core-h, not ORCA) -> total 435.09 core-h / 310 jobs; follow-up opt2 5351720 RUNNING not yet booked. | 2026-12-24 (round 14) RCI13 cation follow-up booked: 5351720 0.0 (instant failure, missing input), 5351733 opt2 8.3356, 5352777 freq2 1.35 core-h -> total 444.78 core-h / 313 jobs; HPC queue empty."
   },
