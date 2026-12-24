@@ -64,9 +64,9 @@
 | 步骤 | 内容 | 状态 | 说明 |
 |---|---|---|---|
 | 1 | 零新增生产计算：参数完整性与兼容性审计 | **DONE（本轮）** | 三份 CSV/JSON + 本文件；TRA-2023 非键完整、bonded 缺；OPLS-TM-2024 LiPF6+DMC 非键完整、EC/bonded 缺；OPLS-HAN-2019 无数值；LEH-2025 未提取；ad69ca 非参数来源 |
-| 2 | 小体系：能量、力、单位、组合规则与电荷验证 | **PARTIAL** | 已做电荷中性算术校验（含 TRA-2023 未缩放与 85% 变体，全部通过）；组合规则/1–4 缩放已由仓库 `forcefield.itp` 确认。**未做**能量/力数值校验（本环境未运行 GROMACS；虽有完整拓扑文件，但未做单点能量/力对照）。不用 OpenFF 的拓扑冒充文献力场 |
-| 3 | 复现原文纯液体/混合溶剂密度 | **NOT_RUN**（缺完整可复现拓扑；无 GROMACS；本轮不盲目扩算） | 原文报告 TRA-2023 的密度等五项平均绝对误差 ~15%；OPLS-TM-2024 的自扩散/电导有实验对照；但复现需要原始 itp/ffbonded |
-| 4 | 复现原文含盐体系配位结构与密度 | **NOT_RUN**（同上） | 原文报告：TRA-2023 的 EC/PC 完整溶剂壳、DMC 链状、DME 球状聚集体；OPLS-TM-2024 的 Li–O_c RDF；Han 2019 的 Li–O_c 峰 2.06/2.09 Å、配位总数 5.1→5.6 |
+| 2 | 小体系：能量、力、单位、组合规则与电荷验证 | **PARTIAL（2026-12-24 更新：已做 GROMACS 数值 smoke test，仍无参考能量/力对照）** | 电荷中性算术校验（含 TRA-2023 未缩放与 85% 变体）通过；组合规则/1–4 缩放由仓库 `forcefield.itp` 确认（comb-rule 2 Lorentz–Berthelot，fudgeLJ 0.0、fudgeQQ 0.5）。**GROMACS 2025.4 `gmx_mpi`（4 MPI ranks）数值 smoke test**：作者仓库 `forcefield.itp + ffbonded + ffnonbonded + DMC_TraPPE.itp + DMC_UA.pdb`，216 个 UA DMC、3.6 nm 初始盒；`grompp` 通过；最陡下降 EM 31 步收敛（Fmax 817.4 < 1000 kJ/mol/nm，E_pot −29353.84 kJ/mol）；200 ps NPT @303 K 完成（100000×2 fs，v-rescale 0.1 ps，C-rescale τp 2.0 ps，PME，1.4 nm，DispCorr EnerPres，all-bonds LINCS，单 seed 20261224，墙钟 71.0 s）。密度全段均值 1021.75 kg/m³（Err.Est. 40，RMSD 97.20，漂移 +214.81）；事后窗口 50–100 ps 1063.49、100–200 ps 1062.35、150–200 ps 1066.19 kg/m³（sd ~10）→ **未收敛**。**未做**：与参考能量/力的数值对照、参考实现交叉校验、精度/单位敏感性 → 步骤 2 仍 PARTIAL；**不是力场验证**。证据 `RCI16_TRAPPE_GROMACS_SMOKE_TEST.json`（运行输出不在 git）。不用 OpenFF 的拓扑冒充文献力场 |
+| 3 | 复现原文纯液体/混合溶剂密度 | **PARTIAL / SMOKE TEST ONLY**（2026-12-24） | 仅做了纯 DMC 216 分子、单 seed、200 ps 的 GROMACS smoke test（见步骤 2）：全段密度均值 1021.75 kg/m³、漂移 +214.81；100–200 ps 窗口 1062.35 ± 10.86、150–200 ps 1066.19 ± 9.44 kg/m³（描述性，未收敛）。测试 mdp 用 C-rescale，不同于原文 4 ns Berendsen + 12 ns Parrinello–Rahman × 5 seeds；无独立实验/文献对照、无块/seed 误差分析 → **不构成密度复现或验证**。原文报告五项性质平均绝对误差 ~15%；OPLS-TM-2024 的自扩散/电导有实验对照 |
+| 4 | 复现原文含盐体系配位结构与密度 | **NOT_RUN**（smoke test 仅中性 DMC，无离子；含盐复现仍需完整协议） | 原文报告：TRA-2023 的 EC/PC 完整溶剂壳、DMC 链状、DME 球状聚集体；OPLS-TM-2024 的 Li–O_c RDF；Han 2019 的 Li–O_c 峰 2.06/2.09 Å、配位总数 5.1→5.6 |
 | 5 | 实际资源允许时：扩散与电导验证 | **NOT_RUN**（依赖 2–4） | OPLS-TM-2024 有电导/自扩散对照（见 validation CSV）；LEH-2025 以电导拟合电荷缩放因子，不属独立验证 |
 
 **独立验证的界定**（写入 `ELECTROLYTE_EXPERIMENTAL_VALIDATION.csv` 的 `used_in_parameter_fit` / `independent_validation` 列）：
@@ -87,5 +87,5 @@
 ## 7. 结论与下一步
 
 - **本轮完成**：五篇指定来源的主动恢复（3 篇开放正文取到方法/结果；1 篇取到非键参数表；1 篇为 FPMD 非参数来源）；**TraPPE-2023 作者 GitHub 仓库 23 个文件全部取回并记录 SHA256 → 获得第一套完整可复现的文献力场（非键 + 键合 + itp + mdp + pdb；组合规则 comb-rule 2 Lorentz–Berthelot；fudgeLJ 0.0、fudgeQQ 0.5；含 100% 与 85% 离子电荷两套变体）**；生成 4 个主交付文件 + `ELECTROLYTE_FORCE_FIELD_BONDED_PARAMETERS.csv`（64 行）+ `ELECTROLYTE_FF_FILES/trappe-2023/`（23 文件 + MANIFEST）；电荷中性自检（含 85% 变体）通过；明确禁止拼接规则与 EC 相态/CIP-SSIP-AGG 规范。
-- **仍未完成（子任务级 BLOCKED_INPUT，不阻塞其他研究路线）**：TRA-2023 仅缺 SI 中逐项 Table 2 数值与“哪张图用哪套离子电荷变体”的说明（力场文件本身已完整）；OPLS-TM-2024 的 EC 参数与 bonded；OPLS-HAN-2019 的数值参数（经 refs 15,48）；LEH-2025 的电荷缩放因子与参数表；随后步骤 2 的数值能量/力检查（需运行 GROMACS 或等价引擎）与步骤 3–5 的 MD 复现/验证。
+- **2026-12-24 GROMACS smoke test（已完成，仅为 smoke test）**：GROMACS 2025.4 `gmx_mpi`（4 MPI ranks）成功读入作者仓库完整拓扑并跑通 EM + 200 ps NPT（216 UA DMC，303 K）；详见步骤 2/3 与 `RCI16_TRAPPE_GROMACS_SMOKE_TEST.json`。结论：**引擎/拓扑可运行、能量有限；密度未收敛（全段 1021.75 kg/m³，漂移 +214.81；后段 ~1062–1066 kg/m³），不是力场验证**。- **仍未完成（子任务级 BLOCKED_INPUT，不阻塞其他研究路线）**：TRA-2023 仅缺 SI 中逐项 Table 2 数值与“哪张图用哪套离子电荷变体”的说明（力场文件本身已完整）；OPLS-TM-2024 的 EC 参数与 bonded；OPLS-HAN-2019 的数值参数（经 refs 15,48）；LEH-2025 的电荷缩放因子与参数表；步骤 2 仍缺与参考实现的能量/力数值对照；步骤 3–5 的 MD 复现/验证（原文协议 4 ns 平衡 + 12 ns 取数 × 5 seeds、纯液体/混合溶剂/含盐密度、配位、扩散电导）未完成。
 - 工作区现有 OpenFF 2.1.0 + NAGL 盐 MD 试点保留为**探索性对照**，不追认为已验证模型。
