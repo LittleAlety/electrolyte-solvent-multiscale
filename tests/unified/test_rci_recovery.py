@@ -157,7 +157,22 @@ def test_rci08_original_20_questions_verified_verbatim():
     assert "CFM_ORIGINAL_20_QUESTIONS.md" in r18["artifacts"]["RCI08"]
 
 
+def test_rci08_20q_doc_reflects_wb97x_cis_results():
+    doc = (WS / "05_code/electrolyte-solvent-multiscale/docs/CFM_ORIGINAL_20_QUESTIONS.md").read_text(encoding="utf-8")
+    for s in ("RCI13_EC2_CIS_WB97X_MINIMUM.json", "RCI13_EC2_CIS_CATION_STATIONARY_EA.json", "RCI13_EC2_CIS_CATION_OPT4_ATTEMPT.json",
+              "Voronoi Li 0.880", "Löwdin Li 0.973", "5373347/5374458/5374945", "5379533", "5388103", "5388283",
+              "−8.95/−31.81/−10.51 cm⁻¹", "+1.3237 eV", "1.329–1.336", "0.434 eV（电子）/0.535 eV（G）"):
+        assert s in doc, s
+    assert "仍**无 wB97X EC2 阳离子参考**" not in doc and "未算 wB97X cis。" not in doc
+    assert doc.count("- **最终科学判定**") == 20 and doc.count("- **尚未解决的问题**") == 20
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert "2026-12-26 update" in r18["tasks"]["RCI08"]
+    md = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
+    assert "2026-12-26 更新" in md and "CFM_ORIGINAL_20_QUESTIONS.md" in md
+
+
 def test_rci13_rci14_rci15_results_honest():
+
     r13 = _j("RCI13_EC2_LIGAND_STAB.json")
     assert r13["result"]["wavefunction_stable"] is True
     assert abs(r13["result"]["lowest_stability_eigenvalue"] - 0.07611) < 1e-9
