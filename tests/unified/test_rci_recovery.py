@@ -527,7 +527,32 @@ def test_rci13_wb97x_ec2_cation_minimum_to_minimum_ea():
     assert "minimum-to-minimum" in e8["one_line"] and "1.7600" in e8["one_line"]
 
 
+def test_rci16_transport_synthesis_charge_set_table():
+    d = _j("RCI16_TRANSPORT_SYNTHESIS.json")
+    assert d["status"].startswith("SYNTHESIS")
+    t = d["table"]
+    assert set(t) == {"dmc_100", "dmc_85", "mix_100", "mix_85"}
+    assert abs(t["dmc_100"]["D_Li_m2_s"] - 1.6884e-11) < 1e-14 and t["dmc_100"]["t_plus_nernstein"] == 0.47
+    assert abs(t["dmc_85"]["D_Li_m2_s"] - 2.9717e-10) < 1e-13 and t["dmc_85"]["t_plus_nernstein"] == 0.57
+    assert abs(t["mix_100"]["D_Li_m2_s"] - 4.3706e-11) < 1e-14 and t["mix_100"]["t_plus_nernstein"] == 0.321
+    assert abs(t["mix_85"]["D_Li_m2_s"] - 1.4666e-10) < 1e-13 and t["mix_85"]["t_plus_nernstein"] == 0.446
+    assert t["dmc_85"]["sigma_NE_mS_cm"] == 18.54 and t["mix_85"]["sigma_NE_mS_cm"] == 13.39
+    assert t["dmc_100"]["D_Li_over_experimental_2p52e-10"] == 14.93 and t["mix_85"]["D_Li_over_experimental_2p52e-10"] == 1.72
+    exp = d["experimental_reference"]
+    assert exp["D_Li_1M_LiPF6_DMC_EC_300K"] == 2.52e-10 and exp["t_plus_0p75M_DMC_EC"] == 0.49
+    tn = d["transference_numbers"]
+    assert "collective charge displacements" in tn["definition"] and "within the experimental range" in tn["comparison"]
+    assert "only with the 85% set" in d["verdict"] or "only when its own 85% ion-charge scaling is used" in d["verdict"]
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert "TRANSPORT SYNTHESIS" in r18["tasks"]["RCI16"] and "RCI16_TRANSPORT_SYNTHESIS.json" in r18["artifacts"]["RCI16"]
+    doc = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
+    assert "输运综合对照" in doc
+    md = (WS / "05_code/electrolyte-solvent-multiscale/docs/ELECTROLYTE_FORCE_FIELD_COMPATIBILITY.md").read_text(encoding="utf-8")
+    assert "## 8. 输运综合对照" in md and "t+（NE）" in md
+
+
 def test_rci16_trappe_gromacs_ecdMC85_charge_variant():
+
     d = _j("RCI16_TRAPPE_GROMACS_ECDMC85.json")
     assert d["status"].startswith("85PCT_CHARGES_MIXTURE")
     assert "Li_85pc_q.itp" in d["protocol"]["force_field"]

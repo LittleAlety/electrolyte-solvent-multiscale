@@ -89,3 +89,16 @@
 - **本轮完成**：五篇指定来源的主动恢复（3 篇开放正文取到方法/结果；1 篇取到非键参数表；1 篇为 FPMD 非参数来源）；**TraPPE-2023 作者 GitHub 仓库 23 个文件全部取回并记录 SHA256 → 获得第一套完整可复现的文献力场（非键 + 键合 + itp + mdp + pdb；组合规则 comb-rule 2 Lorentz–Berthelot；fudgeLJ 0.0、fudgeQQ 0.5；含 100% 与 85% 离子电荷两套变体）**；生成 4 个主交付文件 + `ELECTROLYTE_FORCE_FIELD_BONDED_PARAMETERS.csv`（64 行）+ `ELECTROLYTE_FF_FILES/trappe-2023/`（23 文件 + MANIFEST）；电荷中性自检（含 85% 变体）通过；明确禁止拼接规则与 EC 相态/CIP-SSIP-AGG 规范。
 - **2026-12-24 GROMACS smoke test（已完成，仅为 smoke test）**：GROMACS 2025.4 `gmx_mpi`（4 MPI ranks）成功读入作者仓库完整拓扑并跑通 EM + 200 ps NPT（216 UA DMC，303 K）；详见步骤 2/3 与 `RCI16_TRAPPE_GROMACS_SMOKE_TEST.json`。结论：**引擎/拓扑可运行、能量有限；密度未收敛（全段 1021.75 kg/m³，漂移 +214.81；后段 ~1062–1066 kg/m³），不是力场验证**。- **仍未完成（子任务级 BLOCKED_INPUT，不阻塞其他研究路线）**：TRA-2023 仅缺 SI 中逐项 Table 2 数值与“哪张图用哪套离子电荷变体”的说明（力场文件本身已完整）；OPLS-TM-2024 的 EC 参数与 bonded；OPLS-HAN-2019 的数值参数（经 refs 15,48）；LEH-2025 的电荷缩放因子与参数表；步骤 2 仍缺与参考实现的能量/力数值对照；步骤 3–5 的 MD 复现/验证（原文协议 4 ns 平衡 + 12 ns 取数 × 5 seeds、纯液体/混合溶剂/含盐密度、配位、扩散电导）未完成。
 - 工作区现有 OpenFF 2.1.0 + NAGL 盐 MD 试点保留为**探索性对照**，不追认为已验证模型。
+
+## 8. 输运综合对照（RCI16，2026-12-25，无新算；证据 `RCI16_TRANSPORT_SYNTHESIS.json`）
+
+| 体系 | 电荷集 | 生产长度 | D(Li⁺) / m²s⁻¹ | D(PF6⁻) / m²s⁻¹ | t+（NE） | σ_NE / mS cm⁻¹ | 实验对照 |
+|---|---|---|---|---|---|---|---|
+| 1 M LiPF6 / DMC | 100% | 20 ns | 1.69e-11 | 1.90e-11 | 0.47 | 1.291 | 低 15–20 倍 |
+| 1 M LiPF6 / DMC | **85%** | 8 ns | 2.97e-10 | 2.24e-10 | 0.57 | 18.54 | D(Li) 差 1.18 倍；t+ 偏高 |
+| 1 M LiPF6 / EC:DMC 1:1 | 100% | 24 ns | 4.37e-11 | 9.24e-11 | 0.321 | 5.576 | 低 4–6 倍 |
+| 1 M LiPF6 / EC:DMC 1:1 | **85%** | 8 ns | 1.47e-10 | 1.83e-10 | 0.446 | 13.39 | D 差 1.7–2.1 倍；t+ 与 0.49 一致 |
+
+实验（库内 `ELECTROLYTE_EXPERIMENTAL_VALIDATION.csv`，引自 OPLS-TM-2024）：D(Li⁺) 2.52e-10、D(PF6⁻) 3.86e-10 m²/s（1 M LiPF6/DMC-EC，300 K）；σ 5.16 mS/cm（0.75 M DMC）/ 12.08（0.75 M DMC:EC）；t+ 0.41±0.03（DMC）/ 0.49（DMC:EC）。
+
+**结论**：密度与溶剂化结构在两种电荷集下都复现；离子输运只在作者 **85% 缩放电荷**下复现（纯 DMC 1.2 倍、混合 1.7–2.1 倍，NE t+ 0.45 与实验一致）；满电荷过束缚 4–25 倍。残余问题：单 seed、无 Green–Kubo 电导与真实迁移数、85% 运行仅 8 ns、混合体系残余约 2 倍。
