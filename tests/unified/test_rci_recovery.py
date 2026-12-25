@@ -111,7 +111,7 @@ def test_rci08_and_rci18_statuses_honest():
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert d["tasks"]["RCI08"].startswith("RECOVERED_VERBATIM")
     assert d["tasks"]["RCI01"].startswith("DONE") and d["tasks"]["RCI10"].startswith("DONE")
-    assert d["tasks"]["RCI16"].startswith("LITERATURE_RECOVERY_IN_PROGRESS")
+    assert d["tasks"]["RCI16"].startswith("DONE (with limitations) — STATUS 2026-12-26")
     assert "TraPPE-2023 is therefore the first COMPLETE reproducible literature force field" in d["tasks"]["RCI16"]
     assert d["verdict"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and d["verdict"]["MPIST"] == "NOT_IDENTIFIABLE"
 
@@ -157,7 +157,25 @@ def test_rci08_original_20_questions_verified_verbatim():
     assert "CFM_ORIGINAL_20_QUESTIONS.md" in r18["artifacts"]["RCI08"]
 
 
+def test_rci18_status_strings_refreshed_2026_12_26():
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    t16 = r18["tasks"]["RCI16"]
+    assert t16.startswith("DONE (with limitations) — STATUS 2026-12-26")
+    for s in ("step 3 PARTIAL", "all FIVE pure solvents", "REPRODUCED WITH THE AUTHORS' 85% ION-CHARGE VARIANT", "DME 303 K 834.91 kg/m3 -2.9%"):
+        assert s in t16, s
+    v = r18["verdict"]["EC_ligand_centred_reduced_state"]
+    assert v.startswith("CONDITIONALLY_SUPPORTED") and "CONFORMER DEPENDENCE at wB97X-D4/def2-TZVP/SMD (2026-12-25/26)" in v
+    assert "Voronoi Li 0.880" in v and "1.3237 eV" in v and "NOT a demonstrated dynamical switch" in v
+    assert r18["verdict"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and r18["verdict"]["MPIST"] == "NOT_IDENTIFIABLE"
+    assert r18["verdict"]["CONFIRMATION_execution"] == "CONDITIONALLY_ACCEPTED" and r18["verdict"]["multiscale_information_independent_gain"] == "NOT_ESTABLISHED"
+    note = r18["recovery_integration_note"]
+    assert note.startswith("FINAL RECOVERY & INTEGRATION NOTE (2026-12-26)") and "616.87 core-h / 356 jobs" in note
+    md = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
+    assert "DONE (with limitations)**（2026-12-26 状态）" in md and "wB97X cis 自由基为频率验证极小但为 Li 中心 VorLi 0.880" in md
+
+
 def test_rci08_20q_doc_reflects_wb97x_cis_results():
+
     doc = (WS / "05_code/electrolyte-solvent-multiscale/docs/CFM_ORIGINAL_20_QUESTIONS.md").read_text(encoding="utf-8")
     for s in ("RCI13_EC2_CIS_WB97X_MINIMUM.json", "RCI13_EC2_CIS_CATION_STATIONARY_EA.json", "RCI13_EC2_CIS_CATION_OPT4_ATTEMPT.json",
               "Voronoi Li 0.880", "Löwdin Li 0.973", "5373347/5374458/5374945", "5379533", "5388103", "5388283",
@@ -396,7 +414,7 @@ def test_rci16_electrolyte_force_field_literature_registry():
     assert "禁止任意拼接" in md and "Lorentz–Berthelot" in md and "CIP" in md and "SSIP" in md and "AGG" in md
     assert "313 K" in md and "36–37" in md and "EXPLORATORY" in md
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
-    assert r18["tasks"]["RCI16"].startswith("LITERATURE_RECOVERY_IN_PROGRESS")
+    assert r18["tasks"]["RCI16"].startswith("DONE (with limitations) — STATUS 2026-12-26")
     assert "ELECTROLYTE_FORCE_FIELD_REGISTRY.csv" in r18["artifacts"]["RCI16"]
     assert "TraPPE-2023 is therefore the first COMPLETE reproducible literature force field" in r18["tasks"]["RCI16"]
     assert "OPLS-TM still nonbonded-only" in r18["tasks"]["RCI16"]
