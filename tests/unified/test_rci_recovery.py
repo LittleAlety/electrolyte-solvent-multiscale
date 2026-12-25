@@ -157,7 +157,31 @@ def test_rci08_original_20_questions_verified_verbatim():
     assert "CFM_ORIGINAL_20_QUESTIONS.md" in r18["artifacts"]["RCI08"]
 
 
+def test_rci18_final_verification_record():
+    d = _j("RCI18_FINAL_VERIFICATION.json")
+    assert d["schema"] == "uer.rci18.final_verification/1.0"
+    assert d["checks"] and all(d["checks"].values()), [k for k, v in d["checks"].items() if not v]
+    assert len(d["checks"]) == 20
+    c = d["counts_before_this_record"]
+    assert c["tests_passed"] == 278 and c["assets_registered"] == 303 and c["wp_asset_links"] == 375
+    assert c["ledger_core_hours"] == 616.87 and c["ledger_jobs"] == 356 and c["rci18_audit_task_entries"] == 17
+    ts = d["task_status_one_line"]
+    assert sorted(ts.keys()) == [f"RCI{i:02d}" for i in range(1, 19)]
+    assert ts["RCI16"].startswith("DONE (with limitations)") and "REPRODUCED WITH THE AUTHORS' 85% ION-CHARGE VARIANT" in ts["RCI16"]
+    assert ts["RCI13"].startswith("DONE (with limitations)") and "Li-centred (VorLi 0.880" in ts["RCI13"]
+    assert ts["RCI17"].startswith("DONE (result: NOT_CONVERGED")
+    assert ts["RCI08"].startswith("RECOVERED_VERBATIM")
+    assert d["verdict"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and d["verdict"]["MPIST"] == "NOT_IDENTIFIABLE"
+    assert len(d["residual_limitations"]) == 5 and "NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE" in d["final_note"]
+    import csv
+    assets = list(csv.DictReader(open(WS / "05_code/electrolyte-solvent-multiscale/registry/ASSET_REGISTRY.csv", encoding="utf-8-sig")))
+    links = list(csv.DictReader(open(WS / "05_code/electrolyte-solvent-multiscale/registry/WP_ASSET_LINKS.csv", encoding="utf-8-sig")))
+    assert len(assets) == c["assets_registered"] + 1 and len(links) == c["wp_asset_links"] + 2
+    assert any(a["asset_id"] == "ASSET-U11-RCI18-FINAL-VERIFICATION" for a in assets)
+
+
 def test_rci18_status_strings_refreshed_2026_12_26():
+
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     t16 = r18["tasks"]["RCI16"]
     assert t16.startswith("DONE (with limitations) — STATUS 2026-12-26")
