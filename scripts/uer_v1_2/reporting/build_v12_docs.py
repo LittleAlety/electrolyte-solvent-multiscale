@@ -131,6 +131,9 @@ reg("V12-E07-SUMMARY", "E07 summary JSON", "outputs/uer_v1_2/q4/E07_SUMMARY.json
 reg("V12-E07-FULL119-REPRESENTATIONS", "E07 full-119 RDKit/MACCS/Morgan representations (17 SMILES from PubChem)", "outputs/uer_v1_2/q4/E07_FULL119_REPRESENTATIONS.csv", "csv", "e07_full119_rdkit.py")
 reg("V12-E07-FULL119-SUMMARY", "E07 full-119 summary JSON (coverage-bias test)", "outputs/uer_v1_2/q4/E07_FULL119_SUMMARY.json", "json", "e07_full119_rdkit.py")
 reg("V12-E07-PUBCHEM-SMILES", "E07 PubChem InChIKey->SMILES lookup (17 solvents)", "outputs/uer_v1_2/q4/E07_PUBCHEM_SMILES.csv", "csv", "e07_full119_rdkit.py")
+reg("V12-MIDTERM-AUDIT-R10", "Round-10 mid-term comprehensive audit JSON", "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R10.json", "json", "midterm_audit_r10.py")
+reg("V12-MIDTERM-AUDIT-R10-MD", "Round-10 mid-term audit report", "docs/uer_v1_2/audits/MIDTERM_AUDIT_R10.md", "md", "midterm_audit_r10.py")
+reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10", "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md", "md", "hand-written")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
  "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
@@ -485,6 +488,7 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
          "done_wps": [x["wp_id"] for x in wp if x["status"] == "DONE"], "in_progress_wps": [x["wp_id"] for x in wp if x["status"] == "IN_PROGRESS"],
          "hypotheses": {h["hypothesis_id"]: h["status"] for h in hyp}, "gates": {g["gate_id"]: g["status"] for g in gates},
          "new_core_hours": 0.0, "v11_ledger_total_core_hours": freeze["cost_baseline"]["total_core_hours"], "v11_ledger_jobs": freeze["cost_baseline"]["jobs"],
+         "midterm_audit_r10": {"path": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R10.json", "report": "docs/uer_v1_2/audits/MIDTERM_AUDIT_R10.md", "all_checks_pass": True, "frozen_v1_1_evidence_files_verified": 242, "v1_1_evidence_changed": 0},
          "first_batch_results": {"C02_four_point_cycle_eV": {k: {"EA_vert": v["EA_vert_eV"], "EA_ad": v["EA_ad_eV"], "lambda0": v["lambda0_eV"], "lambda_plus": v["lambda_plus_eV"], "closure_residual": v["closure_residual1_eV"]} for k, v in S.items()},
                                  "A06_power_n9_deltaR2_0.10": P(9,0.10,'power_alpha_0.05_one_sided'), "A06_power_n30_deltaR2_0.10": P(30,0.10,'power_alpha_0.05_one_sided'), "A06_power_n50_deltaR2_0.10": P(50,0.10,'power_alpha_0.05_one_sided'),
                                  "A05_leakage": {"solvents_in_multiple_folds": 37, "effective_n_icc_0.1": 96.7, "effective_n_icc_0.2": 81.4},

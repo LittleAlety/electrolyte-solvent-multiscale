@@ -461,3 +461,21 @@ def test_e07_full119_coverage_bias_resolution():
     assert len(pc) == 17 and all(r["smiles"] for r in pc)
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "25. **E07 跟进：覆盖偏差得到确认" in neg
+
+
+def test_midterm_audit_r10_and_interim_conclusions():
+    a = _j(OUT / "audit/MIDTERM_AUDIT_R10.json")
+    assert a["round"] == 10 and a["all_checks_pass"] is True
+    assert len(a["checks"]) == 17 and all(a["checks"].values()), [k for k, v in a["checks"].items() if not v]
+    assert a["v1_1_evidence_files_checked"] == 242 and a["v1_1_evidence_changed"] == [] and a["v1_1_evidence_missing"] == []
+    assert a["new_core_hours"] == 0.0 and a["v12_assets_bad_excluding_own_audit_outputs"] == [] and a["v12_assets"] >= 57
+    assert a["first_batch_counts"] == {"DONE": 16, "PARTIAL": 7, "IN_PROGRESS": 3}
+    assert len(a["first_batch_status"]) == 26
+    assert a["negative_results_items"] == 25 and a["n_tests_defined"] >= 22
+    assert "11_SCIENTIFIC_CONCLUSIONS.md" in a["docs_md_files"] and any(d.endswith("MIDTERM_AUDIT_R10.md") for d in a["docs_md_files"])
+    doc = (ROOT / "docs/uer_v1_2/audits/MIDTERM_AUDIT_R10.md").read_text(encoding="utf-8")
+    assert "中期综合审计（Round 10 / 120）" in doc and "PASS" in doc
+    conc = (ROOT / "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md").read_text(encoding="utf-8")
+    assert "NOT_ACCEPTED" in conc and "MPIST = NOT_IDENTIFIABLE" in conc and "H1201" in conc and "H1212" in conc
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["midterm_audit_r10"]["all_checks_pass"] is True and st["midterm_audit_r10"]["frozen_v1_1_evidence_files_verified"] == 242

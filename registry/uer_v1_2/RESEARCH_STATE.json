@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T13:48:26+08:00",
+  "generated_at": "2026-12-26T15:51:15+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -69,6 +69,13 @@
   "new_core_hours": 0.0,
   "v11_ledger_total_core_hours": 652.47,
   "v11_ledger_jobs": 402,
+  "midterm_audit_r10": {
+    "path": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R10.json",
+    "report": "docs/uer_v1_2/audits/MIDTERM_AUDIT_R10.md",
+    "all_checks_pass": true,
+    "frozen_v1_1_evidence_files_verified": 242,
+    "v1_1_evidence_changed": 0
+  },
   "first_batch_results": {
     "C02_four_point_cycle_eV": {
       "EC2_trans": {
