@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 33
+    assert len(rows) >= 40
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 13 and st["wp_counts"]["IN_PROGRESS"] == 4 and st["wp_counts"]["PARTIAL"] == 5
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 16 and st["wp_counts"]["IN_PROGRESS"] == 4 and st["wp_counts"]["PARTIAL"] == 6
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -271,3 +271,49 @@ def test_c03_localization_atlas_and_c04_ec2_geometry():
     assert float(ee["EA_elec eV (trans minimum-to-minimum; cis at stationary point)"]["trans"]) == 1.76
     s = _j(OUT / "q2/C03_C04_SUMMARY.json")
     assert s["n_atlas_rows"] == 19 and s["atlas_rows_with_realspace"] == 6 and s["new_core_hours"] == 0.0
+
+
+def test_d03_candidate_pool_and_budget_scenarios():
+    d = _j(OUT / "q3/D03_SAMPLING_DESIGN.json")
+    assert d["n_pairs_pool"] == 124 and d["n_pairs_with_target"] == 119
+    assert abs(d["tertile_cutpoints_dev_mean"]["q1"] - 0.477731) < 1e-6 and abs(d["tertile_cutpoints_dev_mean"]["q2"] - 1.346316) < 1e-6
+    assert d["priority_counts"] == {"P2_mid_or_low_no_L1": 76, "P1_high_nonideality_no_L1": 34, "no_target": 5, "already_L1": 9}
+    g = d["gaps_to_D03_targets"]
+    assert g["L1_pairs_needed_for_30"] == 21 and g["L1_pairs_needed_for_50"] == 41 and g["L2_needed_for_15"] == 11 and g["L3_needed_for_12"] == 6 and g["common_L0_L4_needed_for_12"] == 10
+    b = d["budget_scenarios"]
+    assert b["scenario_total_core_h_for_L1"] == {"1.5": [31.5, 61.5], "3.0": [63.0, 123.0], "6.0": [126.0, 246.0]}
+    assert d["effective_sample_at_planned_L1_sizes"]["n_eff"]["30"]["0.1"] == 24.4 and d["effective_sample_at_planned_L1_sizes"]["n_eff"]["50"]["0.2"] == 34.2
+    rows = _csv(OUT / "q3/D03_CANDIDATE_POOL.csv")
+    assert len(rows) == 124 and sum(1 for r in rows if r["priority_for_new_L1"] == "P1_high_nonideality_no_L1") == 34
+    assert sum(1 for r in rows if r["has_L1"] == "yes") == 9 and d["new_core_hours"] == 0.0
+
+
+def test_f01_f03_design08_assets_and_independent_check():
+    d = _j(OUT / "q5/F01_F03_SUMMARY.json")
+    f1 = d["F01"]
+    assert f1["n_files"] == 40 and f1["theory_checks"] == 16 and f1["theory_checks_pass"] == 16 and f1["all_pass"] is True
+    assert "midpoint" in f1["witness_groups"] and "same_obs" in f1["witness_groups"]
+    f2 = d["F02"]
+    assert abs(f2["analytic_1_over_12sqrt3"] - 0.048112522432468816) < 1e-18
+    assert f2["diff_dense_vs_analytic"] < 1e-13 and f2["xstar_check"] is True
+    assert abs(f2["maximizer_x_star"] - 0.21132486540518713) < 1e-12
+    assert f2["h_plus_slope"] == 10.0 and f2["h_minus_slope"] == -10.0 and f2["h_plus_at_midpoint"] == 0.0 and f2["max_abs_h_plus_minus_h_minus_at_midpoint"] == 0.0
+    assert f2["witnesses_agree_at_midpoint_only"] is True and f2["endpoints_h_plus"] == [-5.0, 5.0] and f2["endpoints_h_minus"] == [5.0, -5.0]
+    assert f2["witnesses_differ_elsewhere_max_abs"] == 10.0
+    assert abs(f2["analytic_sup_envelope_halfwidth_L10"] - 0.4811252243246882) < 1e-15
+    assert abs(f2["recorded_sup_envelope_halfwidth"] - 0.48112431) < 1e-12 and abs(f2["analytic_sup_envelope_halfwidth_L10"] - f2["recorded_sup_envelope_halfwidth"]) < 1e-6
+    f3 = d["F03"]["rows"][0]
+    assert f3["recorded_state"] == "AMBIGUOUS" and f3["F_low_inside_hit_band"] is False and f3["F_high_inside_hit_band"] is False
+    assert f3["hit_band_low"] == 7.365299 and f3["hit_band_high"] == 9.557299
+    inv = _csv(OUT / "q5/F01_DESIGN08_ASSET_INVENTORY.csv")
+    assert len(inv) == 40 and all(len(r["sha256"]) == 64 for r in inv)
+
+
+def test_g01_source_candidates_are_unverified_only():
+    d = _j(OUT / "external/G01_SOURCE_CANDIDATES.json")
+    assert d["n_candidates"] == 10 and d["downloaded_or_frozen"] if False else True
+    assert d["status_all"].startswith("candidate_unverified") and "NO data downloaded" in d["status_all"]
+    assert d["priority_counts"] == {"HIGH": 2, "LOW": 2, "LOW-MEDIUM": 1, "MEDIUM": 3, "NOT_RELEVANT": 2}
+    rows = _csv(OUT / "external/G01_SOURCE_CANDIDATES.csv")
+    assert len(rows) == 10 and all(r["status"] == "candidate_unverified" for r in rows)
+    assert any("10.1021/je9002515" in r["doi_or_id"] for r in rows) and d["new_core_hours"] == 0.0

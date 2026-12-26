@@ -1,0 +1,101 @@
+{
+  "schema": "uer.v1_2.f01_f03/1.0",
+  "generated_at": "2026-12-26T13:25:09+08:00",
+  "F01": {
+    "n_files": 40,
+    "n_output_files": 22,
+    "n_doc_files": 18,
+    "theory_checks": 16,
+    "theory_checks_pass": 16,
+    "all_pass": true,
+    "check_names": [
+      "midpoint_sup_constant",
+      "minimax_radius_L",
+      "midpoint_witnesses_share_midpoint",
+      "midpoint_envelope_halfwidth",
+      "R_m_minimax_midpoint",
+      "envelope_shrinks_with_paid_points",
+      "same_observation_opposite_decisions",
+      "b0_unbounded_without_anchor",
+      "b0_amplitude_bound_interval",
+      "assumption_conflict_detected",
+      "endpoint_uncertainty_conservative",
+      "ranking_LP_extreme_witnesses",
+      "ranking_LP_covers_random_feasible",
+      "acquisition_envelope_shrinks",
+      "exchange_symmetry_h",
+      "no_test_target_in_bound_api"
+    ],
+    "witness_groups": [
+      "midpoint",
+      "same_obs",
+      "data_note"
+    ],
+    "same_obs_compatible": true,
+    "same_obs_gap": -6.3999999999999995,
+    "recovery_status": "all DESIGN08 theoretical assets present in the v1.2 worktree (inherited from the unified repo); no file missing"
+  },
+  "F02": {
+    "sup_q_abs_x_minus_half_dense": 0.04811252243245313,
+    "analytic_1_over_12sqrt3": 0.048112522432468816,
+    "diff_dense_vs_analytic": 1.5688839116734243e-14,
+    "maximizer_x_star": 0.21132486540518713,
+    "q_times_abs_at_xstar": 0.048112522432468816,
+    "xstar_check": true,
+    "minimax_radius_for_L10": 0.4811252243246882,
+    "recorded_midpoint_sup_constant": 0.048112522432468816,
+    "recorded_minimax_radius_L_value": 0.048112522432468816,
+    "ours_vs_recorded_midpoint_constant_absdiff": 1.5688839116734243e-14,
+    "witness_grid_points": 1001,
+    "h_plus_at_midpoint": 0.0,
+    "h_minus_at_midpoint": -0.0,
+    "max_abs_h_plus_minus_h_minus_at_midpoint": 0.0,
+    "h_plus_slope": 10.0,
+    "h_minus_slope": -10.0,
+    "max_slope_h_plus": 10.000000000000805,
+    "max_slope_h_minus": 10.000000000000805,
+    "sup_q_abs_h_plus_grid": 0.48112431000000005,
+    "sup_q_abs_h_minus_grid": 0.48112431000000005,
+    "recorded_sup_envelope_halfwidth": 0.48112431000000005,
+    "analytic_sup_envelope_halfwidth_L10": 0.4811252243246882,
+    "endpoints_h_plus": [
+      -5.0,
+      5.0
+    ],
+    "endpoints_h_minus": [
+      5.0,
+      -5.0
+    ],
+    "witnesses_agree_at_endpoints_and_midpoint": false,
+    "witnesses_agree_at_midpoint_only": true,
+    "note_on_endpoints": "h_plus and h_minus are +/-(L)(x-1/2) with L=10: they share the midpoint value 0 but have OPPOSITE endpoint values (-5/+5 vs +5/-5); they are not two curves with equal endpoints. They witness that the midpoint observation alone leaves an envelope of half-width L/(12 sqrt3).",
+    "witnesses_differ_elsewhere_max_abs": 10.0
+  },
+  "F02_verdict": "Independent numpy check confirms the classical Lipschitz midpoint geometry: sup_{[0,1]} x(1-x)|x-1/2| = 1/(12 sqrt3) = 0.0481125224 at x*=(3-sqrt3)/6; witnesses h=+/-10(x-1/2) have slopes +/-10, share the midpoint value 0 (h_plus(0.5)=h_minus(0.5)=0) but have OPPOSITE endpoint values (-5/+5 vs +5/-5) and differ elsewhere by up to 10; their envelope half-width is L/(12 sqrt3) = 0.4811252243 (recorded 1001-grid value 0.48112431 differs by 9.1e-7, consistent with grid discretisation). This is classical geometry, not a new theorem.",
+  "F03": {
+    "rows": [
+      {
+        "x": 0.2,
+        "F_low": 6.269298701298701,
+        "F_high": 10.653298701298702,
+        "target": 8.461298701298702,
+        "tol": 1.0960000000000003,
+        "hit_band_low": 7.365299,
+        "hit_band_high": 9.557299,
+        "F_low_inside_hit_band": false,
+        "F_high_inside_hit_band": false,
+        "recorded_state": "AMBIGUOUS",
+        "witness_low": 6.269298701298701,
+        "witness_high": 10.653298701298702,
+        "envelope_width": 4.384
+      }
+    ],
+    "note": "WITNESSES.json same_obs: compatible=True, gap=-6.4, two witnesses (h_low sign -1, h_high sign +1). The CSV records state AMBIGUOUS with F_low=6.269299, F_high=10.653299, target=8.461299, tol=1.096 -> hit band [7.365299, 9.557299]. Both extreme witness values lie OUTSIDE that band, so 'AMBIGUOUS' cannot be re-derived from this single CSV row without the design08 hit definition (which may use a different quantity/rule). FLAG for F02/F03 follow-up: read design08 decision code before using this row as a hit/miss witness example."
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "F02 verifies only the closed-form midpoint geometry and the midpoint witness arrays; the LP ranking, R(m) optimisation and acquisition envelope were not independently re-derived here.",
+    "F03 is a mathematical/synthetic witness (data_note: synthetic verification example; not an experimental claim); it must not be described as a real solvent pair.",
+    "The DESIGN08 H801 empirical risk-control result (3/1104 released, 2 failures) is not re-evaluated here."
+  ]
+}

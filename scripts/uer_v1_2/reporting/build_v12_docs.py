@@ -108,6 +108,13 @@ reg("V12-C03-LOCALIZATION-ATLAS", "C03 electron localization atlas (19 states, 6
 reg("V12-C04-EC2-GEOMETRY-REVIEW", "C04 EC2 trans/cis geometry review (Li-O and C-O from frozen xyz)", "outputs/uer_v1_2/q2/EC2_TRANS_CIS_REVIEW.csv", "csv", "c03_c04_atlas.py")
 reg("V12-C04-EC2-ENERGETICS", "C04 EC2 trans/cis energetics/frequency table", "outputs/uer_v1_2/q2/EC2_TRANS_CIS_ENERGETICS.csv", "csv", "c03_c04_atlas.py")
 reg("V12-C03-C04-SUMMARY", "C03/C04 summary JSON", "outputs/uer_v1_2/q2/C03_C04_SUMMARY.json", "json", "c03_c04_atlas.py")
+reg("V12-D03-CANDIDATE-POOL", "D03 stratified candidate pool (124 pairs)", "outputs/uer_v1_2/q3/D03_CANDIDATE_POOL.csv", "csv", "d03_candidate_pool.py")
+reg("V12-D03-SAMPLING-DESIGN", "D03 sampling design, gaps, budget scenarios", "outputs/uer_v1_2/q3/D03_SAMPLING_DESIGN.json", "json", "d03_candidate_pool.py")
+reg("V12-F01-DESIGN08-INVENTORY", "F01 DESIGN08 asset inventory (40 files, sha256)", "outputs/uer_v1_2/q5/F01_DESIGN08_ASSET_INVENTORY.csv", "csv", "f01_f03_design08_review.py")
+reg("V12-F03-SAME-OBS-WITNESS", "F03 same-observation witness record", "outputs/uer_v1_2/q5/F03_SAME_OBSERVATION_WITNESS.csv", "csv", "f01_f03_design08_review.py")
+reg("V12-F01-F03-SUMMARY", "F01-F03 summary JSON", "outputs/uer_v1_2/q5/F01_F03_SUMMARY.json", "json", "f01_f03_design08_review.py")
+reg("V12-G01-SOURCE-CANDIDATES", "G01 external source candidates (candidate_unverified)", "outputs/uer_v1_2/external/G01_SOURCE_CANDIDATES.csv", "csv", "g01_source_candidates.py")
+reg("V12-G01-SOURCE-CANDIDATES-JSON", "G01 source candidates summary JSON", "outputs/uer_v1_2/external/G01_SOURCE_CANDIDATES.json", "json", "g01_source_candidates.py")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
  "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
@@ -308,7 +315,23 @@ reg("V12-C03-C04-SUMMARY", "C03/C04 summary JSON", "outputs/uer_v1_2/q2/C03_C04_
  "| r2SCAN | cis | cation | 1.860; 1.861; 3.357; 3.368; 4.075; 4.079 | 2 | 1.220; 1.220 | 1.328/1.329; 1.328/1.329 |",
  "", "- **新结构发现**：wB97X 层级 trans 自由基极小有**三个**短 Li–O 接触（1.890/1.898/2.053 Å，第三个 2.053 Å 在 2.2 Å 与 2.6 Å 阈值下都计入 → CN=3），而其阳离子只有 CN=2（1.846/1.849）；cis 自由基与阳离子均 CN=2。r2SCAN 的 trans 自由基第三个接触在 3.343 Å（CN=2）→ **trans 自由基的 Li 配位数是方法依赖的**（r2SCAN CN=2 vs wB97X CN=3）。",
  "- **配体形变**：wB97X trans 自由基有一个 EC 的羰基 C=O 拉长到 **1.278 Å**（另一个 1.214 Å），环 C–O 变为 **1.408/1.478 Å**（正常 ~1.32/1.45 或 1.32/1.32），即电子定域在一个 EC 上并伴随该 EC 的环/羰基不对称形变；cis 自由基两个 EC 对称（C=O 1.210/1.211，环 C–O 1.325–1.329）。r2SCAN trans 自由基也见同类形变（C=O 1.279；环 1.429/1.448）但第三个 Li–O 未成键（3.343 Å）。",
- "- **能量**（wB97X）：cis−trans E_opt +0.4345 eV、ΔH +0.5080、ΔG +0.5351 eV；EA_elec trans 1.7600 vs cis 1.3237（cis 阳离子为平坦鞍区驻点）、EA_ZPE 1.8427 vs 1.3287 eV；r2SCAN EA trans 1.6845 vs cis 1.2866 eV。trans 是更低电子能极小，cis 是亚稳构象极小；**未计算 cis↔trans 路径或势垒**。", ""]), encoding="utf-8")
+ "- **能量**（wB97X）：cis−trans E_opt +0.4345 eV、ΔH +0.5080、ΔG +0.5351 eV；EA_elec trans 1.7600 vs cis 1.3237（cis 阳离子为平坦鞍区驻点）、EA_ZPE 1.8427 vs 1.3287 eV；r2SCAN EA trans 1.6845 vs cis 1.2866 eV。trans 是更低电子能极小，cis 是亚稳构象极小；**未计算 cis↔trans 路径或势垒**。", "",
+ "## 6. D03 采样设计、F01–F03 DESIGN08 边界复核、G01 外部数据源候选", "",
+ "### 6.1 D03 候选池（124 对，仅用已发表 design06 测量分层；零新增算力）", "",
+ "- 非理想性三分位切点（dev_mean）：q1 = 0.4777、q2 = 1.3463。",
+ "- 新 L1 二体计算优先级：**P1（高非理想性、无 L1、且有目标点数 ≥10）= 34 对**；P2（其余无 L1 有目标）= 76 对；已有 L1 = 9 对；无目标 = 5 对。",
+ "- 与 D03 目标的差距：L1 30–50 对需 **+21 至 +41 对**；L2 15–25 需 +11 至 +21；L3 12–20 需 +6 至 +14；L0–L4 共同 ≥12 需 +10 至 +18（当前仅 2）。",
+ "- 预算情景（每对二体成本仅为规划假设，非报价）：+21 对 × 1.5 / 3 / 6 core-h = **31.5 / 63 / 126 core-h**；+41 对 = 61.5 / 123 / 246 core-h。→ 只有 ≤1.5–2 core-h/对 才可能装进第一批 50 core-h 上限；3 core-h/对即需第二批授权。**未提交任何作业。**",
+ "- 聚类下的有效样本：计划 L1 规模 30/40/50 对，ICC 0.1 时 n_eff = 24.4/32.5/40.6；ICC 0.2 时 20.5/27.4/34.2；对应 A06 的 ΔR²=0.10 功效约 0.26–0.70（ICC 0 时）。→ 即使达到 50 对，若存在中等聚类效应，功效也只有 ~0.4–0.5。",
+ "### 6.2 F01–F03 DESIGN08 理论资产复核", "",
+ "- **F01**：`outputs/design08` + `docs/design08` 共 **40 个文件**全部存在并逐个 sha256 登记；`THEORY_CHECKS.csv` **16/16 通过**；WITNESSES 的 `midpoint` 与 `same_obs` 两组见证均存在。",
+ "- **F02（独立 numpy 复核，仅经典中点几何）**：sup_{[0,1]} x(1−x)|x−1/2| = 1/(12√3) = **0.0481125224**，在 x*=(3−√3)/6=0.211325 取得；我们的 200001 点网格值与解析值差 1.6e−14。中点见证 h_± = ±10(x−1/2)：斜率 ±10（最大数值斜率 10.0000000000008），**在 x=0.5 处同为 0，但端点值相反（h₊: −5→+5；h₋: +5→−5）**，二者最大差 10；其包络半宽 L/(12√3) = 0.4811252243（记录值用 1001 点网格得 0.48112431，差 9.1e−7，与网格离散化一致）。**这是经典 Lipschitz 插值几何，不是新定理。**",
+ "- **F03（不可辨识性见证记录）**：`WITNESSES.json` same_obs 给出 compatible=True、gap=−6.4、两个见证（sign −1/+1）。但 `SAME_OBS_DIFFERENT_DECISIONS.csv` 的唯一一行在 x=0.2 处 F_low=6.269299、F_high=10.653299、target=8.461299、tol=1.096 → 命中带 [7.365299, 9.557299]，**两个极值见证都落在带外**，因此该行的 `state=AMBIGUOUS` **无法仅凭这一行重新推出**——需读取 design08 的命中/决策定义后再用；已作为审计 flag 记录，不断言其为错。该见证为合成数学示例（data_note 明言非实验声明），不能描述成真实溶剂对。",
+ "### 6.3 G01 外部数据源候选（仅检索记录，尚未下载/解析/许可核查/冻结）", "",
+ "- 共记录 **10 个候选**：HIGH 2、MEDIUM 3、LOW-MEDIUM 1、LOW 2、NOT_RELEVANT 2。",
+ "- 首选待取：[NIST ThermoML 10.1021/je9002515](https://trc.nist.gov/ThermoML/10.1021/je9002515.xml)（303.15/313.15 K 摩尔分数–εr）、[NIST ThermoML 10.1016/j.jct.2011.07.021](https://trc.nist.gov/ThermoML/10.1016/j.jct.2011.07.021.xml)（298.2/308.2 K）、[ThermoML Converter 097187](https://www.stuchalk.domains.unf.edu/trc/datasets/view/097187)、[116911](https://www.trc.stuchalk.domains.unf.edu/datasets/view/116911)。",
+ "- [Figshare 10.1021/je1000632.s001](https://data-staging.niaid.nih.gov/resources?id=figshare_2731678) 很可能是文献汇编（Jouyban–Acree/Abraham 训练集）→ 不能自动算独立来源；[ACS JCED 10.1021/acs.jced.9b01100](https://pubs.acs.org/jceaax/article-abstract/65/4/1886/1468980/) 为付费墙文章需查开放补充；RepOD VVFAEP（硝基苯–癸烷临界混合物）与 3 个 Zenodo/EPFL 数据集（表面活性剂/盐水/冰/仿体）判为 LOW 或 NOT_RELEVANT。",
+ "- **独立性规则**：DOI 不在 design06 的 37 个 DOI 与 BR02 DOI 中；不是 design06 来源的二次汇编；许可允许复用；解析成带 sha256 的冻结文件并通过单位/组成基准检查。以上均未开始。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -332,7 +355,14 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                              "wB97X_trans_radical_Li_O_A": [1.890, 1.898, 2.053], "wB97X_trans_radical_CN_2.6A": 3, "wB97X_trans_cation_CN_2.6A": 2,
                                              "wB97X_trans_radical_elongated_CO_A": 1.278, "wB97X_cis_radical_Li_O_A": [1.933, 1.949], "wB97X_cis_radical_CN": 2,
                                              "r2SCAN_trans_radical_third_Li_O_A": 3.343, "r2SCAN_trans_radical_CN_2.6A": 2,
-                                             "cis_minus_trans_dE_eV": 0.4345, "cis_minus_trans_dG_eV": 0.5351, "EA_elec_trans_eV": 1.76, "EA_elec_cis_eV": 1.3237}},
+                                             "cis_minus_trans_dE_eV": 0.4345, "cis_minus_trans_dG_eV": 0.5351, "EA_elec_trans_eV": 1.76, "EA_elec_cis_eV": 1.3237},
+                                 "D03": {"candidate_pool_pairs": 124, "P1_high_nonideality_no_L1": 34, "P2_mid_or_low_no_L1": 76, "already_L1": 9, "no_target": 5,
+                                         "tertile_cutpoints": [0.4777, 1.3463], "L1_gap_for_30_50": [21, 41], "L2_gap_for_15_25": [11, 21], "L3_gap_for_12_20": [6, 14], "common_gap_for_12_20": [10, 18],
+                                         "budget_scenarios_core_h_for_21_pairs": {"1.5": 31.5, "3.0": 63.0, "6.0": 126.0}, "n_eff_at_30_40_50_icc0.1": [24.4, 32.5, 40.6]},
+                                 "F01_F03": {"design08_files_inventoried": 40, "theory_checks_pass": "16/16", "independent_sup_q_abs_x_minus_half": 0.048112522432468816,
+                                             "independent_check_diff": 1.57e-14, "witness_L10_envelope_halfwidth_analytic": 0.4811252243246882, "recorded_grid_value": 0.48112431,
+                                             "same_obs_state_re_derivable_from_csv": False},
+                                 "G01": {"candidates_recorded": 10, "downloaded_or_frozen": 0, "high_priority": 2}},
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

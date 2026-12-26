@@ -1,0 +1,22 @@
+{
+  "schema": "uer.v1_2.g01_source_candidates/1.0",
+  "generated_at": "2026-12-26T13:25:32+08:00",
+  "search_date": "2026-12-26",
+  "n_candidates": 10,
+  "status_all": "candidate_unverified - NO data downloaded, parsed, licence-checked or frozen",
+  "priority_counts": {
+    "HIGH": 2,
+    "LOW": 2,
+    "LOW-MEDIUM": 1,
+    "MEDIUM": 3,
+    "NOT_RELEVANT": 2
+  },
+  "candidates_for_first_retrieval": [
+    "G01-C01",
+    "G01-C02",
+    "G01-C03",
+    "G01-C04"
+  ],
+  "independence_rule": "A candidate counts as independent only after: (a) the DOI is not among the 37 design06 DOIs or BR02 DOI, (b) the underlying measurements are not a secondary compilation of design06 sources, (c) licence permits reuse, (d) data are parsed to a frozen file with sha256 and unit/composition checks.",
+  "new_core_hours": 0.0
+}

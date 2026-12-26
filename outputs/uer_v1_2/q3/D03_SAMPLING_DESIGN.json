@@ -1,0 +1,138 @@
+{
+  "schema": "uer.v1_2.d03_sampling_design/1.0",
+  "generated_at": "2026-12-26T13:24:37+08:00",
+  "n_pairs_pool": 124,
+  "n_pairs_with_target": 119,
+  "tertile_cutpoints_dev_mean": {
+    "q1": 0.477731,
+    "q2": 1.346316
+  },
+  "current_coverage_RCI12": {
+    "L1": 9,
+    "L2": 4,
+    "L3_both_endpoints": 6,
+    "common_L1_L2_L3_L4": 2,
+    "L0": 124,
+    "L4": 124
+  },
+  "gaps_to_D03_targets": {
+    "L1_pairs_needed_for_30": 21,
+    "L1_pairs_needed_for_50": 41,
+    "L2_needed_for_15": 11,
+    "L2_needed_for_25": 21,
+    "L3_needed_for_12": 6,
+    "L3_needed_for_20": 14,
+    "common_L0_L4_needed_for_12": 10,
+    "common_L0_L4_needed_for_20": 18
+  },
+  "priority_counts": {
+    "P2_mid_or_low_no_L1": 76,
+    "P1_high_nonideality_no_L1": 34,
+    "no_target": 5,
+    "already_L1": 9
+  },
+  "family_x_tertile_counts": {
+    "alcohol|high": 7,
+    "alcohol|low": 16,
+    "alcohol|mid": 9,
+    "alcohol;amide|low": 1,
+    "alcohol;amide|mid": 1,
+    "alcohol;ester|high": 1,
+    "alcohol;ester|mid": 1,
+    "alcohol;ether|high": 9,
+    "alcohol;ether|low": 1,
+    "alcohol;ether|mid": 3,
+    "alcohol;ether;hydrocarbon_other|mid": 1,
+    "alcohol;ether;nitro|high": 6,
+    "alcohol;ether;sulfone|high": 3,
+    "alcohol;hydrocarbon_other|high": 2,
+    "alcohol;hydrocarbon_other|mid": 6,
+    "alcohol;hydrocarbon_other|no_target": 5,
+    "alcohol;ketone|high": 3,
+    "alcohol;ketone|low": 1,
+    "alcohol;ketone|mid": 6,
+    "alcohol;sulfone|high": 2,
+    "alcohol;sulfone|mid": 2,
+    "amide;hydrocarbon_other|high": 1,
+    "amide;hydrocarbon_other|mid": 3,
+    "amide;sulfone|mid": 1,
+    "carbonate;ether|low": 2,
+    "ether;hydrocarbon_other|high": 1,
+    "ether;hydrocarbon_other|low": 8,
+    "ether;hydrocarbon_other|mid": 2,
+    "ether;ketone|low": 1,
+    "hydrocarbon_other|high": 1,
+    "hydrocarbon_other|low": 9,
+    "hydrocarbon_other|mid": 3,
+    "ketone|high": 2,
+    "ketone|mid": 2,
+    "sulfone|high": 2
+  },
+  "budget_scenarios": {
+    "note": "per-pair dimer cost values are SCENARIO assumptions for planning only (no quoted price, no new compute submitted); one 'pair' may need several dimer minima + conformer prescreen, so real cost is higher and must be measured in a pilot",
+    "L1_new_pairs_needed": [
+      21,
+      41
+    ],
+    "scenario_core_h_per_pair": [
+      1.5,
+      3.0,
+      6.0
+    ],
+    "scenario_total_core_h_for_L1": {
+      "1.5": [
+        31.5,
+        61.5
+      ],
+      "3.0": [
+        63.0,
+        123.0
+      ],
+      "6.0": [
+        126.0,
+        246.0
+      ]
+    },
+    "batch_ceilings_core_h": {
+      "batch1": 50,
+      "batch2_cumulative": 200,
+      "batch3_cumulative": 500
+    },
+    "implication": "Reaching L1 = 30 pairs needs +21 pairs: at 1.5 core-h/pair that is 31.5 core-h (fits batch1); at 3 core-h/pair 63 core-h (exceeds batch1, needs batch2 authorization); at 6 core-h/pair 126 core-h (exceeds batch2 cumulative? no, within 200, but far beyond batch1). These are planning ceilings only."
+  },
+  "effective_sample_at_planned_L1_sizes": {
+    "n_eff": {
+      "30": {
+        "0.0": 30.0,
+        "0.1": 24.4,
+        "0.2": 20.5
+      },
+      "40": {
+        "0.0": 40.0,
+        "0.1": 32.5,
+        "0.2": 27.4
+      },
+      "50": {
+        "0.0": 50.0,
+        "0.1": 40.6,
+        "0.2": 34.2
+      }
+    },
+    "assumed_mean_cluster_size": 3.31,
+    "power_at_deltaR2_0.10_by_n_from_A06": {
+      "9": 0.119,
+      "20": 0.262,
+      "30": 0.415,
+      "50": 0.67
+    },
+    "note": "power values are from A06 simulated i.i.d. designs at n=9/20/30/50; clustered n_eff values should be mapped to the nearest simulated n as an upper-bound approximation"
+  },
+  "selection_rule_for_priority_P1": "has target AND no L1 yet AND nonideality tertile == high AND n_points_with_target >= 10; uses only already-published design06 measurements for sampling stratification (not a held-out test label)",
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Candidate pool is design06 pairs only; new solvent pairs outside design06 are not enumerated here.",
+    "The pool does not know which pairs are computationally cheap (no dimer feasibility/geometry pre-screen yet); D04 prescreen is needed before committing compute.",
+    "Budget numbers are scenarios, not prices or authorizations.",
+    "L2/L3 gaps use RCI12 aggregate counts; per-pair L2/L3 availability lists are not in v1.1 evidence."
+  ]
+}

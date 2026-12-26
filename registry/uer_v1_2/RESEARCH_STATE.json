@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T13:17:32+08:00",
+  "generated_at": "2026-12-26T13:25:44+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,10 +8,10 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 13,
+    "DONE": 16,
     "IN_PROGRESS": 4,
-    "NOT_STARTED": 58,
-    "PARTIAL": 5
+    "NOT_STARTED": 54,
+    "PARTIAL": 6
   },
   "done_wps": [
     "V12-A01",
@@ -26,7 +26,10 @@
     "V12-C03",
     "V12-C04",
     "V12-D01",
-    "V12-E03"
+    "V12-D03",
+    "V12-E03",
+    "V12-F01",
+    "V12-F03"
   ],
   "in_progress_wps": [
     "V12-A04",
@@ -177,6 +180,57 @@
       "cis_minus_trans_dG_eV": 0.5351,
       "EA_elec_trans_eV": 1.76,
       "EA_elec_cis_eV": 1.3237
+    },
+    "D03": {
+      "candidate_pool_pairs": 124,
+      "P1_high_nonideality_no_L1": 34,
+      "P2_mid_or_low_no_L1": 76,
+      "already_L1": 9,
+      "no_target": 5,
+      "tertile_cutpoints": [
+        0.4777,
+        1.3463
+      ],
+      "L1_gap_for_30_50": [
+        21,
+        41
+      ],
+      "L2_gap_for_15_25": [
+        11,
+        21
+      ],
+      "L3_gap_for_12_20": [
+        6,
+        14
+      ],
+      "common_gap_for_12_20": [
+        10,
+        18
+      ],
+      "budget_scenarios_core_h_for_21_pairs": {
+        "1.5": 31.5,
+        "3.0": 63.0,
+        "6.0": 126.0
+      },
+      "n_eff_at_30_40_50_icc0.1": [
+        24.4,
+        32.5,
+        40.6
+      ]
+    },
+    "F01_F03": {
+      "design08_files_inventoried": 40,
+      "theory_checks_pass": "16/16",
+      "independent_sup_q_abs_x_minus_half": 0.048112522432468816,
+      "independent_check_diff": 1.57e-14,
+      "witness_L10_envelope_halfwidth_analytic": 0.4811252243246882,
+      "recorded_grid_value": 0.48112431,
+      "same_obs_state_re_derivable_from_csv": false
+    },
+    "G01": {
+      "candidates_recorded": 10,
+      "downloaded_or_frozen": 0,
+      "high_priority": 2
     }
   },
   "overall_scientific_status": {
