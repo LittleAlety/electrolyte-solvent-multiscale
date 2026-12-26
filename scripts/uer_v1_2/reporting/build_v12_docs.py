@@ -144,6 +144,9 @@ reg("V12-G02-NMA-DMA-RK-FITS", "G02 Redlich-Kister K=2 fits per temperature", "o
 reg("V12-G02-NMA-DMA-DATASET", "G02 external dataset dictionary + duplicate audit + licence status", "outputs/uer_v1_2/external/G02_NMA_DMA_DATASET.json", "json", "g02_nma_dma_freeze.py")
 reg("V12-E08-BLOCK-ABLATION", "E08 physics-information block ablation (add-one / leave-one-out)", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv", "csv", "e08_block_ablation.py")
 reg("V12-E08-BLOCK-ABLATION-JSON", "E08 block ablation summary JSON", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json", "json", "e08_block_ablation.py")
+reg("V12-E08-CONTROLS", "E08 dimension-matched noise and permutation controls", "outputs/uer_v1_2/q4/E08_CONTROLS.csv", "csv", "e08_block_ablation_controls.py")
+reg("V12-E08-COMPLETE-CASE", "E08 complete-case electronic sub-block ablations", "outputs/uer_v1_2/q4/E08_COMPLETE_CASE.csv", "csv", "e08_block_ablation_controls.py")
+reg("V12-E08-FOLLOWUP-SUMMARY", "E08 follow-up summary JSON (controls, missing indicators, complete cases)", "outputs/uer_v1_2/q4/E08_FOLLOWUP_SUMMARY.json", "json", "e08_block_ablation_controls.py")
 reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10", "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md", "md", "hand-written")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
@@ -285,6 +288,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "28. **F03 的 AMBIGUOUS flag 已解决——记录一致（更正上一条 flag 的解读）**：读 design08 decision_at 的命中规则后：包络 [6.269299, 10.653299] 跨过命中带 [7.365299, 9.557299]，F_low/F_high 是两个极端（未命中）见证，而中间可行 Lipschitz 函数（h(0.5)=z=7.428571，h(0.2)=7.428571，|h(0.2)−z|≤35×0.3）给出 F(0.2)=target=8.461299 的合法命中见证 → AMBIGUOUS 正确。同时 F02 独立复算：R(0.5)=1.202813060811328=L/(12√3)（差 3.9e−13，argmin m=0.5）；排序 demo 的记录 LP D_min 0.659484/D_max 7.906591 的见证满足全部约束、D 值精确重现，我们的可行网格采样落在 LP 区间内（1.499484/7.516734）。",
  "29. **NMA+DMA 外部集：组分级重叠、许可未核查、缺摩尔体积、非盲测（G01→G02 准备）**：DOI 10.1021/je9002515 是新的（不在 design06 37 DOI 与 BR02 中），但 DMA（FXHOOIRPVKKKFG）已是 design06 的组分 → 不是全新溶剂；许可未正式核查（ACS JCED 复用条款未审）；ThermoML 无密度 → NMA/DMA 的摩尔体积 V 缺失，冻结的 L0a/L0b 模型不能应用于该外部对（BLOCKER B004）；数值已在第 6 轮查看 → 任何评估只能称回顾性而非盲测。RK(K=2) 拟合：A0 −128.19→−42.92、RMSE 均值 0.3521 vs 零偏差基线 MAE 14.8971；dev 均值 −24.52（303.15 K）→ −7.90（393.15 K）。",
  "30. **单点电子描述符在 graph5 下没有带来增益，全块拼接反而崩塌（E08）**：Ridge eps 基准 R² 0.3392；+经典描述符 0.4726、+stratum 0.4398、+氢键对 0.4127、+ORCA 单点 0.3276、+GFN2 0.2707（变差）、+摩尔体积 0.3064（变差）；全部 7 块（51 维）R² 0.0517、Huber −0.6745。GFN2 特征值缺失 41.1%（110/119 对有缺失）、ORCA 49.6%（92/119），中位数插补 + 高维小样本导致过拟合。L0b 去掉 stratum 后 0.4793→0.3473。→ 在本设计下电子单点块无增益；不能推广为“电子结构无用”（无构象/L1/L2/L3/L4 块，无维度匹配对照）。",
+ "31. **E08 跟进：电子块与同维噪声/置换不可区分；缺失模式本身与 stratum 一样有信息；完整案例仅 9（GFN2）/27（ORCA）对（E08）**：20 次同维噪声/行置换对照下，经典描述符（0.4726 vs 置换 p95 0.3300）、氢键对（0.4127 vs 0.3611）、stratum（0.4398 vs 0.3835）真实高于置换 p95；GFN2（0.2707 vs p95 0.3121）、ORCA（0.3276 vs 0.3412）未超过置换 p95；eps+16 个 GFN2 缺失标志 R² 0.4412 与 eps+stratum 相当 → 缺失模式极有信息，插补结果受覆盖混杂。完整案例：gfn2 全 16 列仅 9/119 对（+gfn2 使 R² 0.2801→−1.4022）、ORCA 全 6 列 27/119（0.0669→−0.0724）；子块 gfn2 偶极/ORCA 偶极/ORCA gap 在 27 对上为正（0.2153/0.2207/0.2313），极化率/前线轨道/D_orb_IP/env_amp 为负。→ 电子描述符的真实价值在当前覆盖下无法干净检验；需要补齐覆盖或完整覆盖的外部数据。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -544,7 +548,20 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- **Huber**：eps 基准 R² 0.3355 / MAE 1.0298（MAE 最优）；+氢键对描述符 R² 0.4341 / MAE 1.0635；+GFN2 0.2316 / 1.3497（变差）；+ORCA 0.3432 / 1.0422；全块 R² −0.6745。",
  "- **ElasticNet α=0.03**：eps 基准 0.3412；+经典 0.4460；+stratum 0.4232；+GFN2 0.3135；全块 0.2580。", "",
  "→ **结论**：① 在这个小样本设计下，**单点电子描述符（GFN2/ORCA：偶极、极化率、HOMO/LUMO/gap、D_orb、IP 等）没有带来增益**——GFN2 块加一即变差，ORCA 块几乎不变；② **经典分子描述符与氢键/组成对描述符贡献最大**，stratum 也有实质贡献（L0b 去掉 stratum 后 Ridge R² 从 0.4793 降到 0.3473）；③ **把全部块拼在一起反而崩塌**（Ridge R² 0.0517、Huber −0.6745）：51 维 vs 119 样本，加上 41–50% 缺失的中位数插补，过拟合严重；④ 摩尔体积在 eps 之上反而略降 Ridge R²（0.3392→0.3064）但提升 Huber MAE（1.0298 基准已最优）。",
- "- 局限：仅 L0 可用块，**没有**构象系综、显式溶剂、L1 交换能、L2 多体、L3 集体、L4 实测块（119 对里 L1 9、L2 4）；块维度不同（2 vs 18），未做维度匹配的随机噪声/置换对照；GFN2/ORCA 缺失严重，插补本身可能引入偏差；固定超参、graph5 折；结论不能推广到“电子结构信息无用”（只是在 119 对、graph5、中位数插补与固定超参下未见增益）。", ""]), encoding="utf-8")
+ "- 局限：仅 L0 可用块，**没有**构象系综、显式溶剂、L1 交换能、L2 多体、L3 集体、L4 实测块（119 对里 L1 9、L2 4）；块维度不同（2 vs 18），未做维度匹配的随机噪声/置换对照；GFN2/ORCA 缺失严重，插补本身可能引入偏差；固定超参、graph5 折；结论不能推广到“电子结构信息无用”（只是在 119 对、graph5、中位数插补与固定超参下未见增益）。", "",
+ "## 15. E08 跟进：维度匹配噪声/置换对照 + 缺失指示对照 + 完整案例子块消融——电子块的“无增益”要打折扣，因为缺失模式本身极有信息", "",
+ "Ridge α=1、graph5、基准 eps 端点（R² 0.3392 / MAE 1.2373 / RMSE 2.1558）；每块加 20 次同维随机高斯噪声与 20 次行置换（保留缺失模式与边际分布、破坏与目标的关联）：", "",
+ "| 块（维数） | 真实 R²（+eps） | 噪声 R² 均值±SD | 置换 R² 均值±SD | 置换 95% 分位 | 真实是否高于置换 p95 |", "|---|---|---|---|---|---|",
+ "| 经典描述符（18） | **0.4726** | 0.2315±0.0799 | 0.2802±0.0425 | 0.3300 | **是** |",
+ "| 氢键/组成对描述符（6） | **0.4127** | 0.3014±0.0372 | 0.3023±0.0372 | 0.3611 | **是** |",
+ "| stratum（3） | **0.4398** | 0.3355±0.0293 | 0.3379±0.0293 | 0.3835 | **是** |",
+ "| 摩尔体积（2） | 0.3064 | 0.3250±0.0114 | 0.3337±0.0237 | 0.3633 | 否 |",
+ "| **GFN2 电子（16）** | 0.2707 | 0.2169±0.0415 | 0.2196±0.0774 | 0.3121 | **否**（仅比噪声均值高 0.054） |",
+ "| **ORCA 单点（6）** | 0.3276 | 0.3136±0.0260 | 0.2871±0.0354 | 0.3412 | **否**（仅比噪声均值高 0.014） |", "",
+ "- → **经典描述符、氢键/组成对描述符、stratum 的增益是真实的**（高于全部 20 次置换的 95% 分位）；**GFN2/ORCA 块的 R² 与同维随机噪声或行置换不可区分**。",
+ "- **缺失指示对照（重要）**：只用 eps + 16 个 GFN2 列的缺失标志（不提供任何电子数值）→ R² **0.4412**、MAE 1.2245、RMSE 1.9824，几乎与 eps+stratum（0.4398）一样强。→ **缺失模式本身极有信息**（哪些对有 GFN2 数据与家族/层/计算批次相关），因此上一轮“全块拼接崩塌”与“GFN2 无增益”的结论受覆盖混杂影响：中位数插补后的电子列既含少量真实值也含缺失模式。",
+ "- **完整案例子块消融**（无插补，同子集比较 eps+vol → eps+vol+子块）：gfn2 全 16 列完整仅 **9/119 对**（只剩 3 个折；eps+vol 0.2801 → +gfn2 −1.4022）；ORCA 全 6 列完整 27/119（0.0669 → −0.0724）；gfn2 偶极（n=27）0.0669→**0.2153**（MAE 0.7733→0.6673）、ORCA 偶极（n=27）→**0.2207**（MAE 0.6519）、ORCA gap（n=27）→**0.2313**（MAE 0.6955）为正；但 gfn2 极化率（n=15）→−0.9505、gfn2 前线轨道（n=27）→−0.1302、D_orb/IP（n=65）→−0.1317、environment_amp（n=78）→−0.1713、ORCA 极化率（n=27）→−0.1691 为负。→ 在唯一能无插补检验的小子集上，电子描述符呈**弱且不一致**的信号（偶极、gap 正；极化率、前线轨道整块负），**不能确认增益**。",
+ "- **诚实结论**：E08 首版“电子描述符无增益”应限定为“在 119 对、graph5、固定超参、中位数插补下与同维噪声不可区分”；由于 GFN2 完整覆盖仅 9/119、ORCA 27/119，**当前数据无法干净地检验电子描述符的真实价值**。要回答它需要先补齐电子描述符覆盖（计算，未授权），或在有完整覆盖的外部数据上做预注册检验。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -626,7 +643,18 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                  "E08_block_ablation": {"ridge_base_eps_only": {"r2": 0.3392, "mae": 1.2373, "rmse": 2.1558}, "ridge_add_one": {"molar_volume": [0.3064, 1.2707], "classical_descriptors": [0.4726, 1.2197], "hbond_pair_descriptors": [0.4127, 1.2115], "gfn2_electronic": [0.2707, 1.4461], "orca_sp_electronic": [0.3276, 1.2035], "stratum": [0.4398, 1.182]},
                                                          "ridge_full_all_blocks": {"r2": 0.0517, "mae": 1.6751, "rmse": 2.5825}, "ridge_reference_L0b_no_stratum_r2": 0.3473, "huber_base_eps_only": {"r2": 0.3355, "mae": 1.0298}, "huber_full": {"r2": -0.6745},
                                                          "gfn2_missing_feature_fraction": 0.4112, "gfn2_pairs_any_missing": 110, "orca_missing_feature_fraction": 0.4958, "orca_pairs_any_missing": 92,
-                                                         "verdict": "single-point electronic blocks (GFN2/ORCA) do NOT add gain under graph5 in this small-sample design (gfn2 add-one worse, full model collapses with 51 features vs 119 pairs + median-imputed missing values); classical and H-bond/composition descriptors and stratum dummies do help; no conformer/L1/L2/L3/L4 blocks available; dimension-matched controls not run"}}, 
+                                                         "verdict": "single-point electronic blocks (GFN2/ORCA) do NOT add gain under graph5 in this small-sample design (gfn2 add-one worse, full model collapses with 51 features vs 119 pairs + median-imputed missing values); classical and H-bond/composition descriptors and stratum dummies do help; no conformer/L1/L2/L3/L4 blocks available"},
+                                 "E08_followup": {"base_eps_only": {"r2": 0.3392, "mae": 1.2373, "rmse": 2.1558},
+                                                  "controls_ridge_graph5": {"classical_descriptors": {"real_r2": 0.4726, "noise_r2_mean": 0.2315, "noise_r2_sd": 0.0799, "perm_r2_mean": 0.2802, "perm_r2_sd": 0.0425, "perm_r2_p95": 0.33, "real_above_perm_p95": True},
+                                                                              "hbond_pair_descriptors": {"real_r2": 0.4127, "noise_r2_mean": 0.3014, "perm_r2_mean": 0.3023, "perm_r2_p95": 0.3611, "real_above_perm_p95": True},
+                                                                              "stratum": {"real_r2": 0.4398, "noise_r2_mean": 0.3355, "perm_r2_mean": 0.3379, "perm_r2_p95": 0.3835, "real_above_perm_p95": True},
+                                                                              "molar_volume": {"real_r2": 0.3064, "noise_r2_mean": 0.325, "perm_r2_mean": 0.3337, "real_above_perm_p95": False},
+                                                                              "gfn2_electronic": {"real_r2": 0.2707, "noise_r2_mean": 0.2169, "noise_r2_sd": 0.0415, "perm_r2_mean": 0.2196, "perm_r2_sd": 0.0774, "perm_r2_p95": 0.3121, "real_above_perm_p95": False},
+                                                                              "orca_sp_electronic": {"real_r2": 0.3276, "noise_r2_mean": 0.3136, "noise_r2_sd": 0.026, "perm_r2_mean": 0.2871, "perm_r2_sd": 0.0354, "perm_r2_p95": 0.3412, "real_above_perm_p95": False}},
+                                                  "missing_indicator_control": {"n_flags": 16, "r2": 0.4412, "mae": 1.2245, "rmse": 1.9824}, "missingness_pattern_is_informative": True,
+                                                  "complete_case_counts": {"gfn2_full": 9, "orca_sp_full": 27, "gfn2_dipole": 27, "gfn2_polarizability": 15, "gfn2_frontier": 27, "gfn2_D_orb_IP": 65, "gfn2_environment_amp": 78, "orca_sp_dipole": 27, "orca_sp_polarizability": 27, "orca_sp_gap": 27},
+                                                  "complete_case_direction": {"positive_on_tiny_subsets": ["gfn2_dipole (n=27, R2 0.0669->0.2153)", "orca_sp_dipole (n=27, ->0.2207)", "orca_sp_gap (n=27, ->0.2313)"], "negative": ["gfn2_full (n=9)", "orca_sp_full (n=27)", "gfn2_polarizability (n=15)", "gfn2_frontier (n=27)", "gfn2_D_orb_IP (n=65)", "gfn2_environment_amp (n=78)", "orca_sp_polarizability (n=27)"]},
+                                                  "verdict": "classical, hbond-pair and stratum blocks show real gain above permutation; GFN2/ORCA blocks are indistinguishable from dimension-matched noise/permutation; missingness pattern alone (16 flags) is as informative as stratum (R2 0.4412) -> coverage confounding; complete-case electronic subsets tiny (9 or 27 pairs) with weak inconsistent signals -> no confirmable electronic gain; E08 remains PARTIAL (nested increment/provenance flags not done)"}}, 
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

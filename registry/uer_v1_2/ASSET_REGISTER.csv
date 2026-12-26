@@ -5,7 +5,7 @@ V12-BASELINE-AUDIT,A01 baseline audit md,docs/uer_v1_2/01_BASELINE_AUDIT.md,md,a
 V12-BASELINE-DELTA-AUDIT,A01 baseline delta audit md,docs/uer_v1_2/audits/BASELINE_DELTA_AUDIT.md,md,a01_baseline_freeze.py,eb9ede7d487af62964c0ae2167a302eee7126bb4febd8f617ac3b308369f0b69,0.0,produced
 V12-RECOVERY-ACCEPTANCE,A02 RECOVERY acceptance RCI01-18,registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv,csv,a02_a03_acceptance_traceability.py,fdf208d0357a14da20816477823fbc7cdd7615db53c1e78b34a7d1161dd5f48a,0.0,produced
 V12-QUESTION-TRACEABILITY,A03 20-question traceability,docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv,csv,a02_a03_acceptance_traceability.py,212064a3bde0edd01146fca150ccc4b141d501340ad75d637f49260beb05fb16,0.0,produced
-V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,b1eb35207ee8cfd7b556976c257b77ba380cb2c873fe498da01546cec869dc15,0.0,produced
+V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,e6ddfc8c87449c40def5c660938ad37027faefa4c9bab54c50a6e2849ba7c596,0.0,produced
 V12-WP-DEPENDENCIES,A07 153-edge dependency DAG,registry/uer_v1_2/WP_DEPENDENCIES.csv,csv,build_wp_register.py,b0aa633171f0204684cfc2a2ca92577c102114c690c95d60a0295bce0757c6a9,0.0,produced
 V12-HYPOTHESIS-STATUS,A07 12 hypotheses,registry/uer_v1_2/HYPOTHESIS_STATUS.csv,csv,build_wp_register.py,7ddb9a86b0fc69017aa2ed84dada455afccfd2a3d3c6c6e949ba8f901eee9258,0.0,produced
 V12-GATE-STATUS,A07 gate status,registry/uer_v1_2/GATE_STATUS.csv,csv,build_wp_register.py,944bca5b3e54bdf064feb944a740fb6bafca914a5ad26442fedae0c0a301353b,0.0,produced
@@ -69,4 +69,7 @@ V12-G02-NMA-DMA-RK-FITS,G02 Redlich-Kister K=2 fits per temperature,outputs/uer_
 V12-G02-NMA-DMA-DATASET,G02 external dataset dictionary + duplicate audit + licence status,outputs/uer_v1_2/external/G02_NMA_DMA_DATASET.json,json,g02_nma_dma_freeze.py,f48ccbb4268a09192b4f2ba0d494b9e50cf91179de72a00f5e54f8d9b4830b56,0.0,produced
 V12-E08-BLOCK-ABLATION,E08 physics-information block ablation (add-one / leave-one-out),outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv,csv,e08_block_ablation.py,1b3a827fa9e478690d49eb9dad1e7c1c4baaf215c0d5f08704d8c19fdb9a59aa,0.0,produced
 V12-E08-BLOCK-ABLATION-JSON,E08 block ablation summary JSON,outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json,json,e08_block_ablation.py,b9bc4852c310e4dab8ff16fb0ba171e153c81f390b75629117985d53bdbaf9c8,0.0,produced
+V12-E08-CONTROLS,E08 dimension-matched noise and permutation controls,outputs/uer_v1_2/q4/E08_CONTROLS.csv,csv,e08_block_ablation_controls.py,622aa3a21b0000263a9d371bf46b0c49ef95d714c3f5fe9a4a182604b89930e0,0.0,produced
+V12-E08-COMPLETE-CASE,E08 complete-case electronic sub-block ablations,outputs/uer_v1_2/q4/E08_COMPLETE_CASE.csv,csv,e08_block_ablation_controls.py,052dc66b8e8f5e42a1bfd9218caffcec4af10f47c1a22622e228053c50198aa9,0.0,produced
+V12-E08-FOLLOWUP-SUMMARY,"E08 follow-up summary JSON (controls, missing indicators, complete cases)",outputs/uer_v1_2/q4/E08_FOLLOWUP_SUMMARY.json,json,e08_block_ablation_controls.py,45805193a9739d03673b3a74f9ebe786f6ab7c79be8b9dabeefdfae5d6135b32,0.0,produced
 V12-SCIENTIFIC-CONCLUSIONS-INTERIM,"Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10",docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md,md,hand-written,0e2e2e3a39f81460d245ee3798970c6ca9f7c3d96b44715d49071abbca7171c5,0.0,produced

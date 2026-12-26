@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T16:18:27+08:00",
+  "generated_at": "2026-12-26T16:26:14+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -612,7 +612,99 @@
       "gfn2_pairs_any_missing": 110,
       "orca_missing_feature_fraction": 0.4958,
       "orca_pairs_any_missing": 92,
-      "verdict": "single-point electronic blocks (GFN2/ORCA) do NOT add gain under graph5 in this small-sample design (gfn2 add-one worse, full model collapses with 51 features vs 119 pairs + median-imputed missing values); classical and H-bond/composition descriptors and stratum dummies do help; no conformer/L1/L2/L3/L4 blocks available; dimension-matched controls not run"
+      "verdict": "single-point electronic blocks (GFN2/ORCA) do NOT add gain under graph5 in this small-sample design (gfn2 add-one worse, full model collapses with 51 features vs 119 pairs + median-imputed missing values); classical and H-bond/composition descriptors and stratum dummies do help; no conformer/L1/L2/L3/L4 blocks available"
+    },
+    "E08_followup": {
+      "base_eps_only": {
+        "r2": 0.3392,
+        "mae": 1.2373,
+        "rmse": 2.1558
+      },
+      "controls_ridge_graph5": {
+        "classical_descriptors": {
+          "real_r2": 0.4726,
+          "noise_r2_mean": 0.2315,
+          "noise_r2_sd": 0.0799,
+          "perm_r2_mean": 0.2802,
+          "perm_r2_sd": 0.0425,
+          "perm_r2_p95": 0.33,
+          "real_above_perm_p95": true
+        },
+        "hbond_pair_descriptors": {
+          "real_r2": 0.4127,
+          "noise_r2_mean": 0.3014,
+          "perm_r2_mean": 0.3023,
+          "perm_r2_p95": 0.3611,
+          "real_above_perm_p95": true
+        },
+        "stratum": {
+          "real_r2": 0.4398,
+          "noise_r2_mean": 0.3355,
+          "perm_r2_mean": 0.3379,
+          "perm_r2_p95": 0.3835,
+          "real_above_perm_p95": true
+        },
+        "molar_volume": {
+          "real_r2": 0.3064,
+          "noise_r2_mean": 0.325,
+          "perm_r2_mean": 0.3337,
+          "real_above_perm_p95": false
+        },
+        "gfn2_electronic": {
+          "real_r2": 0.2707,
+          "noise_r2_mean": 0.2169,
+          "noise_r2_sd": 0.0415,
+          "perm_r2_mean": 0.2196,
+          "perm_r2_sd": 0.0774,
+          "perm_r2_p95": 0.3121,
+          "real_above_perm_p95": false
+        },
+        "orca_sp_electronic": {
+          "real_r2": 0.3276,
+          "noise_r2_mean": 0.3136,
+          "noise_r2_sd": 0.026,
+          "perm_r2_mean": 0.2871,
+          "perm_r2_sd": 0.0354,
+          "perm_r2_p95": 0.3412,
+          "real_above_perm_p95": false
+        }
+      },
+      "missing_indicator_control": {
+        "n_flags": 16,
+        "r2": 0.4412,
+        "mae": 1.2245,
+        "rmse": 1.9824
+      },
+      "missingness_pattern_is_informative": true,
+      "complete_case_counts": {
+        "gfn2_full": 9,
+        "orca_sp_full": 27,
+        "gfn2_dipole": 27,
+        "gfn2_polarizability": 15,
+        "gfn2_frontier": 27,
+        "gfn2_D_orb_IP": 65,
+        "gfn2_environment_amp": 78,
+        "orca_sp_dipole": 27,
+        "orca_sp_polarizability": 27,
+        "orca_sp_gap": 27
+      },
+      "complete_case_direction": {
+        "positive_on_tiny_subsets": [
+          "gfn2_dipole (n=27, R2 0.0669->0.2153)",
+          "orca_sp_dipole (n=27, ->0.2207)",
+          "orca_sp_gap (n=27, ->0.2313)"
+        ],
+        "negative": [
+          "gfn2_full (n=9)",
+          "orca_sp_full (n=27)",
+          "gfn2_polarizability (n=15)",
+          "gfn2_frontier (n=27)",
+          "gfn2_D_orb_IP (n=65)",
+          "gfn2_environment_amp (n=78)",
+          "orca_sp_polarizability (n=27)"
+        ]
+      },
+      "verdict": "classical, hbond-pair and stratum blocks show real gain above permutation; GFN2/ORCA blocks are indistinguishable from dimension-matched noise/permutation; missingness pattern alone (16 flags) is as informative as stratum (R2 0.4412) -> coverage confounding; complete-case electronic subsets tiny (9 or 27 pairs) with weak inconsistent signals -> no confirmable electronic gain; E08 remains PARTIAL (nested increment/provenance flags not done)"
     }
   },
   "overall_scientific_status": {

@@ -1,0 +1,7 @@
+block,k_features,base_eps_r2,real_add_one_r2,real_add_one_mae,noise_r2_mean,noise_r2_sd,noise_mae_mean,perm_r2_mean,perm_r2_sd,perm_r2_p95,perm_mae_mean,real_r2_minus_noise_mean,real_r2_minus_perm_mean,real_r2_above_perm_p95,real_r2_above_perm_max,n_noise_rep,n_perm_rep
+molar_volume,2,0.3392,0.3064,1.2707,0.325,0.0114,1.26,0.3337,0.0237,0.3633,1.2541,-0.0186,-0.0273,False,False,20,20
+classical_descriptors,18,0.3392,0.4726,1.2197,0.2315,0.0799,1.4583,0.2802,0.0425,0.33,1.3932,0.2411,0.1924,True,True,20,20
+hbond_pair_descriptors,6,0.3392,0.4127,1.2115,0.3014,0.0372,1.3123,0.3023,0.0372,0.3611,1.3112,0.1113,0.1104,True,True,20,20
+gfn2_electronic,16,0.3392,0.2707,1.4461,0.2169,0.0415,1.4449,0.2196,0.0774,0.3121,1.4413,0.0538,0.0511,False,False,20,20
+orca_sp_electronic,6,0.3392,0.3276,1.2035,0.3136,0.026,1.322,0.2871,0.0354,0.3412,1.3251,0.014,0.0405,False,False,20,20
+stratum,3,0.3392,0.4398,1.182,0.3355,0.0293,1.2737,0.3379,0.0293,0.3835,1.2556,0.1043,0.1019,True,True,20,20

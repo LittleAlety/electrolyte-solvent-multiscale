@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 71
+    assert len(rows) >= 74
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -626,3 +626,34 @@ def test_e08_physics_information_block_ablation():
     assert wp["V12-E08"]["status"] == "PARTIAL" and "single-point electronic descriptors (GFN2/ORCA) do NOT add gain" in wp["V12-E08"]["note"]
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "30. **单点电子描述符在 graph5 下没有带来增益" in neg
+
+
+def test_e08_followup_controls_missing_indicators_complete_case():
+    d = _j(OUT / "q4/E08_FOLLOWUP_SUMMARY.json")
+    assert d["n_pairs"] == 119 and d["new_core_hours"] == 0.0 and d["base_eps_only"] == {"r2": 0.3392, "mae": 1.2373, "rmse": 2.1558}
+    assert d["missing_indicator_control"] == {"n_indicator_features": 16, "eps+missing_indicators_r2": 0.4412, "mae": 1.2245, "rmse": 1.9824}
+    cc = d["complete_case_counts"]
+    assert cc["gfn2_electronic_all16_complete"] == 9 and cc["orca_sp_electronic_all6_complete"] == 27
+    assert cc["subblocks"] == {"gfn2_dipole": 27, "gfn2_polarizability": 15, "gfn2_frontier": 27, "gfn2_D_orb_IP": 65, "gfn2_environment_amp": 78, "orca_sp_dipole": 27, "orca_sp_polarizability": 27, "orca_sp_gap": 27}
+    ct = {r["block"]: r for r in d["controls"]}
+    assert len(ct) == 6
+    c = ct["classical_descriptors"]; assert c["real_add_one_r2"] == 0.4726 and c["noise_r2_mean"] == 0.2315 and c["perm_r2_mean"] == 0.2802 and c["perm_r2_p95"] == 0.33 and c["real_r2_above_perm_p95"] is True
+    c = ct["hbond_pair_descriptors"]; assert c["real_add_one_r2"] == 0.4127 and c["perm_r2_p95"] == 0.3611 and c["real_r2_above_perm_p95"] is True
+    c = ct["stratum"]; assert c["real_add_one_r2"] == 0.4398 and c["perm_r2_p95"] == 0.3835 and c["real_r2_above_perm_p95"] is True
+    c = ct["molar_volume"]; assert c["real_add_one_r2"] == 0.3064 and c["perm_r2_mean"] == 0.3337 and c["real_r2_above_perm_p95"] is False
+    c = ct["gfn2_electronic"]; assert c["real_add_one_r2"] == 0.2707 and c["noise_r2_mean"] == 0.2169 and c["noise_r2_sd"] == 0.0415 and c["perm_r2_mean"] == 0.2196 and c["perm_r2_p95"] == 0.3121 and c["real_r2_above_perm_p95"] is False and c["k_features"] == 16
+    c = ct["orca_sp_electronic"]; assert c["real_add_one_r2"] == 0.3276 and c["noise_r2_mean"] == 0.3136 and c["perm_r2_p95"] == 0.3412 and c["real_r2_above_perm_p95"] is False
+    assert all(r["n_noise_rep"] == 20 and r["n_perm_rep"] == 20 for r in d["controls"])
+    ab = {r["subblock"]: r for r in d["complete_case_ablations"]}
+    assert ab["gfn2_full"]["n_complete_pairs"] == 9 and ab["gfn2_full"]["eps+volume+subblock_r2"] == -1.4022 and ab["gfn2_full"]["delta_r2_subblock_vs_epsvol"] == -1.6823
+    assert ab["orca_sp_full"]["n_complete_pairs"] == 27 and ab["orca_sp_full"]["delta_r2_subblock_vs_epsvol"] == -0.1393
+    assert ab["gfn2_dipole"]["eps+volume+subblock_r2"] == 0.2153 and ab["gfn2_dipole"]["delta_r2_subblock_vs_epsvol"] == 0.1484
+    assert ab["orca_sp_gap"]["eps+volume+subblock_r2"] == 0.2313 and ab["orca_sp_gap"]["delta_r2_subblock_vs_epsvol"] == 0.1644
+    assert ab["gfn2_polarizability"]["eps+volume+subblock_r2"] == -0.9505 and ab["gfn2_environment_amp"]["eps+volume+subblock_r2"] == -0.1713
+    assert len(_csv(OUT / "q4/E08_CONTROLS.csv")) == 6 and len(_csv(OUT / "q4/E08_COMPLETE_CASE.csv")) == 10
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-E08"]["status"] == "PARTIAL" and "FOLLOW-UP" in wp["V12-E08"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["E08_followup"]["missingness_pattern_is_informative"] is True
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "31. **E08 跟进：电子块与同维噪声/置换不可区分" in neg
