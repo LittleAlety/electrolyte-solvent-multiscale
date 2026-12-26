@@ -171,6 +171,9 @@ reg("V12-E13-UNIT-CORRECTED-JSON", "E13 unit-corrected re-run summary JSON", "ou
 reg("V12-E10-UNIT-CORRECTED", "E10 grouped generalisation re-run on the unit-corrected panel (48 model x protocol x variant rows)", "outputs/uer_v1_2/q4/E10_UNIT_CORRECTED.csv", "csv", "e10_unit_corrected.py")
 reg("V12-E10-UNIT-CORRECTED-JSON", "E10 unit-corrected summary JSON (sign flips, comparison table)", "outputs/uer_v1_2/q4/E10_UNIT_CORRECTED.json", "json", "e10_unit_corrected.py")
 reg("V12-E10-UNIT-CORRECTED-COMPARISON", "E10 unit-corrected shipped-vs-resolved comparison table (48 rows)", "outputs/uer_v1_2/q4/E10_UNIT_CORRECTED_COMPARISON.csv", "csv", "e10_unit_corrected.py")
+reg("V12-E08-UNIT-CORRECTED", "E08 block ablation re-run on the unit-corrected panel (with noise/permutation controls)", "outputs/uer_v1_2/q4/E08_UNIT_CORRECTED.csv", "csv", "e08_unit_corrected.py")
+reg("V12-E08-UNIT-CORRECTED-JSON", "E08 unit-corrected summary JSON", "outputs/uer_v1_2/q4/E08_UNIT_CORRECTED.json", "json", "e08_unit_corrected.py")
+reg("V12-E08-UNIT-CORRECTED-CONTROLS", "E08 unit-corrected noise/permutation controls per block and variant", "outputs/uer_v1_2/q4/E08_UNIT_CORRECTED_CONTROLS.csv", "csv", "e08_unit_corrected.py")
 reg("V12-NOVELTY-ASSESSMENT-DRAFT", "Novelty assessment draft (Round 24, provisional)", "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md", "md", "hand-written")
 reg("V12-E08-BLOCK-ABLATION", "E08 physics-information block ablation (add-one / leave-one-out)", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv", "csv", "e08_block_ablation.py")
 reg("V12-E08-BLOCK-ABLATION-JSON", "E08 block ablation summary JSON", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json", "json", "e08_block_ablation.py")
@@ -344,6 +347,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "43. **单位修正后 L0a 不劣于 L0b，已发布的 L0b 数字应读作受单位污染（D03 下游重算）**：重算脚本逐位复现已发布数字（L0b ridge 0.4793 / EN 0.4890 / huber 0.4577；L0a 0.3064/0.3079/0.3211；eps-only 0.3392）后，用解析后的 V 重算：L0b ridge 0.4246、EN 0.4553、huber 0.3838、SVR 0.1357，而 L0a ridge 0.3865、EN 0.3702、huber 0.3914、SVR 0.1363 → 更简单的 L0a 与 L0b 相当甚至更好；GATE-4（L0b ridge）原值 C1✓/C2✗/C3✗/C4✓ → 解析后 C4 亦✗（去 formamide 0.1646→0.0983、去最大残差 0.1343→0.1249），两种变体均 0 通过；逐对失败率 0.4118→0.3866。→ “L0b 扩展描述符带来增益”的解释不成立（至少在单位修正后），E03/E13/E14 中依赖 L0b 的结论需重述。",
  "44. **E13 的统计摘要在单位修正后同样改变（E13 单位修正重跑）**：嵌套分组 CV 下 L0b Huber 0.4798→0.4010（优势基本消失）、L0a Huber 0.3212→0.3920（成为最佳嵌套模型）；20 次分组重抽 R² L0a 全面上升（ridge 0.3515→0.4074）、L0b 全面下降（ridge 0.4500→0.4046、huber 0.4895→0.3814 且 SD 0.0621→0.1031）；绝对 ΔMAE 的 CI 不含 0 的模型集合也改变（L0b Huber 失去该性质，L0a SVR 新增该性质）→ 此前关于“哪个模型更稳健”的结论带有单位污染成分；两种变体下模型的相对 MAE 改善 CI 仍普遍跨 0。",
  "45. **E10 的分组泛化结论在单位修正后朝相反方向改变（E10 单位修正重跑）**：48 个（模型×协议×变体）组合中 5 处符号翻转、2 处由正变非正；**L0a 的 LOFO 失败部分源于单位假象**（ridge −0.0128→+0.1065、EN −0.0026→+0.1100、huber −0.0166→+0.0071 转为正），而 **L0b 的 LOFO 崩溃是真实的且更严重**（ridge −1.7113→−2.0586、huber −1.1978→−2.0965），且 **L0b 的“去 formamide”优势跌破 10% 门槛**（ridge 0.0996→0.0282、EN 0.1062→0.0549、huber 0.1710→0.0304）→ C4（单一组分移除不得反转）对 L0b 在单位修正后依然失败；两组鲁棒性叙述都必须重写。",
+ "46. **E08 的不含 V 的块结论存活，但摩尔体积块由“无增益”翻为“有增益”（E08 单位修正重跑）**：eps 基准两变体同为 0.3392；add-one：经典描述符 0.4726→0.4726、氢键/组成对 0.4127→0.4127、stratum 0.4398→0.4398，三者在两个变体下都高于各自 20 次置换的 95% 分位（0.3300/0.3819、0.3611/0.3646、0.3631/0.3643）；删除经典描述符的伤害最大（0.2613→0.4650）；而**摩尔体积块 0.3064→0.3865，由低于置换 p95（0.3633）变为高于 p95（0.3411）与置换最大值** → 单位正确后 V 本身携带真实信息；同时“L0b 相对 L0a 的优势主要来自单位假象”仍成立（V 在扩展块里只有两列）。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -785,7 +789,17 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "48 个（模型 × 协议 × 变体）组合中 **5 处符号翻转、2 处由正变非正**。→ 两条结论朝**相反方向**改变：",
  "- **L0a 的 LOFO 失败部分源于单位假象**：修正后 L0a ridge（−0.0128→+0.1065）、EN（−0.0026→+0.1100）、huber（−0.0166→+0.0071）全部转为正（即不再在留家族时崩溃）；反过来 L0a ridge/EN 的“去最大残差分量”由正转负。",
  "- **L0b 的 LOFO 崩溃是真实的且更严重**：ridge −1.7113→**−2.0586**、huber −1.1978→**−2.0965**；且 **L0b 的“去 formamide”优势跌破 10% 门槛**（ridge 0.0996→0.0282、EN 0.1062→0.0549、huber 0.1710→0.0304）→ **C4（单一组分移除不得反转）在单位修正后对 L0b 依然失败，且更接近失败**。",
- "- 净效果：**L0a 与 L0b 的鲁棒性此前都被高估**；两组鲁棒性叙述都必须重写为“单位修正后”的版本。", ""]), encoding="utf-8")
+ "- 净效果：**L0a 与 L0b 的鲁棒性此前都被高估**；两组鲁棒性叙述都必须重写为“单位修正后”的版本。", "",
+ "## 27. E08 在单位修正面板上的重跑（`E08_UNIT_CORRECTED.csv/.json`）——不含 V 的结论不变，但 V 块本身从“无增益”翻为“有增益”", "",
+ "| 块（add-one 到 eps 端点） | 原值 R² | 修正后 R² | 原值置换 p95 | 修正后置换 p95 | 原值高于 p95？ | 修正后高于 p95？ |", "|---|---|---|---|---|---|---|",
+ "| **摩尔体积（2 维）** | 0.3064 | **0.3865** | 0.3633 | 0.3411 | **否** | **是** |",
+ "| 经典描述符（18 维） | 0.4726 | 0.4726 | 0.3300 | 0.3819 | 是 | 是 |",
+ "| 氢键/组成对描述符（6 维） | 0.4127 | 0.4127 | 0.3611 | 0.3646 | 是 | 是 |",
+ "| stratum（3 维） | 0.4398 | 0.4398 | 0.3631 | 0.3643 | 是 | 是 |",
+ "| 全块 | 0.2963 | 0.3246 | — | — | — | — |", "",
+ "- **不含 V 的块结论全部存活**：经典描述符（0.4726）、氢键/组成对描述符（0.4127）、stratum（0.4398）在两个变体下都高于各自 20 次置换的 95% 分位；从全块中逐一删除时，删除经典描述符的伤害最大（0.2613 → 修正后 0.4650），说明**经典描述符是 L0b 里真正承重的块**。",
+ "- **摩尔体积块的方向翻转**：原值 0.3064 **低于**置换 p95（0.3633，即“无增益”），修正后 0.3865 **高于**置换 p95（0.3411）与置换最大值 → **单位正确后，摩尔体积本身是携带真实信号的块**。这与前两轮的结论方向相反：之前“L0b 相对 L0a 的优势来自单位假象”仍然成立（因为扩展块里 V 只有两列），但**不能说 V 本身无用**——恰恰相反，V 的单位正确后是有用信息的。",
+ "- 诚实说明：这三个块的结论之所以存活，是因为它们与 V 无关（数值在两个变体下逐位相同）；而所有涉及 V 的比较都发生了实质变化。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -941,6 +955,13 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                       "L0a_key_changes": {"ridge_LOFO": [-0.0128, 0.1065], "EN_LOFO": [-0.0026, 0.11], "huber_LOFO": [-0.0166, 0.0071], "ridge_drop_largest": [0.0727, -0.0278], "EN_drop_largest": [0.0741, -0.0062], "SVR_graph5": [0.1751, 0.2219]},
                                                       "L0b_key_changes": {"ridge_LOFO": [-1.7113, -2.0586], "huber_LOFO": [-1.1978, -2.0965], "EN_LOFO": [-1.5534, -1.4287], "ridge_remove_formamide": [0.0996, 0.0282], "EN_remove_formamide": [0.1062, 0.0549], "huber_remove_formamide": [0.171, 0.0304], "huber_graph5": [0.2068, 0.1419], "SVR_remove_formamide": [0.1691, 0.155]},
                                                       "verdict": "the grouped-generalisation conclusions are unit-sensitive in BOTH directions: the L0a LOFO failures were partly a unit artefact (L0a ridge/EN/huber turn positive after correction) while the L0b LOFO collapse is REAL and WORSE (ridge -2.0586, huber -2.0965), and L0b remove-formamide falls below the 10% criterion (ridge 0.0282, EN 0.0549, huber 0.0304) -> the C4 single-component-removal failure for L0b is confirmed after unit correction"},
+                                 "E08_unit_corrected": {"base_eps_only": [0.3392, 0.3392],
+                                                       "add_one": {"molar_volume": [0.3064, 0.3865], "classical_descriptors": [0.4726, 0.4726], "hbond_pair_descriptors": [0.4127, 0.4127], "stratum": [0.4398, 0.4398]},
+                                                       "perm_p95": {"molar_volume": [0.3633, 0.3411], "classical_descriptors": [0.33, 0.3819], "hbond_pair_descriptors": [0.3611, 0.3646], "stratum": [0.3631, 0.3643]},
+                                                       "above_perm_p95": {"molar_volume": [False, True], "classical_descriptors": [True, True], "hbond_pair_descriptors": [True, True], "stratum": [True, True]},
+                                                       "full_all_blocks": [0.2963, 0.3246],
+                                                       "leave_one_out_from_full": {"molar_volume": [0.309, 0.309], "classical_descriptors": [0.2613, 0.465], "hbond_pair_descriptors": [0.4293, 0.3929], "stratum": [0.3473, 0.3559]},
+                                                       "verdict": "the V-free block conclusions SURVIVE unit correction, while the MOLAR-VOLUME block flips from 'no gain' to 'real gain' after correction"},
                                  "D02_volume_unit_final": {"a_side_units": {"L/mol": 218, "cm3/mol": 150}, "b_side_units": {"L/mol": 215, "cm3/mol": 150, "unknown": 3},
                                                                  "n_curves_mixed_scale_pair": 3, "n_pairs_mixed_scale": 1, "n_solvents_with_two_scales_across_papers": 19, "n_solvents_total": 74,
                                                                  "upstream_is_faithful": True, "damage_mechanism": "feature columns V_a/V_b mix two populations 1000x apart; a single affine standardiser cannot undo a multiplicative 1000x difference; the scale flag is strongly associated with the target (mean|dev| 1.839 vs 0.860) and acts as an implicit paper/group indicator",

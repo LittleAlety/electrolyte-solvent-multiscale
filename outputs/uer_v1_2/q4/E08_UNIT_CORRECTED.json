@@ -1,0 +1,219 @@
+{
+  "schema": "uer.v1_2.e08_unit_corrected/1.0",
+  "generated_at": "2026-12-26T18:11:33+08:00",
+  "seed": 20261226,
+  "n_pairs": 119,
+  "blocks": {
+    "molar_volume": 2,
+    "classical_descriptors": 18,
+    "hbond_pair_descriptors": 6,
+    "stratum": 3
+  },
+  "base_eps_only": {
+    "shipped": {
+      "protocol": "base_eps_only",
+      "block": "eps_only",
+      "variant": "shipped",
+      "r2": 0.3392,
+      "mae": 1.2373
+    },
+    "resolved": {
+      "protocol": "base_eps_only",
+      "block": "eps_only",
+      "variant": "resolved",
+      "r2": 0.3392,
+      "mae": 1.2373
+    }
+  },
+  "add_one": {
+    "molar_volume|shipped": {
+      "r2": 0.3064,
+      "mae": 1.2707
+    },
+    "classical_descriptors|shipped": {
+      "r2": 0.4726,
+      "mae": 1.2197
+    },
+    "hbond_pair_descriptors|shipped": {
+      "r2": 0.4127,
+      "mae": 1.2115
+    },
+    "stratum|shipped": {
+      "r2": 0.4398,
+      "mae": 1.182
+    },
+    "molar_volume|resolved": {
+      "r2": 0.3865,
+      "mae": 1.2461
+    },
+    "classical_descriptors|resolved": {
+      "r2": 0.4726,
+      "mae": 1.2197
+    },
+    "hbond_pair_descriptors|resolved": {
+      "r2": 0.4127,
+      "mae": 1.2115
+    },
+    "stratum|resolved": {
+      "r2": 0.4398,
+      "mae": 1.182
+    }
+  },
+  "controls": [
+    {
+      "block": "molar_volume",
+      "variant": "shipped",
+      "real_r2": 0.3064,
+      "noise_r2_mean": 0.325,
+      "noise_r2_sd": 0.0114,
+      "perm_r2_mean": 0.3337,
+      "perm_r2_sd": 0.0237,
+      "perm_r2_p95": 0.3633,
+      "real_above_perm_p95": false,
+      "real_above_perm_max": false,
+      "n_reps": 20
+    },
+    {
+      "block": "classical_descriptors",
+      "variant": "shipped",
+      "real_r2": 0.4726,
+      "noise_r2_mean": 0.2315,
+      "noise_r2_sd": 0.0799,
+      "perm_r2_mean": 0.2802,
+      "perm_r2_sd": 0.0425,
+      "perm_r2_p95": 0.33,
+      "real_above_perm_p95": true,
+      "real_above_perm_max": true,
+      "n_reps": 20
+    },
+    {
+      "block": "hbond_pair_descriptors",
+      "variant": "shipped",
+      "real_r2": 0.4127,
+      "noise_r2_mean": 0.3014,
+      "noise_r2_sd": 0.0372,
+      "perm_r2_mean": 0.3023,
+      "perm_r2_sd": 0.0372,
+      "perm_r2_p95": 0.3611,
+      "real_above_perm_p95": true,
+      "real_above_perm_max": true,
+      "n_reps": 20
+    },
+    {
+      "block": "stratum",
+      "variant": "shipped",
+      "real_r2": 0.4398,
+      "noise_r2_mean": 0.3195,
+      "noise_r2_sd": 0.0235,
+      "perm_r2_mean": 0.314,
+      "perm_r2_sd": 0.0696,
+      "perm_r2_p95": 0.3631,
+      "real_above_perm_p95": true,
+      "real_above_perm_max": true,
+      "n_reps": 20
+    },
+    {
+      "block": "molar_volume",
+      "variant": "resolved",
+      "real_r2": 0.3865,
+      "noise_r2_mean": 0.3249,
+      "noise_r2_sd": 0.0212,
+      "perm_r2_mean": 0.3221,
+      "perm_r2_sd": 0.0129,
+      "perm_r2_p95": 0.3411,
+      "real_above_perm_p95": true,
+      "real_above_perm_max": true,
+      "n_reps": 20
+    },
+    {
+      "block": "classical_descriptors",
+      "variant": "resolved",
+      "real_r2": 0.4726,
+      "noise_r2_mean": 0.2387,
+      "noise_r2_sd": 0.076,
+      "perm_r2_mean": 0.2817,
+      "perm_r2_sd": 0.0584,
+      "perm_r2_p95": 0.3819,
+      "real_above_perm_p95": true,
+      "real_above_perm_max": true,
+      "n_reps": 20
+    },
+    {
+      "block": "hbond_pair_descriptors",
+      "variant": "resolved",
+      "real_r2": 0.4127,
+      "noise_r2_mean": 0.3035,
+      "noise_r2_sd": 0.0354,
+      "perm_r2_mean": 0.3037,
+      "perm_r2_sd": 0.0397,
+      "perm_r2_p95": 0.3646,
+      "real_above_perm_p95": true,
+      "real_above_perm_max": true,
+      "n_reps": 20
+    },
+    {
+      "block": "stratum",
+      "variant": "resolved",
+      "real_r2": 0.4398,
+      "noise_r2_mean": 0.3249,
+      "noise_r2_sd": 0.0193,
+      "perm_r2_mean": 0.3369,
+      "perm_r2_sd": 0.0208,
+      "perm_r2_p95": 0.3643,
+      "real_above_perm_p95": true,
+      "real_above_perm_max": true,
+      "n_reps": 20
+    }
+  ],
+  "full": {
+    "shipped": {
+      "r2": 0.2963,
+      "mae": 1.3172
+    },
+    "resolved": {
+      "r2": 0.3246,
+      "mae": 1.3533
+    }
+  },
+  "leave_one_out": {
+    "molar_volume|shipped": {
+      "r2": 0.309,
+      "mae": 1.3254
+    },
+    "classical_descriptors|shipped": {
+      "r2": 0.2613,
+      "mae": 1.3886
+    },
+    "hbond_pair_descriptors|shipped": {
+      "r2": 0.4293,
+      "mae": 1.2865
+    },
+    "stratum|shipped": {
+      "r2": 0.3473,
+      "mae": 1.3737
+    },
+    "molar_volume|resolved": {
+      "r2": 0.309,
+      "mae": 1.3254
+    },
+    "classical_descriptors|resolved": {
+      "r2": 0.465,
+      "mae": 1.2094
+    },
+    "hbond_pair_descriptors|resolved": {
+      "r2": 0.3929,
+      "mae": 1.3014
+    },
+    "stratum|resolved": {
+      "r2": 0.3559,
+      "mae": 1.34
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Same folds, model and control design as E08; only the V columns differ between variants.",
+    "The resolved V values rest on structure-derived reference molar masses (D02) and are not yet verified against the original papers (BLOCKER B005).",
+    "Noise/permutation controls are re-drawn per variant (same generator seed), so their sampling differs slightly between variants.",
+    "All comparisons are exploratory (the panel was used for development)."
+  ]
+}

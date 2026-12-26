@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 115
+    assert len(rows) >= 118
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -1105,3 +1105,28 @@ def test_e10_unit_corrected_rerun():
     assert st["first_batch_results"]["D02_volume_unit_audit"]["E10_unit_corrected"]["L0b_key_changes"]["ridge_remove_formamide"] == [0.0996, 0.0282]
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "45. **E10 的分组泛化结论在单位修正后朝相反方向改变（E10 单位修正重跑）**" in neg
+
+
+def test_e08_unit_corrected_block_ablation():
+    d = _j(OUT / "q4/E08_UNIT_CORRECTED.json")
+    assert d["schema"] == "uer.v1_2.e08_unit_corrected/1.0" and d["n_pairs"] == 119 and d["new_core_hours"] == 0.0
+    assert d["base_eps_only"]["shipped"]["r2"] == 0.3392 and d["base_eps_only"]["resolved"]["r2"] == 0.3392
+    ao = d["add_one"]
+    assert ao["molar_volume|shipped"]["r2"] == 0.3064 and ao["molar_volume|resolved"]["r2"] == 0.3865
+    assert ao["classical_descriptors|shipped"]["r2"] == 0.4726 and ao["classical_descriptors|resolved"]["r2"] == 0.4726
+    assert ao["hbond_pair_descriptors|resolved"]["r2"] == 0.4127 and ao["stratum|resolved"]["r2"] == 0.4398
+    ct = {c["block"] + "|" + c["variant"]: c for c in d["controls"]}
+    assert ct["molar_volume|shipped"]["real_above_perm_p95"] is False and ct["molar_volume|shipped"]["perm_r2_p95"] == 0.3633
+    assert ct["molar_volume|resolved"]["real_above_perm_p95"] is True and ct["molar_volume|resolved"]["perm_r2_p95"] == 0.3411
+    for b in ("classical_descriptors", "hbond_pair_descriptors", "stratum"):
+        assert ct[b + "|shipped"]["real_above_perm_p95"] is True and ct[b + "|resolved"]["real_above_perm_p95"] is True
+    lo = d["leave_one_out"]
+    assert lo["classical_descriptors|shipped"]["r2"] == 0.2613 and lo["classical_descriptors|resolved"]["r2"] == 0.465
+    assert d["full"]["shipped"]["r2"] == 0.2963 and d["full"]["resolved"]["r2"] == 0.3246
+    assert len(_csv(OUT / "q4/E08_UNIT_CORRECTED.csv")) == 20 and len(_csv(OUT / "q4/E08_UNIT_CORRECTED_CONTROLS.csv")) == 8
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert "UNIT-CORRECTED E08 RE-RUN" in wp["V12-E08"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["E08_unit_corrected"]["above_perm_p95"]["molar_volume"] == [False, True]
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "46. **E08 的不含 V 的块结论存活，但摩尔体积块由“无增益”翻为“有增益”（E08 单位修正重跑）**" in neg
