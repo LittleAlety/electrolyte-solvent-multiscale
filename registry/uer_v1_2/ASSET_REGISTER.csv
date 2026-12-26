@@ -5,7 +5,7 @@ V12-BASELINE-AUDIT,A01 baseline audit md,docs/uer_v1_2/01_BASELINE_AUDIT.md,md,a
 V12-BASELINE-DELTA-AUDIT,A01 baseline delta audit md,docs/uer_v1_2/audits/BASELINE_DELTA_AUDIT.md,md,a01_baseline_freeze.py,eb9ede7d487af62964c0ae2167a302eee7126bb4febd8f617ac3b308369f0b69,0.0,produced
 V12-RECOVERY-ACCEPTANCE,A02 RECOVERY acceptance RCI01-18,registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv,csv,a02_a03_acceptance_traceability.py,fdf208d0357a14da20816477823fbc7cdd7615db53c1e78b34a7d1161dd5f48a,0.0,produced
 V12-QUESTION-TRACEABILITY,A03 20-question traceability,docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv,csv,a02_a03_acceptance_traceability.py,212064a3bde0edd01146fca150ccc4b141d501340ad75d637f49260beb05fb16,0.0,produced
-V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,e212156e3699f4b2bbd0a2867afd6635836557a768b09ed608080c7ab085f102,0.0,produced
+V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,bd96805747bc902b6d13fff790a01d0b9c69cd5334ba9895c0299e56304bdc9c,0.0,produced
 V12-WP-DEPENDENCIES,A07 153-edge dependency DAG,registry/uer_v1_2/WP_DEPENDENCIES.csv,csv,build_wp_register.py,b0aa633171f0204684cfc2a2ca92577c102114c690c95d60a0295bce0757c6a9,0.0,produced
 V12-HYPOTHESIS-STATUS,A07 12 hypotheses,registry/uer_v1_2/HYPOTHESIS_STATUS.csv,csv,build_wp_register.py,7ddb9a86b0fc69017aa2ed84dada455afccfd2a3d3c6c6e949ba8f901eee9258,0.0,produced
 V12-GATE-STATUS,A07 gate status,registry/uer_v1_2/GATE_STATUS.csv,csv,build_wp_register.py,944bca5b3e54bdf064feb944a740fb6bafca914a5ad26442fedae0c0a301353b,0.0,produced
@@ -29,3 +29,7 @@ V12-D01-D02-SUMMARY,D01-D02 summary JSON,outputs/uer_v1_2/q3/D01_D02_SUMMARY.jso
 V12-E01-MODEL-CARDS,E01 model cards (interface first version),outputs/uer_v1_2/q4/E01_MODEL_CARDS.json,json,e01_e03_baselines.py,5d08674be3767841b12e20fcd2633a701916a55f7f4e998b06d4a2cf714f1f7e,0.0,produced
 V12-E02-E03-BASELINES,E02/E03 classical + linear/sparse baselines,outputs/uer_v1_2/q4/E02_E03_BASELINES.csv,csv,e01_e03_baselines.py,46f5f6d7f0aa4b0d65a0bf34d69b88841e0a92b151881ddfcab2c172588827ce,0.0,produced
 V12-E02-E03-SUMMARY,E02/E03 summary JSON,outputs/uer_v1_2/q4/E02_E03_SUMMARY.json,json,e01_e03_baselines.py,313fd5937846f583bd71b3b9eda16e88a817ccf014c501acfd306d8ab68e1d9b,0.0,produced
+V12-C03-LOCALIZATION-ATLAS,"C03 electron localization atlas (19 states, 6 with real-space spin)",outputs/uer_v1_2/q2/ELECTRON_LOCALIZATION_ATLAS.csv,csv,c03_c04_atlas.py,05e4f8f7f4929c9b19031d7941c309fa23da38d9e943d8581fd3c8bfc8c7afb3,0.0,produced
+V12-C04-EC2-GEOMETRY-REVIEW,C04 EC2 trans/cis geometry review (Li-O and C-O from frozen xyz),outputs/uer_v1_2/q2/EC2_TRANS_CIS_REVIEW.csv,csv,c03_c04_atlas.py,383038563a7de581bac0b1d0aa5a9aede802f71bc156bbb2156a5720341332bc,0.0,produced
+V12-C04-EC2-ENERGETICS,C04 EC2 trans/cis energetics/frequency table,outputs/uer_v1_2/q2/EC2_TRANS_CIS_ENERGETICS.csv,csv,c03_c04_atlas.py,10f14931921b768b03d557f5a022db06b2b6ecc8784de1bbf3e3652cbe17bd62,0.0,produced
+V12-C03-C04-SUMMARY,C03/C04 summary JSON,outputs/uer_v1_2/q2/C03_C04_SUMMARY.json,json,c03_c04_atlas.py,5c9012a0b9ea7d0ebcd7c1ca0e296970cfd9f4c66a975c33ef94ecd05c2d2282,0.0,produced

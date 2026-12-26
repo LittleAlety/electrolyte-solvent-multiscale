@@ -1,0 +1,135 @@
+{
+  "schema": "uer.v1_2.c03_c04/1.0",
+  "generated_at": "2026-12-26T13:17:13+08:00",
+  "n_atlas_rows": 19,
+  "atlas_rows_with_realspace": 6,
+  "ndo_vs_realspace": {
+    "DME_CN4_r2SCAN_vertical": {
+      "NDO_Li_Loewdin": 0.6647,
+      "Voronoi_Li_spin": 0.0207,
+      "Hirshfeld_Li_spin": 0.273613,
+      "Loewdin_Li_spin": 0.6623,
+      "Mulliken_Li_spin": 1.1987
+    },
+    "DME_CN4_r2SCAN_relaxed": {
+      "NDO_Li_Loewdin": 0.8302,
+      "Voronoi_Li_spin": 0.3851,
+      "Hirshfeld_Li_spin": 0.627392,
+      "Loewdin_Li_spin": 0.8297,
+      "Mulliken_Li_spin": 1.088
+    },
+    "EC2_trans_r2SCAN_relaxed": {
+      "NDO_Li_Loewdin": 0.0366,
+      "Voronoi_Li_spin": 0.014236,
+      "Loewdin_Li_spin": 0.032937,
+      "Mulliken_Li_spin": 0.031498
+    },
+    "EC2_trans_wB97X_relaxed": {
+      "NDO_Li_Loewdin": 0.0459,
+      "Voronoi_Li_spin": 0.014033,
+      "Loewdin_Li_spin": 0.04072,
+      "Mulliken_Li_spin": 0.047136
+    },
+    "EC2_cis_r2SCAN_relaxed": {
+      "NDO_Li_Loewdin": 0.9444,
+      "Voronoi_Li_spin": 0.801807,
+      "Loewdin_Li_spin": 0.946297
+    },
+    "EC2_cis_wB97X_relaxed": {
+      "NDO_Li_Loewdin": 0.9711,
+      "Voronoi_Li_spin": 0.880018,
+      "Loewdin_Li_spin": 0.973053,
+      "Mulliken_Li_spin": 1.00838
+    }
+  },
+  "c04_geometry_findings": [
+    {
+      "level": "wB97X-D4/def2-TZVP/SMD",
+      "conformer": "trans",
+      "state": "radical",
+      "Li_O": "1.89;1.898;2.053;3.433;3.439;4.118",
+      "Li_CN_2.6A": 3,
+      "Li_CN_2.2A": 3,
+      "EC_CO_shortest": "1.214;1.278;1.423;1.428;1.452;1.452",
+      "EC_CO_ring": "1.322/1.324;1.408/1.478;;;;"
+    },
+    {
+      "level": "wB97X-D4/def2-TZVP/SMD",
+      "conformer": "trans",
+      "state": "cation",
+      "Li_O": "1.846;1.849;3.343;3.348;4.056;4.058",
+      "Li_CN_2.6A": 2,
+      "Li_CN_2.2A": 2,
+      "EC_CO_shortest": "1.216;1.216;1.454;1.454;1.454;1.454",
+      "EC_CO_ring": "1.319/1.321;1.32/1.322;;;;"
+    },
+    {
+      "level": "wB97X-D4/def2-TZVP/SMD",
+      "conformer": "cis",
+      "state": "radical",
+      "Li_O": "1.933;1.949;3.326;3.371;4.049;4.146",
+      "Li_CN_2.6A": 2,
+      "Li_CN_2.2A": 2,
+      "EC_CO_shortest": "1.21;1.211;1.449;1.45;1.45;1.451",
+      "EC_CO_ring": "1.325/1.329;1.326/1.327;;;;"
+    },
+    {
+      "level": "wB97X-D4/def2-TZVP/SMD",
+      "conformer": "cis",
+      "state": "cation",
+      "Li_O": "1.85;1.85;3.31;3.328;4.053;4.055",
+      "Li_CN_2.6A": 2,
+      "Li_CN_2.2A": 2,
+      "EC_CO_shortest": "1.216;1.216;1.454;1.454;1.454;1.454",
+      "EC_CO_ring": "1.319/1.321;1.32/1.322;;;;"
+    },
+    {
+      "level": "r2SCAN-3c/SMD",
+      "conformer": "trans",
+      "state": "radical",
+      "Li_O": "1.735;1.881;3.343;3.671;4.016;4.093",
+      "Li_CN_2.6A": 2,
+      "Li_CN_2.2A": 2,
+      "EC_CO_shortest": "1.218;1.279;1.428;1.435;1.464;1.465",
+      "EC_CO_ring": "1.329/1.331;1.429/1.448;;;;"
+    },
+    {
+      "level": "r2SCAN-3c/SMD",
+      "conformer": "trans",
+      "state": "cation",
+      "Li_O": "1.831;1.857;3.403;3.935;3.938;4.083",
+      "Li_CN_2.6A": 2,
+      "Li_CN_2.2A": 2,
+      "EC_CO_shortest": "1.217;1.219;1.465;1.465;1.465;1.466",
+      "EC_CO_ring": "1.328/1.328;1.327/1.329;;;;"
+    },
+    {
+      "level": "r2SCAN-3c/SMD",
+      "conformer": "cis",
+      "state": "radical",
+      "Li_O": "1.926;1.939;3.278;3.28;4.039;4.128",
+      "Li_CN_2.6A": 2,
+      "Li_CN_2.2A": 2,
+      "EC_CO_shortest": "1.216;1.216;1.461;1.463;1.463;1.463",
+      "EC_CO_ring": "1.333/1.338;1.334/1.335;;;;"
+    },
+    {
+      "level": "r2SCAN-3c/SMD",
+      "conformer": "cis",
+      "state": "cation",
+      "Li_O": "1.86;1.861;3.357;3.368;4.075;4.079",
+      "Li_CN_2.6A": 2,
+      "Li_CN_2.2A": 2,
+      "EC_CO_shortest": "1.22;1.22;1.465;1.465;1.465;1.465",
+      "EC_CO_ring": "1.328/1.329;1.328/1.329;;;;"
+    }
+  ],
+  "new_core_hours": 0.0,
+  "limitations": [
+    "C03: real-space spin / Hirshfeld / Mulliken / Loewdin values are only available for DME CN=4 (r2SCAN two states) and EC2 trans/cis relaxed (r2SCAN + wB97X); the other 13 atlas rows carry NDO metrics only.",
+    "NDO weights and real-space Voronoi fractions are different quantities (AO-space difference-density decomposition vs real-space spin integration); they are reported side by side, never converted into each other or treated as probabilities.",
+    "C04: Li-O distances recomputed from frozen job.xyz; coordination count depends on the cutoff (2.6 A vs 2.2 A reported; both shown). EC carbonyl/ring C-O assignment uses a 1.65 A C-O cutoff and is a geometric heuristic, not a bond-order analysis.",
+    "wB97X cis cation geometry is a stationary point in a flat saddle region, not a frequency-verified minimum; cis energetics/EA are stationary-point values.",
+    "No cis<->trans interconversion path or barrier was computed (still open, C08/C09)."
+  ]
+}

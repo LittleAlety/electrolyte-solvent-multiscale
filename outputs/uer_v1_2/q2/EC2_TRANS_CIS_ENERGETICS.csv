@@ -1,0 +1,9 @@
+property,trans,cis,cis_minus_trans,note
+E_opt (radical) Eh,-692.844278555688,-692.828310325579,0.015968,wB97X-D4/def2-TZVP/SMD relaxed radical minima
+ZPE Eh,0.15266344,0.15547938,0.00281594,
+H Eh,-692.67761366,-692.6589451,0.018669,
+G Eh,-692.73272114,-692.713058,0.019663,
+dE cis-trans eV,0.0,0.4345,0.4345,electronic (Opt energies); dG = 0.5351 eV
+EA_elec eV (trans minimum-to-minimum; cis at stationary point),1.76,1.3237,-0.4363,"trans from RCI13_EC2_WB97X_EA.json minimum_to_minimum: electronic 1.7600, ZPE-corrected 1.8427 eV; cis cation is a saddle-region stationary point"
+EA_ZPE eV,1.8427,1.3287,-0.514,cis ZPE-corrected value at stationary point 1; range 1.329-1.336 eV across three stationary points
+r2SCAN trans-cis EA difference eV,1.6845,1.2866,-0.3979,r2SCAN-3c/SMD derived radical EA (RCI13 summary); trans lower by 0.3710 eV on r2SCAN

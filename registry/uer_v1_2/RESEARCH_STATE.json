@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T13:15:45+08:00",
+  "generated_at": "2026-12-26T13:17:32+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,9 +8,9 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 11,
+    "DONE": 13,
     "IN_PROGRESS": 4,
-    "NOT_STARTED": 60,
+    "NOT_STARTED": 58,
     "PARTIAL": 5
   },
   "done_wps": [
@@ -23,6 +23,8 @@
     "V12-B03",
     "V12-B04",
     "V12-C02",
+    "V12-C03",
+    "V12-C04",
     "V12-D01",
     "V12-E03"
   ],
@@ -152,6 +154,29 @@
         "r2": 0.638,
         "mae": 0.9785
       }
+    },
+    "C03_C04": {
+      "atlas_rows": 19,
+      "atlas_rows_with_realspace": 6,
+      "wB97X_trans_radical_Li_O_A": [
+        1.89,
+        1.898,
+        2.053
+      ],
+      "wB97X_trans_radical_CN_2.6A": 3,
+      "wB97X_trans_cation_CN_2.6A": 2,
+      "wB97X_trans_radical_elongated_CO_A": 1.278,
+      "wB97X_cis_radical_Li_O_A": [
+        1.933,
+        1.949
+      ],
+      "wB97X_cis_radical_CN": 2,
+      "r2SCAN_trans_radical_third_Li_O_A": 3.343,
+      "r2SCAN_trans_radical_CN_2.6A": 2,
+      "cis_minus_trans_dE_eV": 0.4345,
+      "cis_minus_trans_dG_eV": 0.5351,
+      "EA_elec_trans_eV": 1.76,
+      "EA_elec_cis_eV": 1.3237
     }
   },
   "overall_scientific_status": {

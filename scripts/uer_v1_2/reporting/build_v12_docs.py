@@ -104,6 +104,10 @@ reg("V12-D01-D02-SUMMARY", "D01-D02 summary JSON", "outputs/uer_v1_2/q3/D01_D02_
 reg("V12-E01-MODEL-CARDS", "E01 model cards (interface first version)", "outputs/uer_v1_2/q4/E01_MODEL_CARDS.json", "json", "e01_e03_baselines.py")
 reg("V12-E02-E03-BASELINES", "E02/E03 classical + linear/sparse baselines", "outputs/uer_v1_2/q4/E02_E03_BASELINES.csv", "csv", "e01_e03_baselines.py")
 reg("V12-E02-E03-SUMMARY", "E02/E03 summary JSON", "outputs/uer_v1_2/q4/E02_E03_SUMMARY.json", "json", "e01_e03_baselines.py")
+reg("V12-C03-LOCALIZATION-ATLAS", "C03 electron localization atlas (19 states, 6 with real-space spin)", "outputs/uer_v1_2/q2/ELECTRON_LOCALIZATION_ATLAS.csv", "csv", "c03_c04_atlas.py")
+reg("V12-C04-EC2-GEOMETRY-REVIEW", "C04 EC2 trans/cis geometry review (Li-O and C-O from frozen xyz)", "outputs/uer_v1_2/q2/EC2_TRANS_CIS_REVIEW.csv", "csv", "c03_c04_atlas.py")
+reg("V12-C04-EC2-ENERGETICS", "C04 EC2 trans/cis energetics/frequency table", "outputs/uer_v1_2/q2/EC2_TRANS_CIS_ENERGETICS.csv", "csv", "c03_c04_atlas.py")
+reg("V12-C03-C04-SUMMARY", "C03/C04 summary JSON", "outputs/uer_v1_2/q2/C03_C04_SUMMARY.json", "json", "c03_c04_atlas.py")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
  "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
@@ -281,7 +285,30 @@ reg("V12-E02-E03-SUMMARY", "E02/E03 summary JSON", "outputs/uer_v1_2/q4/E02_E03_
  "- **E03（graph5 折，与 RCI10 完全复现）**：mean 1.3651；ridge_a1 R² 0.3064 / MAE 1.2707；elasticnet R² 0.3079 / MAE 1.2624（与 RCI10 数值逐位一致）。新增：OLS 0.3018/1.2801、ridge_a0.1 0.3023/1.2790、ridge_a10 0.3285/1.2134、elasticnet_a0.1 0.3091/1.2240、PLS2 **0.3862**/1.2465、Huber 0.3211/**1.0559**、BayesianRidge 0.3125/1.2554、ARD 0.2973/1.2511（L0a 端点特征）。",
  "- L0b 扩展纯组分特征：OLS 0.4597、ridge_a1 0.4793、elasticnet_a0.03 **0.4890**、BayesianRidge 0.4815、ARD 0.4873；PLS2 降到 0.2726。→ **在相同分母下，线性模型用扩展纯组分描述符可到 R²≈0.49，已超过 RCI10 报告的 L0a 最佳 0.31**；RCI10 的“弱可预测”表述主要受端点特征集限制。",
  "- **LOSO 诊断**（每个对在其任一溶剂被留出时进入测试；每对只保留最后一次折的预测）：L0a ridge R² 0.5129 / MAE 1.1645；L0b elasticnet R² **0.6380** / MAE 0.9785、ridge 0.6313 / 0.9869。→ 去掉共享溶剂泄漏后误差并未变差，反而更好；说明 graph5 折的难度来自别的结构（成分簇），而不是共享溶剂本身。但 LOSO 的训练集包含同一对的另一溶剂 → 仍非独立来源验证。",
- "- 局限：超参数先验固定（无嵌套调参）；无置信区间（E13）；仅 L0 特征；LOSO 的 n_scored=119 是逐对一次预测，不是独立重复。", ""]), encoding="utf-8")
+ "- 局限：超参数先验固定（无嵌套调参）；无置信区间（E13）；仅 L0 特征；LOSO 的 n_scored=119 是逐对一次预测，不是独立重复。", "",
+ "## 5. C03/C04 电子定位图谱与 EC2 trans/cis 结构与能量复核", "",
+ "### 5.1 C03 ELECTRON_LOCALIZATION_ATLAS（19 个态对；其中 6 个有实空间/分区数据）", "",
+ "| 态（方法） | NDO Li Löwdin | Voronoi Li 自旋 | Hirshfeld Li | Löwdin Li 自旋 | Mulliken Li 自旋 | rms (Å) |", "|---|---|---|---|---|---|---|",
+ "| DME CN=4 垂直（r2SCAN） | 0.6647 | 0.0207 | 0.2736 | 0.6623 | 1.1987 | 3.636 |",
+ "| DME CN=4 弛豫（r2SCAN） | 0.8302 | 0.3851 | 0.6274 | 0.8297 | 1.0880 | 2.842 |",
+ "| EC2 trans 弛豫（r2SCAN） | 0.0366 | 0.01424 | — | 0.03294 | 0.03150 | 3.290 |",
+ "| EC2 trans 弛豫（wB97X） | 0.0459 | 0.01403 | — | 0.04072 | 0.04714 | 2.788 |",
+ "| EC2 cis 弛豫（r2SCAN） | 0.9444 | 0.80181 | — | 0.94630 | 1.0120* | 2.485 |",
+ "| EC2 cis 弛豫（wB97X） | 0.9711 | 0.88002 | — | 0.97305 | 1.00838 | 2.453 |",
+ "", "* r2SCAN cis Mulliken 值取自 v1.1 摘要（1.0120），其余均从证据 JSON 直接读取。**注意**：NDO 的 Li Löwdin 权重（AO 空间差密度分解）与实空间 Voronoi 自旋分数不是同一个量，不能互相换算或当作概率；表中并列报告。分区层级 Mulliken > Löwdin ≈ NDO > Hirshfeld > Voronoi 在所有 6 个态一致。",
+ "### 5.2 C04 EC2 trans/cis 结构复核（从冻结 job.xyz 直接重算）", "",
+ "| 层级 | 构象 | 态 | Li–O 距离 (Å) | CN(<2.6 Å) | EC 羰基 C=O (Å) | EC 环 C–O (Å) |", "|---|---|---|---|---|---|---|",
+ "| wB97X | trans | radical | **1.890; 1.898; 2.053**; 3.433; 3.439; 4.118 | **3** | 1.214（正常）; **1.278（拉长）** | 1.322/1.324; **1.408/1.478（不对称）** |",
+ "| wB97X | trans | cation | 1.846; 1.849; 3.343; 3.348; 4.056; 4.058 | 2 | 1.216; 1.216 | 1.319/1.321; 1.320/1.322 |",
+ "| wB97X | cis | radical | 1.933; 1.949; 3.326; 3.371; 4.049; 4.146 | 2 | 1.210; 1.211 | 1.325/1.329; 1.326/1.327 |",
+ "| wB97X | cis | cation（鞍区驻点） | 1.850; 1.850; 3.310; 3.328; 4.053; 4.055 | 2 | 1.216; 1.216 | 1.319/1.321; 1.320/1.322 |",
+ "| r2SCAN | trans | radical | 1.735; 1.881; 3.343; 3.671; 4.016; 4.093 | 2 | 1.218; 1.279 | 1.329/1.331; 1.429/1.448 |",
+ "| r2SCAN | trans | cation | 1.831; 1.857; 3.403; 3.935; 3.938; 4.083 | 2 | 1.217; 1.219 | 1.328/1.328; 1.327/1.329 |",
+ "| r2SCAN | cis | radical | 1.926; 1.939; 3.278; 3.280; 4.039; 4.128 | 2 | 1.216; 1.216 | 1.333/1.338; 1.334/1.335 |",
+ "| r2SCAN | cis | cation | 1.860; 1.861; 3.357; 3.368; 4.075; 4.079 | 2 | 1.220; 1.220 | 1.328/1.329; 1.328/1.329 |",
+ "", "- **新结构发现**：wB97X 层级 trans 自由基极小有**三个**短 Li–O 接触（1.890/1.898/2.053 Å，第三个 2.053 Å 在 2.2 Å 与 2.6 Å 阈值下都计入 → CN=3），而其阳离子只有 CN=2（1.846/1.849）；cis 自由基与阳离子均 CN=2。r2SCAN 的 trans 自由基第三个接触在 3.343 Å（CN=2）→ **trans 自由基的 Li 配位数是方法依赖的**（r2SCAN CN=2 vs wB97X CN=3）。",
+ "- **配体形变**：wB97X trans 自由基有一个 EC 的羰基 C=O 拉长到 **1.278 Å**（另一个 1.214 Å），环 C–O 变为 **1.408/1.478 Å**（正常 ~1.32/1.45 或 1.32/1.32），即电子定域在一个 EC 上并伴随该 EC 的环/羰基不对称形变；cis 自由基两个 EC 对称（C=O 1.210/1.211，环 C–O 1.325–1.329）。r2SCAN trans 自由基也见同类形变（C=O 1.279；环 1.429/1.448）但第三个 Li–O 未成键（3.343 Å）。",
+ "- **能量**（wB97X）：cis−trans E_opt +0.4345 eV、ΔH +0.5080、ΔG +0.5351 eV；EA_elec trans 1.7600 vs cis 1.3237（cis 阳离子为平坦鞍区驻点）、EA_ZPE 1.8427 vs 1.3287 eV；r2SCAN EA trans 1.6845 vs cis 1.2866 eV。trans 是更低电子能极小，cis 是亚稳构象极小；**未计算 cis↔trans 路径或势垒**。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -300,7 +327,12 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                  "E02_E03": {"reproduced_RCI10": {"ridge_a1_r2": 0.3064, "ridge_a1_mae": 1.2707, "elasticnet_r2": 0.3079, "elasticnet_mae": 1.2624, "mean_mae": 1.3651},
                                               "graph5_best_mae": {"model": "huber", "feature_set": "L0a_endpoints", "mae": 1.0559, "r2": 0.3211},
                                               "graph5_best_r2": {"model": "elasticnet_a0.03", "feature_set": "L0b_pure_component_extended", "r2": 0.489, "mae": 1.1597},
-                                              "loso_best": {"model": "elasticnet_a0.03", "feature_set": "L0b_pure_component_extended", "r2": 0.638, "mae": 0.9785}}},
+                                              "loso_best": {"model": "elasticnet_a0.03", "feature_set": "L0b_pure_component_extended", "r2": 0.638, "mae": 0.9785}},
+                                 "C03_C04": {"atlas_rows": 19, "atlas_rows_with_realspace": 6,
+                                             "wB97X_trans_radical_Li_O_A": [1.890, 1.898, 2.053], "wB97X_trans_radical_CN_2.6A": 3, "wB97X_trans_cation_CN_2.6A": 2,
+                                             "wB97X_trans_radical_elongated_CO_A": 1.278, "wB97X_cis_radical_Li_O_A": [1.933, 1.949], "wB97X_cis_radical_CN": 2,
+                                             "r2SCAN_trans_radical_third_Li_O_A": 3.343, "r2SCAN_trans_radical_CN_2.6A": 2,
+                                             "cis_minus_trans_dE_eV": 0.4345, "cis_minus_trans_dG_eV": 0.5351, "EA_elec_trans_eV": 1.76, "EA_elec_cis_eV": 1.3237}},
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

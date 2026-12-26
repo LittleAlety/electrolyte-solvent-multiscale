@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 29
+    assert len(rows) >= 33
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 11 and st["wp_counts"]["IN_PROGRESS"] == 4 and st["wp_counts"]["PARTIAL"] == 5
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 13 and st["wp_counts"]["IN_PROGRESS"] == 4 and st["wp_counts"]["PARTIAL"] == 5
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -238,3 +238,36 @@ def test_e02_e03_baselines_reproduce_rci10_and_loso():
     cards = _j(OUT / "q4/E01_MODEL_CARDS.json")
     assert len(cards["models"]) == 12 and "fit" in cards["interface"]
     assert d["new_core_hours"] == 0.0
+
+
+def test_c03_localization_atlas_and_c04_ec2_geometry():
+    a = _csv(OUT / "q2/ELECTRON_LOCALIZATION_ATLAS.csv")
+    assert len(a) == 19
+    withrs = [r for r in a if r["realspace_source"] != ""]
+    assert len(withrs) == 6
+    idx = {(r["state"], r["method"]): r for r in a}
+    t = idx[("EC2 trans relaxed", "wB97X-D4/def2-TZVP/SMD")]
+    assert float(t["NDO_Li_Loewdin"]) == 0.0459 and float(t["realspace_Voronoi_Li_spin"]) == 0.014033 and t["Hirshfeld_Li_spin"] == ""
+    c = idx[("EC2 cis relaxed", "wB97X-D4/def2-TZVP/SMD")]
+    assert float(c["NDO_Li_Loewdin"]) == 0.9711 and abs(float(c["realspace_Voronoi_Li_spin"]) - 0.880018) < 1e-6 and float(c["Loewdin_Li_spin"]) == 0.973053
+    v = idx[("DME n=2 CN=4 vertical", "r2SCAN-3c/SMD")]
+    assert float(v["Hirshfeld_Li_spin"]) == 0.273613 and float(v["realspace_Voronoi_Li_spin"]) == 0.0207 and float(v["NDO_Li_Loewdin"]) == 0.6647
+    g = _csv(OUT / "q2/EC2_TRANS_CIS_REVIEW.csv")
+    assert len(g) == 8
+    gg = {(r["level"], r["conformer"], r["state"]): r for r in g}
+    tr = gg[("wB97X-D4/def2-TZVP/SMD", "trans", "radical")]
+    assert tr["Li_O_distances_A"].startswith("1.89;1.898;2.053;") and tr["Li_CN_within_2.6A"] == "3" and tr["Li_CN_within_2.2A"] == "3"
+    assert tr["EC_CO_shortest_A"] == "1.214;1.278;1.423;1.428;1.452;1.452"
+    tc = gg[("wB97X-D4/def2-TZVP/SMD", "trans", "cation")]
+    assert tc["Li_CN_within_2.6A"] == "2" and tc["Li_O_distances_A"].startswith("1.846;1.849;")
+    cr = gg[("wB97X-D4/def2-TZVP/SMD", "cis", "radical")]
+    assert cr["Li_CN_within_2.6A"] == "2" and cr["Li_O_distances_A"].startswith("1.933;1.949;")
+    r2tr = gg[("r2SCAN-3c/SMD", "trans", "radical")]
+    assert r2tr["Li_O_distances_A"].startswith("1.735;1.881;3.343;") and r2tr["Li_CN_within_2.6A"] == "2"
+    e = _csv(OUT / "q2/EC2_TRANS_CIS_ENERGETICS.csv")
+    ee = {r["property"]: r for r in e}
+    assert float(ee["dE cis-trans eV"]["cis_minus_trans"]) == 0.4345
+    assert float(ee["EA_ZPE eV"]["trans"]) == 1.8427 and float(ee["EA_ZPE eV"]["cis"]) == 1.3287
+    assert float(ee["EA_elec eV (trans minimum-to-minimum; cis at stationary point)"]["trans"]) == 1.76
+    s = _j(OUT / "q2/C03_C04_SUMMARY.json")
+    assert s["n_atlas_rows"] == 19 and s["atlas_rows_with_realspace"] == 6 and s["new_core_hours"] == 0.0
