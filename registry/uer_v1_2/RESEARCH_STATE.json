@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T23:00:02+08:00",
+  "generated_at": "2026-12-26T23:37:32+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,9 +8,9 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 25,
+    "DONE": 26,
     "IN_PROGRESS": 0,
-    "NOT_STARTED": 44,
+    "NOT_STARTED": 43,
     "PARTIAL": 11
   },
   "done_wps": [
@@ -28,6 +28,7 @@
     "V12-C02",
     "V12-C03",
     "V12-C04",
+    "V12-C05",
     "V12-D01",
     "V12-D03",
     "V12-E01",
@@ -67,9 +68,10 @@
     "GATE-8": "NOT_TESTED",
     "GATE-9": "NOT_TESTED"
   },
-  "new_core_hours": 9.9714,
+  "new_core_hours": 11.3536,
   "new_core_hours_breakdown": {
     "whu_hpc_job_5406025": 3.66,
+    "whu_hpc_job_5406783": 1.3822,
     "local_pyscf_pilot": 6.3114,
     "authorized_by": "user instruction 2026-12-26 (开启新算力吧 / use WHU-HPC)"
   },
@@ -103,6 +105,41 @@
     "note": "thresholds fixed BEFORE any confirmatory (external / prospective) test; all previous analyses are exploratory"
   },
   "first_batch_results": {
+    "C05_ndo_wb97x": {
+      "job": "WHU-HPC hpxg 5406783 (ORCA 7.0.0 wB97X-D4/def2-TZVP/SMD(acetonitrile))",
+      "states": {
+        "dme_n2_cn2_relaxed": {
+          "E_diff_eV": -1.30141,
+          "r2scan_E_diff_eV": -1.29722,
+          "delta_eV": -0.0042,
+          "top_ndo_Li_loewdin": 0.9296,
+          "top_ndo_Li_mulliken": 1.0159,
+          "n_ndo_positive": 3,
+          "ndo_sum": 1.0326
+        },
+        "dme_n1_cn2_relaxed": {
+          "E_diff_eV": -1.39848,
+          "r2scan_E_diff_eV": -1.34318,
+          "delta_eV": -0.0553,
+          "top_ndo_Li_loewdin": 0.9537,
+          "top_ndo_Li_mulliken": 0.9923,
+          "n_ndo_positive": 3,
+          "ndo_sum": 1.031
+        },
+        "dme_n1_cn2_vertical": {
+          "E_diff_eV": -1.37464,
+          "r2scan_E_diff_eV": -1.32534,
+          "delta_eV": -0.0493,
+          "top_ndo_Li_loewdin": 0.9508,
+          "top_ndo_Li_mulliken": 0.9927,
+          "n_ndo_positive": 3,
+          "ndo_sum": 1.031
+        }
+      },
+      "verdict": "at the wB97X level all three low-coordination DME states still show a single dominant NDO with occupation 1.000 and 93-95% Loewdin weight on Li, i.e. the excess electron stays essentially Li-centred; the functional choice (r2SCAN-3c vs wB97X-D4) moves E(rad)-E(cat) by only 0.004-0.055 eV, far below the ~0.5-1 eV differences between coordination states",
+      "core_hours": 1.3822,
+      "new_core_hours": 11.3536
+    },
     "C06_basis_audit": {
       "job": "WHU-HPC hpxg 5406025 (ORCA 7.0.0 wB97X-D4/SMD(acetonitrile), TightSCF SlowConv, def2-TZVP vs def2-TZVPD, EC2 trans+cis cation/radical at frozen Rc)",
       "EA_vert_eV": {

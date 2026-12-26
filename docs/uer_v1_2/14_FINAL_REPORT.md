@@ -1,6 +1,6 @@
-# UER v1.2 — BOUNDARY：14 FINAL REPORT（草案，Round 52/120；非结题）
+# UER v1.2 — BOUNDARY：14 FINAL REPORT（草案，Round 53/120；非结题）
 
-生成时间：2026-12-26（初稿 goal round 24，Round 25、Round 49、Round 52 更新）；分支 `research/uer-v1.2-boundary`；worktree `05_code/uer-v1.2-boundary`（基线 v1.1 `research/uer-v1.0` @ `bce3ae5d`，未触碰）。
+生成时间：2026-12-26（初稿 goal round 24，Round 25、Round 49、Round 52、Round 53 更新）；分支 `research/uer-v1.2-boundary`；worktree `05_code/uer-v1.2-boundary`（基线 v1.1 `research/uer-v1.0` @ `bce3ae5d`，未触碰）。
 **总体裁定不变：overall scientific closeout = NOT_ACCEPTED；MPIST = NOT_IDENTIFIABLE；multiscale independent information gain = NOT_ESTABLISHED；unified theory = NOT_ESTABLISHED。GATE-0 = PARTIAL；GATE-1..9 = NOT_TESTED。** 本文件是 24 轮工作后的汇总草案，不是确认性结论，也不替代各专项文档与输出文件。
 
 ## 1. 目标与执行摘要
@@ -8,11 +8,11 @@
 目标：恢复最新仓库状态、冻结基线、在不覆盖 v1.1 冻结证据的前提下审计 RCI01–18 验收结论；建立 80-WP 寄存器/依赖图、12 条假说寄存器与预注册；实际执行第一批零新增量化算力分析（A01–A08、B01–B04、C01–C04、D01–D03、E01–E03、F01–F03、G01 源搜索），记录证据、测试、成本与诚实的负面/局限发现；除非证据通过冻结门，否则保持 NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE。
 
 执行结果（Round 24 时点）：
-- 80 个 WP：**DONE 25 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 44**（Round 52：C06 由 NOT_STARTED 转 PARTIAL）；首批 26 个 WP：**DONE 20 / PARTIAL 6 / IN_PROGRESS 0**（无 NOT_STARTED、无 IN_PROGRESS）。
-- **v1.2 新增量化算力 9.97 core-h**（用户 2026-12-26 授权开启新算力：WHU-HPC hpxg 作业 5406025 的 ORCA 7.0.0 C06 基组审计 3.66 core-h + 本机 PySCF 气相试点 6.3114 core-h）；v1.1 台账 652.47 core-h / 402 jobs 未动；v1.1 冻结证据 242 个文件 sha256 在 Round 10 与 Round 20 两次审计中均未变。
+- 80 个 WP：**DONE 26 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 43**（Round 52：C06 由 NOT_STARTED 转 PARTIAL）；首批 26 个 WP：**DONE 20 / PARTIAL 6 / IN_PROGRESS 0**（无 NOT_STARTED、无 IN_PROGRESS）。
+- **v1.2 新增量化算力 11.35 core-h**（用户 2026-12-26 授权开启新算力：WHU-HPC hpxg 作业 5406025 的 ORCA 7.0.0 C06 基组审计 3.66 core-h、作业 5406783 的 C05 wB97X NDO 补全 1.3822 core-h、本机 PySCF 气相试点 6.3114 core-h）；v1.1 台账 652.47 core-h / 402 jobs 未动；v1.1 冻结证据 242 个文件 sha256 在 Round 10 与 Round 20 两次审计中均未变。
 - 12 条假说全部仍为 **PROPOSED**；预注册已于 goal round 12 **FROZEN**（9 个规则文件哈希，假说仍 PROPOSED；此前所有分析均为探索性）。
-- 测试：`tests/uer_v1_2` **57 passed**；v1.1 `tests/unified` 289 项可收集、未改动。
-- 负结果 **57 条**；文档 15 份；注册资产 **170 项**（Round 20 审计时 83 项，其后新增 G02 回顾性评估、E13 GATE-4 与配对差异、E13 配对等）；v1.2 脚本位于 `scripts/uer_v1_2/`，输出位于 `outputs/uer_v1_2/`。
+- 测试：`tests/uer_v1_2` **58 passed**；v1.1 `tests/unified` 289 项可收集、未改动。
+- 负结果 **59 条**；文档 15 份；注册资产 **172 项**（Round 20 审计时 83 项，其后新增 G02 回顾性评估、E13 GATE-4 与配对差异、E13 配对等）；v1.2 脚本位于 `scripts/uer_v1_2/`，输出位于 `outputs/uer_v1_2/`。
 
 ## 2. 已完成的工作（按任务组）
 
@@ -52,7 +52,7 @@
 
 ## 4. 资源与成本
 
-- v1.2 新增量化算力 **9.97 core-h**（rounds 1–50 为零新增量化分析；用户 2026-12-26 指示「开启新算力吧」并指明 WHU-HPC 后：WHU-HPC hpxg 作业 5406025 = ORCA 7.0.0 C06 基组审计 3.66 core-h + 本机 PySCF 气相试点 6.3114 core-h）；v1.1 台账 652.47 core-h / 402 jobs 未动。
+- v1.2 新增量化算力 **11.35 core-h**（rounds 1–50 为零新增量化分析；用户 2026-12-26 指示「开启新算力吧」并指明 WHU-HPC 后：作业 5406025 = C06 基组审计 3.66 core-h、作业 5406783 = C05 wB97X NDO 补全 1.3822 core-h、本机 PySCF 气相试点 6.3114 core-h）；v1.1 台账 652.47 core-h / 402 jobs 未动。
 - C06 首个新算力结果：def2-TZVP 逐位复现冻结 C02 值（EA_vert trans 1.01933 / cis 1.05219 eV），加弥散基组 def2-TZVPD 后 1.11175 / 1.13208 eV（+0.092 / +0.080 eV）——有限基组约 0.1 eV 的效应，但定性结论（两态垂直束缚、cis > trans）不变；C06 仍 PARTIAL。
 - 规划上限 50/200/500 core-h 与 D03 情景 31.5/63/126 core-h 均**不是授权、不是报价**；L2/L3 与补齐 GFN2/ORCA 覆盖未估价。
 - 非算力外部访问：17 次 PubChem PUG REST 结构查询（17 个 InChIKey→SMILES，缓存于 `08_evidence/uer_v1_2/external/raw/pubchem_smiles_lookup.json`）；2 个 NIST ThermoML XML（原始文件在本地工作区，未再分发）。

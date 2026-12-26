@@ -124,6 +124,8 @@ reg("V12-C06-BASIS-AUDIT", "C06 finite-basis audit (ORCA 7.0.0 WHU-HPC job 54060
 reg("V12-C06-BASIS-AUDIT", "C06 finite-basis audit summary JSON", "outputs/uer_v1_2/q2/C06_BASIS_AUDIT.json", "json", "c06_parse_orca_results.py")
 reg("V12-C06-LOCAL-PYSCF-PILOT", "C06 local PySCF gas-phase pilot (EC2 trans, def2-SVP/TZVP/TZVPD)", "outputs/uer_v1_2/q2/C06_LOCAL_PYSCF_PILOT.csv", "csv", "c06_basis_audit.py")
 reg("V12-COMPUTE-AUTHORIZATION", "User authorization record for new compute (2026-12-26) and first job definition", "configs/uer_v1_2/COMPUTE_AUTHORIZATION.json", "json", "hand-written")
+reg("V12-C05-NDO-WB97X", "C05 wB97X NDO completion for DME CN=2 / n=1 (WHU-HPC 5406783)", "outputs/uer_v1_2/q2/C05_NDO_WB97X.csv", "csv", "c05_ndo_analysis.py")
+reg("V12-C05-NDO-WB97X", "C05 wB97X NDO completion summary JSON", "outputs/uer_v1_2/q2/C05_NDO_WB97X.json", "json", "c05_ndo_analysis.py")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -253,10 +255,14 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "V12-LEAKAGE-AUDIT,A05,outputs/uer_v1_2/audit/A05_LEAKAGE_AUDIT.json,label leakage audit",
  "V12-A06-POWER,A06,outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.json,power and design effect",
  "V12-C02-FOUR-POINT-CYCLE,C02,outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.json,same-geometry four-point cycle", "V12-C01-STATE-TRANSITION-TABLE,C01,outputs/uer_v1_2/q2/STATE_TRANSITION_TABLE.csv,19 NDO-characterised state pairs (first version)"]) + "\n", encoding="utf-8")
-(REG / "COMPUTE_LEDGER.csv").write_text("date,job_id,kind,core_hours,new_in_v12,note\n"
-    "2026-12-26,,zero_new_compute,0.0,true,rounds 1-50: all v1.2 analyses used existing evidence only\n"
-    "2026-12-26,LOCAL-PYSCF-PILOT,SP-DFT (PySCF 2.15.1 UKS wB97X gas phase; EC2 trans cation+radical; def2-SVP/TZVP/TZVPD),6.3114,true,local CPU 8 threads pilot before switching to WHU-HPC; 3 conditions x (cation+radical); the def2-SVP/TZVP/TZVPD gas-phase EA_vert 1.83707/1.89444/2.01047 eV is kept as a cross-check\n"
-    "2026-12-26,5406025,SP-DFT (ORCA 7.0.0 wB97X-D4/def2-TZVP+def2-TZVPD/SMD(acetonitrile) TightSCF SlowConv; EC2 trans+cis cation+radical),3.66,true,WHU-HPC hpxg partition node n0343 8 cores 22:24:02-22:51:29 = 1647 s x 8 / 3600 core-h; first new-compute job under the user authorization; all 8 runs exit=0\n", encoding="utf-8")
+_LEDGER_TEXT = "\n".join([
+    'date,job_id,kind,core_hours,new_in_v12,note',
+    '2026-12-26,,zero_new_compute,0.0,true,rounds 1-50: all v1.2 analyses used existing evidence only',
+    '2026-12-26,LOCAL-PYSCF-PILOT,SP-DFT [PySCF 2.15.1 UKS wB97X gas phase; EC2 trans cation+radical; def2-SVP/TZVP/TZVPD],6.3114,true,local CPU 8 threads pilot before switching to WHU-HPC; 3 conditions x [cation+radical]; gas-phase EA_vert 1.83707/1.89444/2.01047 eV kept as a cross-check',
+    '2026-12-26,5406025,SP-DFT [ORCA 7.0.0 wB97X-D4/def2-TZVP+def2-TZVPD/SMD(acetonitrile) TightSCF SlowConv; EC2 trans+cis cation+radical],3.66,true,WHU-HPC hpxg node n0343 8 cores 22:24:02-22:51:29 = 1647 s x 8 / 3600 core-h; C06 basis audit; all 8 runs exit=0',
+    '2026-12-26,5406783,NDO [ORCA 7.0.0 wB97X-D4/def2-TZVP/SMD(acetonitrile) TightSCF SlowConv; DME n=2 CN=2 relaxed; DME n=1 CN=2 relaxed and vertical; radical+cation SPs with P_Overlap/P_Density/P_SpinDensity + Molden],1.3822,true,WHU-HPC hpxg node n0343 8 cores 00:10:22 = 622 s x 8 / 3600 core-h; C05 wB97X NDO completion; all 6 runs exit=0',
+]) + "\n"
+(REG / "COMPUTE_LEDGER.csv").write_text(_LEDGER_TEXT, encoding="utf-8")
 (REG / "CORRIGENDA.csv").write_text("id,date,target,correction,reason\n", encoding="utf-8")
 (REG / "BLOCKERS.csv").write_text("id,date,blocker,affected_wps,status,workaround\nB001,2026-12-26,No new external dataset retrieved yet (G01 source search started),G01;G02;G03,OPEN,proceed with zero-compute WPs\nB002,2026-12-26,wB97X NDO missing for DME CN=2 and n=1,C05;C14,OPEN,requires new HPC compute (not authorized yet)\nB003,2026-12-26,No wet-lab experiment,G03,OPEN,mark NOT_TESTED\nB004,2026-12-26,NMA+DMA ThermoML file has no density -> pure-component molar volumes V_a/V_b missing for the frozen L0a/L0b pair models -> G02 retrospective evaluation of those models blocked,G02;G01,OPEN,source V from a separate density dataset or restrict to eps-only baseline (zero-deviation MAE 14.8971)\nB005,2026-12-26,Pure-component molar volumes V_a/V_b in design06 mix two scales (L/mol and cm3/mol) across papers (19 of 74 solvents carry both) -> the V columns act as an implicit paper indicator and account for 53-78% of the L0b-minus-L0a R2 gap,D02;E03;E13;E14,OPEN,recover the per-paper molar-volume units from the original sources and recompute before any confirmatory use of V; until then treat V-based conclusions as blocked\n", encoding="utf-8")
 
@@ -415,6 +421,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "56. **三个新碳酸酯/甘醇醚源中只有一个可作外部检验；它给出的结论比 G04 更不利——零偏差基线（0.3295）胜过所有冻结模型（G10+G11）**：10.1016/j.jct.2008.02.015（三甘醇二甲醚+DMC/DEC）**已在 design06 训练集内**，用作外部即泄漏；10.1016/j.jct.2003.11.007（DMC/DEC+十二烷）只有密度、无介电常数；只有 10.1016/j.jct.2007.05.006（四甘醇二甲醚+DMC/DEC，ε 在 **1 MHz** 下测得）可作外部。G11（2 新体系 × 5 温度 = 10 条件）：观测 mean|dev| 0.2737–0.3657（全部带符号为负），最佳模型 L0a ElasticNet MAE 0.4196、L0a Huber 0.4776、L0b ridge 0.4877、L0a ridge 0.4947、L0b ElasticNet 0.5484、L0b Huber 0.6180、L0a SVR 0.9381、L0b SVR 1.3750 → **没有一个胜过零偏差基线 0.3295**；8 个模型中 7 个优于训练均值基线 1.2136，但 L0b SVR C=10（1.3750）比常数基线更差 → 多数模型有排序信息但幅度严重失准（与 G06/G07 的回归均值诊断一致）。限制：1 MHz 而非零频、组分已在 design06（新对非新组分）、n=10、回顾性。",
  "57. **G11 的失败是低偏差区间高估的再现（非预测范围地板）；保序再标定让 L0b 接近但仍未击败零偏差基线（G12）**：out-of-fold 预测可低至 −1.4 至 −0.07（无硬地板），但真实偏差 <0.5 的区间（n=44）平均预测 0.60–0.74（高估 +0.34 至 +0.48），真实 ≥1.5 的区间（n=32）低估 −1.37 至 −2.23；design06 目标值中 23.5% 低于 0.37。用 G07 外折预测拟合的再标定器应用到 G11：**没有任何模型/再标定组合击败零偏差基线 0.3295**，但保序再标定让 L0b 大幅改善（ElasticNet 0.5484→0.3422，仅高 4%；ridge 0.4877→0.3641；huber 0.6180→0.4656；SVR 1.3750→1.1118），对 L0a 中性偏负；线性只改善两个 L0b 模型、全部 L0a 更差；外部 n=10 条件、回顾性。",
  "58. **C06 有限基组审计（首个新算力作业）：def2-TZVP 逐位复现冻结值；加弥散基组 def2-TZVPD 使 EA_vert 升高 +0.092 eV（trans）/ +0.080 eV（cis），相对 +9.1% / +7.6%（ORCA 7.0.0 wB97X-D4/SMD(乙腈)，WHU-HPC 5406025）**：8 个单点（trans/cis × TZVP/TZVPD × 阳离子/自由基）全部正常终止；EA_vert trans 1.01933 → 1.11175、cis 1.05219 → 1.13208 eV；定性结论（两态仍垂直束缚、cis > trans）不变；气相 PySCF 试点（无 SMD/D4）给出同向更大的位移 +0.116 eV → 有限基组对绝对 EA 的影响约 0.1 eV，不可忽略；C06 仍 PARTIAL（SCF 稳定性/根切换未做）；新算力 9.97 core-h（HPC 3.66 + 本机试点 6.31）。",
+ "59. **C05 wB97X NDO 补全：低配位 DME 态的过剩电子仍基本局域在 Li 上（Loewdin 0.93–0.95），且该量对泛函不敏感（r2SCAN-3c vs wB97X-D4 差 0.004–0.055 eV）（WHU-HPC 5406783）**：DME n=2 CN=2 relaxed、n=1 CN=2 relaxed、n=1 CN=2 vertical 三态在 wB97X-D4/def2-TZVP/SMD 下均为单一主导 NDO（占据 1.000，Li Mulliken 0.992–1.016 / Loewdin 0.930–0.954），正 NDO 数 3、和 1.031–1.033；E(rad)−E(cat) = −1.30141 / −1.39848 / −1.37464 eV，对比同态 r2SCAN-3c 的 −1.29722 / −1.34318 / −1.32534 eV → 差 −0.004 / −0.055 / −0.049 eV，远小于配位态之间 0.5–1 eV 的差异；6 个单点全部正常终止；新增 1.3822 core-h，v1.2 累计 11.3536 core-h。",
  "57. **G11 的失败是低偏差区间高估的再现（非预测范围地板），且再标定救不了碳酸酯体系（G12）**：out-of-fold 预测可低至 −1.4 至 −0.07（无硬地板），但真实偏差 <0.5 的区间（n=44）平均预测 0.60–0.74（高估 +0.34 至 +0.48），真实 ≥1.5 的区间（n=32）低估 −1.37 至 −2.23；design06 目标值中 23.5% 低于 0.37。用 G07 外折预测拟合的再标定器应用到 G11：线性对每个模型都更差（如 L0a ElasticNet 0.4196→0.5553），保序仅略有改善（L0b ridge 0.4877→0.4394、L0b SVR 1.3750→1.0577）且全部仍远高于零偏差基线 0.3295 → **没有任何模型/再标定组合胜过零偏差基线**；外部 n=10 条件、回顾性。",
  ""]), encoding="utf-8")
 
@@ -1067,7 +1074,18 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- → **加弥散函数使 EA_vert 升高约 0.08–0.09 eV（相对 +9.1% / +7.6%）**：有限基组对绝对 EA 的影响**不可忽略**（约 0.1 eV 量级，与 B02 的 r2SCAN-3c 对 wB97X 的 0.1158 eV MAE 同量级）。",
  "- → **定性结论不变**：两态在 TZVPD 下仍为垂直束缚（EA_vert > 0），且排序 cis > trans 保持（差 0.03286 → 0.02033 eV）。",
  "- 附：切换 HPC 前在本机跑的 PySCF 气相试点（UKS wB97X，无 D4/SMD，EC2 trans）给 1.83707 / 1.89444 / 2.01047 eV（def2-SVP/TZVP/TZVPD），TZVP→TZVPD 位移 **+0.1160 eV**——方向一致、量级相近；气相值比 SMD 值高约 0.87 eV（溶剂稳定阳离子）。", 
- "- **C06 仍为 PARTIAL**：SCF 稳定性分析与根切换、加基组下的电子束缚特征等尚未做。", ""]), encoding="utf-8")
+ "- **C06 仍为 PARTIAL**：SCF 稳定性分析与根切换、加基组下的电子束缚特征等尚未做。",
+ "",
+ "## 37. C05（**第二个新算力作业**，WHU-HPC 5406783）：DME CN=2 / n=1 的 wB97X NDO 补全", "",
+ "v1.1 只在 r2SCAN-3c 层面做过 DME 的低配位态；本轮在武大超算（hpxg，节点 n0343，8 核，23:13:20–23:23:40，622 s → **1.3822 core-h**）用 ORCA 7.0.0 补齐 **wB97X-D4/def2-TZVP/SMD(乙腈)** 的单点：`Print[P_Overlap]/[P_Density]/[P_SpinDensity]`，自由基 (0,2) 与阳离子 (+1,1) 在**同一冻结几何**上，外加 Molden 导出以恢复 AO→原子映射。6 个作业全部 exit=0、正常终止。", "",
+ "| 态 | E(rad)−E(cat) wB97X (eV) | r2SCAN-3c 同态 (eV) | 差 | 主导 NDO 占据 | Li 权重 (Mulliken / Loewdin) | 正 NDO 数 / 和 |", "|---|---|---|---|---|---|---|",
+ "| DME n=2 CN=2 relaxed | −1.30141 | −1.29722 | −0.0042 | 1.000 | 1.0159 / 0.9296 | 3 / 1.0326 |",
+ "| DME n=1 CN=2 relaxed | −1.39848 | −1.34318 | −0.0553 | 1.000 | 0.9923 / 0.9537 | 3 / 1.0310 |",
+ "| DME n=1 CN=2 vertical | −1.37464 | −1.32534 | −0.0493 | 1.000 | 0.9927 / 0.9508 | 3 / 1.0310 |", "",
+ "- → **在 wB97X 层面，低配位 DME 态的过剩电子仍然基本局域在 Li 上**：每个态都是单一主导 NDO（占据 1.000），Li 的 Loewdin 权重 **0.930–0.954**、Mulliken 0.992–1.016，与 CN=4、CN=3 的 wB97X 结论一致。",
+ "- → **泛函选择的影响很小**：同一几何下 r2SCAN-3c 与 wB97X-D4 的 E(rad)−E(cat) 只差 **0.004–0.055 eV**，远小于不同配位态之间约 0.5–1 eV 的差异 → 该量对泛函不敏感，C05 的结论稳健。",
+ "- → 正 NDO 之和为 1.031–1.033（略高于 1 电子，源于自旋密度处理与数值精度；与 v1.1 同量级），三个正 NDO 中只有一个是主承载者，其余占据仅 0.015–0.016。",
+ "- **C05 完成**（DONE）：v1.1 遗留的 CN=2 与 n=1 的 wB97X NDO 缺口已补齐。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -1075,11 +1093,17 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
          "wp_counts": {"total": len(wp), "DONE": sum(1 for x in wp if x["status"] == "DONE"), "IN_PROGRESS": sum(1 for x in wp if x["status"] == "IN_PROGRESS"), "NOT_STARTED": sum(1 for x in wp if x["status"] == "NOT_STARTED"), "PARTIAL": sum(1 for x in wp if x["status"] == "PARTIAL")},
          "done_wps": [x["wp_id"] for x in wp if x["status"] == "DONE"], "in_progress_wps": [x["wp_id"] for x in wp if x["status"] == "IN_PROGRESS"],
          "hypotheses": {h["hypothesis_id"]: h["status"] for h in hyp}, "gates": {g["gate_id"]: g["status"] for g in gates},
-         "new_core_hours": 9.9714, "new_core_hours_breakdown": {"whu_hpc_job_5406025": 3.66, "local_pyscf_pilot": 6.3114, "authorized_by": "user instruction 2026-12-26 (\u5f00\u542f\u65b0\u7b97\u529b\u5427 / use WHU-HPC)"}, "v11_ledger_total_core_hours": freeze["cost_baseline"]["total_core_hours"], "v11_ledger_jobs": freeze["cost_baseline"]["jobs"],
+         "new_core_hours": 11.3536, "new_core_hours_breakdown": {"whu_hpc_job_5406025": 3.66, "whu_hpc_job_5406783": 1.3822, "local_pyscf_pilot": 6.3114, "authorized_by": "user instruction 2026-12-26 (\u5f00\u542f\u65b0\u7b97\u529b\u5427 / use WHU-HPC)"}, "v11_ledger_total_core_hours": freeze["cost_baseline"]["total_core_hours"], "v11_ledger_jobs": freeze["cost_baseline"]["jobs"],
          "midterm_audit_r10": {"path": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R10.json", "report": "docs/uer_v1_2/audits/MIDTERM_AUDIT_R10.md", "all_checks_pass": True, "frozen_v1_1_evidence_files_verified": 242, "v1_1_evidence_changed": 0},
          "midterm_audit_r20": {"path": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R20.json", "report": "docs/uer_v1_2/audits/MIDTERM_AUDIT_R20.md", "all_checks_pass": True, "frozen_v1_1_evidence_files_verified": 242, "v1_1_evidence_changed": 0, "preregistration_freeze_valid": True, "n_checks": 21, "living_audit": True, "snapshot_drift_since_round20": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R20.json#/snapshot_drift_since_round20"},
          "preregistration": {"status": "FROZEN", "frozen_at": "2026-12-26 (goal round 12)", "record": "configs/uer_v1_2/PREREGISTRATION_FREEZE.json", "harness": "configs/uer_v1_2/hypotheses.yaml frozen=true", "amendment_rule": "CORRIGENDA.csv only, with pre/post-unblinding flag", "n_hypotheses": 12, "note": "thresholds fixed BEFORE any confirmatory (external / prospective) test; all previous analyses are exploratory"},
-         "first_batch_results": {"C06_basis_audit": {"job": "WHU-HPC hpxg 5406025 (ORCA 7.0.0 wB97X-D4/SMD(acetonitrile), TightSCF SlowConv, def2-TZVP vs def2-TZVPD, EC2 trans+cis cation/radical at frozen Rc)",
+         "first_batch_results": {"C05_ndo_wb97x": {"job": "WHU-HPC hpxg 5406783 (ORCA 7.0.0 wB97X-D4/def2-TZVP/SMD(acetonitrile))",
+                                                          "states": {"dme_n2_cn2_relaxed": {"E_diff_eV": -1.30141, "r2scan_E_diff_eV": -1.29722, "delta_eV": -0.0042, "top_ndo_Li_loewdin": 0.9296, "top_ndo_Li_mulliken": 1.0159, "n_ndo_positive": 3, "ndo_sum": 1.0326},
+                                                                     "dme_n1_cn2_relaxed": {"E_diff_eV": -1.39848, "r2scan_E_diff_eV": -1.34318, "delta_eV": -0.0553, "top_ndo_Li_loewdin": 0.9537, "top_ndo_Li_mulliken": 0.9923, "n_ndo_positive": 3, "ndo_sum": 1.031},
+                                                                     "dme_n1_cn2_vertical": {"E_diff_eV": -1.37464, "r2scan_E_diff_eV": -1.32534, "delta_eV": -0.0493, "top_ndo_Li_loewdin": 0.9508, "top_ndo_Li_mulliken": 0.9927, "n_ndo_positive": 3, "ndo_sum": 1.031}},
+                                                          "verdict": "at the wB97X level all three low-coordination DME states still show a single dominant NDO with occupation 1.000 and 93-95% Loewdin weight on Li, i.e. the excess electron stays essentially Li-centred; the functional choice (r2SCAN-3c vs wB97X-D4) moves E(rad)-E(cat) by only 0.004-0.055 eV, far below the ~0.5-1 eV differences between coordination states",
+                                                          "core_hours": 1.3822, "new_core_hours": 11.3536},
+                                 "C06_basis_audit": {"job": "WHU-HPC hpxg 5406025 (ORCA 7.0.0 wB97X-D4/SMD(acetonitrile), TightSCF SlowConv, def2-TZVP vs def2-TZVPD, EC2 trans+cis cation/radical at frozen Rc)",
                                                            "EA_vert_eV": {"trans|def2-TZVP": 1.01933, "trans|def2-TZVPD": 1.11175, "cis|def2-TZVP": 1.05219, "cis|def2-TZVPD": 1.13208},
                                                            "reproduction_delta_vs_frozen_C02_eV": {"trans": 0.0, "cis": 0.0},
                                                            "basis_shift_TZVP_to_TZVPD_eV": {"trans": 0.09242, "cis": 0.07989},

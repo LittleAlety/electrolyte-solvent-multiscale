@@ -1,0 +1,10 @@
+! wB97X-D4 def2-TZVP TightSCF SlowConv SMD(acetonitrile)
+%maxcore 3000
+%pal nprocs 8 end
+%scf MaxIter 500 end
+%output
+  Print[P_Overlap] 1
+  Print[P_Density] 1
+  Print[P_SpinDensity] 1
+end
+* xyzfile 0 2 geom_dme_n2_cn2_relaxed.xyz

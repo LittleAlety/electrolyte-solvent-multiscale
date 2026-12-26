@@ -1,0 +1,33 @@
+{
+  "schema": "uer.v1_2.c05_stage/1.0",
+  "states": {
+    "dme_n2_cn2_relaxed": {
+      "source": "rci15_ndo_dme_cn2r_cation_sp",
+      "n_atoms": 33,
+      "sha256": "335c6796b9d195683fb49661c59b317c4e1bb8044cf0c2d259ca157f1f594315",
+      "radical_geometry_identical": true
+    },
+    "dme_n1_cn2_relaxed": {
+      "source": "rci15_ndo_dme_n1cn2r_cation_sp",
+      "n_atoms": 17,
+      "sha256": "fd6451f36a0156605c3576e7243b53fa84dde3251b55395b41ce707febef10d7",
+      "radical_geometry_identical": true
+    },
+    "dme_n1_cn2_vertical": {
+      "source": "rci15_ndo_dme_n1v_cation_sp",
+      "n_atoms": 17,
+      "sha256": "94120c0addc435f5a83cdf8bfe907372c8929c7d2e388f7d580ccd1cb537efa3",
+      "radical_geometry_identical": true
+    }
+  },
+  "inputs": [
+    "dme_n2_cn2_relaxed_rad",
+    "dme_n2_cn2_relaxed_cat",
+    "dme_n1_cn2_relaxed_rad",
+    "dme_n1_cn2_relaxed_cat",
+    "dme_n1_cn2_vertical_rad",
+    "dme_n1_cn2_vertical_cat"
+  ],
+  "engine": "ORCA 7.0.0 wB97X-D4/def2-TZVP/SMD(acetonitrile)",
+  "method_note": "same input template as the v1.1 wB97X NDO jobs (TightSCF SlowConv, maxcore 3000, Print[P_Overlap]/[P_Density]/[P_SpinDensity], Molden export for the AO->atom map)"
+}

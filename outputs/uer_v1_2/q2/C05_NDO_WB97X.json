@@ -1,0 +1,126 @@
+{
+  "schema": "uer.v1_2.c05_ndo_wb97x/1.0",
+  "job": "WHU-HPC hpxg 5406783 (ORCA 7.0.0)",
+  "level": "wB97X-D4 def2-TZVP TightSCF SlowConv SMD(acetonitrile); radical (0,2) and cation (+1,1) SPs with AO density/overlap/spin printed at the SAME geometry",
+  "method": "dD = D(rad) - D(cat); NDO occupations = eigenvalues of S^{1/2} dD S^{1/2} (trace 1); Li weights by Mulliken and Loewdin",
+  "states": {
+    "dme_n2_cn2_relaxed": {
+      "rad": {
+        "job": "dme_n2_cn2_relaxed_rad",
+        "E_Eh": -625.730397001688,
+        "terminated_normally": true,
+        "nao": 506,
+        "sym_D": 0.0,
+        "sym_S": 0.0
+      },
+      "cat": {
+        "job": "dme_n2_cn2_relaxed_cat",
+        "E_Eh": -625.682571224782,
+        "terminated_normally": true,
+        "nao": 506,
+        "sym_D": 0.0,
+        "sym_S": 0.0
+      },
+      "same_geometry": true,
+      "electron_count_trace": {
+        "radical": 103.0001,
+        "cation": 102.0001
+      },
+      "n_ndo_positive": 3
+    },
+    "dme_n1_cn2_relaxed": {
+      "rad": {
+        "job": "dme_n1_cn2_relaxed_rad",
+        "E_Eh": -316.62771268583,
+        "terminated_normally": true,
+        "nao": 260,
+        "sym_D": 0.0,
+        "sym_S": 0.0
+      },
+      "cat": {
+        "job": "dme_n1_cn2_relaxed_cat",
+        "E_Eh": -316.576319399349,
+        "terminated_normally": true,
+        "nao": 260,
+        "sym_D": 0.0,
+        "sym_S": 0.0
+      },
+      "same_geometry": true,
+      "electron_count_trace": {
+        "radical": 53.0,
+        "cation": 52.0
+      },
+      "n_ndo_positive": 3
+    },
+    "dme_n1_cn2_vertical": {
+      "rad": {
+        "job": "dme_n1_cn2_vertical_rad",
+        "E_Eh": -316.627233070582,
+        "terminated_normally": true,
+        "nao": 260,
+        "sym_D": 0.0,
+        "sym_S": 0.0
+      },
+      "cat": {
+        "job": "dme_n1_cn2_vertical_cat",
+        "E_Eh": -316.576715903572,
+        "terminated_normally": true,
+        "nao": 260,
+        "sym_D": 0.0,
+        "sym_S": 0.0
+      },
+      "same_geometry": true,
+      "electron_count_trace": {
+        "radical": 53.0,
+        "cation": 52.0
+      },
+      "n_ndo_positive": 3
+    }
+  },
+  "table": [
+    {
+      "state": "dme_n2_cn2_relaxed",
+      "E_radical_Eh": -625.730397002,
+      "E_cation_Eh": -625.682571225,
+      "E_diff_eV": -1.30141,
+      "nao": 506,
+      "n_ndo_positive_gt_0.01": 3,
+      "ndo_sum": 1.0326,
+      "top_ndo_occupation": 1.0,
+      "top_ndo_Li_mulliken": 1.0159,
+      "top_ndo_Li_loewdin": 0.9296,
+      "top3": "1.000/1.016/0.930;0.016/0.141/0.143;0.016/0.076/0.114",
+      "r2scan_E_diff_eV": -1.29722
+    },
+    {
+      "state": "dme_n1_cn2_relaxed",
+      "E_radical_Eh": -316.627712686,
+      "E_cation_Eh": -316.576319399,
+      "E_diff_eV": -1.39848,
+      "nao": 260,
+      "n_ndo_positive_gt_0.01": 3,
+      "ndo_sum": 1.031,
+      "top_ndo_occupation": 1.0,
+      "top_ndo_Li_mulliken": 0.9923,
+      "top_ndo_Li_loewdin": 0.9537,
+      "top3": "1.000/0.992/0.954;0.016/0.138/0.149;0.015/0.142/0.151",
+      "r2scan_E_diff_eV": -1.34318
+    },
+    {
+      "state": "dme_n1_cn2_vertical",
+      "E_radical_Eh": -316.627233071,
+      "E_cation_Eh": -316.576715904,
+      "E_diff_eV": -1.37464,
+      "nao": 260,
+      "n_ndo_positive_gt_0.01": 3,
+      "ndo_sum": 1.031,
+      "top_ndo_occupation": 1.0,
+      "top_ndo_Li_mulliken": 0.9927,
+      "top_ndo_Li_loewdin": 0.9508,
+      "top3": "1.000/0.993/0.951;0.016/0.130/0.141;0.015/0.141/0.149",
+      "r2scan_E_diff_eV": -1.32534
+    }
+  ],
+  "new_core_hours": null,
+  "note": "core-hours are recorded in COMPUTE_LEDGER.csv from the Slurm accounting"
+}
