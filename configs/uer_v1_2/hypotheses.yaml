@@ -1,7 +1,10 @@
 # UER v1.2 hypothesis register (machine-readable mirror of registry/uer_v1_2/HYPOTHESIS_STATUS.csv)
 # status PROPOSED = candidate; thresholds frozen only in A07 commit. Do not edit after freezing without a CORRIGENDA entry.
 version: 1
-frozen: false
+frozen: true
+frozen_at: '2026-12-26 (UER v1.2 goal round 12)'
+freeze_record: configs/uer_v1_2/PREREGISTRATION_FREEZE.json
+amendment_rule: 'any change after freeze must be recorded in registry/uer_v1_2/CORRIGENDA.csv with a pre-unblinding/post-unblinding flag'
 hypotheses:
   H1201:
     short_name: Single-molecule surrogate sufficiency

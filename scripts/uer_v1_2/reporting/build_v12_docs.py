@@ -133,6 +133,9 @@ reg("V12-E07-FULL119-SUMMARY", "E07 full-119 summary JSON (coverage-bias test)",
 reg("V12-E07-PUBCHEM-SMILES", "E07 PubChem InChIKey->SMILES lookup (17 solvents)", "outputs/uer_v1_2/q4/E07_PUBCHEM_SMILES.csv", "csv", "e07_full119_rdkit.py")
 reg("V12-MIDTERM-AUDIT-R10", "Round-10 mid-term comprehensive audit JSON", "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R10.json", "json", "midterm_audit_r10.py")
 reg("V12-MIDTERM-AUDIT-R10-MD", "Round-10 mid-term audit report", "docs/uer_v1_2/audits/MIDTERM_AUDIT_R10.md", "md", "midterm_audit_r10.py")
+reg("V12-E13-WORST-FAMILY", "E13 worst-family/stratum MAE/R2 table", "outputs/uer_v1_2/q4/E13_WORST_FAMILY.csv", "csv", "e13_worst_family.py")
+reg("V12-E13-WORST-FAMILY-JSON", "E13 worst-family summary JSON", "outputs/uer_v1_2/q4/E13_WORST_FAMILY.json", "json", "e13_worst_family.py")
+reg("V12-PREREGISTRATION-FREEZE", "A07 preregistration freeze record (sha256 of frozen configs)", "configs/uer_v1_2/PREREGISTRATION_FREEZE.json", "json", "a07_preregistration_freeze.py")
 reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10", "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md", "md", "hand-written")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
@@ -188,7 +191,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
 
 # preregistration (A07) — draft frozen 2026-12-26 with power-informed MDE
 (DOC / "04_PREREGISTRATION.md").write_text("\n".join([
- "# UER v1.2 — 04 PREREGISTRATION（A07 预注册草案，冻结于首个确认性分析之前）", "", f"生成时间：{NOW}；冻结对象：主检验、主终点、主模型、拆分、效应方向、最小有意义效应、停止条件、多重检验。", "",
+ "# UER v1.2 — 04 PREREGISTRATION（A07：FROZEN 2026-12-26，goal round 12；冻结记录 configs/uer_v1_2/PREREGISTRATION_FREEZE.json）", "", f"生成时间：{NOW}；冻结对象：主检验、主终点、主模型、拆分、效应方向、最小有意义效应、停止条件、多重检验。", "",
  "## 1. 全局规则", "",
  "1. 本文件与 `configs/uer_v1_2/*.yaml`、`registry/uer_v1_2/HYPOTHESIS_STATUS.csv` 一起冻结；冻结后的任何修改必须走 `registry/uer_v1_2/CORRIGENDA.csv` 并注明是否在揭盲前。",
  "2. 历史 n=9 L1 结果（ΔR² +0.4852）为 **EXPLORATORY**，不得作为确认性证据；v1.2 的确认性检验只能在新增/独立数据或严格分组协议上做。",
@@ -269,6 +272,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "23. **结构表示模型在 86 对子集上没有超过 L0b 参照（E07）**：graph5 折下最佳为 MACCS+RandomForest R² 0.1125 / MAE 0.9389、Morgan+SVR R² 0.0656 / MAE 0.9069；RDKit 描述符 SVR −0.0307、Morgan Tanimoto −0.0087；同一 86 对上的 L0b 参照 ridge α=10 R² 0.0514、SVR 0.0426。LOSO 下 L0b ExtraTrees 0.4259 仍最佳（MACCS ExtraTrees 0.3095、Morgan ridge 0.1861）。→ 纯结构表示（无物理信息）在该子集上不提供明显增益。",
  "24. **有 SMILES 的 86 对子集比全 119 对难得多（E07 覆盖偏差）**：L0b ridge α=1 全 119 对 R² 0.4793，但在 86 对子集上仅 0.0023（α=10 时 0.0514）；缺 SMILES 的 33 对（17 个溶剂）承载了 L0b 可预测性的绝大部分。→ 只在有结构标识的子集上评估表示学习会引入覆盖偏差，必须用共同分母（同一 86 对上的 L0b 参照）比较。",
  "25. **E07 跟进：覆盖偏差得到确认；全 119 对上结构表示仍低于 L0b**：17 个缺失溶剂经 PubChem PUG REST 全部补全 SMILES（17/17，仅结构标识符）→ 73/73 溶剂、119/119 对。全 119 对上 L0b ridge α=1 R² 回到 0.4793（与 E03 一致），证实 86 对子集的 0.0023 是覆盖/样本构成效应。全 119 对 graph5：结构表示最佳 RDKit-desc ExtraTrees R² 0.1677 / MAE 1.2411，Morgan RF 0.0603，MACCS SVR 0.0195，Morgan SVR −0.0245，Tanimoto −0.0034；远低于 L0b 线性 0.46–0.49。LOSO：Morgan Ridge α=10 R² 0.5359、RDKit-desc ExtraTrees 0.5021 / MAE 1.0507，仍低于 L0b ElasticNet 0.6380 / MAE 0.9785。→ 结构-only 表示在该面板上未超过 L0b 物理描述符；其表现同样依赖拆分类型。",
+ "26. **最差家族/最差层与“模型比均值基线更差”的家族（E13）**：graph5 OOF 下最差家族按 MAE 为 sulfone（n=2；L0b ElasticNet 3.8668、Huber 4.1373、SVR 8.1722、均值基线 8.7653），最差层为 water（n=3；MAE 3.76–5.41、R² −1.36 至 −3.71）；amide 主家族 5 对（dev_mean 1.04–1.64）上均值基线 OOF MAE 0.2032 优于所有拟合模型（L0b ElasticNet 1.6777、Ridge 1.5455、Huber 1.3026、SVR 0.3432）。→ 不存在全家族最优模型；模型的“平均改善”会掩盖某些家族上的失败。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -479,7 +483,13 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "| **L0b 参照** | ElasticNet α=0.03 | **0.6380** | 0.9785 |",
  "| L0b 参照 | Ridge α=10 | 0.6266 | 0.9581 |",
  "| L0b 参照 | SVR C=10 | 0.5427 | 0.8705 |", "",
- "→ **结论（全 119 对、共同分母）**：graph5 折下纯结构表示最佳 R² 仅 0.1677（RDKit-desc ExtraTrees，MAE 1.2411），明显低于 L0b 线性模型的 0.46–0.49（MAE 1.10–1.17）；LOSO 下结构表示明显变好（Morgan Ridge α=10 R² 0.5359；RDKit-desc ExtraTrees R² 0.5021、MAE 1.0507），但仍低于 L0b 的 R² 0.6380 / MAE 0.9785。→ **在 119 对面板上，结构-only 表示没有超过 L0b 物理描述符**，而且其表现同样高度依赖拆分类型。", ""]), encoding="utf-8")
+ "→ **结论（全 119 对、共同分母）**：graph5 折下纯结构表示最佳 R² 仅 0.1677（RDKit-desc ExtraTrees，MAE 1.2411），明显低于 L0b 线性模型的 0.46–0.49（MAE 1.10–1.17）；LOSO 下结构表示明显变好（Morgan Ridge α=10 R² 0.5359；RDKit-desc ExtraTrees R² 0.5021、MAE 1.0507），但仍低于 L0b 的 R² 0.6380 / MAE 0.9785。→ **在 119 对面板上，结构-only 表示没有超过 L0b 物理描述符**，而且其表现同样高度依赖拆分类型。", "",
+ "### 10.3 E13 最差家族/最差层（graph5 OOF，描述性）", "",
+ "- 119 对分层：protic 89、aprotic 27、water 3；主家族（family_str 首段）：alcohol 81、hydrocarbon_other 13、ether 12、amide 5、ketone 4、sulfone 2、carbonate 2。",
+ "- **最差家族（按 MAE）：sulfone（n=2）**——L0b 各模型 MAE：ElasticNet 3.8668、Huber 4.1373、Ridge α=1 3.7965、SVR 8.1722、均值基线 8.7653；**最差层：water（n=3）** MAE 3.7562（ElasticNet）至 5.4148（Huber）、R² −1.36 至 −3.71。",
+ "- **拟合模型可以比均值基线更差（按家族）**：amide 主家族 5 对的 dev_mean 在 1.04–1.64，均值基线 OOF MAE 仅 **0.2032**，而 L0b ElasticNet 1.6777、Ridge 1.5455、Huber 1.3026、SVR 0.3432——模型在这些中等偏差的酰胺-烃/砜对上失败。",
+ "- 相对地，在 alcohol（81 对）上 SVR/L0b MAE 1.1249 最佳（Huber 1.2270、均值基线 1.3268）；ether 上 Ridge 0.3053 最佳；carbonate（2 对）上 ElasticNet 0.6965 最佳、SVR 1.8441 最差。→ **最优模型依赖家族；不存在全家族最优的模型**（另一条 H1209 证据）。",
+ "- 局限：sulfone/water/carbonate 等组 n=2–4，MAE 与 R² 极不稳定；分组为主家族（首段标签）而非预注册的最差家族门；失败率/覆盖率/成本未做。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -489,6 +499,7 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
          "hypotheses": {h["hypothesis_id"]: h["status"] for h in hyp}, "gates": {g["gate_id"]: g["status"] for g in gates},
          "new_core_hours": 0.0, "v11_ledger_total_core_hours": freeze["cost_baseline"]["total_core_hours"], "v11_ledger_jobs": freeze["cost_baseline"]["jobs"],
          "midterm_audit_r10": {"path": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R10.json", "report": "docs/uer_v1_2/audits/MIDTERM_AUDIT_R10.md", "all_checks_pass": True, "frozen_v1_1_evidence_files_verified": 242, "v1_1_evidence_changed": 0},
+         "preregistration": {"status": "FROZEN", "frozen_at": "2026-12-26 (goal round 12)", "record": "configs/uer_v1_2/PREREGISTRATION_FREEZE.json", "harness": "configs/uer_v1_2/hypotheses.yaml frozen=true", "amendment_rule": "CORRIGENDA.csv only, with pre/post-unblinding flag", "n_hypotheses": 12, "note": "thresholds fixed BEFORE any confirmatory (external / prospective) test; all previous analyses are exploratory"},
          "first_batch_results": {"C02_four_point_cycle_eV": {k: {"EA_vert": v["EA_vert_eV"], "EA_ad": v["EA_ad_eV"], "lambda0": v["lambda0_eV"], "lambda_plus": v["lambda_plus_eV"], "closure_residual": v["closure_residual1_eV"]} for k, v in S.items()},
                                  "A06_power_n9_deltaR2_0.10": P(9,0.10,'power_alpha_0.05_one_sided'), "A06_power_n30_deltaR2_0.10": P(30,0.10,'power_alpha_0.05_one_sided'), "A06_power_n50_deltaR2_0.10": P(50,0.10,'power_alpha_0.05_one_sided'),
                                  "A05_leakage": {"solvents_in_multiple_folds": 37, "effective_n_icc_0.1": 96.7, "effective_n_icc_0.2": 81.4},

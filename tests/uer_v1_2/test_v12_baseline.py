@@ -175,7 +175,7 @@ def test_v12_registry_asset_hashes_and_state_consistency():
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 20 and st["wp_counts"]["IN_PROGRESS"] == 3 and st["wp_counts"]["PARTIAL"] == 8
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 21 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 8
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -479,3 +479,35 @@ def test_midterm_audit_r10_and_interim_conclusions():
     assert "NOT_ACCEPTED" in conc and "MPIST = NOT_IDENTIFIABLE" in conc and "H1201" in conc and "H1212" in conc
     st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
     assert st["midterm_audit_r10"]["all_checks_pass"] is True and st["midterm_audit_r10"]["frozen_v1_1_evidence_files_verified"] == 242
+
+
+def test_a07_preregistration_freeze_and_e13_worst_family():
+    import hashlib
+    hy = (ROOT / "configs/uer_v1_2/hypotheses.yaml").read_text(encoding="utf-8")
+    assert "frozen: true" in hy and "PREREGISTRATION_FREEZE.json" in hy
+    fz = _j(ROOT / "configs/uer_v1_2/PREREGISTRATION_FREEZE.json")
+    assert fz["status"] == "FROZEN" and fz["goal_round"] == 12 and len(fz["files"]) == 9
+    for f, h in fz["files"].items():
+        assert hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == h, f
+    assert "configs/uer_v1_2/hypotheses.yaml" in fz["files"] and "registry/uer_v1_2/WP_REGISTER.csv" not in fz["files"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["preregistration"]["status"] == "FROZEN" and st["preregistration"]["n_hypotheses"] == 12
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-A07"]["status"] == "DONE" and "FROZEN 2026-12-26" in wp["V12-A07"]["note"]
+    assert all(h["status"] == "PROPOSED" for h in _csv(ROOT / "registry/uer_v1_2/HYPOTHESIS_STATUS.csv"))
+    doc = (ROOT / "docs/uer_v1_2/04_PREREGISTRATION.md").read_text(encoding="utf-8")
+    assert "FROZEN 2026-12-26" in doc and "PREREGISTRATION_FREEZE.json" in doc
+    w = _j(OUT / "q4/E13_WORST_FAMILY.json")
+    assert w["stratum_counts"] == {"protic": 89, "aprotic": 27, "water": 3}
+    assert w["primary_family_counts"]["alcohol"] == 81 and w["primary_family_counts"]["sulfone"] == 2 and w["primary_family_counts"]["amide"] == 5
+    wm = w["worst_by_model"]["L0b_pure_component_extended|elasticnet_a0.03"]
+    assert wm["worst_family_by_mae"] == {"family": "sulfone", "n": 2, "mae": 3.8668, "r2": 0.5454}
+    assert wm["worst_stratum_by_mae"] == {"stratum": "water", "n": 3, "mae": 3.7562, "r2": -1.3629}
+    rows = _csv(OUT / "q4/E13_WORST_FAMILY.csv")
+    gf = {(r["grouping"], r["group"], r["feature_set"], r["model"]): r for r in rows}
+    assert gf[("primary_family", "amide", "L0b_pure_component_extended", "mean_baseline")]["mae"] == "0.2032"
+    assert gf[("primary_family", "amide", "L0b_pure_component_extended", "elasticnet_a0.03")]["mae"] == "1.6777"
+    assert gf[("primary_family", "alcohol", "L0b_pure_component_extended", "svr_C10")]["mae"] == "1.1249"
+    assert gf[("stratum", "water", "L0b_pure_component_extended", "huber")]["mae"] == "5.4148"
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "26. **最差家族/最差层" in neg

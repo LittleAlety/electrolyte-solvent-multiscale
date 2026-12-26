@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T15:51:15+08:00",
+  "generated_at": "2026-12-26T15:55:50+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,8 +8,8 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 20,
-    "IN_PROGRESS": 3,
+    "DONE": 21,
+    "IN_PROGRESS": 2,
     "NOT_STARTED": 49,
     "PARTIAL": 8
   },
@@ -18,6 +18,7 @@
     "V12-A02",
     "V12-A03",
     "V12-A06",
+    "V12-A07",
     "V12-A08",
     "V12-B01",
     "V12-B03",
@@ -37,8 +38,7 @@
   ],
   "in_progress_wps": [
     "V12-A04",
-    "V12-A05",
-    "V12-A07"
+    "V12-A05"
   ],
   "hypotheses": {
     "H1201": "PROPOSED",
@@ -75,6 +75,15 @@
     "all_checks_pass": true,
     "frozen_v1_1_evidence_files_verified": 242,
     "v1_1_evidence_changed": 0
+  },
+  "preregistration": {
+    "status": "FROZEN",
+    "frozen_at": "2026-12-26 (goal round 12)",
+    "record": "configs/uer_v1_2/PREREGISTRATION_FREEZE.json",
+    "harness": "configs/uer_v1_2/hypotheses.yaml frozen=true",
+    "amendment_rule": "CORRIGENDA.csv only, with pre/post-unblinding flag",
+    "n_hypotheses": 12,
+    "note": "thresholds fixed BEFORE any confirmatory (external / prospective) test; all previous analyses are exploratory"
   },
   "first_batch_results": {
     "C02_four_point_cycle_eV": {

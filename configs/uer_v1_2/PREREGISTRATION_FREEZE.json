@@ -1,0 +1,32 @@
+{
+  "schema": "uer.v1_2.preregistration_freeze/1.0",
+  "stage": "UER v1.2 — BOUNDARY",
+  "status": "FROZEN",
+  "frozen_at": "2026-12-26T15:55:50+08:00",
+  "goal_round": 12,
+  "git_head_at_freeze": "7d8806257c8c08d3c8543cfa37cecd388a72fccd",
+  "commit_note": "the freeze takes effect with the commit that adds this record; any later change to a frozen file requires a registry/uer_v1_2/CORRIGENDA.csv entry with a pre-unblinding/post-unblinding flag",
+  "files": {
+    "configs/uer_v1_2/hypotheses.yaml": "8d616482b98bebe657a1a5e0c7c27fd2ab437a66ced982895c8dd76339519cde",
+    "configs/uer_v1_2/endpoints.yaml": "ba1a70f2ee99e21808855e2117f027096fdba602b58a682934c6014f3a343745",
+    "configs/uer_v1_2/splits.yaml": "db146cbbc6e54c414e3c0a8ec2a1e5300ffca28ddb252b13ef2438c5b179c48b",
+    "configs/uer_v1_2/qc.yaml": "25c5047e805d494b3109950a4651d91251e6ba167bee01db5fcfd8a2ff529926",
+    "configs/uer_v1_2/compute_budget.yaml": "515d0f9397354d406e9f1820c59a7801ec388b186e27af48bcb33b0c36708dd4",
+    "configs/uer_v1_2/acquisition.yaml": "474a4ad907796abad093129db2e3c87950372d9a9d8a119f509dec3d2120efbd",
+    "registry/uer_v1_2/HYPOTHESIS_STATUS.csv": "7ddb9a86b0fc69017aa2ed84dada455afccfd2a3d3c6c6e949ba8f901eee9258",
+    "registry/uer_v1_2/GATE_STATUS.csv": "944bca5b3e54bdf064feb944a740fb6bafca914a5ad26442fedae0c0a301353b",
+    "outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.json": "3adc12030059e69928a5bd58497332db8518932ca7edc0efb6ceae6c605b9060"
+  },
+  "scope": [
+    "H1201-H1212 primary tests, primary endpoints, primary models/baselines, splits, effect directions, minimum meaningful effects, stopping rules (docs/uer_v1_2/04_PREREGISTRATION.md, 05_STATISTICAL_ANALYSIS_PLAN.md)",
+    "multiple-testing plan: 12 main hypotheses Holm-Bonferroni FWER 0.05; exploratory BH FDR 0.10 with explicit uncorrected label",
+    "power-informed MDE from A06 power simulation (n=9 power 0.119 at delta-R2=0.10; n=30 0.415; n=50 0.670)",
+    "GATE-4 main-effect threshold: relative MAE/RMSE improvement >=10% with 95% CI excluding zero, independent source/component extrapolation, no decisive reversal on removing a single key component (configs/uer_v1_2/acquisition.yaml)"
+  ],
+  "what_is_NOT_frozen": [
+    "no confirmatory test has been run yet; all v1.2 analyses so far are exploratory (RCI10/RCI11 lineage)",
+    "the hypotheses remain status PROPOSED; thresholds frozen = decision rules fixed, not hypotheses confirmed",
+    "post-freeze data additions (G01 new sources, D04-D10 new calculations) are planned work, not amendments to the rules"
+  ],
+  "compute_budget_note": "50/200/500 core-h are planning ceilings only, not a granted authorization; v1.2 new core-h so far = 0.0"
+}

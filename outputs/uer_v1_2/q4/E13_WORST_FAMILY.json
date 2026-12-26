@@ -1,0 +1,168 @@
+{
+  "schema": "uer.v1_2.e13_worst_family/1.0",
+  "generated_at": "2026-12-26T15:53:03+08:00",
+  "seed": 20261226,
+  "n_pairs": 119,
+  "stratum_counts": {
+    "protic": 89,
+    "aprotic": 27,
+    "water": 3
+  },
+  "primary_family_counts": {
+    "alcohol": 81,
+    "hydrocarbon_other": 13,
+    "ether": 12,
+    "amide": 5,
+    "ketone": 4,
+    "sulfone": 2,
+    "carbonate": 2
+  },
+  "worst_by_model": {
+    "L0a_endpoints|mean_baseline": {
+      "worst_family_by_mae": {
+        "family": "sulfone",
+        "n": 2,
+        "mae": 8.7653,
+        "r2": -1.4762
+      },
+      "worst_stratum_by_mae": {
+        "stratum": "water",
+        "n": 3,
+        "mae": 2.1871,
+        "r2": -0.4691
+      }
+    },
+    "L0a_endpoints|ridge_a1": {
+      "worst_family_by_mae": {
+        "family": "sulfone",
+        "n": 2,
+        "mae": 5.5969,
+        "r2": -0.0222
+      },
+      "worst_stratum_by_mae": {
+        "stratum": "water",
+        "n": 3,
+        "mae": 3.2114,
+        "r2": -1.1943
+      }
+    },
+    "L0a_endpoints|elasticnet_a0.03": {
+      "worst_family_by_mae": {
+        "family": "sulfone",
+        "n": 2,
+        "mae": 5.6601,
+        "r2": -0.0568
+      },
+      "worst_stratum_by_mae": {
+        "stratum": "water",
+        "n": 3,
+        "mae": 3.2359,
+        "r2": -1.166
+      }
+    },
+    "L0a_endpoints|huber": {
+      "worst_family_by_mae": {
+        "family": "sulfone",
+        "n": 2,
+        "mae": 6.4177,
+        "r2": -0.4041
+      },
+      "worst_stratum_by_mae": {
+        "stratum": "water",
+        "n": 3,
+        "mae": 2.5777,
+        "r2": -0.3834
+      }
+    },
+    "L0a_endpoints|svr_C10": {
+      "worst_family_by_mae": {
+        "family": "sulfone",
+        "n": 2,
+        "mae": 9.2736,
+        "r2": -1.4298
+      },
+      "worst_stratum_by_mae": {
+        "stratum": "water",
+        "n": 3,
+        "mae": 2.4602,
+        "r2": -0.1335
+      }
+    },
+    "L0b_pure_component_extended|mean_baseline": {
+      "worst_family_by_mae": {
+        "family": "sulfone",
+        "n": 2,
+        "mae": 8.7653,
+        "r2": -1.4762
+      },
+      "worst_stratum_by_mae": {
+        "stratum": "water",
+        "n": 3,
+        "mae": 2.1871,
+        "r2": -0.4691
+      }
+    },
+    "L0b_pure_component_extended|ridge_a1": {
+      "worst_family_by_mae": {
+        "family": "sulfone",
+        "n": 2,
+        "mae": 3.7965,
+        "r2": 0.5536
+      },
+      "worst_stratum_by_mae": {
+        "stratum": "water",
+        "n": 3,
+        "mae": 4.0027,
+        "r2": -1.5659
+      }
+    },
+    "L0b_pure_component_extended|elasticnet_a0.03": {
+      "worst_family_by_mae": {
+        "family": "sulfone",
+        "n": 2,
+        "mae": 3.8668,
+        "r2": 0.5454
+      },
+      "worst_stratum_by_mae": {
+        "stratum": "water",
+        "n": 3,
+        "mae": 3.7562,
+        "r2": -1.3629
+      }
+    },
+    "L0b_pure_component_extended|huber": {
+      "worst_family_by_mae": {
+        "family": "sulfone",
+        "n": 2,
+        "mae": 4.1373,
+        "r2": 0.4306
+      },
+      "worst_stratum_by_mae": {
+        "stratum": "water",
+        "n": 3,
+        "mae": 5.4148,
+        "r2": -3.7096
+      }
+    },
+    "L0b_pure_component_extended|svr_C10": {
+      "worst_family_by_mae": {
+        "family": "sulfone",
+        "n": 2,
+        "mae": 8.1722,
+        "r2": -1.2555
+      },
+      "worst_stratum_by_mae": {
+        "stratum": "water",
+        "n": 3,
+        "mae": 3.4063,
+        "r2": -0.9316
+      }
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Groups are small (primary family counts; water stratum n is tiny) -> per-group R2 can be undefined/very noisy; MAE is the more stable summary.",
+    "Grouping uses pair-level primary family (first token of family_str from curves.csv) and pair stratum; it is descriptive, not a pre-registered worst-family gate.",
+    "Failure-rate/coverage/cost parts of E13 still not done."
+  ]
+}

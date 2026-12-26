@@ -1,6 +1,6 @@
 # UER v1.2 — 10 FIRST BATCH FINDINGS（滚动：零新增算力分析结果）
 
-生成时间：2026-12-26T15:51:15+08:00。
+生成时间：2026-12-26T15:55:50+08:00。
 
 ## 1. C02 四点能量循环（wB97X-D4/def2-TZVP/SMD，单位 eV）
 
@@ -235,3 +235,11 @@
 | L0b 参照 | SVR C=10 | 0.5427 | 0.8705 |
 
 → **结论（全 119 对、共同分母）**：graph5 折下纯结构表示最佳 R² 仅 0.1677（RDKit-desc ExtraTrees，MAE 1.2411），明显低于 L0b 线性模型的 0.46–0.49（MAE 1.10–1.17）；LOSO 下结构表示明显变好（Morgan Ridge α=10 R² 0.5359；RDKit-desc ExtraTrees R² 0.5021、MAE 1.0507），但仍低于 L0b 的 R² 0.6380 / MAE 0.9785。→ **在 119 对面板上，结构-only 表示没有超过 L0b 物理描述符**，而且其表现同样高度依赖拆分类型。
+
+### 10.3 E13 最差家族/最差层（graph5 OOF，描述性）
+
+- 119 对分层：protic 89、aprotic 27、water 3；主家族（family_str 首段）：alcohol 81、hydrocarbon_other 13、ether 12、amide 5、ketone 4、sulfone 2、carbonate 2。
+- **最差家族（按 MAE）：sulfone（n=2）**——L0b 各模型 MAE：ElasticNet 3.8668、Huber 4.1373、Ridge α=1 3.7965、SVR 8.1722、均值基线 8.7653；**最差层：water（n=3）** MAE 3.7562（ElasticNet）至 5.4148（Huber）、R² −1.36 至 −3.71。
+- **拟合模型可以比均值基线更差（按家族）**：amide 主家族 5 对的 dev_mean 在 1.04–1.64，均值基线 OOF MAE 仅 **0.2032**，而 L0b ElasticNet 1.6777、Ridge 1.5455、Huber 1.3026、SVR 0.3432——模型在这些中等偏差的酰胺-烃/砜对上失败。
+- 相对地，在 alcohol（81 对）上 SVR/L0b MAE 1.1249 最佳（Huber 1.2270、均值基线 1.3268）；ether 上 Ridge 0.3053 最佳；carbonate（2 对）上 ElasticNet 0.6965 最佳、SVR 1.8441 最差。→ **最优模型依赖家族；不存在全家族最优的模型**（另一条 H1209 证据）。
+- 局限：sulfone/water/carbonate 等组 n=2–4，MAE 与 R² 极不稳定；分组为主家族（首段标签）而非预注册的最差家族门；失败率/覆盖率/成本未做。
