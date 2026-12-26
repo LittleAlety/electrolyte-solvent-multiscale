@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 107
+    assert len(rows) >= 110
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -1008,3 +1008,42 @@ def test_d02_volume_units_resolved_with_structural_reference():
     assert st["first_batch_results"]["D02_volume_unit_audit"]["D02_volume_units_resolved"]["n_ambiguous_rel_err_gt_0.05"] == 0
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "42. **单位判定已用独立参照（结构推导摩尔质量）确定并复现同一结论（D02）**" in neg
+
+
+def test_d03_unit_corrected_downstream_recompute():
+    d = _j(OUT / "q3/D03_VUNIT_RECOMPUTE.json")
+    assert d["schema"] == "uer.v1_2.d03_vunit_recompute/1.0" and d["n_pairs"] == 119 and d["B"] == 2000 and d["new_core_hours"] == 0.0
+    b = {(r["feature_block"], r["model"], r["variant"]): r for r in d["baseline_models"]}
+    # harness validation: the as-shipped numbers must be reproduced exactly
+    assert abs(b[("L0b", "ridge_a1", "shipped")]["r2"] - 0.4793) < 5e-4
+    assert abs(b[("L0b", "elasticnet_a0.03", "shipped")]["r2"] - 0.489) < 5e-4
+    assert abs(b[("L0b", "huber", "shipped")]["r2"] - 0.4577) < 5e-4
+    assert abs(b[("L0a", "ridge_a1", "shipped")]["r2"] - 0.3064) < 5e-4
+    assert abs(b[("eps_only", "ridge_a1", "shipped")]["r2"] - 0.3392) < 5e-4
+    assert b[("eps_only", "ridge_a1", "shipped")]["r2"] == b[("eps_only", "ridge_a1", "resolved")]["r2"]   # eps-only is V-free -> unchanged
+    # resolved variants
+    assert abs(b[("L0b", "ridge_a1", "resolved")]["r2"] - 0.4246) < 5e-4
+    assert abs(b[("L0b", "elasticnet_a0.03", "resolved")]["r2"] - 0.4553) < 5e-4
+    assert abs(b[("L0b", "huber", "resolved")]["r2"] - 0.3838) < 5e-4
+    assert abs(b[("L0a", "ridge_a1", "resolved")]["r2"] - 0.3865) < 5e-4
+    assert abs(b[("L0a", "huber", "resolved")]["r2"] - 0.3914) < 5e-4
+    assert abs(b[("L0a", "svr_C10", "resolved")]["r2"] - 0.1363) < 5e-4
+    # block ablation: V-free blocks unchanged, molar-volume block changes
+    a = {(r["block_set"], r["model"], r["variant"]): r for r in d["block_ablation"]}
+    assert abs(a[("eps_only", "ridge_a1", "shipped")]["r2"] - 0.3392) < 5e-4
+    assert abs(a[("eps+classical", "ridge_a1", "shipped")]["r2"] - 0.4726) < 5e-4
+    assert abs(a[("eps+hbond_pair", "ridge_a1", "shipped")]["r2"] - 0.4127) < 5e-4
+    assert abs(a[("eps+stratum", "ridge_a1", "shipped")]["r2"] - 0.4398) < 5e-4
+    assert a[("eps+classical", "ridge_a1", "shipped")]["r2"] == a[("eps+classical", "ridge_a1", "resolved")]["r2"]
+    assert abs(a[("eps+molar_volume", "ridge_a1", "shipped")]["r2"] - 0.3064) < 5e-4 and abs(a[("eps+molar_volume", "ridge_a1", "resolved")]["r2"] - 0.3865) < 5e-4
+    g = {r["variant"]: r for r in d["gate4_ridge_a1"]}
+    assert g["shipped"]["C1"] is True and g["shipped"]["C4"] is True and g["shipped"]["GATE4_PASS"] is False
+    assert g["resolved"]["C1"] is True and g["resolved"]["C4"] is False and g["resolved"]["GATE4_PASS"] is False
+    assert abs(g["resolved"]["remove_formamide_rel_mae"] - 0.0983) < 5e-4 and abs(g["shipped"]["remove_formamide_rel_mae"] - 0.1646) < 5e-4
+    assert len(_csv(OUT / "q3/D03_VUNIT_RECOMPUTE.csv")) == 30 and len(_csv(OUT / "q3/D03_VUNIT_GATE4.csv")) == 2
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert "UNIT-CORRECTED DOWNSTREAM RECOMPUTE DONE" in wp["V12-D03"]["note"] and "E03 UNIT-CORRECTED RECOMPUTE" in wp["V12-E03"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["D02_volume_units_resolved"]["D03_unit_corrected_downstream"]["gate4_L0b_ridge"]["resolved"]["C4"] is False
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "43. **单位修正后 L0a 不劣于 L0b，已发布的 L0b 数字应读作受单位污染（D03 下游重算）**" in neg

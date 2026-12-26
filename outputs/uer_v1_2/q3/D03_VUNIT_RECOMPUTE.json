@@ -1,0 +1,711 @@
+{
+  "schema": "uer.v1_2.d03_vunit_recompute/1.0",
+  "generated_at": "2026-12-26T17:56:47+08:00",
+  "n_pairs": 119,
+  "n_components": 34,
+  "B": 2000,
+  "baseline_models": [
+    {
+      "r2": -0.0277,
+      "mae": 1.3651,
+      "rmse": 2.6884,
+      "feature_block": "L0a",
+      "variant": "shipped",
+      "model": "mean_baseline",
+      "n_features": 4
+    },
+    {
+      "r2": 0.3064,
+      "mae": 1.2707,
+      "rmse": 2.2087,
+      "feature_block": "L0a",
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "n_features": 4
+    },
+    {
+      "r2": 0.3079,
+      "mae": 1.2624,
+      "rmse": 2.2063,
+      "feature_block": "L0a",
+      "variant": "shipped",
+      "model": "elasticnet_a0.03",
+      "n_features": 4
+    },
+    {
+      "r2": 0.3211,
+      "mae": 1.0559,
+      "rmse": 2.1851,
+      "feature_block": "L0a",
+      "variant": "shipped",
+      "model": "huber",
+      "n_features": 4
+    },
+    {
+      "r2": 0.0919,
+      "mae": 1.1261,
+      "rmse": 2.5272,
+      "feature_block": "L0a",
+      "variant": "shipped",
+      "model": "svr_C10",
+      "n_features": 4
+    },
+    {
+      "r2": -0.0277,
+      "mae": 1.3651,
+      "rmse": 2.6884,
+      "feature_block": "L0a",
+      "variant": "resolved",
+      "model": "mean_baseline",
+      "n_features": 4
+    },
+    {
+      "r2": 0.3865,
+      "mae": 1.2461,
+      "rmse": 2.0772,
+      "feature_block": "L0a",
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "n_features": 4
+    },
+    {
+      "r2": 0.3702,
+      "mae": 1.233,
+      "rmse": 2.1046,
+      "feature_block": "L0a",
+      "variant": "resolved",
+      "model": "elasticnet_a0.03",
+      "n_features": 4
+    },
+    {
+      "r2": 0.3914,
+      "mae": 1.0672,
+      "rmse": 2.0689,
+      "feature_block": "L0a",
+      "variant": "resolved",
+      "model": "huber",
+      "n_features": 4
+    },
+    {
+      "r2": 0.1363,
+      "mae": 1.0622,
+      "rmse": 2.4647,
+      "feature_block": "L0a",
+      "variant": "resolved",
+      "model": "svr_C10",
+      "n_features": 4
+    },
+    {
+      "r2": -0.0277,
+      "mae": 1.3651,
+      "rmse": 2.6884,
+      "feature_block": "L0b",
+      "variant": "shipped",
+      "model": "mean_baseline",
+      "n_features": 16
+    },
+    {
+      "r2": 0.4793,
+      "mae": 1.1707,
+      "rmse": 1.9137,
+      "feature_block": "L0b",
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "n_features": 16
+    },
+    {
+      "r2": 0.489,
+      "mae": 1.1597,
+      "rmse": 1.8957,
+      "feature_block": "L0b",
+      "variant": "shipped",
+      "model": "elasticnet_a0.03",
+      "n_features": 16
+    },
+    {
+      "r2": 0.4577,
+      "mae": 1.0828,
+      "rmse": 1.9529,
+      "feature_block": "L0b",
+      "variant": "shipped",
+      "model": "huber",
+      "n_features": 16
+    },
+    {
+      "r2": 0.0968,
+      "mae": 1.0747,
+      "rmse": 2.5203,
+      "feature_block": "L0b",
+      "variant": "shipped",
+      "model": "svr_C10",
+      "n_features": 16
+    },
+    {
+      "r2": -0.0277,
+      "mae": 1.3651,
+      "rmse": 2.6884,
+      "feature_block": "L0b",
+      "variant": "resolved",
+      "model": "mean_baseline",
+      "n_features": 16
+    },
+    {
+      "r2": 0.4246,
+      "mae": 1.1842,
+      "rmse": 2.0117,
+      "feature_block": "L0b",
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "n_features": 16
+    },
+    {
+      "r2": 0.4553,
+      "mae": 1.1522,
+      "rmse": 1.9572,
+      "feature_block": "L0b",
+      "variant": "resolved",
+      "model": "elasticnet_a0.03",
+      "n_features": 16
+    },
+    {
+      "r2": 0.3838,
+      "mae": 1.1714,
+      "rmse": 2.0817,
+      "feature_block": "L0b",
+      "variant": "resolved",
+      "model": "huber",
+      "n_features": 16
+    },
+    {
+      "r2": 0.1357,
+      "mae": 1.0759,
+      "rmse": 2.4655,
+      "feature_block": "L0b",
+      "variant": "resolved",
+      "model": "svr_C10",
+      "n_features": 16
+    },
+    {
+      "r2": -0.0277,
+      "mae": 1.3651,
+      "rmse": 2.6884,
+      "feature_block": "eps_only",
+      "variant": "shipped",
+      "model": "mean_baseline",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3392,
+      "mae": 1.2373,
+      "rmse": 2.1558,
+      "feature_block": "eps_only",
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3412,
+      "mae": 1.2259,
+      "rmse": 2.1525,
+      "feature_block": "eps_only",
+      "variant": "shipped",
+      "model": "elasticnet_a0.03",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3355,
+      "mae": 1.0298,
+      "rmse": 2.1619,
+      "feature_block": "eps_only",
+      "variant": "shipped",
+      "model": "huber",
+      "n_features": 2
+    },
+    {
+      "r2": 0.1451,
+      "mae": 1.0396,
+      "rmse": 2.4521,
+      "feature_block": "eps_only",
+      "variant": "shipped",
+      "model": "svr_C10",
+      "n_features": 2
+    },
+    {
+      "r2": -0.0277,
+      "mae": 1.3651,
+      "rmse": 2.6884,
+      "feature_block": "eps_only",
+      "variant": "resolved",
+      "model": "mean_baseline",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3392,
+      "mae": 1.2373,
+      "rmse": 2.1558,
+      "feature_block": "eps_only",
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3412,
+      "mae": 1.2259,
+      "rmse": 2.1525,
+      "feature_block": "eps_only",
+      "variant": "resolved",
+      "model": "elasticnet_a0.03",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3355,
+      "mae": 1.0298,
+      "rmse": 2.1619,
+      "feature_block": "eps_only",
+      "variant": "resolved",
+      "model": "huber",
+      "n_features": 2
+    },
+    {
+      "r2": 0.1451,
+      "mae": 1.0396,
+      "rmse": 2.4521,
+      "feature_block": "eps_only",
+      "variant": "resolved",
+      "model": "svr_C10",
+      "n_features": 2
+    }
+  ],
+  "block_ablation": [
+    {
+      "r2": 0.3392,
+      "mae": 1.2373,
+      "rmse": 2.1558,
+      "block_set": "eps_only",
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3412,
+      "mae": 1.2259,
+      "rmse": 2.1525,
+      "block_set": "eps_only",
+      "variant": "shipped",
+      "model": "elasticnet_a0.03",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3355,
+      "mae": 1.0298,
+      "rmse": 2.1619,
+      "block_set": "eps_only",
+      "variant": "shipped",
+      "model": "huber",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3064,
+      "mae": 1.2707,
+      "rmse": 2.2087,
+      "block_set": "eps+molar_volume",
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "n_features": 4
+    },
+    {
+      "r2": 0.3079,
+      "mae": 1.2624,
+      "rmse": 2.2063,
+      "block_set": "eps+molar_volume",
+      "variant": "shipped",
+      "model": "elasticnet_a0.03",
+      "n_features": 4
+    },
+    {
+      "r2": 0.3211,
+      "mae": 1.0559,
+      "rmse": 2.1851,
+      "block_set": "eps+molar_volume",
+      "variant": "shipped",
+      "model": "huber",
+      "n_features": 4
+    },
+    {
+      "r2": 0.4726,
+      "mae": 1.2197,
+      "rmse": 1.9259,
+      "block_set": "eps+classical",
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "n_features": 20
+    },
+    {
+      "r2": 0.446,
+      "mae": 1.2337,
+      "rmse": 1.9739,
+      "block_set": "eps+classical",
+      "variant": "shipped",
+      "model": "elasticnet_a0.03",
+      "n_features": 20
+    },
+    {
+      "r2": 0.3618,
+      "mae": 1.253,
+      "rmse": 2.1186,
+      "block_set": "eps+classical",
+      "variant": "shipped",
+      "model": "huber",
+      "n_features": 20
+    },
+    {
+      "r2": 0.4127,
+      "mae": 1.2115,
+      "rmse": 2.0323,
+      "block_set": "eps+hbond_pair",
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "n_features": 8
+    },
+    {
+      "r2": 0.4091,
+      "mae": 1.2039,
+      "rmse": 2.0386,
+      "block_set": "eps+hbond_pair",
+      "variant": "shipped",
+      "model": "elasticnet_a0.03",
+      "n_features": 8
+    },
+    {
+      "r2": 0.4341,
+      "mae": 1.0635,
+      "rmse": 1.995,
+      "block_set": "eps+hbond_pair",
+      "variant": "shipped",
+      "model": "huber",
+      "n_features": 8
+    },
+    {
+      "r2": 0.4398,
+      "mae": 1.182,
+      "rmse": 1.9848,
+      "block_set": "eps+stratum",
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "n_features": 5
+    },
+    {
+      "r2": 0.4232,
+      "mae": 1.1794,
+      "rmse": 2.0142,
+      "block_set": "eps+stratum",
+      "variant": "shipped",
+      "model": "elasticnet_a0.03",
+      "n_features": 5
+    },
+    {
+      "r2": 0.3458,
+      "mae": 1.1009,
+      "rmse": 2.145,
+      "block_set": "eps+stratum",
+      "variant": "shipped",
+      "model": "huber",
+      "n_features": 5
+    },
+    {
+      "r2": 0.3706,
+      "mae": 1.3097,
+      "rmse": 2.1039,
+      "block_set": "eps+classical+hbond",
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "n_features": 26
+    },
+    {
+      "r2": 0.3856,
+      "mae": 1.2437,
+      "rmse": 2.0787,
+      "block_set": "eps+classical+hbond",
+      "variant": "shipped",
+      "model": "elasticnet_a0.03",
+      "n_features": 26
+    },
+    {
+      "r2": 0.3357,
+      "mae": 1.3961,
+      "rmse": 2.1615,
+      "block_set": "eps+classical+hbond",
+      "variant": "shipped",
+      "model": "huber",
+      "n_features": 26
+    },
+    {
+      "r2": 0.4793,
+      "mae": 1.1707,
+      "rmse": 1.9137,
+      "block_set": "full_L0b_E03",
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "n_features": 16
+    },
+    {
+      "r2": 0.489,
+      "mae": 1.1597,
+      "rmse": 1.8957,
+      "block_set": "full_L0b_E03",
+      "variant": "shipped",
+      "model": "elasticnet_a0.03",
+      "n_features": 16
+    },
+    {
+      "r2": 0.4577,
+      "mae": 1.0828,
+      "rmse": 1.9529,
+      "block_set": "full_L0b_E03",
+      "variant": "shipped",
+      "model": "huber",
+      "n_features": 16
+    },
+    {
+      "r2": 0.3392,
+      "mae": 1.2373,
+      "rmse": 2.1558,
+      "block_set": "eps_only",
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3412,
+      "mae": 1.2259,
+      "rmse": 2.1525,
+      "block_set": "eps_only",
+      "variant": "resolved",
+      "model": "elasticnet_a0.03",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3355,
+      "mae": 1.0298,
+      "rmse": 2.1619,
+      "block_set": "eps_only",
+      "variant": "resolved",
+      "model": "huber",
+      "n_features": 2
+    },
+    {
+      "r2": 0.3865,
+      "mae": 1.2461,
+      "rmse": 2.0772,
+      "block_set": "eps+molar_volume",
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "n_features": 4
+    },
+    {
+      "r2": 0.3702,
+      "mae": 1.233,
+      "rmse": 2.1046,
+      "block_set": "eps+molar_volume",
+      "variant": "resolved",
+      "model": "elasticnet_a0.03",
+      "n_features": 4
+    },
+    {
+      "r2": 0.3914,
+      "mae": 1.0672,
+      "rmse": 2.0689,
+      "block_set": "eps+molar_volume",
+      "variant": "resolved",
+      "model": "huber",
+      "n_features": 4
+    },
+    {
+      "r2": 0.4726,
+      "mae": 1.2197,
+      "rmse": 1.9259,
+      "block_set": "eps+classical",
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "n_features": 20
+    },
+    {
+      "r2": 0.446,
+      "mae": 1.2337,
+      "rmse": 1.9739,
+      "block_set": "eps+classical",
+      "variant": "resolved",
+      "model": "elasticnet_a0.03",
+      "n_features": 20
+    },
+    {
+      "r2": 0.3618,
+      "mae": 1.253,
+      "rmse": 2.1186,
+      "block_set": "eps+classical",
+      "variant": "resolved",
+      "model": "huber",
+      "n_features": 20
+    },
+    {
+      "r2": 0.4127,
+      "mae": 1.2115,
+      "rmse": 2.0323,
+      "block_set": "eps+hbond_pair",
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "n_features": 8
+    },
+    {
+      "r2": 0.4091,
+      "mae": 1.2039,
+      "rmse": 2.0386,
+      "block_set": "eps+hbond_pair",
+      "variant": "resolved",
+      "model": "elasticnet_a0.03",
+      "n_features": 8
+    },
+    {
+      "r2": 0.4341,
+      "mae": 1.0635,
+      "rmse": 1.995,
+      "block_set": "eps+hbond_pair",
+      "variant": "resolved",
+      "model": "huber",
+      "n_features": 8
+    },
+    {
+      "r2": 0.4398,
+      "mae": 1.182,
+      "rmse": 1.9848,
+      "block_set": "eps+stratum",
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "n_features": 5
+    },
+    {
+      "r2": 0.4232,
+      "mae": 1.1794,
+      "rmse": 2.0142,
+      "block_set": "eps+stratum",
+      "variant": "resolved",
+      "model": "elasticnet_a0.03",
+      "n_features": 5
+    },
+    {
+      "r2": 0.3458,
+      "mae": 1.1009,
+      "rmse": 2.145,
+      "block_set": "eps+stratum",
+      "variant": "resolved",
+      "model": "huber",
+      "n_features": 5
+    },
+    {
+      "r2": 0.3706,
+      "mae": 1.3097,
+      "rmse": 2.1039,
+      "block_set": "eps+classical+hbond",
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "n_features": 26
+    },
+    {
+      "r2": 0.3856,
+      "mae": 1.2437,
+      "rmse": 2.0787,
+      "block_set": "eps+classical+hbond",
+      "variant": "resolved",
+      "model": "elasticnet_a0.03",
+      "n_features": 26
+    },
+    {
+      "r2": 0.3357,
+      "mae": 1.3961,
+      "rmse": 2.1615,
+      "block_set": "eps+classical+hbond",
+      "variant": "resolved",
+      "model": "huber",
+      "n_features": 26
+    },
+    {
+      "r2": 0.4246,
+      "mae": 1.1842,
+      "rmse": 2.0117,
+      "block_set": "full_L0b_E03",
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "n_features": 16
+    },
+    {
+      "r2": 0.4553,
+      "mae": 1.1522,
+      "rmse": 1.9572,
+      "block_set": "full_L0b_E03",
+      "variant": "resolved",
+      "model": "elasticnet_a0.03",
+      "n_features": 16
+    },
+    {
+      "r2": 0.3838,
+      "mae": 1.1714,
+      "rmse": 2.0817,
+      "block_set": "full_L0b_E03",
+      "variant": "resolved",
+      "model": "huber",
+      "n_features": 16
+    }
+  ],
+  "gate4_ridge_a1": [
+    {
+      "variant": "shipped",
+      "model": "ridge_a1",
+      "rel_mae_improvement": 0.1424,
+      "rel_rmse_improvement": 0.2882,
+      "rel_mae_ci95_low": -0.0929,
+      "rel_mae_ci95_high": 0.2875,
+      "pairwise_failure_rate": 0.4118,
+      "coverage_abs_err_le_1": 0.6387,
+      "loco_rel_mae": 0.1808,
+      "loso_rel_mae": 0.2771,
+      "lofo_rel_mae": -1.6352,
+      "remove_formamide_rel_mae": 0.1646,
+      "drop_largest_component_rel_mae": 0.1343,
+      "C1": true,
+      "C2": false,
+      "C3": false,
+      "C4": true,
+      "GATE4_PASS": false,
+      "new_core_hours": 0.0
+    },
+    {
+      "variant": "resolved",
+      "model": "ridge_a1",
+      "rel_mae_improvement": 0.1326,
+      "rel_rmse_improvement": 0.2517,
+      "rel_mae_ci95_low": -0.1159,
+      "rel_mae_ci95_high": 0.2917,
+      "pairwise_failure_rate": 0.3866,
+      "coverage_abs_err_le_1": 0.6303,
+      "loco_rel_mae": 0.1339,
+      "loso_rel_mae": 0.2388,
+      "lofo_rel_mae": -1.9728,
+      "remove_formamide_rel_mae": 0.0983,
+      "drop_largest_component_rel_mae": 0.1249,
+      "C1": true,
+      "C2": false,
+      "C3": false,
+      "C4": false,
+      "GATE4_PASS": false,
+      "new_core_hours": 0.0
+    }
+  ],
+  "reading": "shipped vs resolved V columns, everything else identical (same folds, same hyperparameters, same target)",
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Only the V columns change; all other features, folds and hyperparameters are as in E03/E08/E13.",
+    "The resolved V values are derived from the structure-derived reference molar masses (D02) and remain unverified against the original papers (BLOCKER B005).",
+    "Cluster bootstrap (B=2000) is recomputed for the resolved variant; CI criterion here uses only the relative-MAE bootstrap (not the conservative conjunction used in E13).",
+    "All numbers are exploratory (the panel was used for development)."
+  ]
+}

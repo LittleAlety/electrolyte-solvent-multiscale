@@ -1,0 +1,3 @@
+variant,model,rel_mae_improvement,rel_rmse_improvement,rel_mae_ci95_low,rel_mae_ci95_high,pairwise_failure_rate,coverage_abs_err_le_1,loco_rel_mae,loso_rel_mae,lofo_rel_mae,remove_formamide_rel_mae,drop_largest_component_rel_mae,C1,C2,C3,C4,GATE4_PASS,new_core_hours
+shipped,ridge_a1,0.1424,0.2882,-0.0929,0.2875,0.4118,0.6387,0.1808,0.2771,-1.6352,0.1646,0.1343,True,False,False,True,False,0.0
+resolved,ridge_a1,0.1326,0.2517,-0.1159,0.2917,0.3866,0.6303,0.1339,0.2388,-1.9728,0.0983,0.1249,True,False,False,False,False,0.0

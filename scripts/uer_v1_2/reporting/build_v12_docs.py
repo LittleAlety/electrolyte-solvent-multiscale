@@ -163,6 +163,9 @@ reg("V12-D02-VOLUME-UNIT-FINAL", "D02 final unit audit summary JSON (upstream fa
 reg("V12-D02-VOLUME-UNITS-RESOLVED", "D02 volume units resolved against structure-derived reference molar masses (171 records)", "outputs/uer_v1_2/q3/D02_VOLUME_UNITS_RESOLVED.csv", "csv", "d02_volume_units_resolved.py")
 reg("V12-D02-VOLUME-UNITS-RESOLVED-JSON", "D02 volume units resolved summary JSON (classification certainty, model sensitivity, L0b-L0a gaps)", "outputs/uer_v1_2/q3/D02_VOLUME_UNITS_RESOLVED.json", "json", "d02_volume_units_resolved.py")
 reg("V12-REFERENCE-MOLAR-MASS", "Reference molar masses from RDKit MolWt per InChIKey (377 solvents)", "outputs/uer_v1_2/q3/REFERENCE_MOLAR_MASS.json", "json", "d02_volume_units_resolved.py")
+reg("V12-D03-VUNIT-RECOMPUTE", "D03 downstream recomputation with resolved molar volumes (baselines + block ablation)", "outputs/uer_v1_2/q3/D03_VUNIT_RECOMPUTE.csv", "csv", "d03_vunit_recompute.py")
+reg("V12-D03-VUNIT-RECOMPUTE-JSON", "D03 unit-corrected recomputation summary JSON", "outputs/uer_v1_2/q3/D03_VUNIT_RECOMPUTE.json", "json", "d03_vunit_recompute.py")
+reg("V12-D03-VUNIT-GATE4", "D03 unit-corrected GATE-4 criteria for L0b (shipped vs resolved)", "outputs/uer_v1_2/q3/D03_VUNIT_GATE4.csv", "csv", "d03_vunit_recompute.py")
 reg("V12-NOVELTY-ASSESSMENT-DRAFT", "Novelty assessment draft (Round 24, provisional)", "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md", "md", "hand-written")
 reg("V12-E08-BLOCK-ABLATION", "E08 physics-information block ablation (add-one / leave-one-out)", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv", "csv", "e08_block_ablation.py")
 reg("V12-E08-BLOCK-ABLATION-JSON", "E08 block ablation summary JSON", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json", "json", "e08_block_ablation.py")
@@ -333,6 +336,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "40. **Box–Cox 目标变换的对对级拟合提升是探索性的（E02）**：λ=0.25 使 L0a 的 OOF R² 0.6079 / MAE 0.9025，λ=0.5 使 L0b 0.5636 / 0.8953（对照未变换 L0b ElasticNet 0.4890）——但 λ 为本轮探索性选取、无预注册、无 CI 检验，不能声称改进成立。Redlich–Kister 逐曲线内拟合的 eps RMSE 很低（K=3 为 0.0687）但相对线性参照的偏差反而大（1.6794），说明它吸收过剩量却不遵循线性参照约定，低 RMSE 不可读作更好的混合规则。",
  "41. **更正：L0b 相对 L0a 的优势大部分是摩尔体积单位尺度的假象（D02 最终单位审计）**：按（论文×组分）正确分类后，L0b−L0a 的 R² 差距在单位归一化后由 0.1729→0.0381（Ridge，78% 被消除）、0.1811→0.0851（ElasticNet，53%）、0.1366→−0.0076（Huber，符号翻转）；V 列混着相差 1000 倍的两个总体，单一仿射标准化无法消除，尺度标志又与目标强相关（mean|dev| 1.839 vs 0.860）因而充当隐式论文指示变量；φ_ideal 几乎不受影响（只依赖比值，124 对中仅 1 对混合尺度）；上游溯源显示 design06 忠实复制了 design04/design05 的体积列 → 混用来自上游数据摄入。→ 上一轮“L0b 优势在归一化后仍存在”的表述被推翻；“扩展描述符带来增益”的解释力显著削弱；在从原始论文恢复每篇论文体积单位之前，任何基于 V 的确认性结论受阻（B005）。",
  "42. **单位判定已用独立参照（结构推导摩尔质量）确定并复现同一结论（D02）**：171 条（论文×组分）记录中 121 条 L/mol、50 条 cm3/mol，模糊 0 条、所选分支相对误差中位数 7×10⁻⁵；独立复现 L0b−L0a 差距解析后 Ridge 0.1729→0.0381、ElasticNet 0.1811→0.0851、Huber 0.1366→−0.0076（符号翻转）→ “L0b 的优势大部分是单位尺度假象”这一结论不再是启发式推断，而是被结构参照独立确认；解析后的 V 列只写入独立表，不修改 v1.1 冻结产物或 design06 输出；B005 仍 OPEN（需与原始来源逐篇核对）。",
+ "43. **单位修正后 L0a 不劣于 L0b，已发布的 L0b 数字应读作受单位污染（D03 下游重算）**：重算脚本逐位复现已发布数字（L0b ridge 0.4793 / EN 0.4890 / huber 0.4577；L0a 0.3064/0.3079/0.3211；eps-only 0.3392）后，用解析后的 V 重算：L0b ridge 0.4246、EN 0.4553、huber 0.3838、SVR 0.1357，而 L0a ridge 0.3865、EN 0.3702、huber 0.3914、SVR 0.1363 → 更简单的 L0a 与 L0b 相当甚至更好；GATE-4（L0b ridge）原值 C1✓/C2✗/C3✗/C4✓ → 解析后 C4 亦✗（去 formamide 0.1646→0.0983、去最大残差 0.1343→0.1249），两种变体均 0 通过；逐对失败率 0.4118→0.3866。→ “L0b 扩展描述符带来增益”的解释不成立（至少在单位修正后），E03/E13/E14 中依赖 L0b 的结论需重述。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -733,7 +737,15 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- **判定结果（171 条记录，全部有参照）**：**121 条 L/mol、50 条 cm3/mol；模糊记录 0 条（相对误差 >5%）、相对误差 >20% 的 0 条；所选分支的相对误差中位数 7×10⁻⁵** → 单位判定**不再是启发式，而是确定的**。",
  "- **独立复现**：该判定完全重现第 28 轮的差距分析——单位解析后 L0b−L0a 的 R² 差距 Ridge 0.1729→**0.0381**（78% 消除）、ElasticNet 0.1811→**0.0851**（53%）、Huber 0.1366→**−0.0076**（**符号翻转**）；模型 R²：Ridge L0a 0.3064→0.3865、L0b 0.4793→0.4246；ElasticNet L0a 0.3079→0.3702、L0b 0.4890→0.4553；Huber L0a 0.3211→0.3914、L0b 0.4577→0.3838。",
  "- → **结论已被独立确认**：**L0b 相对 L0a 的优势有 53–78% 来自摩尔体积的跨论文单位尺度假象**（Huber 甚至翻转），而非额外的物理信息。解析后的 V 列写入独立表 `D02_VOLUME_UNITS_RESOLVED.csv`，**不修改**任何 v1.1 冻结产物或 design06 输出。",
- "- 仍待办：B005 保持 OPEN——把每篇论文的单位与原始来源逐一核对，并在此基础上重算全部下游结果（L0a/L0b 对比、混合规则、E13/E14 结论）。", ""]), encoding="utf-8")
+ "- 仍待办：B005 保持 OPEN——把每篇论文的单位与原始来源逐一核对，并在此基础上重算全部下游结果（L0a/L0b 对比、混合规则、E13/E14 结论）。", "",
+ "## 24. D03：用解析后的体积重算全部下游（并原样复现已发布数字作为校验）", "",
+ "**校验**：重算脚本把**已发布数字逐位复现**——L0b ridge 0.4793 / EN 0.4890 / huber 0.4577 / SVR 0.0968；L0a 0.3064 / 0.3079 / 0.3211 / 0.0919；eps-only 0.3392；E08 块 eps+经典 0.4726、eps+氢键对 0.4127、eps+stratum 0.4398。→ 重算工具链本身可信。", "",
+ "| 特征集 | ridge R²（原→解析） | EN R² | huber R² | SVR R² |", "|---|---|---|---|---|",
+ "| L0a（eps + V） | 0.3064 → **0.3865** | 0.3079 → 0.3702 | 0.3211 → **0.3914** | 0.0919 → 0.1363 |",
+ "| L0b（+ 经典/氢键/stratum） | 0.4793 → **0.4246** | 0.4890 → **0.4553** | 0.4577 → **0.3838** | 0.0968 → 0.1357 |", "",
+ "- → **单位修正后，更简单的 L0a（eps + V）与扩展的 L0b 相当甚至更好**：L0b 的 R² 下降 0.05–0.07，而 L0a 上升 0.04–0.08；Huber 在 L0b 上甚至从 0.4577 掉到 0.3838（低于 L0a 的 0.3914）。**此前“L0b 扩展描述符优于 L0a”的结论应读作“受单位尺度污染的”**。",
+ "- **GATE-4 判定的重算**（L0b ridge）：原值 C1 通过、C2 不通过、C3 不通过、C4 通过 → 解析后 C1 通过、C2 不通过、C3 不通过、**C4 也不通过**（去 formamide 0.1646→0.0983、去最大残差分量 0.1343→0.1249）→ **两种变体都是 0 通过，且解析后多失败一条**。逐对失败率 0.4118→0.3866；覆盖率 |err|≤1 为 0.6387→0.6303；成本仍为 0.0 新 core-h。",
+ "- **诚实限制**：解析后的 V 仍未经原始论文核对（B005 OPEN）；重算只改 V 两列，其余特征/折/超参完全相同；全部比较仍是探索性。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -875,7 +887,12 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                          "reproduces_round_28": True,
                                                          "L0b_minus_L0a_gap": {"ridge_a1": {"shipped": 0.1729, "resolved": 0.0381, "fraction_removed": 0.7796}, "elasticnet_a0.03": {"shipped": 0.1811, "resolved": 0.0851, "fraction_removed": 0.5301}, "huber": {"shipped": 0.1366, "resolved": -0.0076, "sign_flip": True}},
                                                          "model_sensitivity": {"ridge_a1": {"L0a": [0.3064, 0.3865], "L0b": [0.4793, 0.4246]}, "elasticnet_a0.03": {"L0a": [0.3079, 0.3702], "L0b": [0.489, 0.4553]}, "huber": {"L0a": [0.3211, 0.3914], "L0b": [0.4577, 0.3838]}},
-                                                         "verdict": "the unit assignment is now CERTAIN (0/171 ambiguous, median relative error 7e-05) and independently REPRODUCES the round-28 gap analysis -> CONFIRMED: 53-78% of the L0b-over-L0a advantage (Huber flips sign) is a molar-volume unit-scale artefact inherited from upstream data ingestion"},
+                                                         "verdict": "the unit assignment is now CERTAIN (0/171 ambiguous, median relative error 7e-05) and independently REPRODUCES the round-28 gap analysis -> CONFIRMED: 53-78% of the L0b-over-L0a advantage (Huber flips sign) is a molar-volume unit-scale artefact inherited from upstream data ingestion",
+                                                         "D03_unit_corrected_downstream": {"harness_validation": "as-shipped numbers reproduced EXACTLY (L0b ridge 0.4793, EN 0.4890, huber 0.4577, SVR 0.0968; L0a 0.3064/0.3079/0.3211/0.0919; eps-only 0.3392; E08 blocks 0.4726/0.4127/0.4398)",
+                                                                                     "L0b_resolved": {"ridge_a1": 0.4246, "elasticnet_a0.03": 0.4553, "huber": 0.3838, "svr_C10": 0.1357},
+                                                                                     "L0a_resolved": {"ridge_a1": 0.3865, "elasticnet_a0.03": 0.3702, "huber": 0.3914, "svr_C10": 0.1363},
+                                                                                     "gate4_L0b_ridge": {"shipped": {"C1": True, "C2": False, "C3": False, "C4": True, "pass": False}, "resolved": {"C1": True, "C2": False, "C3": False, "C4": False, "pass": False}},
+                                                                                     "verdict": "with unit-corrected volumes the SIMPLER L0a (eps + V) is as good as or better than the extended L0b on the same panel; the published L0b figures must be read as unit-scale-contaminated; GATE-4 still 0 passes and the resolved variant fails one more criterion"}},
                                  "D02_volume_unit_final": {"a_side_units": {"L/mol": 218, "cm3/mol": 150}, "b_side_units": {"L/mol": 215, "cm3/mol": 150, "unknown": 3},
                                                                  "n_curves_mixed_scale_pair": 3, "n_pairs_mixed_scale": 1, "n_solvents_with_two_scales_across_papers": 19, "n_solvents_total": 74,
                                                                  "upstream_is_faithful": True, "damage_mechanism": "feature columns V_a/V_b mix two populations 1000x apart; a single affine standardiser cannot undo a multiplicative 1000x difference; the scale flag is strongly associated with the target (mean|dev| 1.839 vs 0.860) and acts as an implicit paper/group indicator",

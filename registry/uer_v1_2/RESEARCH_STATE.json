@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T17:54:20+08:00",
+  "generated_at": "2026-12-26T17:58:03+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1194,7 +1194,39 @@
             ]
           }
         },
-        "verdict": "the unit assignment is now CERTAIN (0/171 ambiguous, median relative error 7e-05) and independently REPRODUCES the round-28 gap analysis -> CONFIRMED: 53-78% of the L0b-over-L0a advantage (Huber flips sign) is a molar-volume unit-scale artefact inherited from upstream data ingestion"
+        "verdict": "the unit assignment is now CERTAIN (0/171 ambiguous, median relative error 7e-05) and independently REPRODUCES the round-28 gap analysis -> CONFIRMED: 53-78% of the L0b-over-L0a advantage (Huber flips sign) is a molar-volume unit-scale artefact inherited from upstream data ingestion",
+        "D03_unit_corrected_downstream": {
+          "harness_validation": "as-shipped numbers reproduced EXACTLY (L0b ridge 0.4793, EN 0.4890, huber 0.4577, SVR 0.0968; L0a 0.3064/0.3079/0.3211/0.0919; eps-only 0.3392; E08 blocks 0.4726/0.4127/0.4398)",
+          "L0b_resolved": {
+            "ridge_a1": 0.4246,
+            "elasticnet_a0.03": 0.4553,
+            "huber": 0.3838,
+            "svr_C10": 0.1357
+          },
+          "L0a_resolved": {
+            "ridge_a1": 0.3865,
+            "elasticnet_a0.03": 0.3702,
+            "huber": 0.3914,
+            "svr_C10": 0.1363
+          },
+          "gate4_L0b_ridge": {
+            "shipped": {
+              "C1": true,
+              "C2": false,
+              "C3": false,
+              "C4": true,
+              "pass": false
+            },
+            "resolved": {
+              "C1": true,
+              "C2": false,
+              "C3": false,
+              "C4": false,
+              "pass": false
+            }
+          },
+          "verdict": "with unit-corrected volumes the SIMPLER L0a (eps + V) is as good as or better than the extended L0b on the same panel; the published L0b figures must be read as unit-scale-contaminated; GATE-4 still 0 passes and the resolved variant fails one more criterion"
+        }
       },
       "D02_volume_unit_final": {
         "a_side_units": {
