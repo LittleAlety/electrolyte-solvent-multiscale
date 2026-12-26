@@ -1,0 +1,27 @@
+{
+  "schema": "uer.v1_2.c06_basis_audit/1.0",
+  "wp": "V12-C06",
+  "engine": "ORCA 7.0.0 (WHU-HPC job 5406025)",
+  "method": "wB97X-D4/def2-TZVP and wB97X-D4/def2-TZVPD, TightSCF SlowConv, SMD(acetonitrile), %maxcore 3000, frozen wB97X cation geometry Rc, charge/mult: cation +1/1, radical 0/2",
+  "definition": "EA_vert = E(cation at Rc) - E(radical at Rc), as in C02",
+  "EA_vert_eV": {
+    "trans|def2-TZVP": 1.01933,
+    "trans|def2-TZVPD": 1.11175,
+    "cis|def2-TZVP": 1.05219,
+    "cis|def2-TZVPD": 1.13208
+  },
+  "reference_frozen_ORCA_TZVP": {
+    "trans|def2-TZVP": 1.01933,
+    "cis|def2-TZVP": 1.05219
+  },
+  "reproduction_delta_eV": {
+    "trans|def2-TZVP": 0.0,
+    "cis|def2-TZVP": 0.0
+  },
+  "basis_shift_TZVP_to_TZVPD_eV": {
+    "trans": 0.09242,
+    "cis": 0.07989
+  },
+  "new_core_hours": null,
+  "note": "core-hours are recorded in COMPUTE_LEDGER.csv from the Slurm job accounting"
+}

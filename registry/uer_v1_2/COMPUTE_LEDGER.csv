@@ -1,2 +1,4 @@
 date,job_id,kind,core_hours,new_in_v12,note
-2026-12-26,,zero_new_compute,0.0,true,all v1.2 outputs of this commit used existing evidence only
+2026-12-26,,zero_new_compute,0.0,true,rounds 1-50: all v1.2 analyses used existing evidence only
+2026-12-26,LOCAL-PYSCF-PILOT,SP-DFT (PySCF 2.15.1 UKS wB97X gas phase; EC2 trans cation+radical; def2-SVP/TZVP/TZVPD),6.3114,true,local CPU 8 threads pilot before switching to WHU-HPC; 3 conditions x (cation+radical); the def2-SVP/TZVP/TZVPD gas-phase EA_vert 1.83707/1.89444/2.01047 eV is kept as a cross-check
+2026-12-26,5406025,SP-DFT (ORCA 7.0.0 wB97X-D4/def2-TZVP+def2-TZVPD/SMD(acetonitrile) TightSCF SlowConv; EC2 trans+cis cation+radical),3.66,true,WHU-HPC hpxg partition node n0343 8 cores 22:24:02-22:51:29 = 1647 s x 8 / 3600 core-h; first new-compute job under the user authorization; all 8 runs exit=0

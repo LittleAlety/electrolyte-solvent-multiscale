@@ -175,8 +175,8 @@ def test_v12_registry_asset_hashes_and_state_consistency():
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 25 and st["wp_counts"]["IN_PROGRESS"] == 0 and st["wp_counts"]["PARTIAL"] == 10 and st["wp_counts"]["NOT_STARTED"] == 45
-    assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 25 and st["wp_counts"]["IN_PROGRESS"] == 0 and st["wp_counts"]["PARTIAL"] == 11 and st["wp_counts"]["NOT_STARTED"] == 44
+    assert st["new_core_hours"] == 9.9714 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
 
@@ -839,10 +839,10 @@ def test_e13_paired_model_differences():
 
 def test_final_report_and_novelty_assessment_drafts():
     fr = (ROOT / "docs/uer_v1_2/14_FINAL_REPORT.md").read_text(encoding="utf-8")
-    assert "14 FINAL REPORT（草案，Round 49/120；非结题）" in fr and "NOT_ACCEPTED" in fr and "MPIST = NOT_IDENTIFIABLE" in fr
-    assert "DONE 25 / PARTIAL 10 / IN_PROGRESS 0 / NOT_STARTED 45" in fr and "DONE 20 / PARTIAL 6 / IN_PROGRESS 0" in fr
-    assert "0.0 core-h" in fr and "0/14" in fr and "12 条假说全部仍为 **PROPOSED**" in fr
-    assert "B004" in fr and "G02" in fr and "56 条" in fr
+    assert "14 FINAL REPORT（草案，Round 52/120；非结题）" in fr and "NOT_ACCEPTED" in fr and "MPIST = NOT_IDENTIFIABLE" in fr
+    assert "DONE 25 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 44" in fr and "DONE 20 / PARTIAL 6 / IN_PROGRESS 0" in fr
+    assert "9.97 core-h" in fr and "0/14" in fr and "12 条假说全部仍为 **PROPOSED**" in fr
+    assert "B004" in fr and "G02" in fr and "57 条" in fr
     nv = (ROOT / "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md").read_text(encoding="utf-8")
     assert "12 NOVELTY ASSESSMENT（草案，Round 24/120；临时判断）" in nv and "不是新的" in nv and "1/(12√3)" in nv
     assert "N1" in nv and "N9" in nv and "NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE" in nv
@@ -1426,7 +1426,7 @@ def test_final_report_external_evaluation_annex():
     assert fr.count("## 附录 V（外部数据评估，Round 37–48）") == 1
     assert "G04–G11" in fr and "零偏差基线" in fr and "0.3295" in fr
     assert "8. **外部评估（G04–G11，回顾性）**" in fr
-    assert "Round 49/120" in fr and "54 passed" in fr and "56 条" in fr and "163 项" in fr
+    assert "Round 52/120" in fr and "57 passed" in fr and "57 条" in fr and "170 项" in fr
     assert "GATE-6 仍未通过" in fr
     nr = (ROOT / "docs/uer_v1_2/15_NEXT_RESEARCH.md").read_text(encoding="utf-8")
     assert "G01–G11" in nr and "B005 收口" in nr
@@ -1469,3 +1469,42 @@ def test_g12_low_deviation_regime_and_g11_recalibration():
     assert "57. **G11 的失败是低偏差区间高估的再现" in neg
     fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
     assert "## 35. G12：G11 的失败是“低偏差区间的高估”" in fb
+
+
+def test_c06_basis_audit_new_compute():
+    """First new-compute job (user-authorised 2026-12-26; WHU-HPC job 5406025, ORCA 7.0.0)."""
+    d = _j(OUT / "q2/C06_BASIS_AUDIT.json")
+    assert d["schema"] == "uer.v1_2.c06_basis_audit/1.0" and d["wp"] == "V12-C06"
+    ea = d["EA_vert_eV"]
+    assert abs(ea["trans|def2-TZVP"] - 1.01933) < 5e-4 and abs(ea["cis|def2-TZVP"] - 1.05219) < 5e-4
+    assert abs(ea["trans|def2-TZVPD"] - 1.11175) < 5e-4 and abs(ea["cis|def2-TZVPD"] - 1.13208) < 5e-4
+    # def2-TZVP reproduces the frozen C02 values exactly
+    assert d["reproduction_delta_eV"]["trans|def2-TZVP"] == 0.0 and d["reproduction_delta_eV"]["cis|def2-TZVP"] == 0.0
+    # augmented basis raises EA_vert by ~0.08-0.09 eV; both states stay bound; ordering cis > trans preserved
+    sh = d["basis_shift_TZVP_to_TZVPD_eV"]
+    assert abs(sh["trans"] - 0.09242) < 5e-4 and abs(sh["cis"] - 0.07989) < 5e-4
+    assert ea["trans|def2-TZVPD"] > 0 and ea["cis|def2-TZVPD"] > 0
+    assert ea["cis|def2-TZVPD"] > ea["trans|def2-TZVPD"]
+    rows = _csv(OUT / "q2/C06_BASIS_AUDIT.csv")
+    sp = [r for r in rows if r["species"] in ("cat", "rad")]
+    assert len(sp) == 8 and all(r["terminated_normally"] == "True" for r in sp)
+    pil = _csv(OUT / "q2/C06_LOCAL_PYSCF_PILOT.csv")
+    assert len(pil) == 3 and abs(float(pil[0]["EA_vert_eV"]) - 1.83707) < 5e-4
+    # compute ledger: new-in-v12 hours are now non-zero
+    led = _csv(REG / "COMPUTE_LEDGER.csv")
+    hpc = [r for r in led if r["job_id"] == "5406025"]
+    assert len(hpc) == 1 and abs(float(hpc[0]["core_hours"]) - 3.66) < 0.01
+    loc = [r for r in led if r["job_id"] == "LOCAL-PYSCF-PILOT"]
+    assert len(loc) == 1 and abs(float(loc[0]["core_hours"]) - 6.3114) < 0.01
+    st = _j(REG / "RESEARCH_STATE.json")
+    assert abs(st["new_core_hours"] - 9.9714) < 1e-6
+    assert st["new_core_hours_breakdown"]["whu_hpc_job_5406025"] == 3.66
+    c06 = st["first_batch_results"]["C06_basis_audit"]
+    assert c06["reproduction_delta_vs_frozen_C02_eV"] == {"trans": 0.0, "cis": 0.0}
+    assert c06["basis_shift_TZVP_to_TZVPD_eV"] == {"trans": 0.09242, "cis": 0.07989}
+    auth = _j(ROOT / "configs/uer_v1_2/COMPUTE_AUTHORIZATION.json")
+    assert auth["schema"] == "uer.v1_2.compute_authorization/1.0" and "5406025" in str(auth["first_job"]) or auth["first_job"]["wp"] == "V12-C06"
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "58. **C06 有限基组审计（首个新算力作业）" in neg
+    fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
+    assert "## 36. C06（**第一个新算力作业**，WHU-HPC 5406025）" in fb

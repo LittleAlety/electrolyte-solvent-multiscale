@@ -1,6 +1,6 @@
 # UER v1.2 — BOUNDARY：00 MASTER PLAN
 
-生成时间：2026-12-26T21:26:12+08:00；分支 `research/uer-v1.2-boundary`；worktree `05_code/uer-v1.2-boundary`；基于 `research/uer-v1.0` @ `bce3ae5d`。
+生成时间：2026-12-26T23:00:02+08:00；分支 `research/uer-v1.2-boundary`；worktree `05_code/uer-v1.2-boundary`；基于 `research/uer-v1.0` @ `bce3ae5d`。
 
 ## 1. 最高级科学问题（Q1–Q5）
 
@@ -50,6 +50,6 @@ H1201–H1212 见 `docs/uer_v1_2/03_HYPOTHESIS_REGISTER.md` 与 `registry/uer_v1
 
 ## 7. 资源原则
 
-- v1.2 迄今新增 core-h = **0**；50 / 200 / 500 core-h 是规划上限，不是授权。
+- v1.2 迄今新增 core-h = **9.97**（用户 2026-12-26 授权「开启新算力」：WHU-HPC 作业 5406025 的 ORCA 7.0.0 C06 基组审计 3.66 core-h + 本机 PySCF 气相试点 6.3114 core-h）；50 / 200 / 500 core-h 仍是规划上限。
 - 连续两批同类计算未改变关键判定或不确定性 → 停止扩展并重新评估价值。
 - 不把整个阶段变成无限 EA 扩展；C 组设停止规则。

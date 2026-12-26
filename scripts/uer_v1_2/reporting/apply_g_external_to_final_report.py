@@ -47,13 +47,7 @@ def clean(text: str) -> str:
     text = re.sub(r"\n8\. \*\*外部评估（G04–G11，回顾性）\*\*[^\n]*", "", text)
     return text
 fr = clean((DOC / "14_FINAL_REPORT.md").read_text(encoding="utf-8"))
-# header counts refresh
-fr = fr.replace("# UER v1.2 — BOUNDARY：14 FINAL REPORT（草案，Round 24/120；非结题）",
-                "# UER v1.2 — BOUNDARY：14 FINAL REPORT（草案，Round 49/120；非结题）")
-fr = fr.replace("生成时间：2026-12-26（goal round 24）；", "生成时间：2026-12-26（初稿 goal round 24，Round 25、Round 49 更新）；")
-fr = re.sub(r"- 测试：`tests/uer_v1_2` \*\*\d+ passed\*\*；", "- 测试：`tests/uer_v1_2` **54 passed**；", fr)
-fr = re.sub(r"- 负结果 \*\*\d+ 条\*\*；", "- 负结果 **56 条**；", fr)
-fr = re.sub(r"注册资产 \d+ 项", "注册资产 **163 项**", fr)
+# (header counts are maintained elsewhere; this annotator must not reset them to stale values)
 # add point 8 to the honest-conclusions list
 old8 = "7. 外部 NMA+DMA 数据已冻结并刻画"
 i = fr.find(old8)

@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T21:26:12+08:00",
+  "generated_at": "2026-12-26T23:00:02+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -10,8 +10,8 @@
     "total": 80,
     "DONE": 25,
     "IN_PROGRESS": 0,
-    "NOT_STARTED": 45,
-    "PARTIAL": 10
+    "NOT_STARTED": 44,
+    "PARTIAL": 11
   },
   "done_wps": [
     "V12-A01",
@@ -67,7 +67,12 @@
     "GATE-8": "NOT_TESTED",
     "GATE-9": "NOT_TESTED"
   },
-  "new_core_hours": 0.0,
+  "new_core_hours": 9.9714,
+  "new_core_hours_breakdown": {
+    "whu_hpc_job_5406025": 3.66,
+    "local_pyscf_pilot": 6.3114,
+    "authorized_by": "user instruction 2026-12-26 (开启新算力吧 / use WHU-HPC)"
+  },
   "v11_ledger_total_core_hours": 652.47,
   "v11_ledger_jobs": 402,
   "midterm_audit_r10": {
@@ -98,6 +103,34 @@
     "note": "thresholds fixed BEFORE any confirmatory (external / prospective) test; all previous analyses are exploratory"
   },
   "first_batch_results": {
+    "C06_basis_audit": {
+      "job": "WHU-HPC hpxg 5406025 (ORCA 7.0.0 wB97X-D4/SMD(acetonitrile), TightSCF SlowConv, def2-TZVP vs def2-TZVPD, EC2 trans+cis cation/radical at frozen Rc)",
+      "EA_vert_eV": {
+        "trans|def2-TZVP": 1.01933,
+        "trans|def2-TZVPD": 1.11175,
+        "cis|def2-TZVP": 1.05219,
+        "cis|def2-TZVPD": 1.13208
+      },
+      "reproduction_delta_vs_frozen_C02_eV": {
+        "trans": 0.0,
+        "cis": 0.0
+      },
+      "basis_shift_TZVP_to_TZVPD_eV": {
+        "trans": 0.09242,
+        "cis": 0.07989
+      },
+      "local_pyscf_pilot_gas_phase_eV": {
+        "def2-SVP": 1.83707,
+        "def2-TZVP": 1.89444,
+        "def2-TZVPD": 2.01047
+      },
+      "verdict": "def2-TZVP reproduces the frozen C02 values exactly; adding diffuse functions (def2-TZVPD) raises EA_vert by +0.092 eV (trans) / +0.080 eV (cis), ~8-9% relative: the finite basis matters for accuracy claims (~0.1 eV) but the qualitative conclusion (both vertically bound; cis above trans) is unchanged",
+      "core_hours": {
+        "whu_hpc_job_5406025": 3.66,
+        "local_pyscf_pilot": 6.3114
+      },
+      "new_core_hours": 9.9714
+    },
     "C02_four_point_cycle_eV": {
       "EC2_trans": {
         "EA_vert": 1.01933,

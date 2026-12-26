@@ -1,0 +1,13 @@
+state,basis,species,charge,mult,E_Eh,terminated_normally,scf_converged,n_lines,output_file,EA_vert_eV
+trans,def2-TZVP,cat,1.0,1.0,-692.779593618024,True,True,1925.0,work/c06_orca/results/trans_tzvp_cat/trans_tzvp_cat.out,
+trans,def2-TZVP,rad,0.0,2.0,-692.817053198238,True,True,2520.0,work/c06_orca/results/trans_tzvp_rad/trans_tzvp_rad.out,
+trans,def2-TZVP,EA_vert,,,,,,,,1.01933
+trans,def2-TZVPD,cat,1.0,1.0,-692.782501322129,True,True,1935.0,work/c06_orca/results/trans_tzvpd_cat/trans_tzvpd_cat.out,
+trans,def2-TZVPD,rad,0.0,2.0,-692.823357358379,True,True,2538.0,work/c06_orca/results/trans_tzvpd_rad/trans_tzvpd_rad.out,
+trans,def2-TZVPD,EA_vert,,,,,,,,1.11175
+cis,def2-TZVP,cat,1.0,1.0,-692.779667861755,True,True,1925.0,work/c06_orca/results/cis_tzvp_cat/cis_tzvp_cat.out,
+cis,def2-TZVP,rad,0.0,2.0,-692.81833504012,True,True,2514.0,work/c06_orca/results/cis_tzvp_rad/cis_tzvp_rad.out,
+cis,def2-TZVP,EA_vert,,,,,,,,1.05219
+cis,def2-TZVPD,cat,1.0,1.0,-692.782561385826,True,True,1935.0,work/c06_orca/results/cis_tzvpd_cat/cis_tzvpd_cat.out,
+cis,def2-TZVPD,rad,0.0,2.0,-692.824164511286,True,True,2533.0,work/c06_orca/results/cis_tzvpd_rad/cis_tzvpd_rad.out,
+cis,def2-TZVPD,EA_vert,,,,,,,,1.13208

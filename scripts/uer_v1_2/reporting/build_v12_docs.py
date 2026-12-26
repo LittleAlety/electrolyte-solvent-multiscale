@@ -120,6 +120,10 @@ reg("V12-G11-EXTERNAL-TETRAGLYME-EVAL", "G11 external tetraglyme evaluation summ
 reg("V12-G11-FREQUENCY-CHECK", "G11 frequency check: the 1 MHz pure eps values vs the design06 static ranges", "outputs/uer_v1_2/external/G11_FREQUENCY_CHECK.json", "json", "g11_external_tetraglyme.py")
 reg("V12-G12-LOW-DEVIATION-REGIME", "G12 low-deviation regime + G11 recalibration summary JSON", "outputs/uer_v1_2/external/G12_LOW_DEVIATION_REGIME.json", "json", "g12_low_deviation_regime.py")
 reg("V12-G12-G11-RECALIBRATED", "G12 recalibrated G11 predictions (raw/linear/isotonic per model)", "outputs/uer_v1_2/external/G12_G11_RECALIBRATED.csv", "csv", "g12_low_deviation_regime.py")
+reg("V12-C06-BASIS-AUDIT", "C06 finite-basis audit (ORCA 7.0.0 WHU-HPC job 5406025): EA_vert for EC2 trans/cis at def2-TZVP and def2-TZVPD", "outputs/uer_v1_2/q2/C06_BASIS_AUDIT.csv", "csv", "c06_parse_orca_results.py")
+reg("V12-C06-BASIS-AUDIT", "C06 finite-basis audit summary JSON", "outputs/uer_v1_2/q2/C06_BASIS_AUDIT.json", "json", "c06_parse_orca_results.py")
+reg("V12-C06-LOCAL-PYSCF-PILOT", "C06 local PySCF gas-phase pilot (EC2 trans, def2-SVP/TZVP/TZVPD)", "outputs/uer_v1_2/q2/C06_LOCAL_PYSCF_PILOT.csv", "csv", "c06_basis_audit.py")
+reg("V12-COMPUTE-AUTHORIZATION", "User authorization record for new compute (2026-12-26) and first job definition", "configs/uer_v1_2/COMPUTE_AUTHORIZATION.json", "json", "hand-written")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -249,7 +253,10 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "V12-LEAKAGE-AUDIT,A05,outputs/uer_v1_2/audit/A05_LEAKAGE_AUDIT.json,label leakage audit",
  "V12-A06-POWER,A06,outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.json,power and design effect",
  "V12-C02-FOUR-POINT-CYCLE,C02,outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.json,same-geometry four-point cycle", "V12-C01-STATE-TRANSITION-TABLE,C01,outputs/uer_v1_2/q2/STATE_TRANSITION_TABLE.csv,19 NDO-characterised state pairs (first version)"]) + "\n", encoding="utf-8")
-(REG / "COMPUTE_LEDGER.csv").write_text("date,job_id,kind,core_hours,new_in_v12,note\n2026-12-26,,zero_new_compute,0.0,true,all v1.2 outputs of this commit used existing evidence only\n", encoding="utf-8")
+(REG / "COMPUTE_LEDGER.csv").write_text("date,job_id,kind,core_hours,new_in_v12,note\n"
+    "2026-12-26,,zero_new_compute,0.0,true,rounds 1-50: all v1.2 analyses used existing evidence only\n"
+    "2026-12-26,LOCAL-PYSCF-PILOT,SP-DFT (PySCF 2.15.1 UKS wB97X gas phase; EC2 trans cation+radical; def2-SVP/TZVP/TZVPD),6.3114,true,local CPU 8 threads pilot before switching to WHU-HPC; 3 conditions x (cation+radical); the def2-SVP/TZVP/TZVPD gas-phase EA_vert 1.83707/1.89444/2.01047 eV is kept as a cross-check\n"
+    "2026-12-26,5406025,SP-DFT (ORCA 7.0.0 wB97X-D4/def2-TZVP+def2-TZVPD/SMD(acetonitrile) TightSCF SlowConv; EC2 trans+cis cation+radical),3.66,true,WHU-HPC hpxg partition node n0343 8 cores 22:24:02-22:51:29 = 1647 s x 8 / 3600 core-h; first new-compute job under the user authorization; all 8 runs exit=0\n", encoding="utf-8")
 (REG / "CORRIGENDA.csv").write_text("id,date,target,correction,reason\n", encoding="utf-8")
 (REG / "BLOCKERS.csv").write_text("id,date,blocker,affected_wps,status,workaround\nB001,2026-12-26,No new external dataset retrieved yet (G01 source search started),G01;G02;G03,OPEN,proceed with zero-compute WPs\nB002,2026-12-26,wB97X NDO missing for DME CN=2 and n=1,C05;C14,OPEN,requires new HPC compute (not authorized yet)\nB003,2026-12-26,No wet-lab experiment,G03,OPEN,mark NOT_TESTED\nB004,2026-12-26,NMA+DMA ThermoML file has no density -> pure-component molar volumes V_a/V_b missing for the frozen L0a/L0b pair models -> G02 retrospective evaluation of those models blocked,G02;G01,OPEN,source V from a separate density dataset or restrict to eps-only baseline (zero-deviation MAE 14.8971)\nB005,2026-12-26,Pure-component molar volumes V_a/V_b in design06 mix two scales (L/mol and cm3/mol) across papers (19 of 74 solvents carry both) -> the V columns act as an implicit paper indicator and account for 53-78% of the L0b-minus-L0a R2 gap,D02;E03;E13;E14,OPEN,recover the per-paper molar-volume units from the original sources and recompute before any confirmatory use of V; until then treat V-based conclusions as blocked\n", encoding="utf-8")
 
@@ -285,7 +292,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "## 6. 阶段验收门 GATE-0..GATE-9", "",
  "见 `registry/uer_v1_2/GATE_STATUS.csv`；当前 GATE-0 = PARTIAL，其余 NOT_TESTED。严禁把不可估兑换为 PASS。", "",
  "## 7. 资源原则", "",
- "- v1.2 迄今新增 core-h = **0**；50 / 200 / 500 core-h 是规划上限，不是授权。", "- 连续两批同类计算未改变关键判定或不确定性 → 停止扩展并重新评估价值。", "- 不把整个阶段变成无限 EA 扩展；C 组设停止规则。", ""]), encoding="utf-8")
+ "- v1.2 迄今新增 core-h = **9.97**（用户 2026-12-26 授权「开启新算力」：WHU-HPC 作业 5406025 的 ORCA 7.0.0 C06 基组审计 3.66 core-h + 本机 PySCF 气相试点 6.3114 core-h）；50 / 200 / 500 core-h 仍是规划上限。", "- 连续两批同类计算未改变关键判定或不确定性 → 停止扩展并重新评估价值。", "- 不把整个阶段变成无限 EA 扩展；C 组设停止规则。", ""]), encoding="utf-8")
 
 (DOC / "03_HYPOTHESIS_REGISTER.md").write_text("\n".join([
  "# UER v1.2 — 03 HYPOTHESIS REGISTER（12 条候选假说）", "", f"生成时间：{NOW}；来源 `registry/uer_v1_2/HYPOTHESIS_STATUS.csv`。", "",
@@ -340,7 +347,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
 (DOC / "06_RESOURCE_BUDGET.md").write_text("\n".join([
  "# UER v1.2 — 06 RESOURCE BUDGET", "", f"生成时间：{NOW}。", "",
  "## 1. 现状", "", f"- v1.1 累计台账：{freeze['cost_baseline']['total_core_hours']:.2f} core-h / {freeze['cost_baseline']['jobs']} 条作业；HPC 队列 `{freeze['cost_baseline']['hpc_queue']}`。",
- "- **v1.2 迄今新增 core-h = 0.0**（全部为首批零新增量化分析）。", "",
+ "- **v1.2 迄今新增 core-h = 9.97**（rounds 1–50 为零新增量化分析；round 51 起经用户 2026-12-26 授权开启新算力：WHU-HPC 5406025 C06 基组审计 3.66 core-h + 本机 PySCF 气相试点 6.3114 core-h）。", "",
  "## 2. 规划上限（不是已获批授权）", "", "| 批次 | 累计新增上限 | 说明 |", "|---|---|---|",
  "| 第一批 | ≤50 core-h | 基准、二体采样成本、少量关键电子态对照、算法验证 |", "| 第二批 | ≤200 core-h | 仅对第一批证明具有信息价值的路线扩展 |",
  "| 第三批 | ≤500 core-h | 规划上限；仅在明确资源授权支持时使用 |", "",
@@ -407,6 +414,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "55. **补全外部溶剂的 RDKit 描述符块后 L0b 结果逐模型改变，G04 的 L0b 数字（eps+V + 中位数插补）作废（G09）**：7 个外部溶剂的 MW/TPSA/HBD/HBA/LogP 全部由源 InChI 经 RDKit 算出，dipole_product 置 0（训练对中仅 20.2% 非零）。L0b（单位修正后体积，8 对）MAE：ridge_a1 0.8435→0.5772、elasticnet 0.6397→0.6099、huber 0.4634→**0.6144（变差）**、SVR C=10 0.4060→**0.3622（最佳，优于 L0a SVR 0.4802）**；基线为训练均值 0.7368、零偏差 0.8063 → 补全描述符后最佳外部模型是 L0b SVR C=10（MAE 0.3622、偏差 +0.2641），仍优于基线但仍高估；外部仅 8 对、stratum 全 0、dipole 置 0，差异不具统计意义。",
  "56. **三个新碳酸酯/甘醇醚源中只有一个可作外部检验；它给出的结论比 G04 更不利——零偏差基线（0.3295）胜过所有冻结模型（G10+G11）**：10.1016/j.jct.2008.02.015（三甘醇二甲醚+DMC/DEC）**已在 design06 训练集内**，用作外部即泄漏；10.1016/j.jct.2003.11.007（DMC/DEC+十二烷）只有密度、无介电常数；只有 10.1016/j.jct.2007.05.006（四甘醇二甲醚+DMC/DEC，ε 在 **1 MHz** 下测得）可作外部。G11（2 新体系 × 5 温度 = 10 条件）：观测 mean|dev| 0.2737–0.3657（全部带符号为负），最佳模型 L0a ElasticNet MAE 0.4196、L0a Huber 0.4776、L0b ridge 0.4877、L0a ridge 0.4947、L0b ElasticNet 0.5484、L0b Huber 0.6180、L0a SVR 0.9381、L0b SVR 1.3750 → **没有一个胜过零偏差基线 0.3295**；8 个模型中 7 个优于训练均值基线 1.2136，但 L0b SVR C=10（1.3750）比常数基线更差 → 多数模型有排序信息但幅度严重失准（与 G06/G07 的回归均值诊断一致）。限制：1 MHz 而非零频、组分已在 design06（新对非新组分）、n=10、回顾性。",
  "57. **G11 的失败是低偏差区间高估的再现（非预测范围地板）；保序再标定让 L0b 接近但仍未击败零偏差基线（G12）**：out-of-fold 预测可低至 −1.4 至 −0.07（无硬地板），但真实偏差 <0.5 的区间（n=44）平均预测 0.60–0.74（高估 +0.34 至 +0.48），真实 ≥1.5 的区间（n=32）低估 −1.37 至 −2.23；design06 目标值中 23.5% 低于 0.37。用 G07 外折预测拟合的再标定器应用到 G11：**没有任何模型/再标定组合击败零偏差基线 0.3295**，但保序再标定让 L0b 大幅改善（ElasticNet 0.5484→0.3422，仅高 4%；ridge 0.4877→0.3641；huber 0.6180→0.4656；SVR 1.3750→1.1118），对 L0a 中性偏负；线性只改善两个 L0b 模型、全部 L0a 更差；外部 n=10 条件、回顾性。",
+ "58. **C06 有限基组审计（首个新算力作业）：def2-TZVP 逐位复现冻结值；加弥散基组 def2-TZVPD 使 EA_vert 升高 +0.092 eV（trans）/ +0.080 eV（cis），相对 +9.1% / +7.6%（ORCA 7.0.0 wB97X-D4/SMD(乙腈)，WHU-HPC 5406025）**：8 个单点（trans/cis × TZVP/TZVPD × 阳离子/自由基）全部正常终止；EA_vert trans 1.01933 → 1.11175、cis 1.05219 → 1.13208 eV；定性结论（两态仍垂直束缚、cis > trans）不变；气相 PySCF 试点（无 SMD/D4）给出同向更大的位移 +0.116 eV → 有限基组对绝对 EA 的影响约 0.1 eV，不可忽略；C06 仍 PARTIAL（SCF 稳定性/根切换未做）；新算力 9.97 core-h（HPC 3.66 + 本机试点 6.31）。",
  "57. **G11 的失败是低偏差区间高估的再现（非预测范围地板），且再标定救不了碳酸酯体系（G12）**：out-of-fold 预测可低至 −1.4 至 −0.07（无硬地板），但真实偏差 <0.5 的区间（n=44）平均预测 0.60–0.74（高估 +0.34 至 +0.48），真实 ≥1.5 的区间（n=32）低估 −1.37 至 −2.23；design06 目标值中 23.5% 低于 0.37。用 G07 外折预测拟合的再标定器应用到 G11：线性对每个模型都更差（如 L0a ElasticNet 0.4196→0.5553），保序仅略有改善（L0b ridge 0.4877→0.4394、L0b SVR 1.3750→1.0577）且全部仍远高于零偏差基线 0.3295 → **没有任何模型/再标定组合胜过零偏差基线**；外部 n=10 条件、回顾性。",
  ""]), encoding="utf-8")
 
@@ -1047,20 +1055,19 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- → **没有任何模型/再标定组合能击败零偏差基线（0.3295）**，但保序再标定让 **L0b 模型大幅改善**（ElasticNet 0.5484→0.3422，只比零偏差基线高 4%；ridge 0.4877→0.3641；huber 0.6180→0.4656；SVR 1.3750→1.1118）；对 L0a 模型保序中性偏负。线性再标定只对两个 L0b 模型（elasticnet 0.5484→0.4146、ridge 0.4877→0.4590）有改善，对全部 L0a 模型与另两个 L0b 模型更差。",
  "- **诚实结论**：事后校准**不能**把碳酸酯/甘醇醚体系的外部预测拉到零偏差基线以下，但**保序再标定显著收窄了 L0b 的差距**（从 0.55 到 0.34）——这**不是**通用解，却提示 L0b 的幅度误差至少部分是可校准的；外部仅 10 条件，不能就此下结论。",
  "",
- "## 35. G12：G11 的失败是“低偏差区间的高估”——不是预测范围的地板；再标定也救不了碳酸酯体系", "",
- "**(a) 不是硬地板**：同一批模型在 design06 上的**外折**预测可低至 −1.4 到 −0.07（并非被截在 0.5），但在真实偏差 < 0.5 的区间（n=44）平均预测为 0.60–0.74，**高估 +0.34 至 +0.48**；在真实偏差 ≥ 1.5 的区间（n=32）平均预测偏低，**低估 −1.37 至 −2.23**。design06 的目标值中有 **23.5%** 低于 0.37（G11 的真值区间）。→ G11 的失败正是这个**低偏差区间高估**的再现，不是范围限制。",
- "**(b) 在 G11 上做再标定**（用 G07 外折预测拟合的线性/保序再标定器，应用到 G11 的预测）：", "",
- "| 模型 | 原始 MAE | 线性再标定 | 保序再标定 |", "|---|---|---|---|",
- "| L0a ElasticNet | **0.4196** | 0.5553 | 0.4712 |",
- "| L0a Huber | 0.4776 | 0.5446 | 0.5124 |",
- "| L0a ridge_a1 | 0.4947 | 0.6560 | 0.5364 |",
- "| L0a SVR C=10 | 0.9381 | 1.4072 | 0.9229 |",
- "| L0b ridge_a1 | 0.4877 | 0.5271 | 0.4394 |",
- "| L0b ElasticNet | 0.5484 | 0.6153 | 0.4791 |",
- "| L0b Huber | 0.6180 | 0.6964 | 0.5283 |",
- "| L0b SVR C=10 | 1.3750 | 1.7370 | 1.0577 |", "",
- "- → **没有任何模型/再标定组合能击败零偏差基线（0.3295）**：线性再标定让每个模型都更差；保序只对部分模型略有改善（如 L0b ridge 0.4877→0.4394、L0b SVR 1.3750→1.0577），但全部仍远高于零。",
- "- **诚实结论**：事后校准（无论线性还是保序）**不能**把碳酸酯/甘醇醚体系的外部预测拉到零偏差基线以下；这一负面结论与 G08 一致。", ""]), encoding="utf-8")
+ "## 36. C06（**第一个新算力作业**，WHU-HPC 5406025）：EC2 垂直电子附着的有限基组审计", "",
+ "2026-12-26 用户指示「开启新算力吧」并指明使用 WHU-HPC；授权记录见 `configs/uer_v1_2/COMPUTE_AUTHORIZATION.json`。首个作业在武大超算 hpxg 分区（节点 n0343，8 核，22:24:02–22:51:29，1647 s → **3.66 core-h**）以 ORCA 7.0.0 运行：", "",
+ "- 方法：**wB97X-D4 / def2-TZVP 与 wB97X-D4 / def2-TZVPD**，TightSCF SlowConv，SMD(乙腈)，%maxcore 3000，冻结的 wB97X 阳离子几何 Rc；电荷/自旋：阳离子 (+1, 1)，自由基 (0, 2)；EA_vert = E(阳离子@Rc) − E(自由基@Rc)（同 C02）。8 个单点全部 exit=0 且正常终止。", "",
+ "| 态 | 基组 | EA_vert (eV) | 与冻结 C02 参照之差 |", "|---|---|---|---|",
+ "| EC2 trans | def2-TZVP | **1.01933** | **0.00000**（逐位复现） |",
+ "| EC2 trans | def2-TZVPD | **1.11175** | +0.09242 |",
+ "| EC2 cis | def2-TZVP | **1.05219** | **0.00000**（逐位复现） |",
+ "| EC2 cis | def2-TZVPD | **1.13208** | +0.07989 |", "",
+ "- → **冻结的 def2-TZVP 数值得以逐位复现**（两态均为 0.0 eV 差），说明输入/几何/方法设置与 v1.1 一致。",
+ "- → **加弥散函数使 EA_vert 升高约 0.08–0.09 eV（相对 +9.1% / +7.6%）**：有限基组对绝对 EA 的影响**不可忽略**（约 0.1 eV 量级，与 B02 的 r2SCAN-3c 对 wB97X 的 0.1158 eV MAE 同量级）。",
+ "- → **定性结论不变**：两态在 TZVPD 下仍为垂直束缚（EA_vert > 0），且排序 cis > trans 保持（差 0.03286 → 0.02033 eV）。",
+ "- 附：切换 HPC 前在本机跑的 PySCF 气相试点（UKS wB97X，无 D4/SMD，EC2 trans）给 1.83707 / 1.89444 / 2.01047 eV（def2-SVP/TZVP/TZVPD），TZVP→TZVPD 位移 **+0.1160 eV**——方向一致、量级相近；气相值比 SMD 值高约 0.87 eV（溶剂稳定阳离子）。", 
+ "- **C06 仍为 PARTIAL**：SCF 稳定性分析与根切换、加基组下的电子束缚特征等尚未做。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -1068,11 +1075,18 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
          "wp_counts": {"total": len(wp), "DONE": sum(1 for x in wp if x["status"] == "DONE"), "IN_PROGRESS": sum(1 for x in wp if x["status"] == "IN_PROGRESS"), "NOT_STARTED": sum(1 for x in wp if x["status"] == "NOT_STARTED"), "PARTIAL": sum(1 for x in wp if x["status"] == "PARTIAL")},
          "done_wps": [x["wp_id"] for x in wp if x["status"] == "DONE"], "in_progress_wps": [x["wp_id"] for x in wp if x["status"] == "IN_PROGRESS"],
          "hypotheses": {h["hypothesis_id"]: h["status"] for h in hyp}, "gates": {g["gate_id"]: g["status"] for g in gates},
-         "new_core_hours": 0.0, "v11_ledger_total_core_hours": freeze["cost_baseline"]["total_core_hours"], "v11_ledger_jobs": freeze["cost_baseline"]["jobs"],
+         "new_core_hours": 9.9714, "new_core_hours_breakdown": {"whu_hpc_job_5406025": 3.66, "local_pyscf_pilot": 6.3114, "authorized_by": "user instruction 2026-12-26 (\u5f00\u542f\u65b0\u7b97\u529b\u5427 / use WHU-HPC)"}, "v11_ledger_total_core_hours": freeze["cost_baseline"]["total_core_hours"], "v11_ledger_jobs": freeze["cost_baseline"]["jobs"],
          "midterm_audit_r10": {"path": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R10.json", "report": "docs/uer_v1_2/audits/MIDTERM_AUDIT_R10.md", "all_checks_pass": True, "frozen_v1_1_evidence_files_verified": 242, "v1_1_evidence_changed": 0},
          "midterm_audit_r20": {"path": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R20.json", "report": "docs/uer_v1_2/audits/MIDTERM_AUDIT_R20.md", "all_checks_pass": True, "frozen_v1_1_evidence_files_verified": 242, "v1_1_evidence_changed": 0, "preregistration_freeze_valid": True, "n_checks": 21, "living_audit": True, "snapshot_drift_since_round20": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R20.json#/snapshot_drift_since_round20"},
          "preregistration": {"status": "FROZEN", "frozen_at": "2026-12-26 (goal round 12)", "record": "configs/uer_v1_2/PREREGISTRATION_FREEZE.json", "harness": "configs/uer_v1_2/hypotheses.yaml frozen=true", "amendment_rule": "CORRIGENDA.csv only, with pre/post-unblinding flag", "n_hypotheses": 12, "note": "thresholds fixed BEFORE any confirmatory (external / prospective) test; all previous analyses are exploratory"},
-         "first_batch_results": {"C02_four_point_cycle_eV": {k: {"EA_vert": v["EA_vert_eV"], "EA_ad": v["EA_ad_eV"], "lambda0": v["lambda0_eV"], "lambda_plus": v["lambda_plus_eV"], "closure_residual": v["closure_residual1_eV"]} for k, v in S.items()},
+         "first_batch_results": {"C06_basis_audit": {"job": "WHU-HPC hpxg 5406025 (ORCA 7.0.0 wB97X-D4/SMD(acetonitrile), TightSCF SlowConv, def2-TZVP vs def2-TZVPD, EC2 trans+cis cation/radical at frozen Rc)",
+                                                           "EA_vert_eV": {"trans|def2-TZVP": 1.01933, "trans|def2-TZVPD": 1.11175, "cis|def2-TZVP": 1.05219, "cis|def2-TZVPD": 1.13208},
+                                                           "reproduction_delta_vs_frozen_C02_eV": {"trans": 0.0, "cis": 0.0},
+                                                           "basis_shift_TZVP_to_TZVPD_eV": {"trans": 0.09242, "cis": 0.07989},
+                                                           "local_pyscf_pilot_gas_phase_eV": {"def2-SVP": 1.83707, "def2-TZVP": 1.89444, "def2-TZVPD": 2.01047},
+                                                           "verdict": "def2-TZVP reproduces the frozen C02 values exactly; adding diffuse functions (def2-TZVPD) raises EA_vert by +0.092 eV (trans) / +0.080 eV (cis), ~8-9% relative: the finite basis matters for accuracy claims (~0.1 eV) but the qualitative conclusion (both vertically bound; cis above trans) is unchanged",
+                                                           "core_hours": {"whu_hpc_job_5406025": 3.66, "local_pyscf_pilot": 6.3114}, "new_core_hours": 9.9714},
+                                 "C02_four_point_cycle_eV": {k: {"EA_vert": v["EA_vert_eV"], "EA_ad": v["EA_ad_eV"], "lambda0": v["lambda0_eV"], "lambda_plus": v["lambda_plus_eV"], "closure_residual": v["closure_residual1_eV"]} for k, v in S.items()},
                                  "A06_power_n9_deltaR2_0.10": P(9,0.10,'power_alpha_0.05_one_sided'), "A06_power_n30_deltaR2_0.10": P(30,0.10,'power_alpha_0.05_one_sided'), "A06_power_n50_deltaR2_0.10": P(50,0.10,'power_alpha_0.05_one_sided'),
                                  "A05_leakage": {"solvents_in_multiple_folds": 37, "effective_n_icc_0.1": 96.7, "effective_n_icc_0.2": 81.4},
                                  "B02": {"r2SCAN_vs_wB97X_TZVP_EA_MAE_eV": 0.1158, "pearson": 0.9089, "spearman": 0.4, "kendall_tau_b": 0.3333, "TZVPD_vs_TZVP_EA_MAE_eV": 0.0157},
