@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T13:38:50+08:00",
+  "generated_at": "2026-12-26T13:41:45+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,9 +8,9 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 19,
+    "DONE": 20,
     "IN_PROGRESS": 3,
-    "NOT_STARTED": 50,
+    "NOT_STARTED": 49,
     "PARTIAL": 8
   },
   "done_wps": [
@@ -31,6 +31,7 @@
     "V12-E04",
     "V12-E05",
     "V12-E06",
+    "V12-E07",
     "V12-F01",
     "V12-F03"
   ],
@@ -371,6 +372,35 @@
         "svr_gt_ridge": "0/20"
       },
       "split_type_dominates_redraw_luck": true
+    },
+    "E07": {
+      "solvents_resolved": 56,
+      "solvents_total": 73,
+      "pairs_both_resolved": 86,
+      "pairs_total": 119,
+      "graph5_best": {
+        "representation": "maccs_mean",
+        "model": "random_forest",
+        "r2": 0.1125,
+        "mae": 0.9389
+      },
+      "graph5_morgan_svr": {
+        "r2": 0.0656,
+        "mae": 0.9069
+      },
+      "graph5_rdkit_desc_svr_r2": -0.0307,
+      "L0b_reference_same86_graph5": {
+        "ridge_a10_r2": 0.0514,
+        "ridge_a1_r2": 0.0023,
+        "svr_r2": 0.0426
+      },
+      "L0b_full119_graph5_ridge_a1_r2": 0.4793,
+      "coverage_bias": "the 33 pairs without SMILES carry most of L0b predictability",
+      "loso_best_same86": {
+        "L0b_extra_trees_r2": 0.4259,
+        "maccs_extra_trees_r2": 0.3095,
+        "morgan_ridge_a10_r2": 0.1861
+      }
     }
   },
   "overall_scientific_status": {

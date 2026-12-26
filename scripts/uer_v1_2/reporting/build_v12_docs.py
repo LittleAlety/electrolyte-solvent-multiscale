@@ -126,6 +126,8 @@ reg("V12-E13-NESTED-CV", "E13 nested grouped CV (inner MAE selection)", "outputs
 reg("V12-E13-FOLD-REDRAW-VARIANCE", "E13 fold-redraw variance (20 grouped 5-fold redraws)", "outputs/uer_v1_2/q4/E13_FOLD_REDRAW_VARIANCE.csv", "csv", "e13_nested_cv_fold_variance.py")
 reg("V12-E13-FOLD-REDRAW-SUMMARY", "E13 fold-redraw summary", "outputs/uer_v1_2/q4/E13_FOLD_REDRAW_SUMMARY.csv", "csv", "e13_nested_cv_fold_variance.py")
 reg("V12-E13-NESTED-REDRAW-SUMMARY", "E13 nested CV + redraw summary JSON", "outputs/uer_v1_2/q4/E13_NESTED_REDRAW_SUMMARY.json", "json", "e13_nested_cv_fold_variance.py")
+reg("V12-E07-RDKIT-REPRESENTATIONS", "E07 RDKit/MACCS/Morgan pair representations on 86-pair subset", "outputs/uer_v1_2/q4/E07_RDKit_REPRESENTATIONS.csv", "csv", "e07_rdkit_representations.py")
+reg("V12-E07-SUMMARY", "E07 summary JSON", "outputs/uer_v1_2/q4/E07_SUMMARY.json", "json", "e07_rdkit_representations.py")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
  "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
@@ -258,6 +260,8 @@ reg("V12-E13-NESTED-REDRAW-SUMMARY", "E13 nested CV + redraw summary JSON", "out
  "20. **34 个簇的样本量不足以确认任何相对均值基线的 MAE 改善（E13）**：聚类 bootstrap（119 个有目标的对 → 34 个图分量，B=2000）下，ridge/elasticnet/huber 在 L0a/L0b 的 ΔMAE vs 均值基线的 95% CI 全部包含 0（如 huber/L0a −0.3092 [−1.0397, 0.4101]）；R² 的 CI 除 huber/L0a（0.3211 [0.0868, 0.4168]）外也都跨 0（如 elasticnet/L0b 0.4890 [−0.4032, 0.6690]）。点估计的改善真实存在，但统计上不能与抽样波动区分。",
  "21. **内层按 MAE 选超参会抹掉 L0b 线性模型的 R²≈0.48 优势（E13 嵌套分组 CV）**：外层 graph5、内层按图分量分组 4 折以 MAE 选超参：L0b ridge 选中 α=10–100 → R² 0.2951、MAE 1.0975；elasticnet 选中 α=0.1–0.3 → R² 0.3184、MAE 1.1889；先验固定 α=1 / 0.03 时的 0.4793 / 0.4890 不再出现。只有 huber 保持 L0b R² 0.4775 / MAE 1.0651（L0a 0.3212 / 1.0548）。→ “L0b 线性可达 R²≈0.49”必须限定为先验固定超参；嵌套调参后最佳是 huber，且 ridge/elasticnet 的 L0b 优势消失。",
  "22. **拆分类型比随机分折更重要（E13 折重抽）**：20 次按 34 个图分量分组的随机 5 折重抽中，elasticnet > mean_baseline 20/20 次，SVR > ridge 0/20 次（L0a 与 L0b 均是）；线性 R² 的 SD 约 0.07–0.10（L0a ridge 0.3009±0.1023，L0b elasticnet 0.4724±0.0695）。→ graph5 下线性>核的排序稳定，不是运气；上一轮 LOSO 下 SVR/GP 反超是“留一溶剂 vs 图分量分组”的拆分类型效应。",
+ "23. **结构表示模型在 86 对子集上没有超过 L0b 参照（E07）**：graph5 折下最佳为 MACCS+RandomForest R² 0.1125 / MAE 0.9389、Morgan+SVR R² 0.0656 / MAE 0.9069；RDKit 描述符 SVR −0.0307、Morgan Tanimoto −0.0087；同一 86 对上的 L0b 参照 ridge α=10 R² 0.0514、SVR 0.0426。LOSO 下 L0b ExtraTrees 0.4259 仍最佳（MACCS ExtraTrees 0.3095、Morgan ridge 0.1861）。→ 纯结构表示（无物理信息）在该子集上不提供明显增益。",
+ "24. **有 SMILES 的 86 对子集比全 119 对难得多（E07 覆盖偏差）**：L0b ridge α=1 全 119 对 R² 0.4793，但在 86 对子集上仅 0.0023（α=10 时 0.0514）；缺 SMILES 的 33 对（17 个溶剂）承载了 L0b 可预测性的绝大部分。→ 只在有结构标识的子集上评估表示学习会引入覆盖偏差，必须用共同分母（同一 86 对上的 L0b 参照）比较。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -425,7 +429,21 @@ reg("V12-E13-NESTED-REDRAW-SUMMARY", "E13 nested CV + redraw summary JSON", "out
  "| L0b | elasticnet_a0.03 | 0.4724 ± 0.0695 [0.3152, 0.5682] | 1.1339 ± 0.0382 |",
  "| L0b | huber | 0.4359 ± 0.0652 [0.3394, 0.5995] | 1.0826 ± 0.0567 |",
  "| L0b | svr_C10 | 0.0998 ± 0.0255 [0.0428, 0.1426] | 1.1183 ± 0.0591 |", "",
- "→ **在 20 次按图分量分组的重抽中**：elasticnet > mean_baseline 出现 **20/20** 次（L0a 与 L0b 均是）；SVR > ridge 出现 **0/20** 次（L0a 与 L0b 均是）。→ 在“按图分量分组”的拆分族内，线性模型优于 SVR、优于均值基线的**排序是稳定的**，graph5 的结果不是一次幸运抽签；R² 的 SD 约 0.07–0.10（L0a/L0b 线性），说明 34 个簇下点估计本身有 ~±0.1 的拆分波动。→ 上一轮 LOSO 下 SVR/GP 反超的现象是**拆分类型（留一溶剂 vs 图分量分组）的效应，而不是随机分折的运气**。", ""]), encoding="utf-8")
+ "→ **在 20 次按图分量分组的重抽中**：elasticnet > mean_baseline 出现 **20/20** 次（L0a 与 L0b 均是）；SVR > ridge 出现 **0/20** 次（L0a 与 L0b 均是）。→ 在“按图分量分组”的拆分族内，线性模型优于 SVR、优于均值基线的**排序是稳定的**，graph5 的结果不是一次幸运抽签；R² 的 SD 约 0.07–0.10（L0a/L0b 线性），说明 34 个簇下点估计本身有 ~±0.1 的拆分波动。→ 上一轮 LOSO 下 SVR/GP 反超的现象是**拆分类型（留一溶剂 vs 图分量分组）的效应，而不是随机分折的运气**。", "",
+ "## 9. E07 结构表示模型（RDKit 描述符 / MACCS / Morgan）——覆盖偏差与共同分母", "",
+ "- 结构来源：`outputs/cross_repo_v1/export/MOLECULE_IDENTITY_MASTER.csv`（InChIKey → parent_smiles）。119 对面板的 **73 个唯一溶剂中 56 个有 SMILES（17 个缺失）→ 86/119 对两端都有 SMILES**；结果只在 86 对共同子集上报告，并在同一 86 对上给出 L0b 参照。",
+ "- 表示：RDKit 2D 描述符 39 个 → 对层面取 (mean, |diff|) 共 78 维；MACCS 167 位均值；Morgan count（半径 2，1024 位）均值；Morgan Tanimoto 相似度（1 维）。模型：Ridge(α=1,10)、ElasticNet(0.03)、SVR rbf C=10、RF、ExtraTrees。", "",
+ "| 表示（86 对子集，graph5 折） | 最佳模型 | R² | MAE |", "|---|---|---|---|",
+ "| MACCS 均值 (167) | RandomForest | **0.1125** | **0.9389** |",
+ "| Morgan count 半径2 (1024) | SVR C=10 | 0.0656 | 0.9069 |",
+ "| RDKit 描述符 mean+diff (78) | SVR C=10 | −0.0307 | 1.0150 |",
+ "| Morgan Tanimoto (1) | Ridge α=10 | −0.0087 | 1.0204 |",
+ "| **L0b 参照（同一 86 对）** | ridge α=10 | 0.0514 | 0.9957 |",
+ "| L0b 参照（同一 86 对） | SVR C=10 | 0.0426 | 0.9563 |",
+ "| L0b 参照（**全 119 对**，E03） | ridge α=1 | 0.4793 | 1.1707 |", "",
+ "- **覆盖偏差（重要）**：同一个 L0b ridge α=1 在全 119 对上 R² 0.4793，在 86 对（有 SMILES 的）子集上只有 **0.0023**（α=10 时 0.0514）。→ 缺少 SMILES 的 33 对（涉及 17 个溶剂）贡献了 L0b 可预测性的绝大部分；**只在有结构标识的子集上评估表示学习，会得到一个明显更难的样本，不能与全 119 对的 L0b 数字直接比较**。",
+ "- LOSO（86 对子集）：L0b ExtraTrees R² 0.4259 / MAE 0.7025 最佳；MACCS ExtraTrees 0.3095；L0b ElasticNet 0.2640；Morgan ridge α=10 0.1861；RDKit 描述符 ExtraTrees 0.0356。→ 即使在 LOSO 下，纯结构表示也没有超过同一子集上的 L0b 描述符参照。",
+ "- 尚未做：预训练分子表示、小 MLP、GNN；未做 3D 构象描述符；未对 17 个缺失溶剂补结构（需外部结构查询）；未做嵌套调参。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -473,7 +491,12 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                                "L0b_huber_r2": 0.4775, "L0b_huber_mae": 1.0651, "L0b_ridge_r2": 0.2951, "L0b_elasticnet_r2": 0.3184, "L0b_svr_r2": 0.0662},
                                                         "inner_MAE_selection_erases_apriori_L0b_ridge_elasticnet_advantage": True,
                                                         "fold_redraw_20": {"L0a_ridge_r2_mean_sd": [0.3009, 0.1023], "L0a_huber_r2_mean_sd": [0.2959, 0.0743], "L0a_huber_mae_mean_sd": [1.0802, 0.0359], "L0b_elasticnet_r2_mean_sd": [0.4724, 0.0695], "L0b_huber_r2_mean_sd": [0.4359, 0.0652], "L0b_svr_r2_mean_sd": [0.0998, 0.0255]},
-                                                        "ranking_stability": {"elasticnet_gt_mean_baseline": "20/20", "svr_gt_ridge": "0/20"}, "split_type_dominates_redraw_luck": True}},
+                                                        "ranking_stability": {"elasticnet_gt_mean_baseline": "20/20", "svr_gt_ridge": "0/20"}, "split_type_dominates_redraw_luck": True},
+                                 "E07": {"solvents_resolved": 56, "solvents_total": 73, "pairs_both_resolved": 86, "pairs_total": 119,
+                                         "graph5_best": {"representation": "maccs_mean", "model": "random_forest", "r2": 0.1125, "mae": 0.9389},
+                                         "graph5_morgan_svr": {"r2": 0.0656, "mae": 0.9069}, "graph5_rdkit_desc_svr_r2": -0.0307,
+                                         "L0b_reference_same86_graph5": {"ridge_a10_r2": 0.0514, "ridge_a1_r2": 0.0023, "svr_r2": 0.0426}, "L0b_full119_graph5_ridge_a1_r2": 0.4793,
+                                         "coverage_bias": "the 33 pairs without SMILES carry most of L0b predictability", "loso_best_same86": {"L0b_extra_trees_r2": 0.4259, "maccs_extra_trees_r2": 0.3095, "morgan_ridge_a10_r2": 0.1861}}},
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

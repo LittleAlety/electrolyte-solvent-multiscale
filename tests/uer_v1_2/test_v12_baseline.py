@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 51
+    assert len(rows) >= 53
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 19 and st["wp_counts"]["IN_PROGRESS"] == 3 and st["wp_counts"]["PARTIAL"] == 8
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 20 and st["wp_counts"]["IN_PROGRESS"] == 3 and st["wp_counts"]["PARTIAL"] == 8
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -410,3 +410,26 @@ def test_e13_nested_grouped_cv_and_fold_redraw_variance():
         assert s["ranking_stability_across_redraws"][fs]["frac_redraws_elasticnet_gt_mean"] == 1.0
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "21. **内层按 MAE 选超参" in neg and "22. **拆分类型比随机分折更重要" in neg
+
+
+def test_e07_rdkit_representations_and_coverage_bias():
+    rows = _csv(OUT / "q4/E07_RDKit_REPRESENTATIONS.csv")
+    assert len(rows) == 45 and len([r for r in rows if r["split"] == "graph5_subset86"]) == 27 and len([r for r in rows if r["split"] == "loso_subset86"]) == 18
+    g = {(r["representation"], r["model"], r["split"]): r for r in rows}
+    m = g[("maccs_mean", "random_forest", "graph5_subset86")]
+    assert m["r2"] == "0.1125" and m["mae"] == "0.9389" and m["n_features"] == "167"
+    assert g[("morgan2_1024_mean", "svr_C10", "graph5_subset86")]["r2"] == "0.0656" and g[("morgan2_1024_mean", "svr_C10", "graph5_subset86")]["mae"] == "0.9069"
+    assert g[("rdkit_desc_mean_diff", "svr_C10", "graph5_subset86")]["r2"] == "-0.0307" and g[("rdkit_desc_mean_diff", "svr_C10", "graph5_subset86")]["n_features"] == "78"
+    assert g[("morgan_tanimoto", "ridge_a10", "graph5_subset86")]["r2"] == "-0.0087"
+    assert g[("L0b_reference_same86", "ridge_a1", "graph5_subset86")]["r2"] == "0.0023" and g[("L0b_reference_same86", "ridge_a10", "graph5_subset86")]["r2"] == "0.0514"
+    assert g[("L0b_reference_same86", "extra_trees", "loso_subset86")]["r2"] == "0.4259" and g[("L0b_reference_same86", "extra_trees", "loso_subset86")]["mae"] == "0.7025"
+    assert g[("maccs_mean", "extra_trees", "loso_subset86")]["r2"] == "0.3095" and g[("morgan2_1024_mean", "ridge_a10", "loso_subset86")]["r2"] == "0.1861"
+    s = _j(OUT / "q4/E07_SUMMARY.json")
+    assert s["solvents_resolved"] == 56 and s["solvents_total_unique"] == 73 and len(s["solvents_missing"]) == 17
+    assert s["pairs_both_resolved"] == 86 and s["pairs_total"] == 119 and s["new_core_hours"] == 0.0
+    # coverage bias: same L0b ridge_a1 drops from 0.4793 (full 119) to 0.0023 on the 86-pair resolved subset
+    full = {(r["feature_set"], r["model"], r["split"]): r for r in _csv(OUT / "q4/E02_E03_BASELINES.csv")}
+    assert float(full[("L0b_pure_component_extended", "ridge_a1", "graph5")]["r2"]) == 0.4793
+    assert s["graph5"]["L0b_reference_same86|ridge_a1"]["r2"] == 0.0023 and s["graph5"]["maccs_mean|random_forest"]["r2"] == 0.1125
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "23. **结构表示模型在 86 对子集上没有超过 L0b 参照" in neg and "24. **有 SMILES 的 86 对子集比全 119 对难得多" in neg

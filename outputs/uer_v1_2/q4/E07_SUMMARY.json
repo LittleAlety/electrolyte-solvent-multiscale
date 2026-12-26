@@ -1,0 +1,287 @@
+{
+  "schema": "uer.v1_2.e07_rdkit/1.0",
+  "generated_at": "2026-12-26T13:41:15+08:00",
+  "seed": 20261226,
+  "solvents_resolved": 56,
+  "solvents_total_unique": 73,
+  "solvents_missing": [
+    "ATHHXGZTWNVVOU-UHFFFAOYSA-N",
+    "BMVXCPBXGZKUPN-UHFFFAOYSA-N",
+    "BSPCSKHALVHRSR-UHFFFAOYSA-N",
+    "HDGQICNBXPAKLR-UHFFFAOYSA-N",
+    "HQABUPZFAYXKJW-UHFFFAOYSA-N",
+    "JQVDAXLFBXTEQA-UHFFFAOYSA-N",
+    "LAIUFBWHERIJIH-UHFFFAOYSA-N",
+    "LPSXSORODABQKT-FIRGSJFUSA-N",
+    "NBRKLOOSMBRFMH-UHFFFAOYSA-N",
+    "OWBTYPJTUOEWEK-UHFFFAOYSA-N",
+    "PAFZNILMFXTMIY-UHFFFAOYSA-N",
+    "PLDWAJLZAAHOGG-UHFFFAOYSA-N",
+    "POAOYUHQDCAZBD-UHFFFAOYSA-N",
+    "PUPZLCDOIYMWBV-UHFFFAOYSA-N",
+    "QTBFPMKWQKYFLR-UHFFFAOYSA-N",
+    "WEHWNAOGRSTTBQ-UHFFFAOYSA-N",
+    "ZNQVEEAIQZEUHB-UHFFFAOYSA-N"
+  ],
+  "pairs_both_resolved": 86,
+  "pairs_total": 119,
+  "descriptors_used": [
+    "MolWt",
+    "MolLogP",
+    "TPSA",
+    "NumHDonors",
+    "NumHAcceptors",
+    "NumRotatableBonds",
+    "RingCount",
+    "NumAromaticRings",
+    "FractionCSP3",
+    "HeavyAtomCount",
+    "NumHeteroatoms",
+    "LabuteASA",
+    "BalabanJ",
+    "BertzCT",
+    "HallKierAlpha",
+    "Kappa1",
+    "Kappa2",
+    "Kappa3",
+    "Chi0v",
+    "Chi1v",
+    "Chi2v",
+    "Chi3v",
+    "Chi4v",
+    "Chi0n",
+    "Chi1n",
+    "Chi2n",
+    "Chi3n",
+    "Chi4n",
+    "MolMR",
+    "NHOHCount",
+    "NOCount",
+    "NumSaturatedRings",
+    "NumAliphaticRings",
+    "NumAromaticHeterocycles",
+    "NumAliphaticHeterocycles",
+    "NumSaturatedHeterocycles",
+    "NumSpiroAtoms",
+    "NumBridgeheadAtoms",
+    "NumAmideBonds"
+  ],
+  "graph5": {
+    "rdkit_desc_mean_diff|ridge_a1": {
+      "r2": -0.6648,
+      "mae": 1.5255,
+      "rmse": 2.4387
+    },
+    "rdkit_desc_mean_diff|ridge_a10": {
+      "r2": -0.0668,
+      "mae": 1.0753,
+      "rmse": 1.9522
+    },
+    "rdkit_desc_mean_diff|elasticnet_a0.03": {
+      "r2": -0.4152,
+      "mae": 1.2362,
+      "rmse": 2.2485
+    },
+    "rdkit_desc_mean_diff|svr_C10": {
+      "r2": -0.0307,
+      "mae": 1.015,
+      "rmse": 1.9188
+    },
+    "rdkit_desc_mean_diff|random_forest": {
+      "r2": -0.2824,
+      "mae": 1.1955,
+      "rmse": 2.1403
+    },
+    "rdkit_desc_mean_diff|extra_trees": {
+      "r2": -0.364,
+      "mae": 1.2499,
+      "rmse": 2.2074
+    },
+    "maccs_mean|ridge_a1": {
+      "r2": -0.9124,
+      "mae": 1.6206,
+      "rmse": 2.6137
+    },
+    "maccs_mean|ridge_a10": {
+      "r2": -0.3356,
+      "mae": 1.2486,
+      "rmse": 2.1843
+    },
+    "maccs_mean|elasticnet_a0.03": {
+      "r2": -0.3881,
+      "mae": 1.2649,
+      "rmse": 2.2268
+    },
+    "maccs_mean|svr_C10": {
+      "r2": 0.0479,
+      "mae": 0.9549,
+      "rmse": 1.8442
+    },
+    "maccs_mean|random_forest": {
+      "r2": 0.1125,
+      "mae": 0.9389,
+      "rmse": 1.7805
+    },
+    "maccs_mean|extra_trees": {
+      "r2": -0.0948,
+      "mae": 0.9621,
+      "rmse": 1.9776
+    },
+    "morgan2_1024_mean|ridge_a1": {
+      "r2": -1.3004,
+      "mae": 1.8093,
+      "rmse": 2.8667
+    },
+    "morgan2_1024_mean|ridge_a10": {
+      "r2": -0.6802,
+      "mae": 1.4267,
+      "rmse": 2.4499
+    },
+    "morgan2_1024_mean|elasticnet_a0.03": {
+      "r2": -0.6995,
+      "mae": 1.3738,
+      "rmse": 2.464
+    },
+    "morgan2_1024_mean|svr_C10": {
+      "r2": 0.0656,
+      "mae": 0.9069,
+      "rmse": 1.8271
+    },
+    "morgan2_1024_mean|random_forest": {
+      "r2": -0.0122,
+      "mae": 0.9765,
+      "rmse": 1.9015
+    },
+    "morgan2_1024_mean|extra_trees": {
+      "r2": -0.2398,
+      "mae": 1.0525,
+      "rmse": 2.1045
+    },
+    "morgan_tanimoto|ridge_a1": {
+      "r2": -0.0135,
+      "mae": 1.0323,
+      "rmse": 1.9028
+    },
+    "morgan_tanimoto|ridge_a10": {
+      "r2": -0.0087,
+      "mae": 1.0204,
+      "rmse": 1.8982
+    },
+    "morgan_tanimoto|elasticnet_a0.03": {
+      "r2": -0.0129,
+      "mae": 1.0295,
+      "rmse": 1.9022
+    },
+    "L0b_reference_same86|ridge_a1": {
+      "r2": 0.0023,
+      "mae": 1.0456,
+      "rmse": 1.8878
+    },
+    "L0b_reference_same86|ridge_a10": {
+      "r2": 0.0514,
+      "mae": 0.9957,
+      "rmse": 1.8408
+    },
+    "L0b_reference_same86|elasticnet_a0.03": {
+      "r2": 0.0016,
+      "mae": 1.0558,
+      "rmse": 1.8886
+    },
+    "L0b_reference_same86|svr_C10": {
+      "r2": 0.0426,
+      "mae": 0.9563,
+      "rmse": 1.8494
+    },
+    "L0b_reference_same86|random_forest": {
+      "r2": 0.019,
+      "mae": 1.0083,
+      "rmse": 1.872
+    },
+    "L0b_reference_same86|extra_trees": {
+      "r2": -0.0643,
+      "mae": 0.9605,
+      "rmse": 1.9499
+    }
+  },
+  "loso": {
+    "rdkit_desc_mean_diff|ridge_a10": {
+      "r2": -0.1633,
+      "mae": 1.0851
+    },
+    "rdkit_desc_mean_diff|elasticnet_a0.03": {
+      "r2": -0.2764,
+      "mae": 1.1661
+    },
+    "rdkit_desc_mean_diff|svr_C10": {
+      "r2": 0.0061,
+      "mae": 0.9282
+    },
+    "rdkit_desc_mean_diff|extra_trees": {
+      "r2": 0.0356,
+      "mae": 0.9701
+    },
+    "maccs_mean|ridge_a10": {
+      "r2": 0.052,
+      "mae": 1.0209
+    },
+    "maccs_mean|elasticnet_a0.03": {
+      "r2": 0.0458,
+      "mae": 0.9788
+    },
+    "maccs_mean|svr_C10": {
+      "r2": 0.1257,
+      "mae": 0.8983
+    },
+    "maccs_mean|extra_trees": {
+      "r2": 0.3095,
+      "mae": 0.8622
+    },
+    "morgan2_1024_mean|ridge_a10": {
+      "r2": 0.1861,
+      "mae": 0.9657
+    },
+    "morgan2_1024_mean|elasticnet_a0.03": {
+      "r2": 0.199,
+      "mae": 0.956
+    },
+    "morgan2_1024_mean|svr_C10": {
+      "r2": 0.1251,
+      "mae": 0.853
+    },
+    "morgan2_1024_mean|extra_trees": {
+      "r2": 0.0914,
+      "mae": 0.9349
+    },
+    "morgan_tanimoto|ridge_a10": {
+      "r2": 0.0138,
+      "mae": 1.0181
+    },
+    "morgan_tanimoto|elasticnet_a0.03": {
+      "r2": 0.0133,
+      "mae": 1.0223
+    },
+    "L0b_reference_same86|ridge_a10": {
+      "r2": 0.2592,
+      "mae": 0.9055
+    },
+    "L0b_reference_same86|elasticnet_a0.03": {
+      "r2": 0.264,
+      "mae": 0.9418
+    },
+    "L0b_reference_same86|svr_C10": {
+      "r2": 0.1789,
+      "mae": 0.8331
+    },
+    "L0b_reference_same86|extra_trees": {
+      "r2": 0.4259,
+      "mae": 0.7025
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Only 86 of 119 pairs have both components' SMILES in MOLECULE_IDENTITY_MASTER.csv (57 of 74 unique InChIKeys); 17 solvents unresolved -> results are on the 86-pair common subset, not the full panel.",
+    "Morgan/MACCS/descriptor models here are pair-symmetric (mean / |diff|) by construction; no atom-pair or 3D conformer descriptors.",
+    "Hyperparameters fixed a priori (Ridge alpha 1/10, ElasticNet 0.03, SVR C=10, RF/ET 300 trees); no nested tuning here.",
+    "SMILES come from the cross_repo_v1 export of the unified repo (parent_smiles), not from a new external structure lookup."
+  ]
+}
