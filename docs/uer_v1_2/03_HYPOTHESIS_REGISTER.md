@@ -1,6 +1,6 @@
 # UER v1.2 — 03 HYPOTHESIS REGISTER（12 条候选假说）
 
-生成时间：2026-12-26T18:01:29+08:00；来源 `registry/uer_v1_2/HYPOTHESIS_STATUS.csv`。
+生成时间：2026-12-26T18:05:28+08:00；来源 `registry/uer_v1_2/HYPOTHESIS_STATUS.csv`。
 
 | ID | 假说 | 状态 | 相关 WP | 主检验 |
 |---|---|---|---|---|

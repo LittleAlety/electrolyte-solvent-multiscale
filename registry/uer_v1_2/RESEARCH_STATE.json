@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T18:01:29+08:00",
+  "generated_at": "2026-12-26T18:05:28+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1308,6 +1308,72 @@
         ],
         "ci_exclusion_set_changes": true,
         "verdict": "E13's whole picture moves under unit correction: L0b huber's nested-CV advantage (0.4798) largely vanishes (0.4010) and L0a huber becomes the best nested model (0.3920); the redraw ranking flips (L0a up, L0b down, L0b huber SD 0.0621 -> 0.1031); the set of CI-excluding models changes (L0b huber loses its exclusion, L0a SVR gains it) -> even the statistical summary was unit-contaminated"
+      },
+      "E10_unit_corrected": {
+        "n_model_protocol_variant_rows": 48,
+        "n_sign_flips": 5,
+        "n_positive_to_nonpositive": 2,
+        "L0a_key_changes": {
+          "ridge_LOFO": [
+            -0.0128,
+            0.1065
+          ],
+          "EN_LOFO": [
+            -0.0026,
+            0.11
+          ],
+          "huber_LOFO": [
+            -0.0166,
+            0.0071
+          ],
+          "ridge_drop_largest": [
+            0.0727,
+            -0.0278
+          ],
+          "EN_drop_largest": [
+            0.0741,
+            -0.0062
+          ],
+          "SVR_graph5": [
+            0.1751,
+            0.2219
+          ]
+        },
+        "L0b_key_changes": {
+          "ridge_LOFO": [
+            -1.7113,
+            -2.0586
+          ],
+          "huber_LOFO": [
+            -1.1978,
+            -2.0965
+          ],
+          "EN_LOFO": [
+            -1.5534,
+            -1.4287
+          ],
+          "ridge_remove_formamide": [
+            0.0996,
+            0.0282
+          ],
+          "EN_remove_formamide": [
+            0.1062,
+            0.0549
+          ],
+          "huber_remove_formamide": [
+            0.171,
+            0.0304
+          ],
+          "huber_graph5": [
+            0.2068,
+            0.1419
+          ],
+          "SVR_remove_formamide": [
+            0.1691,
+            0.155
+          ]
+        },
+        "verdict": "the grouped-generalisation conclusions are unit-sensitive in BOTH directions: the L0a LOFO failures were partly a unit artefact (L0a ridge/EN/huber turn positive after correction) while the L0b LOFO collapse is REAL and WORSE (ridge -2.0586, huber -2.0965), and L0b remove-formamide falls below the 10% criterion (ridge 0.0282, EN 0.0549, huber 0.0304) -> the C4 single-component-removal failure for L0b is confirmed after unit correction"
       },
       "D02_volume_unit_final": {
         "a_side_units": {

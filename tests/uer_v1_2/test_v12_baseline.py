@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 112
+    assert len(rows) >= 115
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -1075,3 +1075,33 @@ def test_e13_unit_corrected_rerun():
     assert st["first_batch_results"]["D02_volume_unit_audit"]["E13_unit_corrected"]["nested_cv_shipped_to_resolved"]["L0b_huber"] == [0.4798, 0.401]
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "44. **E13 的统计摘要在单位修正后同样改变（E13 单位修正重跑）**" in neg
+
+
+def test_e10_unit_corrected_rerun():
+    d = _j(OUT / "q4/E10_UNIT_CORRECTED.json")
+    assert d["schema"] == "uer.v1_2.e10_unit_corrected/1.0" and d["n_pairs"] == 119 and d["new_core_hours"] == 0.0
+    assert len(d["comparison"]) == 48 and d["n_sign_flips"] == 5 and d["n_positive_to_nonpositive"] == 2
+    c = {(r["feature_set"], r["model"], r["protocol"]): r for r in d["comparison"]}
+    # L0a LOFO failures were partly a unit artefact -> they turn positive
+    assert abs(c[("L0a", "ridge_a1", "lofo")]["rel_mae_shipped"] + 0.0128) < 5e-4 and abs(c[("L0a", "ridge_a1", "lofo")]["rel_mae_resolved"] - 0.1065) < 5e-4
+    assert c[("L0a", "ridge_a1", "lofo")]["sign_flip"] is True
+    assert abs(c[("L0a", "elasticnet_a0.03", "lofo")]["rel_mae_resolved"] - 0.11) < 5e-4 and c[("L0a", "elasticnet_a0.03", "lofo")]["sign_flip"] is True
+    assert abs(c[("L0a", "huber", "lofo")]["rel_mae_resolved"] - 0.0071) < 5e-4 and c[("L0a", "huber", "lofo")]["sign_flip"] is True
+    # L0b LOFO collapse is real and worse
+    assert abs(c[("L0b", "ridge_a1", "lofo")]["rel_mae_shipped"] + 1.7113) < 5e-4 and abs(c[("L0b", "ridge_a1", "lofo")]["rel_mae_resolved"] + 2.0586) < 5e-4
+    assert c[("L0b", "ridge_a1", "lofo")]["sign_flip"] is False
+    assert abs(c[("L0b", "huber", "lofo")]["rel_mae_resolved"] + 2.0965) < 5e-4
+    # L0b remove-formamide edge falls below the 10% criterion
+    assert abs(c[("L0b", "ridge_a1", "remove_formamide")]["rel_mae_resolved"] - 0.0282) < 5e-4
+    assert abs(c[("L0b", "elasticnet_a0.03", "remove_formamide")]["rel_mae_resolved"] - 0.0549) < 5e-4
+    assert abs(c[("L0b", "huber", "remove_formamide")]["rel_mae_resolved"] - 0.0304) < 5e-4
+    # L0a improves on the main protocols
+    assert abs(c[("L0a", "ridge_a1", "loso")]["rel_mae_resolved"] - 0.1797) < 5e-4 and abs(c[("L0a", "svr_C10", "graph5")]["rel_mae_resolved"] - 0.2219) < 5e-4
+    assert len(_csv(OUT / "q4/E10_UNIT_CORRECTED.csv")) == 120 and len(_csv(OUT / "q4/E10_UNIT_CORRECTED_COMPARISON.csv")) == 48
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert "UNIT-CORRECTED E10 RE-RUN" in wp["V12-E10"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["E10_unit_corrected"]["n_sign_flips"] == 5
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["E10_unit_corrected"]["L0b_key_changes"]["ridge_remove_formamide"] == [0.0996, 0.0282]
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "45. **E10 的分组泛化结论在单位修正后朝相反方向改变（E10 单位修正重跑）**" in neg

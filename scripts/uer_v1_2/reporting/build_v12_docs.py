@@ -168,6 +168,9 @@ reg("V12-D03-VUNIT-RECOMPUTE-JSON", "D03 unit-corrected recomputation summary JS
 reg("V12-D03-VUNIT-GATE4", "D03 unit-corrected GATE-4 criteria for L0b (shipped vs resolved)", "outputs/uer_v1_2/q3/D03_VUNIT_GATE4.csv", "csv", "d03_vunit_recompute.py")
 reg("V12-E13-UNIT-CORRECTED", "E13 re-run on the unit-corrected panel (nested CV, redraws, cluster bootstrap, worst family)", "outputs/uer_v1_2/q4/E13_UNIT_CORRECTED.csv", "csv", "e13_unit_corrected.py")
 reg("V12-E13-UNIT-CORRECTED-JSON", "E13 unit-corrected re-run summary JSON", "outputs/uer_v1_2/q4/E13_UNIT_CORRECTED.json", "json", "e13_unit_corrected.py")
+reg("V12-E10-UNIT-CORRECTED", "E10 grouped generalisation re-run on the unit-corrected panel (48 model x protocol x variant rows)", "outputs/uer_v1_2/q4/E10_UNIT_CORRECTED.csv", "csv", "e10_unit_corrected.py")
+reg("V12-E10-UNIT-CORRECTED-JSON", "E10 unit-corrected summary JSON (sign flips, comparison table)", "outputs/uer_v1_2/q4/E10_UNIT_CORRECTED.json", "json", "e10_unit_corrected.py")
+reg("V12-E10-UNIT-CORRECTED-COMPARISON", "E10 unit-corrected shipped-vs-resolved comparison table (48 rows)", "outputs/uer_v1_2/q4/E10_UNIT_CORRECTED_COMPARISON.csv", "csv", "e10_unit_corrected.py")
 reg("V12-NOVELTY-ASSESSMENT-DRAFT", "Novelty assessment draft (Round 24, provisional)", "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md", "md", "hand-written")
 reg("V12-E08-BLOCK-ABLATION", "E08 physics-information block ablation (add-one / leave-one-out)", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv", "csv", "e08_block_ablation.py")
 reg("V12-E08-BLOCK-ABLATION-JSON", "E08 block ablation summary JSON", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json", "json", "e08_block_ablation.py")
@@ -340,6 +343,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "42. **单位判定已用独立参照（结构推导摩尔质量）确定并复现同一结论（D02）**：171 条（论文×组分）记录中 121 条 L/mol、50 条 cm3/mol，模糊 0 条、所选分支相对误差中位数 7×10⁻⁵；独立复现 L0b−L0a 差距解析后 Ridge 0.1729→0.0381、ElasticNet 0.1811→0.0851、Huber 0.1366→−0.0076（符号翻转）→ “L0b 的优势大部分是单位尺度假象”这一结论不再是启发式推断，而是被结构参照独立确认；解析后的 V 列只写入独立表，不修改 v1.1 冻结产物或 design06 输出；B005 仍 OPEN（需与原始来源逐篇核对）。",
  "43. **单位修正后 L0a 不劣于 L0b，已发布的 L0b 数字应读作受单位污染（D03 下游重算）**：重算脚本逐位复现已发布数字（L0b ridge 0.4793 / EN 0.4890 / huber 0.4577；L0a 0.3064/0.3079/0.3211；eps-only 0.3392）后，用解析后的 V 重算：L0b ridge 0.4246、EN 0.4553、huber 0.3838、SVR 0.1357，而 L0a ridge 0.3865、EN 0.3702、huber 0.3914、SVR 0.1363 → 更简单的 L0a 与 L0b 相当甚至更好；GATE-4（L0b ridge）原值 C1✓/C2✗/C3✗/C4✓ → 解析后 C4 亦✗（去 formamide 0.1646→0.0983、去最大残差 0.1343→0.1249），两种变体均 0 通过；逐对失败率 0.4118→0.3866。→ “L0b 扩展描述符带来增益”的解释不成立（至少在单位修正后），E03/E13/E14 中依赖 L0b 的结论需重述。",
  "44. **E13 的统计摘要在单位修正后同样改变（E13 单位修正重跑）**：嵌套分组 CV 下 L0b Huber 0.4798→0.4010（优势基本消失）、L0a Huber 0.3212→0.3920（成为最佳嵌套模型）；20 次分组重抽 R² L0a 全面上升（ridge 0.3515→0.4074）、L0b 全面下降（ridge 0.4500→0.4046、huber 0.4895→0.3814 且 SD 0.0621→0.1031）；绝对 ΔMAE 的 CI 不含 0 的模型集合也改变（L0b Huber 失去该性质，L0a SVR 新增该性质）→ 此前关于“哪个模型更稳健”的结论带有单位污染成分；两种变体下模型的相对 MAE 改善 CI 仍普遍跨 0。",
+ "45. **E10 的分组泛化结论在单位修正后朝相反方向改变（E10 单位修正重跑）**：48 个（模型×协议×变体）组合中 5 处符号翻转、2 处由正变非正；**L0a 的 LOFO 失败部分源于单位假象**（ridge −0.0128→+0.1065、EN −0.0026→+0.1100、huber −0.0166→+0.0071 转为正），而 **L0b 的 LOFO 崩溃是真实的且更严重**（ridge −1.7113→−2.0586、huber −1.1978→−2.0965），且 **L0b 的“去 formamide”优势跌破 10% 门槛**（ridge 0.0996→0.0282、EN 0.1062→0.0549、huber 0.1710→0.0304）→ C4（单一组分移除不得反转）对 L0b 在单位修正后依然失败；两组鲁棒性叙述都必须重写。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -766,7 +770,22 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "| SVR | 0.0938 → 0.1242 | 0.0897 → 0.1250 |", "",
  "→ 重抽图景同样翻转：**L0a 全面上升、L0b 全面下降**。", "",
  "**(c) 聚类 bootstrap（34 分量，B=2000）**：绝对 ΔMAE 的 95% CI 不含 0 的模型集合**也随单位修正改变**——原值：L0a huber（−0.3092 [−0.4936, −0.1131]）、L0b SVR（−0.2904 [−0.4804, −0.0797]）；修正后：L0a huber（−0.2979 [−0.5413, −0.0489]）、**L0a SVR 新增不含 0**（−0.3029 [−0.4834, −0.0927]）、而 **L0b Huber 失去该性质**（−0.2823 [−0.5818, 0.0343] → −0.1937 [−0.5044, 0.1399]）。", "",
- "→ **结论**：E13 的整体图景（嵌套优势、重抽排序、CI 排除集合）在单位修正后都发生变化，**说明此前这些统计摘要同样带有单位污染**；且无论哪个变体，模型相对改善的 CI 仍普遍跨 0。", ""]), encoding="utf-8")
+ "→ **结论**：E13 的整体图景（嵌套优势、重抽排序、CI 排除集合）在单位修正后都发生变化，**说明此前这些统计摘要同样带有单位污染**；且无论哪个变体，模型相对改善的 CI 仍普遍跨 0。", "",
+ "## 26. E10 在单位修正面板上的重跑（`E10_UNIT_CORRECTED.csv/.json`）——两组结论朝相反方向改变", "",
+ "同一套协议（graph5 / LOCO 34 分量 / LOSO 73 溶剂 / LOFO 7 主家族 / 去 4 对 formamide / 去最大残差分量）在解析后的 V 上重跑，相对 MAE 改善（原值 → 修正值）：", "",
+ "| 模型 | graph5 | LOCO | LOSO | LOFO | 去 formamide | 去最大残差分量 |", "|---|---|---|---|---|---|---|",
+ "| **L0a** ridge | 0.0692→0.0872 | 0.0972→0.1203 | 0.1530→0.1797 | **−0.0128→+0.1065** | 0.0617→0.1396 | **0.0727→−0.0278** |",
+ "| **L0a** EN | 0.0752→0.0968 | 0.0996→0.1290 | 0.1522→0.1861 | **−0.0026→+0.1100** | 0.0742→0.1401 | **0.0741→−0.0062** |",
+ "| **L0a** huber | 0.2265→0.2182 | 0.2381→0.2177 | 0.2478→0.2375 | **−0.0166→+0.0071** | 0.1231→0.1264 | 0.1935→0.1536 |",
+ "| **L0a** SVR | 0.1751→0.2219 | 0.1769→0.2287 | 0.4000→0.3960 | 0.1818→0.1848 | 0.1604→0.1834 | 0.0420→0.1075 |",
+ "| **L0b** ridge | 0.1424→0.1326 | 0.1863→0.1398 | 0.2822→0.2441 | **−1.7113→−2.0586** | **0.0996→0.0282** | 0.0359→0.0254 |",
+ "| **L0b** EN | 0.1505→0.1560 | 0.1894→0.1690 | 0.2882→0.2706 | −1.5534→−1.4287 | **0.1062→0.0549** | 0.0328→0.0416 |",
+ "| **L0b** huber | 0.2068→0.1419 | 0.2570→0.2204 | 0.2894→0.2738 | **−1.1978→−2.0965** | **0.1710→0.0304** | 0.1159→0.1030 |",
+ "| **L0b** SVR | 0.2127→0.2118 | 0.2350→0.2523 | 0.3669→0.3744 | −0.1694→−0.0994 | 0.1691→0.1550 | 0.1943→0.1287 |", "",
+ "48 个（模型 × 协议 × 变体）组合中 **5 处符号翻转、2 处由正变非正**。→ 两条结论朝**相反方向**改变：",
+ "- **L0a 的 LOFO 失败部分源于单位假象**：修正后 L0a ridge（−0.0128→+0.1065）、EN（−0.0026→+0.1100）、huber（−0.0166→+0.0071）全部转为正（即不再在留家族时崩溃）；反过来 L0a ridge/EN 的“去最大残差分量”由正转负。",
+ "- **L0b 的 LOFO 崩溃是真实的且更严重**：ridge −1.7113→**−2.0586**、huber −1.1978→**−2.0965**；且 **L0b 的“去 formamide”优势跌破 10% 门槛**（ridge 0.0996→0.0282、EN 0.1062→0.0549、huber 0.1710→0.0304）→ **C4（单一组分移除不得反转）在单位修正后对 L0b 依然失败，且更接近失败**。",
+ "- 净效果：**L0a 与 L0b 的鲁棒性此前都被高估**；两组鲁棒性叙述都必须重写为“单位修正后”的版本。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -918,6 +937,10 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                        "redraw_shipped_to_resolved": {"L0a_ridge": [0.3515, 0.4074], "L0a_EN": [0.3449, 0.3961], "L0a_huber": [0.3338, 0.3792], "L0a_SVR": [0.0938, 0.1242], "L0b_ridge": [0.45, 0.4046], "L0b_EN": [0.4504, 0.4169], "L0b_huber": [0.4895, 0.3814], "L0b_SVR": [0.0897, 0.125]},
                                        "ci_excluding_zero_models_shipped": ["L0a huber", "L0b SVR"], "ci_excluding_zero_models_resolved": ["L0a huber", "L0a SVR", "L0b SVR"], "ci_exclusion_set_changes": True,
                                        "verdict": "E13's whole picture moves under unit correction: L0b huber's nested-CV advantage (0.4798) largely vanishes (0.4010) and L0a huber becomes the best nested model (0.3920); the redraw ranking flips (L0a up, L0b down, L0b huber SD 0.0621 -> 0.1031); the set of CI-excluding models changes (L0b huber loses its exclusion, L0a SVR gains it) -> even the statistical summary was unit-contaminated"},
+                                 "E10_unit_corrected": {"n_model_protocol_variant_rows": 48, "n_sign_flips": 5, "n_positive_to_nonpositive": 2,
+                                                      "L0a_key_changes": {"ridge_LOFO": [-0.0128, 0.1065], "EN_LOFO": [-0.0026, 0.11], "huber_LOFO": [-0.0166, 0.0071], "ridge_drop_largest": [0.0727, -0.0278], "EN_drop_largest": [0.0741, -0.0062], "SVR_graph5": [0.1751, 0.2219]},
+                                                      "L0b_key_changes": {"ridge_LOFO": [-1.7113, -2.0586], "huber_LOFO": [-1.1978, -2.0965], "EN_LOFO": [-1.5534, -1.4287], "ridge_remove_formamide": [0.0996, 0.0282], "EN_remove_formamide": [0.1062, 0.0549], "huber_remove_formamide": [0.171, 0.0304], "huber_graph5": [0.2068, 0.1419], "SVR_remove_formamide": [0.1691, 0.155]},
+                                                      "verdict": "the grouped-generalisation conclusions are unit-sensitive in BOTH directions: the L0a LOFO failures were partly a unit artefact (L0a ridge/EN/huber turn positive after correction) while the L0b LOFO collapse is REAL and WORSE (ridge -2.0586, huber -2.0965), and L0b remove-formamide falls below the 10% criterion (ridge 0.0282, EN 0.0549, huber 0.0304) -> the C4 single-component-removal failure for L0b is confirmed after unit correction"},
                                  "D02_volume_unit_final": {"a_side_units": {"L/mol": 218, "cm3/mol": 150}, "b_side_units": {"L/mol": 215, "cm3/mol": 150, "unknown": 3},
                                                                  "n_curves_mixed_scale_pair": 3, "n_pairs_mixed_scale": 1, "n_solvents_with_two_scales_across_papers": 19, "n_solvents_total": 74,
                                                                  "upstream_is_faithful": True, "damage_mechanism": "feature columns V_a/V_b mix two populations 1000x apart; a single affine standardiser cannot undo a multiplicative 1000x difference; the scale flag is strongly associated with the target (mean|dev| 1.839 vs 0.860) and acts as an implicit paper/group indicator",
