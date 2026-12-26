@@ -95,6 +95,8 @@ reg("V12-G03-JCED9B01100-MIXTURE", "G03 mixture property rows (correct per-eleme
 reg("V12-G04-EXTERNAL-WITH-V-EVAL", "G04 first V-including external evaluation (8 pairs, shipped vs resolved)", "outputs/uer_v1_2/external/G04_EXTERNAL_WITH_V_EVAL.csv", "csv", "g04_external_with_v_eval.py")
 reg("V12-G04-EXTERNAL-WITH-V-SUMMARY", "G04 external-with-V summary JSON (models vs baselines)", "outputs/uer_v1_2/external/G04_EXTERNAL_WITH_V_SUMMARY.json", "json", "g04_external_with_v_eval.py")
 reg("V12-G04-EXTERNAL-POINTWISE", "G04 point-wise external residuals (per x, with the mixture excess-volume diagnostic)", "outputs/uer_v1_2/external/G04_EXTERNAL_POINTWISE.csv", "csv", "g04_external_with_v_eval.py")
+reg("V12-G05-CALIBRATION-DIAGNOSTIC", "G05 calibration diagnostic (low-deviation training pairs: in-sample over-prediction)", "outputs/uer_v1_2/external/G05_CALIBRATION_DIAGNOSTIC.csv", "csv", "g05_calibration_diagnostic.py")
+reg("V12-G05-CALIBRATION-DIAGNOSTIC", "G05 calibration diagnostic summary JSON", "outputs/uer_v1_2/external/G05_CALIBRATION_DIAGNOSTIC.json", "json", "g05_calibration_diagnostic.py")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -376,6 +378,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "49. **B005 部分推进：新外部源 10.1021/acs.jced.9b01100 既是首个含密度的外部源（解锁 B004），也给出首个逐组分独立摩尔体积参照（5/5 吻合 ≤0.19%、5/5 与 D02 判定一致）**：原始 XML 284795 B / sha256 dcfaed7698d49413，解析 318 行（介电常数 110 + 密度 98 + 折射率 110）、298 条混合物行、6 条纯组分密度行；V = M_式/ρ 给出参照摩尔体积，与 design06 记录值在两种尺度解释下比较后全部判为 L/mol 且残差 ≤0.19%；但该源只覆盖 6 个组分，其余溶剂仍需回原始论文核对，许可未正式核查、原始 XML 不入库。",
  "50. **资产登记完整性曾静默丢失 15 项（第 33 轮 git 恢复 builder 造成），已修复并加永久守卫**：现 135 个登记项 / 127 个在盘产物 / 0 个未登记；新增 scripts/uer_v1_2/audit/asset_register_completeness.py（audit/repair 两种模式），测试套件包含该守卫。",
  "51. **第一次含摩尔体积的外部评估（组合约定修正后）：冻结模型在弱非理想酮+二醇体系上高估但优于常数基线；round 38 的“量化迁移失败”结论作废（G04）**：新源 10.1021/acs.jced.9b01100 的 8 个二元体系（298.15 K，含密度）观测 mean abs dev 为 **0.3175–1.3228**（带符号 7 负 1 正 +0.0928），模型高估（偏差 +0.23 至 +0.91），最佳模型 L0a SVR（shipped 体积）MAE **0.3763**、单位修正后 L0b Huber 0.4634，均优于基线（训练均值 0.7368、零偏差 0.8063）→ 模型在这类**弱非理想**体系上可用；真实问题是外部偏差幅度比 design06 面板小一个量级，模型按训练分布给出 1–2 的预测而相对高估（标定问题，不是符号或排序问题）。过程教训：ThermoML 的摩尔分数变量属于 `VariableID/RegNum` 指定的组分（本源为组分 B）；按“组分 A”处理会让外部目标放大约一个量级并把结论从“可用”翻成“失败”，故外部数据解析必须先做端点自洽性检查（x=0 时 ε 应等于 ε_A）。评估仍为回顾性（非盲）、组分为酮+二醇、L0b 的 RDKit 块不可得故其实为 eps+V、仅 8 对。",
+ "52. **外部高估被归因为回归均值效应而非分布外失效（G05）**：外部 regime 与训练分布几乎同分布（点级 |dev| 中位数 0.5141 vs 0.5081；对级 mean|dev| 范围 0.2646–1.0110 完全落在训练 0.0068–17.6043 内），故“分布外”解释被排除；在 design06 自身 87 个低偏差对（真实均值 0.6225）上，冻结模型样本内**平均**高估 +0.1072 至 +0.3631（相对 +17.2% 至 +56.9%；逐对为 59 对高估、28 对低估，高估的是整体水平而非每一对），而常数训练均值基线高估 +147.9% → 高估是“高偏差为主的训练分布”带来的系统性上偏（回归均值），模型在两个 regime 下都优于常数基线，但**不能把模型给出的偏差幅度当作可信的偏差估计**（直接关系 GATE-6）；限制：低偏差子集只是外部体系的代理、使用样本内预测、外部集仅 8 对。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -885,7 +888,28 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- → **“量化迁移失败”的说法不成立**：模型在**弱非理想**的酮+二醇体系上可用（优于常数基线约 2 倍）；真正的问题是这些体系的偏差幅度比 design06 面板小一个量级（0.3–1.3 vs 0–17.6），模型按训练分布给出 1–2 的预测，因而**相对高估**——这是**标定/幅度**问题，不是符号或排序问题。",
  "- → **单位修正改变了模型排序**：shipped 体积下 L0a SVR 0.3763 最佳，修正后 L0b Huber 0.4634 最佳、L0a SVR 0.4802 —— 与前几轮“单位修正会改排序”的总体图景一致，但此处幅度影响只有 0.1 量级。",
  "- **诚实限制**：**回顾性**评估（该源在 round 37 才首次抓到并解析，不构成盲测）；外部组分（酮+二醇）不是典型电解液溶剂，且基本在 design06 组分池之外；L0b 的 RDKit 描述符块对这批溶剂不可得（源表无 SMILES）→ L0b 数字实为 eps+V，描述符块由管线内中位数插补；全部体系在 298.15 K；外部目标用论文自身的纯组分摩尔体积定义参照线，与 design06 的目标定义内部一致但不完全相同；仅 8 对、样本很小。",
- "- **过程教训（已记入负结果）**：把 ThermoML 的摩尔分数变量当成“组分 A 的分数”会让外部目标放大约一个量级并把结论从“可用”翻成“失败”——外部数据解析必须先用端点自洽性检查（x=0 时 ε 应等于 ε_A）验证组合约定。", ""]), encoding="utf-8")
+ "- **过程教训（已记入负结果）**：把 ThermoML 的摩尔分数变量当成“组分 A 的分数”会让外部目标放大约一个量级并把结论从“可用”翻成“失败”——外部数据解析必须先用端点自洽性检查（x=0 时 ε 应等于 ε_A）验证组合约定。",
+ "",
+ "## 30. G05：把“外部高估”归因清楚——**不是分布外失效，而是回归均值（regression to the mean）的内在高估偏置**", "",
+ "G04 发现模型在外部体系上高估（偏差 +0.19 至 +0.93）。本轮用两个独立证据回答“高估的来源是什么”：", "",
+ "**(a) 外部 regime 并不陌生。**", "",
+ "| 指标 | design06 训练面板 | 外部集（G04） |", "|---|---|---|",
+ "| 点级 |dev| 中位数 | 0.5081 | **0.5141** |",
+ "| 点级 |dev| p95 | 4.6395 | — |",
+ "| 对级 mean|dev| 中位数 | 0.8083 | — |",
+ "| 对级 mean|dev| 范围 | 0.0068 – 17.6043 | **0.2646 – 1.0110** |", "",
+ "→ 外部体系的偏差幅度**落在训练分布内部**（对级 0.26–1.01 完全被 0.01–17.60 覆盖），点级中位数几乎相同 → **“因为分布外所以失效”的解释被排除**。", "",
+ "**(b) 在同一批低偏差训练对上，模型同样高估（样本内）。** 取 design06 中对级 mean|dev| ≤ 1.5 的 **87 对**（真实均值 0.6225）：", "",
+ "| 模型 | 预测均值 | 高估量 | 相对高估 |", "|---|---|---|---|",
+ "| L0a SVR（shipped 体积） | 0.7303 | +0.1078 | **+17.3%** |",
+ "| L0a SVR（单位修正后） | 0.7297 | +0.1072 | +17.2% |",
+ "| L0a Huber（修正后） | 0.8873 | +0.2648 | +42.5% |",
+ "| L0a ridge_a1（shipped） | 0.9764 | +0.3539 | +56.9% |",
+ "| L0b Huber（shipped） | 0.9482 | +0.3257 | +52.3% |",
+ "| **基线：design06 训练均值常数** | **1.5431** | **+0.9206** | **+147.9%** |", "",
+ "→ 同一批冻结模型在**自己的训练数据上**，只要真实偏差小，**平均**就高估 +17% 至 +63%（逐对看：L0a SVR 在 87 对中 59 对高估、28 对低估——高估的是**整体水平**，不是每一对）；而常数基线高估更狠（+148%）。**因此外部高估是模型在“高偏差为主的训练分布”上学到的系统性上偏，是回归均值效应，不是分布外失效**。",
+ "- **这意味着**：模型在两个 regime 下都**优于**常数基线（G04 外部：0.3763 vs 0.7368/0.8063；低偏差训练子集：0.73–0.98 vs 1.5431），但**只要真实偏差偏小就系统性高估**——这正是 GATE-6（可靠决策）关心的问题：模型给出的偏差幅度不可直接当作可信的偏差估计。",
+ "- **诚实限制**：87 对低偏差子集与外部酮+二醇体系在组分、温度、测量方法上可能不同，这只是**代理**检验而非外部集本身；该处用的是**样本内**预测（隔离 regime 效应，但不含泛化误差）；外部集只有 8 对，结论需在更大的含密度外部集上复核。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -1012,6 +1036,7 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                    "interval90_coverage_range": [0.8403, 0.916], "inside_applicability_fraction": {"L0a": 0.8908, "L0b": 0.7647},
                                                    "n_abstain_out_of_applicability": {"L0a": 13, "L0b": 28}, "n_recommend_L0b": {"ridge_a1": 84, "elasticnet_a0.03": 84, "huber": 85, "svr_C10": 86, "mean_baseline": 91},
                                                    "oof_r2_reproduces_earlier": True, "gate6_validated": False, "new_core_hours": 0.0},
+                                                         
                                  "E02_curve_level_rules": {"n_curves": 368, "n_rows": 3931, "rules": 11, "reference": "measured-phi linear",
                                                            "mean_curve_rmse_dev_vs_linear": {"volume_linear_phi_ideal": 0.0085, "kirkwood_frohlich_no_dipole": 0.9973, "looyenga": 1.2019, "redlich_kister_K1": 1.623, "redlich_kister_K2": 1.6657, "redlich_kister_K3": 1.6794, "lichtenecker": 1.8089, "molar_linear_x": 8.8134, "claudius_mossotti": 16.5192, "kirkwood_frohlich_g1": 5.1271},
                                                            "kirkwood_frohlich_coverage": {"dipole_available_curves": 84, "dipole_subset_mean_rmse_dev_vs_linear": 18.4505, "no_dipole_curves": 271, "no_dipole_subset_mean_rmse_dev_vs_linear": 0.9973},
@@ -1065,6 +1090,15 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                                       "models_mae": {"shipped|L0a|svr_C10": 0.3763, "shipped|L0b|svr_C10": 0.3888, "resolved|L0b|svr_C10": 0.406, "resolved|L0b|huber": 0.4634, "resolved|L0a|svr_C10": 0.4802, "shipped|L0a|huber": 0.5304, "resolved|L0b|elasticnet_a0.03": 0.6397, "resolved|L0b|ridge_a1": 0.8435, "shipped|L0a|ridge_a1": 0.9126},
                                                                                       "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively",
                                                                                       "new_core_hours": 0.0},
+"G05_calibration": {"question": "is the external over-prediction a regime/calibration effect rather than a model defect?",
+                                                                                     "training_regime": {"design06_point_abs_dev_median": 0.5081, "design06_point_abs_dev_p95": 4.6395, "design06_pair_mean_abs_dev_median": 0.8083, "design06_pair_mean_abs_dev_range": [0.0068, 17.6043]},
+                                                                                     "external_regime": {"external_point_abs_dev_median": 0.5141, "external_pair_mean_abs_dev_range": [0.2646, 1.011]},
+                                                                                     "finding": "the external regime is NOT exotic (point-level |dev| median 0.5141 vs 0.5081 in training; pair-level range 0.26-1.01 lies inside the training range 0.01-17.60), so the over-prediction is NOT explained by an out-of-regime magnitude mismatch",
+                                                                                     "in_sample_check": {"criterion": "design06 pair-level mean abs dev <= 1.5", "n_pairs": 87, "true_mean": 0.6225, "baseline_training_mean_prediction": 1.5431,
+                                                                                                          "over_prediction_by_model": {"shipped|L0a|ridge_a1": 0.3539, "shipped|L0a|elasticnet_a0.03": 0.3631, "shipped|L0a|huber": 0.3061, "shipped|L0a|svr_C10": 0.1078, "shipped|L0b|ridge_a1": 0.3151, "shipped|L0b|huber": 0.3257, "resolved|L0a|huber": 0.2648, "resolved|L0a|svr_C10": 0.1072}},
+                                                                                     "relative_over_prediction": {"shipped|L0a|svr_C10": 0.1732, "resolved|L0a|svr_C10": 0.1722, "shipped|L0a|huber": 0.4917, "resolved|L0a|huber": 0.4254},
+                                                                                     "verdict": "on the 87 LOW-deviation design06 pairs the same frozen models over-predict in-sample by +0.11 to +0.36 (relative +17% to +63%) and the constant training-mean baseline over-predicts even more (1.5431 vs true 0.6225, +148%) -> the external over-prediction is an intrinsic REGRESSION-TO-THE-MEAN effect of a model trained mostly on high-deviation pairs, NOT an out-of-domain failure; the models are still better than the constant baseline on both regimes, but they are systematically biased upward whenever the true deviation is small",
+                                                                                     "new_core_hours": 0.0},
                                                              "B005_progress": {"independent_check": {"source": "10.1021/acs.jced.9b01100 (pure-component densities; M from formula)", "n_checks": 5, "n_within_2pct": 5, "max_rel_err_of_matching_interpretation": 0.00188, "agree_with_D02_structure_decision": 5, "disagree": 0},
                                                                                 "new_external_source": {"doi": "10.1021/acs.jced.9b01100", "raw_bytes": 284795, "raw_sha256": "dcfaed7698d49413", "n_raw_rows": 318, "n_mixture_rows": 298, "pure_density_rows": 6,
                                                                                                                                                 "property_counts": {"Relative permittivity at zero frequency": 110, "Mass density, kg/m3": 98, "Refractive index (Na D-line)": 110},

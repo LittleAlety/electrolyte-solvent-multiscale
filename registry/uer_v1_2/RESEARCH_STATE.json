@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T19:00:09+08:00",
+  "generated_at": "2026-12-26T19:16:50+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1566,6 +1566,50 @@
             "shipped|L0a|ridge_a1": 0.9126
           },
           "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively",
+          "new_core_hours": 0.0
+        },
+        "G05_calibration": {
+          "question": "is the external over-prediction a regime/calibration effect rather than a model defect?",
+          "training_regime": {
+            "design06_point_abs_dev_median": 0.5081,
+            "design06_point_abs_dev_p95": 4.6395,
+            "design06_pair_mean_abs_dev_median": 0.8083,
+            "design06_pair_mean_abs_dev_range": [
+              0.0068,
+              17.6043
+            ]
+          },
+          "external_regime": {
+            "external_point_abs_dev_median": 0.5141,
+            "external_pair_mean_abs_dev_range": [
+              0.2646,
+              1.011
+            ]
+          },
+          "finding": "the external regime is NOT exotic (point-level |dev| median 0.5141 vs 0.5081 in training; pair-level range 0.26-1.01 lies inside the training range 0.01-17.60), so the over-prediction is NOT explained by an out-of-regime magnitude mismatch",
+          "in_sample_check": {
+            "criterion": "design06 pair-level mean abs dev <= 1.5",
+            "n_pairs": 87,
+            "true_mean": 0.6225,
+            "baseline_training_mean_prediction": 1.5431,
+            "over_prediction_by_model": {
+              "shipped|L0a|ridge_a1": 0.3539,
+              "shipped|L0a|elasticnet_a0.03": 0.3631,
+              "shipped|L0a|huber": 0.3061,
+              "shipped|L0a|svr_C10": 0.1078,
+              "shipped|L0b|ridge_a1": 0.3151,
+              "shipped|L0b|huber": 0.3257,
+              "resolved|L0a|huber": 0.2648,
+              "resolved|L0a|svr_C10": 0.1072
+            }
+          },
+          "relative_over_prediction": {
+            "shipped|L0a|svr_C10": 0.1732,
+            "resolved|L0a|svr_C10": 0.1722,
+            "shipped|L0a|huber": 0.4917,
+            "resolved|L0a|huber": 0.4254
+          },
+          "verdict": "on the 87 LOW-deviation design06 pairs the same frozen models over-predict in-sample by +0.11 to +0.36 (relative +17% to +63%) and the constant training-mean baseline over-predicts even more (1.5431 vs true 0.6225, +148%) -> the external over-prediction is an intrinsic REGRESSION-TO-THE-MEAN effect of a model trained mostly on high-deviation pairs, NOT an out-of-domain failure; the models are still better than the constant baseline on both regimes, but they are systematically biased upward whenever the true deviation is small",
           "new_core_hours": 0.0
         },
         "B005_progress": {

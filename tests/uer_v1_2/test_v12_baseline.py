@@ -1251,3 +1251,35 @@ def test_asset_register_completeness_guard_and_g03_new_source():
     assert bp["independent_check"]["n_checks"] == 5 and bp["asset_register_completeness"]["n_unregistered"] == 0
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "49. **B005 部分推进：新外部源 10.1021/acs.jced.9b01100" in neg and "50. **资产登记完整性曾静默丢失 15 项" in neg and "51. **第一次含摩尔体积的外部评估" in neg
+
+
+def test_g05_calibration_diagnostic():
+    d = _j(OUT / "external/G05_CALIBRATION_DIAGNOSTIC.json")
+    assert d["schema"] == "uer.v1_2.g05_calibration_diagnostic/1.0" and d["new_core_hours"] == 0.0
+    tr = d["training_regime"]; ex = d["external_regime"]
+    assert abs(tr["design06_point_abs_dev_median"] - 0.5081) < 5e-4 and abs(ex["external_point_abs_dev_median"] - 0.5141) < 5e-4
+    assert tr["design06_pair_mean_abs_dev_range"] == [0.0068, 17.6043] and ex["external_pair_mean_abs_dev_range"] == [0.2646, 1.011]
+    low = d["low_deviation_training_subset"]
+    assert low["n_pairs"] == 87 and abs(low["true_mean_abs_dev_mean"] - 0.6225) < 5e-4 and abs(low["baseline_training_mean_prediction"] - 1.5431) < 5e-4
+    op = d["over_prediction_on_low_deviation_training_pairs"]
+    assert abs(op["shipped|L0a|svr_C10"]["over_prediction"] - 0.1078) < 5e-4
+    assert abs(op["shipped|L0a|ridge_a1"]["over_prediction"] - 0.3539) < 5e-4
+    assert abs(op["resolved|L0a|svr_C10"]["over_prediction"] - 0.1072) < 5e-4
+    assert all(v["over_prediction"] > 0 for v in op.values())          # every model over-predicts the low-deviation regime
+    assert low["baseline_training_mean_prediction"] > max(v["predicted_mean"] for v in op.values())  # models beat the constant baseline
+    assert "regression" in d["verdict"].lower() or "regr" in d["verdict"].lower()
+    rows = _csv(OUT / "external/G05_CALIBRATION_DIAGNOSTIC.csv")
+    assert len(rows) == 87
+    over = [float(r["pred_shipped_L0a_svr_C10"]) - float(r["true_mean_abs_dev"]) for r in rows]
+    assert sum(over) / len(over) > 0.1                      # the AGGREGATE over-prediction is positive
+    assert sum(1 for o in over if o > 0) == 59 and sum(1 for o in over if o <= 0) == 28   # per pair: 59 over, 28 under
+    # the pointwise external table must be consistent with the corrected composition convention
+    pw = _csv(OUT / "external/G04_EXTERNAL_POINTWISE.csv")
+    assert len(pw) > 80 and all(float(r["abs_dev"]) <= float(r["eps_mix"]) + 1e-9 for r in pw)
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    g5 = st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["G05_calibration"]
+    assert g5["in_sample_check"]["n_pairs"] == 87 and g5["new_core_hours"] == 0.0 and g5["external_regime"]["external_point_abs_dev_median"] == 0.5141
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "52. **外部高估被归因为回归均值效应而非分布外失效（G05）**" in neg
+    fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
+    assert "## 30. G05：把“外部高估”归因清楚" in fb

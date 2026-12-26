@@ -121,6 +121,30 @@ for (ra, rb), g in eps_mix.groupby(["reg_a", "reg_b"]):
                 rec[f"err_{variant}_{fs}_{kind}"] = round(pred - obs, 4)
     rows.append(rec)
 ev = pd.DataFrame(rows); ev.to_csv(OUT / "G04_EXTERNAL_WITH_V_EVAL.csv", index=False)
+# point-wise residuals with the mixture excess-volume diagnostic (composition convention resolved per pair)
+pw = []
+for (ra, rb), g in eps_mix.groupby(["reg_a", "reg_b"]):
+    a = P.loc[ra]; b = P.loc[rb]
+    if not np.isfinite(a.V_L_per_mol) or not np.isfinite(b.V_L_per_mol): continue
+    gd = dens_mix[(dens_mix.reg_a == ra) & (dens_mix.reg_b == rb)].set_index("x")["value"].to_dict()
+    Va, Vb = float(a.V_L_per_mol), float(b.V_L_per_mol)
+    xref = g.x_is_mole_fraction_of_reg.dropna().unique(); xref = int(xref[0]) if len(xref) else None
+    for r in g.itertuples():
+        if r.x is None or not np.isfinite(r.x): continue
+        x_B = float(r.x) if xref == rb else (1.0 - float(r.x)); x_A = 1.0 - x_B
+        phi = x_A * Va / (x_A * Va + x_B * Vb)
+        ref = phi * float(a.eps_pure) + (1 - phi) * float(b.eps_pure)
+        rho = gd.get(r.x, np.nan); Vmix = np.nan; Vex = np.nan
+        if np.isfinite(rho):
+            Mbar = x_A * float(a.M_g_per_mol) + x_B * float(b.M_g_per_mol)
+            Vmix = Mbar / rho
+            Videal = x_A * Va + x_B * Vb
+            Vex = (Vmix - Videal) / Videal
+        pw.append({"pair": f"{a['name']} + {b['name']}", "reg_a": int(ra), "reg_b": int(rb), "x_reg": xref, "x": r.x, "x_A": x_A, "x_B": x_B,
+                   "eps_mix": r.value, "phi": phi, "dev": float(r.value) - ref, "abs_dev": abs(float(r.value) - ref),
+                   "eps_unc": r.expanded_uncertainty, "rho_mix": rho, "V_mix_from_rho": Vmix, "V_excess_rel": Vex,
+                   "temperature_K": r.temperature_K, "source": DOI})
+pd.DataFrame(pw).to_csv(OUT / "G04_EXTERNAL_POINTWISE.csv", index=False)
 def met(col, obscol="observed_mean_abs_dev"):
     e = (ev[col] - ev[obscol]).abs()
     return {"mae": round(float(e.mean()), 4), "rmse": round(float(np.sqrt((e ** 2).mean())), 4), "bias": round(float((ev[col] - ev[obscol]).mean()), 4), "n_pairs": int(len(ev))}
