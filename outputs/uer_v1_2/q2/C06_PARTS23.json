@@ -1,0 +1,65 @@
+{
+  "schema": "uer.v1_2.c06_parts23/1.0",
+  "jobs": {
+    "stability": "5407123 (StabPerform, def2-TZVP)",
+    "roks": "5407055 (ROKS, def2-TZVP)",
+    "dme_tzvpd": "5407234"
+  },
+  "derived": {
+    "roks_vs_uks_radical": {
+      "trans": {
+        "E_roks_Eh": -692.817019351269,
+        "E_uks_Eh": -692.817053198238,
+        "delta_meV": 0.921
+      },
+      "cis": {
+        "E_roks_Eh": -692.81830919132,
+        "E_uks_Eh": -692.818335040122,
+        "delta_meV": 0.703
+      }
+    },
+    "scf_stability": {
+      "trans_cat_stab": {
+        "terminated": true,
+        "stable_line": "The lowest eigenvalue of the stability matrix of 2.176e-01 indicates that the wavefunction is stable",
+        "neg_eigenvalues": "",
+        "energy_Eh": -692.779593618024
+      },
+      "trans_rad_stab": {
+        "terminated": false,
+        "stable_line": "* The wavefunction in try  1/ 5 is unstable.     *",
+        "neg_eigenvalues": "",
+        "energy_Eh": NaN
+      },
+      "cis_cat_stab": {
+        "terminated": true,
+        "stable_line": "The lowest eigenvalue of the stability matrix of 2.176e-01 indicates that the wavefunction is stable",
+        "neg_eigenvalues": "",
+        "energy_Eh": -692.779667861755
+      },
+      "cis_rad_stab": {
+        "terminated": true,
+        "stable_line": "The lowest eigenvalue of the stability matrix of 1.540e-02 indicates that the wavefunction is stable",
+        "neg_eigenvalues": "",
+        "energy_Eh": -692.81833504012
+      }
+    },
+    "dme_cn4_basis_shift": {
+      "dme_cn4_relaxed": {
+        "E_rad_tzvpd_Eh": -625.751482768819,
+        "E_cat_tzvpd_Eh": -625.714926333007,
+        "E_diff_tzvpd_eV": -0.99475,
+        "E_diff_tzvp_eV": -0.90401,
+        "basis_shift_eV": -0.09074
+      },
+      "dme_cn4_vertical": {
+        "E_rad_tzvpd_Eh": -625.758100586506,
+        "E_cat_tzvpd_Eh": -625.72577552015,
+        "E_diff_tzvpd_eV": -0.87961,
+        "E_diff_tzvp_eV": 0.04079,
+        "basis_shift_eV": -0.9204
+      }
+    }
+  },
+  "n_rows": 10
+}

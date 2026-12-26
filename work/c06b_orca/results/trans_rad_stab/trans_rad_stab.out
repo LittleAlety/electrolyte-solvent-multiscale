@@ -1,0 +1,1901 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                             #,                                      
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                           #######                                   
+                                          #########,                                 
+                                    ,,,#################,,,,                        
+                              ,,#################################,,                 
+                         ,,###########################################,,            
+                      ,##########################################, ''#####,         
+                   ,##############################################,,   '####,       
+                 ,##################################################,,,,####,      
+               ,###########''''            ''''###############################      
+             ,#####''   ,,,,###########,,,,          '''####'''          '####      
+           ,##' ,,,,###########################,,,                        '##       
+          ' ,,###''''                  '''############,,,                           
+        ,,##''                                '''############,,,,       ,,,,,###''  
+     ,##''                                            '''######################'''   
+    '                                                           ''''####''''         
+             ,#######,   #######,   ,#######,      ##          #########            
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#              ,##'            
+            ##       ##  ##   ,#'  ##            #'  '#            ,##'             
+            ##       ##  #######   ##           ,######,          ,##'              
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,        ,##'               
+             '#######'   ##     ##  '#######'  #'      '#        ##'                
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 7.0.0  -  RELEASE   -
+                                (GIT: $a31a3a38$)
+                          ($2026-11-30 13:56:33 +0100$)
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Susceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
+  Pauline Colinet        : FMM embedding                                 
+  Dipayan Datta          : RHF DLPNO-CCSD density                        
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
+  Ingolf Harden          : AUTO-CI MPn and infrastructure                
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
+  Lee Huntington         : MR-EOM, pCC                                   
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT, UHF-CCSDTQ 
+  Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
+  Axel Koslowski         : Symmetry handling                             
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
+  Spencer Leger          : CASSCF response                               
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
+  Hagen Neugebauer       : wr2SCAN, Native XTB                           
+  Dimitrios Pantazis     : SARC Basis sets                               
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
+  Petra Pikulova         : Analytic Raman intensities                    
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
+  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
+  Christoph Reimann      : Effective Core Potentials                     
+  Marius Retegan         : Local ZFS, SOC                                
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
+  Barbara Sandhoefer     : DKH picture change effects                    
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Kantharuban Sivalingam : AUTOCI/CASSCF, NEVPT2/3/4/x(SD), FIC-MRCI/CEPA, RIC-MRCC.
+  Bernardo de Souza      : ESD, SOC TD-DFT                               
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
+  Van Anh Tran           : RI-MP2 g-tensors                              
+  Willem Van den Heuvel  : Paramagnetic NMR                              
+  Zikuan Wang            : NOTCH, Electric field optimization            
+  Frank Wennmohs         : Technical directorship and infrastructure     
+  Hang Xu                : AUTO-CI-Response properties                   
+                                                                         
+[FACCTs GmbH]                                                            
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Benjamin Helmich-Paris, Hagen Neugebauer, 
+  Anastasios Papadopoulos, Gianluca Regni, Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev          
+                                                                         
+  APM, various basis sets, CI-OPT, improved COSX, CrystalPrep, DHS,
+  DLPNO-Multilevel, DOCKER, DRACO, ESD updates, ExtOpt, Fragmentator,
+  FCIDUMP export/import, GIC, GOAT, IRC, LR-CPCM, L-BFGS, MBIS,
+  TDA-TDDFT Hessian, meta-GGA TD-DFT gradient, ML-optimized integration grids,
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10),
+  2- and 3-layer ONIOM, openCOSMO-RS interface, Orbital entropy, PSA,
+  Property file improvements, QDPT Driver improvements, QMMM, Crystal-QMMM,
+  RESP, rigid body optimization, SKALA interface, SF, symmetry and pop. for TD-DFT,
+  various functionals, SOLVATOR, SURFF, Wall Potentials
+                                                                         
+[Other institutions]                                                     
+  V. Asgeirsson                 : NEB                                           
+  Christoph Bannwarth           : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
+  Giovanni Bistoni              : ETS/NOCV, ADLD/ADEX, COVALED                  
+  Martin Brehm                  : Molecular dynamics                            
+  Ronald Cardenas               : ETS/NOCV                                      
+  Martina Colucci               : COVALED                                       
+  Sebastian Ehlert              : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
+  Robin Feldmann (Reiher Group) : Pilot Python RIC-MRCC                         
+  Marvin Friede                 : D4 for Fr, Ra, Ac-Lr                          
+  Lars Goerigk                  : TD-DFT with DH, B97 family of functionals     
+  Stefan Grimme                 : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
+  Waldemar Hujo                 : DFT-NL                                        
+  H. Jonsson                    : NEB                                           
+  Holger Kruse                  : gCP                                           
+  Marcel Mueller                : wB97X-3c, vDZP basis set                      
+  Gianluca Regni                : ADLD/ADEX                                     
+  Tobias Risthaus               : pre 6.0 range-separated hybrid DFT and stability analysis
+  Kalman Szenes (Reiher Group)  : Wick&d interface, Spin-adapted RIC-MRCC       
+  Lukas Wittmann                : k-MP2, wr2SCAN, r2SCAN-DHs, SvdW-DROP, Isodensity-DROP, GOSTSHYP, PV, IEF-PCM, D-PCM, SS(V)PE, LPB, SLIC, Nonlocal-PCM
+                                                                         
+We gratefully acknowledge several colleagues who have allowed us to      
+interface, adapt or use parts of their codes:                            
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
+  Ulf Ekstrom                                   : XCFun DFT Library      
+  Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
+  Simon Mueller                                 : openCOSMO-RS                            
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
+  Liviu Ungur et al                             : ANISO software                          
+  Lukas Wittmann                                : Modular and Open-source Implicit Solvation Toolkit (MOIST)
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 7.1.2
+ For citations please refer to: https://libxc.gitlab.io
+
+ Your ORCA version has been built with moist version: 1.2.1-alpha
+ For citations please refer to: https://github.com/lukaswittmann/moist
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.34  USE64BITINT DYNAMIC_ARCH NO_AFFINITY USE_LOCKING Haswell SINGLE_THREADED
+        Core in use  :  Haswell
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+  ***********************************
+  * Starting time: Sat Dec 26 23:58:21 2026
+  * Host name:     n0334
+  * Process ID:    2440615
+  * Working dir.:  /project/pengqihang/uer_v1_2/c06b_stab2/trans_rad_stab
+  ***********************************
+
+NOTE: MaxCore=3000 MB was set to SCF,MP2,MDCI,CIPSI,MRCI,RASCI and CIS
+      => If you want to overwrite this, your respective input block should be placed after the MaxCore statement
+
+
+***************************************
+The coordinates will be read from file: geom_trans.xyz
+***************************************
+
+
+Your calculation utilizes the atom-pairwise dispersion correction
+based on EEQ partial charges (D4)
+
+
+Your calculation utilizes the SMD solvation module
+Please cite in your paper:
+Marenich, A. V.; Cramer, C. J.; Truhlar, D. G. J. Phys. Chem. B 2009, 113, 6378 
+
+Warning: RI is on but no J-basis has been assigned. Assigning Def2/J (nothing to worry about!)
+================================================================================
+
+----- Orbital basis set information -----
+Your calculation utilizes the basis: def2-TZVP
+   F. Weigend and R. Ahlrichs, Phys. Chem. Chem. Phys. 7, 3297 (2005).
+
+----- AuxJ basis set information -----
+Your calculation utilizes the auxiliary basis: def2/J
+   H-Rn: F. Weigend, Phys. Chem. Chem. Phys. 8, 1057 (2006).
+   Fr-Lr: K. Eichkorn, F. Weigend, O. Treutler, R. Ahlrichs; Theor. Chem. Acc. 97, 119 (1997).
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+WARNING: your system is open-shell and RHF/RKS was chosen
+  ===> : WILL SWITCH to UHF/UKS
+
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = trans_rad_stab.inp
+|  1> ! wB97X-D4 def2-TZVP TightSCF SlowConv SMD(acetonitrile) 
+|  2> %maxcore 3000
+|  3> %pal nprocs 8 end
+|  4> %scf
+|  5>   MaxIter 500 
+|  6>   STABPERFORM true
+|  7> end
+|  8> * xyzfile 0 2 geom_trans.xyz
+|  9>                          ****END OF INPUT****
+================================================================================
+
+                       ****************************
+                       * Single Point Calculation *
+                       ****************************
+
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  O      3.177915    0.835335   -0.471673
+  C      2.146274    0.250785   -0.203047
+  O      2.068662   -1.056949   -0.030178
+  C      0.670631   -1.429253    0.117694
+  C      0.003379   -0.092337    0.417798
+  O      0.988576    0.866415   -0.055627
+  H      0.593434   -2.147358    0.930259
+  H      0.343566   -1.870991   -0.823312
+  H     -0.919889    0.067294   -0.133573
+  H     -0.145090    0.083184    1.483051
+  Li     4.960003    0.458910   -0.772489
+  O      6.453746   -0.571847   -0.416352
+  C      6.724546   -1.651825    0.071804
+  O      7.962663   -2.081467    0.225612
+  C      7.927519   -3.462513    0.679277
+  C      6.491160   -3.614714    1.164729
+  O      5.816412   -2.511138    0.500348
+  H      8.668714   -3.581802    1.465539
+  H      8.161473   -4.098354   -0.174320
+  H      6.019573   -4.542017    0.849250
+  H      6.383875   -3.470728    2.239602
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB      ZA    FRAG     MASS         X           Y           Z
+   0 O     8.0000    0    15.999    6.005389    1.578554   -0.891333
+   1 C     6.0000    0    12.011    4.055870    0.473915   -0.383704
+   2 O     8.0000    0    15.999    3.909205   -1.997344   -0.057027
+   3 C     6.0000    0    12.011    1.267309   -2.700897    0.222409
+   4 C     6.0000    0    12.011    0.006385   -0.174492    0.789524
+   5 O     8.0000    0    15.999    1.868137    1.637286   -0.105120
+   6 H     1.0000    0     1.008    1.121428   -4.057919    1.757934
+   7 H     1.0000    0     1.008    0.649245   -3.535661   -1.555835
+   8 H     1.0000    0     1.008   -1.738338    0.127166   -0.252417
+   9 H     1.0000    0     1.008   -0.274180    0.157195    2.802560
+  10 Li    3.0000    0     6.941    9.373048    0.867214   -1.459793
+  11 O     8.0000    0    15.999   12.195813   -1.080635   -0.786791
+  12 C     6.0000    0    12.011   12.707551   -3.121497    0.135691
+  13 O     8.0000    0    15.999   15.047253   -3.933403    0.426346
+  14 C     6.0000    0    12.011   14.980840   -6.543201    1.283647
+  15 C     6.0000    0    12.011   12.266514   -6.830820    2.201020
+  16 O     8.0000    0    15.999   10.991426   -4.745364    0.945521
+  17 H     1.0000    0     1.008   16.381496   -6.768625    2.769467
+  18 H     1.0000    0     1.008   15.422948   -7.744767   -0.329417
+  19 H     1.0000    0     1.008   11.375344   -8.583167    1.604849
+  20 H     1.0000    0     1.008   12.063775   -6.558726    4.232234
+
+--------------------------------
+INTERNAL COORDINATES (ANGSTROEM)
+--------------------------------
+ O      0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     1.215787915011     0.00000000     0.00000000
+ O      2   1   0     1.321391670585   123.68134728     0.00000000
+ C      3   2   1     1.454292983175   108.85185142   186.73233842
+ C      4   3   2     1.524018674194   102.49383077   343.65152366
+ O      2   1   3     1.319468838730   123.01519466   180.02121402
+ H      4   3   2     1.087150510949   108.26177240   223.26600534
+ H      4   3   2     1.089768942831   107.72716295   103.30426410
+ H      5   4   3     1.087159170712   113.62555661   135.73291714
+ H      5   4   3     1.089777005570   113.16753299   263.34545815
+ Li     1   2   3     1.846083729998   139.20812865     0.19617905
+ O     11   1   2     1.849476154276   149.53317220   326.97361923
+ C     12  11   1     1.215722198596   138.79166943    17.98966326
+ O     13  12  11     1.319539010235   123.02824529   182.80237508
+ C     14  13  12     1.454074699022   108.84058671   186.97851970
+ C     15  14  13     1.523797172736   102.53551681   343.29913910
+ O     13  12  11     1.321657114205   123.69168726     2.80339582
+ H     15  14  13     1.087110406556   108.26386204   222.88208602
+ H     15  14  13     1.089796252772   107.73312382   102.93212022
+ H     16  15  14     1.087111477641   113.68159178   135.98720521
+ H     16  15  14     1.089767014722   113.19290223   263.65626976
+
+---------------------------
+INTERNAL COORDINATES (A.U.)
+---------------------------
+ O      0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     2.297506196302     0.00000000     0.00000000
+ O      2   1   0     2.497068373050   123.68134728     0.00000000
+ C      3   2   1     2.748215456684   108.85185142   186.73233842
+ C      4   3   2     2.879977917209   102.49383077   343.65152366
+ O      2   1   3     2.493434747443   123.01519466   180.02121402
+ H      4   3   2     2.054416732046   108.26177240   223.26600534
+ H      4   3   2     2.059364851203   107.72716295   103.30426410
+ H      5   4   3     2.054433096627   113.62555661   135.73291714
+ H      5   4   3     2.059380087572   113.16753299   263.34545815
+ Li     1   2   3     3.488592669983   139.20812865     0.19617905
+ O     11   1   2     3.495003422800   149.53317220   326.97361923
+ C     12  11   1     2.297382010276   138.79166943    17.98966326
+ O     13  12  11     2.493567352370   123.02824529   182.80237508
+ C     14  13  12     2.747802959415   108.84058671   186.97851970
+ C     15  14  13     2.879559340115   102.53551681   343.29913910
+ O     13  12  11     2.497569988795   123.69168726     2.80339582
+ H     15  14  13     2.054340945728   108.26386204   222.88208602
+ H     15  14  13     2.059416459513   107.73312382   102.93212022
+ H     16  15  14     2.054342969783   113.68159178   135.98720521
+ H     16  15  14     2.059361207606   113.19290223   263.65626976
+
+---------------------
+BASIS SET INFORMATION
+---------------------
+There are 4 groups of distinct atoms
+
+ Group   1 Type O   : 11s6p2d1f contracted to 5s3p2d1f pattern {62111/411/11/1}
+ Group   2 Type C   : 11s6p2d1f contracted to 5s3p2d1f pattern {62111/411/11/1}
+ Group   3 Type H   : 5s1p contracted to 3s1p pattern {311/1}
+ Group   4 Type Li  : 11s3p contracted to 5s3p pattern {62111/111}
+
+Atom   0O    basis set group =>   1
+Atom   1C    basis set group =>   2
+Atom   2O    basis set group =>   1
+Atom   3C    basis set group =>   2
+Atom   4C    basis set group =>   2
+Atom   5O    basis set group =>   1
+Atom   6H    basis set group =>   3
+Atom   7H    basis set group =>   3
+Atom   8H    basis set group =>   3
+Atom   9H    basis set group =>   3
+Atom  10Li   basis set group =>   4
+Atom  11O    basis set group =>   1
+Atom  12C    basis set group =>   2
+Atom  13O    basis set group =>   1
+Atom  14C    basis set group =>   2
+Atom  15C    basis set group =>   2
+Atom  16O    basis set group =>   1
+Atom  17H    basis set group =>   3
+Atom  18H    basis set group =>   3
+Atom  19H    basis set group =>   3
+Atom  20H    basis set group =>   3
+---------------------------------
+AUXILIARY/J BASIS SET INFORMATION
+---------------------------------
+There are 4 groups of distinct atoms
+
+ Group   1 Type O   : 12s5p4d2f1g contracted to 6s4p3d1f1g pattern {711111/2111/211/2/1}
+ Group   2 Type C   : 12s5p4d2f1g contracted to 6s4p3d1f1g pattern {711111/2111/211/2/1}
+ Group   3 Type H   : 5s2p1d contracted to 3s1p1d pattern {311/2/1}
+ Group   4 Type Li  : 12s5p4d2f1g contracted to 6s4p3d1f1g pattern {711111/2111/211/2/1}
+
+Atom   0O    basis set group =>   1
+Atom   1C    basis set group =>   2
+Atom   2O    basis set group =>   1
+Atom   3C    basis set group =>   2
+Atom   4C    basis set group =>   2
+Atom   5O    basis set group =>   1
+Atom   6H    basis set group =>   3
+Atom   7H    basis set group =>   3
+Atom   8H    basis set group =>   3
+Atom   9H    basis set group =>   3
+Atom  10Li   basis set group =>   4
+Atom  11O    basis set group =>   1
+Atom  12C    basis set group =>   2
+Atom  13O    basis set group =>   1
+Atom  14C    basis set group =>   2
+Atom  15C    basis set group =>   2
+Atom  16O    basis set group =>   1
+Atom  17H    basis set group =>   3
+Atom  18H    basis set group =>   3
+Atom  19H    basis set group =>   3
+Atom  20H    basis set group =>   3
+--------------------------------------------------------------------------
+PRTE has detected that the head of the session directory tree (where
+scratch files and shared memory backing storage will be placed)
+resides on a shared file system:
+
+   Directory: /home/pengqihang/project/tmp-5407123-f3vRtaPn
+   File system type: lustre
+
+For performance reasons, it is strongly recommended that the session
+directory be located on a local file system. This can be controlled by
+setting the system temporary directory to be used by PRTE using either
+the TMPDIR envar or the "prte_tmpdir_base" MCA param.
+
+If you need the temporary directory to be different on remote nodes
+from the local one where prterun is running (e.g., when a login node is
+being employed), then you can set the local temporary directory using
+the "prte_local_tmpdir_base" MCA param and the one to be used on all
+other nodes using the "prte_remote_tmpdir_base" param.
+
+This is only a warning advisory and your job will continue. You can
+disable this warning in the future by setting the
+"prte_silence_shared_fs" MCA param to "1".
+--------------------------------------------------------------------------
+
+
+           ************************************************************
+           *        Program running with 8 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+------------------------------------------------------------------------------
+                             ORCA STARTUP CALCULATIONS
+                           -- RI-GTO INTEGRALS CHOSEN --
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+                   ___                                                        
+                  /   \      - P O W E R E D   B Y -                         
+                 /     \                                                     
+                 |  |  |   _    _      __       _____    __    __             
+                 |  |  |  | |  | |    /  \     |  _  \  |  |  /  |          
+                  \  \/   | |  | |   /    \    | | | |  |  | /  /          
+                 / \  \   | |__| |  /  /\  \   | |_| |  |  |/  /          
+                |  |  |   |  __  | /  /__\  \  |    /   |      \           
+                |  |  |   | |  | | |   __   |  |    \   |  |\   \          
+                \     /   | |  | | |  |  |  |  | |\  \  |  | \   \       
+    T U R B O    \___/    |_|  |_| |__|  |__|  |_| \__\ |__|  \__/        
+                                                                              
+                      - O R C A' S   B I G   F R I E N D -                    
+                                      &                                       
+                       - I N T E G R A L  F E E D E R -                       
+                                                                              
+ v1 FN, 2020, v2 2021, v3 2022-2024, v4 2026                                  
+------------------------------------------------------------------------------
+
+
+----------------------
+SHARK INTEGRAL PACKAGE
+----------------------
+
+Number of atoms                             ...     21
+Number of basis functions                   ...    434
+Number of shells                            ...    172
+Maximum angular momentum                    ...      3
+Integral batch strategy                     ... SHARK/LIBINT Hybrid
+RI-J (if used) integral strategy            ... SPLIT-RIJ (Revised 2003 algorithm where possible)
+Printlevel                                  ...      1
+Contraction scheme used                     ... SEGMENTED contraction
+Prescreening option                         ... SCHWARTZ
+   Thresh                                   ... 2.500e-11
+   Tcut                                     ... 2.500e-12
+   Tpresel                                  ... 2.500e-12 
+Coulomb Range Separation                    ... NOT USED
+Exchange Range Separation                   ... Long Range
+   Mu parameter                             ... 3.000e-01
+   Scaling (regular/separated)              ... 1.670e-01 8.330e-01
+Robust (split-)RI terms used:
+  metric    (central integrals)             ... YES
+  density   (r.h.s.  integrals)             ... YES
+  potential (l.h.s.  integrals)             ... YES
+Multipole approximations                    ... NOT USED
+Finite Nucleus Model                        ... NOT USED
+CABS basis                                  ... NOT available
+Auxiliary Coulomb fitting basis             ... AVAILABLE
+   # of basis functions in Aux-J            ...    725
+   # of shells in Aux-J                     ...    235
+   Maximum angular momentum in Aux-J        ...      4
+Auxiliary J/K fitting basis                 ... NOT available
+Auxiliary Correlation fitting basis         ... NOT available
+Auxiliary 'external' fitting basis          ... NOT available
+
+Checking pre-screening integrals            ... done (  0.0 sec) Dimension = 172
+   => SHARK Basis and OBASIS are compatible. Storing Pre-screening
+Shell pair information
+Shell pair cut-off parameter TPreSel        ...   2.5e-12
+Total number of shell pairs                 ...     14878
+Shell pairs after pre-screening             ...     10497
+Total number of primitive shell pairs       ...     46057
+Primitive shell pairs kept                  ...     22835
+          la=0 lb=0:   2748 shell pairs
+          la=1 lb=0:   3096 shell pairs
+          la=1 lb=1:    899 shell pairs
+          la=2 lb=0:   1430 shell pairs
+          la=2 lb=1:    827 shell pairs
+          la=2 lb=2:    202 shell pairs
+          la=3 lb=0:    686 shell pairs
+          la=3 lb=1:    390 shell pairs
+          la=3 lb=2:    173 shell pairs
+          la=3 lb=3:     46 shell pairs
+
+Calculating RI/J V-Matrix + Cholesky decomp... done (  0.1 sec)
+Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=    729.729492293602 Eh
+
+Diagonalization of the overlap matrix:
+Smallest eigenvalue                        ... 3.542e-04
+Time for diagonalization                   ...    0.040 sec
+Threshold for overlap eigenvalues          ... 1.000e-07
+Number of eigenvalues below threshold      ... 0
+Time for construction of square roots      ...    0.018 sec
+Total time needed                          ...    0.063 sec
+
+-------------------
+DFT GRID GENERATION
+-------------------
+
+General Integration Accuracy     IntAcc      ... 4.388
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 4 (Lebedev-302)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... off
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+
+Total number of grid points                  ...   104182
+Total number of batches                      ...     1639
+Average number of points per batch           ...       63
+Average number of grid points per atom       ...     4961
+
+--------------------
+COSX GRID GENERATION
+--------------------
+
+
+General Integration Accuracy     IntAcc      ... 3.816
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 1 (Lebedev-50)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+
+Total number of grid points                  ...    13270
+Total number of batches                      ...      119
+Average number of points per batch           ...      111
+Average number of grid points per atom       ...      632
+UseSFitting                                  ... on
+
+GRIDX 2
+-------
+General Integration Accuracy     IntAcc      ... 4.020
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 2 (Lebedev-110)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+
+Total number of grid points                  ...    29537
+Total number of batches                      ...      243
+Average number of points per batch           ...      121
+Average number of grid points per atom       ...     1407
+UseSFitting                                  ... on
+
+GRIDX 3
+-------
+General Integration Accuracy     IntAcc      ... 4.338
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 3 (Lebedev-194)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+
+Total number of grid points                  ...    64985
+Total number of batches                      ...      518
+Average number of points per batch           ...      125
+Average number of grid points per atom       ...     3095
+UseSFitting                                  ... on
+Grids setup in   2.2 sec
+Initializing property integral containers    ... done (  0.0 sec)
+
+SHARK setup successfully completed in   2.7 seconds
+
+Maximum memory used throughout the entire STARTUP-calculation: 35.5 MB
+--------------------------------------------------------------------------
+PRTE has detected that the head of the session directory tree (where
+scratch files and shared memory backing storage will be placed)
+resides on a shared file system:
+
+   Directory: /home/pengqihang/project/tmp-5407123-f3vRtaPn
+   File system type: lustre
+
+For performance reasons, it is strongly recommended that the session
+directory be located on a local file system. This can be controlled by
+setting the system temporary directory to be used by PRTE using either
+the TMPDIR envar or the "prte_tmpdir_base" MCA param.
+
+If you need the temporary directory to be different on remote nodes
+from the local one where prterun is running (e.g., when a login node is
+being employed), then you can set the local temporary directory using
+the "prte_local_tmpdir_base" MCA param and the one to be used on all
+other nodes using the "prte_remote_tmpdir_base" param.
+
+This is only a warning advisory and your job will continue. You can
+disable this warning in the future by setting the
+"prte_silence_shared_fs" MCA param to "1".
+--------------------------------------------------------------------------
+
+
+           ************************************************************
+           *        Program running with 8 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+-------------------------------------------------------------------------------
+                                 ORCA GUESS
+                   Start orbitals & Density for SCF / CASSCF
+-------------------------------------------------------------------------------
+
+------------
+SCF SETTINGS
+------------
+Hamiltonian:
+ Density Functional     Method          .... DFT(GTOs)
+ Exchange Functional    Exchange        .... WB97X-V
+ Correlation Functional Correlation     .... WB97X-V
+ Gradients option       PostSCFGGA      .... off
+ Hybrid DFT is turned on
+   Fraction HF Exchange ScalHFX         ....  0.167000
+   Scaling of DF-GGA-X  ScalDFX         ....  0.000000
+   Scaling of DF-GGA-C  ScalDFC         ....  1.000000
+   Perturbative correction              ....  0.000000
+ Long-range corrected/Screened/Range-Separated Hybrid DFT is turned on
+   Amount of maximum screened exact exchange              ....  0.833000
+   Range separation parameter mu (erf(mu*r12)/r12)        ....  0.300000
+ RI-approximation to the Coulomb term is turned on
+   Number of AuxJ basis functions       .... 725
+   RIJ-COSX (HFX calculated with COS-X)).... on (legacy implementation)
+
+
+General Settings:
+ Integral files         IntName         .... trans_rad_stab
+ Hartree-Fock type      HFTyp           .... UHF
+ Total Charge           Charge          ....    0
+ Multiplicity           Mult            ....    2
+ Number of Electrons    NEL             ....   95
+ Basis Dimension        Dim             ....  434
+ Nuclear Repulsion      ENuc            ....    729.7294922936 Eh
+
+Convergence Acceleration:
+ AO-DIIS               CNVDIIS                  .... on
+   Start iteration     DIISMaxIt                ....     0
+   Startup error       DIISStart                ....  0.200000
+   # of expansion vecs DIISMaxEq                ....     5
+   Bias factor         DIISBfac                 ....   1.050
+   Max. coefficient    DIISMaxC                 ....  10.000
+   Adaptive            DIISAdaptive             .... off
+ MO-DIIS               CNVKDIIS                 .... off
+ Trust-Rad. Augm. Hess. CNVTRAH                 .... auto
+   Auto start mean grad. ratio tolerance        ....  1.125000
+   Auto start iteration                         ....    50
+   Auto start interpolation iterations          ....    10
+   Max. number of micro iterations              ....    24
+   Max. number of macro iterations              .... Maxiter - #DIIS iter
+   Number of Davidson start vectors             ....     2
+   Convergence threshold (grad. norm)           ....   1.000e-05
+   Norm type for Convergence check              .... Euclidean
+   Grad. scaling fac. for micro threshold       ....   0.100
+   Minimum threshold for micro iterations       ....   1.000e-02
+   NR start threshold (gradient norm)           ....   1.000e-04
+   Initial trust radius                         ....   0.400
+   Minimum AH scaling param. (alpha)            ....   1.000
+   Maximum AH scaling param. (alpha)            .... 1000.000
+   Quadratic convergence algorithm              .... NR
+   White noise on initial Davidson guess        .... on
+   Maximum white noise                          ....   0.010
+   Pseudo random numbers                        .... off
+   Inactive MOs                                 .... canonical
+   Orbital update algorithm                     .... Taylor
+   Preconditioner                               .... Diag
+   Full preconditioner red. dimension           ....   250
+   Active orbital window                        ....
+      Internal alpha     0 -    47 ( 48 orbitals)
+      Virtual  alpha    48 -   433 ( 386 orbitals)
+      Internal beta      0 -    46 ( 47 orbitals)
+      Virtual  beta     47 -   433 ( 387 orbitals)
+ SOSCF                 CNVSOSCF                 .... on
+   Start iteration     SOSCFMaxIt               ....   150
+   Startup grad/error  SOSCFStart               ....  0.001000
+   Maximum step        SOSCFMaxStep             ....    0.2000
+   Hessian update      SOSCFHessUp              .... L-BFGS
+   Autom. constraints  SOSCFAutoConstrain       .... off
+ Level Shifting        CNVShift                 .... on
+   Level shift para.   LevelShift               ....    0.2500
+   Turn off err/grad.  ShiftErr                 ....    0.0000
+ Static damping        CNVDamp                  .... on
+   Fraction old density DampFac                 ....    0.8500
+   Max. damping (<1)   DampMax                  ....    0.9800
+   Min. damping (>=0)  DampMin                  ....    0.0000
+   Turn off err/grad.  DampErr                  ....    0.0300
+
+SCF Procedure:
+ Maximum # iterations   MaxIter         ....   500
+ SCF integral mode      SCFMode         .... Direct
+   Integral package                     .... SHARK and LIBINT hybrid scheme
+ Reset frequency        DirectResetFreq ....    20
+ Integral Threshold     Thresh          ....  2.500e-11 Eh
+ Primitive CutOff       TCut            ....  2.500e-12 Eh
+
+Convergence Tolerance:
+ Convergence Check Mode ConvCheckMode   .... Total+1el-Energy
+ Convergence forced     ConvForced      .... 0
+ Energy Change          TolE            ....  1.000e-08 Eh
+ 1-El. energy change                    ....  1.000e-05 Eh
+ Orbital Gradient       TolG            ....  1.000e-05
+ Orbital Rotation angle TolX            ....  1.000e-05
+ Orbital Gradient Norm                  .... Euclidean
+ DIIS Error             TolErr          ....  5.000e-07
+
+------------------------------
+INITIAL GUESS: MODEL POTENTIAL
+------------------------------
+Loading Hartree-Fock densities                     ... done
+Calculating cut-offs                               ... done
+Initializing the effective Hamiltonian             ... done
+Setting up the integral package (SHARK)            ... done
+Starting the Coulomb interaction                   ... done (   0.2 sec)
+Making the grid                                    ... done (   0.2 sec)
+Mapping shells                                     ... done
+Starting the XC term evaluation                    ... done (   0.1 sec)
+  promolecular density results
+     # of electrons  =     94.995663591
+     EX              =    -57.476810967
+     EC              =     -4.040021719
+     EX+EC           =    -61.516832686
+Transforming the Hamiltonian                       ... done (   0.0 sec)
+Diagonalizing the Hamiltonian                      ... done (   0.0 sec)
+Back transforming the eigenvectors                 ... done (   0.0 sec)
+Now organizing SCF variables                       ... done (   0.0 sec)
+                      ------------------
+                      INITIAL GUESS DONE (   0.6 sec)
+                      ------------------
+             **** ENERGY FILE WAS UPDATED (trans_rad_stab.en.tmp) ****
+Finished Guess after   2.9 sec
+Maximum memory used throughout the entire GUESS-calculation: 17.4 MB
+--------------------------------------------------------------------------
+PRTE has detected that the head of the session directory tree (where
+scratch files and shared memory backing storage will be placed)
+resides on a shared file system:
+
+   Directory: /home/pengqihang/project/tmp-5407123-f3vRtaPn
+   File system type: lustre
+
+For performance reasons, it is strongly recommended that the session
+directory be located on a local file system. This can be controlled by
+setting the system temporary directory to be used by PRTE using either
+the TMPDIR envar or the "prte_tmpdir_base" MCA param.
+
+If you need the temporary directory to be different on remote nodes
+from the local one where prterun is running (e.g., when a login node is
+being employed), then you can set the local temporary directory using
+the "prte_local_tmpdir_base" MCA param and the one to be used on all
+other nodes using the "prte_remote_tmpdir_base" param.
+
+This is only a warning advisory and your job will continue. You can
+disable this warning in the future by setting the
+"prte_silence_shared_fs" MCA param to "1".
+--------------------------------------------------------------------------
+
+
+           ************************************************************
+           *        Program running with 8 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+
+-------------------------------------------------------------------------------------------
+                                      ORCA LEAN-SCF
+                              memory conserving SCF solver
+-------------------------------------------------------------------------------------------
+
+--------------------
+CPCM SOLVATION MODEL
+--------------------
+CPCM parameters:
+  Epsilon                                         ...      35.6880
+  Refrac                                          ...       1.3442
+  Rsolv                                           ...       1.3000
+  Surface type                                    ... GAUSSIAN VDW
+  Discretization scheme                           ... Constant charge density
+    Threshold for H atoms                         ...       5.0000 (charges/Ang^2)
+    Threshold for non-H atoms                     ...       5.0000 (charges/Ang^2)
+  Epsilon function type                           ...         CPCM
+Solvent:                                          ... ACETONITRILE
+SMD-CDS solvent descriptors:
+  Soln                                            ...       1.3442
+  Soln25                                          ...       1.3416
+  Sola                                            ...       0.0700
+  Solb                                            ...       0.3200
+  Solg                                            ...      41.2500
+  Solc                                            ...       0.0000
+  Solh                                            ...       0.0000
+Radii:
+  Scheme                                          ... Element-dependent radii
+  Radius for O  used is    4.0969 Bohr (=   2.1680 Ang.)
+  Radius for C  used is    3.4960 Bohr (=   1.8500 Ang.)
+  Radius for H  used is    2.2677 Bohr (=   1.2000 Ang.)
+  Radius for Li used is    3.4393 Bohr (=   1.8200 Ang.)
+Calculating surface                               ...        done! (  0.0s)
+Cavity surface points                             ...         1945
+Cavity Volume                                     ...    1571.9243
+Cavity Surface-area                               ...     854.2323
+Calculating surface distance matrix               ...        done! (  0.0s)
+Performing Cholesky decomposition & store         ...        done! (  0.1s)
+Overall time for CPCM initialization              ...                 0.2s
+
+----------------------------------------D-I-I-S--------------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     DIISErr   Damp  Time(sec)
+-------------------------------------------------------------------------------------------
+               ***  Starting incremental Fock matrix formation  ***
+    1    -692.5634690432410707     0.00e+00  6.07e-04  2.21e-02  1.74e-01  0.850   7.0
+    2    -692.6102164337356726    -4.67e-02  6.62e-04  3.00e-02  1.46e-01  0.850   3.7
+                               ***Turning on AO-DIIS***
+    3    -692.6438498466490046    -3.36e-02  5.96e-04  3.66e-02  1.22e-01  0.850   3.5
+    4    -692.6675864412555939    -2.37e-02  5.61e-04  3.94e-02  1.03e-01  0.850   3.5
+    5    -692.6860291744347933    -1.84e-02  5.33e-04  4.07e-02  8.78e-02  0.850   3.5
+    6    -692.7012984223039211    -1.53e-02  5.13e-04  4.18e-02  7.46e-02  0.850   3.5
+    7    -692.7142332852666868    -1.29e-02  4.96e-04  4.31e-02  6.34e-02  0.850   3.4
+    8    -692.7251219071916921    -1.09e-02  4.77e-04  4.38e-02  5.38e-02  0.850   3.6
+    9    -692.7341846665798357    -9.06e-03  4.57e-04  4.40e-02  4.57e-02  0.850   3.4
+   10    -692.7417641278324254    -7.58e-03  4.37e-04  4.37e-02  3.88e-02  0.850   3.5
+   11    -692.7481527942117054    -6.39e-03  4.19e-04  4.33e-02  3.30e-02  0.850   3.5
+   12    -692.7535665198605557    -5.41e-03  4.02e-04  4.26e-02  2.80e-02  0.850   3.3
+   13    -692.7581664062562368    -4.60e-03  2.57e-03  2.78e-01  2.38e-02  0.000   3.4
+   14    -692.7849670723802546    -2.68e-02  4.66e-04  5.72e-02  4.33e-03  0.000   3.6
+   15    -692.7852742868891482    -3.07e-04  4.29e-04  5.27e-02  4.00e-03  0.000   3.5
+   16    -692.7855336548306013    -2.59e-04  6.74e-04  8.37e-02  3.68e-03  0.000   3.2
+   17    -692.7858851363433814    -3.51e-04  9.07e-04  1.13e-01  3.12e-03  0.000   3.2
+   18    -692.7862546408390472    -3.70e-04  7.20e-04  8.92e-02  2.28e-03  0.000   3.3
+   19    -692.7864580091392099    -2.03e-04  4.98e-04  6.11e-02  1.52e-03  0.000   3.2
+                              *** Initializing SOSCF ***
+---------------------------------------S-O-S-C-F--------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     MaxGrad    Time(sec)
+--------------------------------------------------------------------------------------
+   20    -692.7865463095041605    -8.83e-05  3.07e-04  3.71e-02  9.37e-04     3.3
+               *** Restarting incremental Fock matrix formation ***
+   21    -692.7866413653595146    -9.51e-05  1.43e-04  5.71e-03  7.26e-04     6.8
+   22    -692.7866500977191890    -8.73e-06  1.56e-04  1.03e-02  5.07e-04     5.2
+   23    -692.7866558204249259    -5.72e-06  4.96e-05  5.26e-03  1.96e-04     5.2
+   24    -692.7866568772657274    -1.06e-06  6.34e-05  5.38e-03  1.60e-04     4.9
+   25    -692.7866578860674736    -1.01e-06  4.81e-05  2.25e-03  1.76e-04     5.0
+   26    -692.7866585151447225    -6.29e-07  4.25e-05  2.37e-03  1.20e-04     4.9
+   27    -692.7866591163316343    -6.01e-07  5.82e-05  3.05e-03  1.58e-04     4.9
+   28    -692.7866598318622664    -7.16e-07  5.96e-05  4.39e-03  1.28e-04     5.1
+   29    -692.7866602180639575    -3.86e-07  2.44e-05  2.28e-03  7.82e-05     4.9
+   30    -692.7866603254727806    -1.07e-07  6.59e-06  4.43e-04  3.06e-05     4.6
+   31    -692.7866603680766957    -4.26e-08  3.83e-06  2.09e-04  9.11e-06     4.0
+   32    -692.7866603806718331    -1.26e-08  2.08e-06  1.04e-04  6.26e-06     3.8
+   33    -692.7866603903452187    -9.67e-09  1.28e-06  7.72e-05  4.15e-06     3.6
+                 **** Energy Check signals convergence ****
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER  33 CYCLES          *
+               *****************************************************
+
+Recomputing exchange energy using gridx3       ... done (   11.604 sec)
+Old exchange energy                            :    -26.745500668 Eh
+New exchange energy                            :    -26.745510478 Eh
+Exchange energy change after final integration :     -0.000009810 Eh
+Total energy after final integration           :   -692.786670196 Eh
+
+SMD CDS free energy correction energy :                 0.73231     Kcal/mol
+Total Energy after SMD CDS correction =              -692.785503193 Eh
+             **** ENERGY FILE WAS UPDATED (trans_rad_stab.en.tmp) ****
+
+-------------------------------------------------------------------------------------------
+                              WAVEFUNCTION STABILITY ANALYSIS (RHF/UHF)
+-------------------------------------------------------------------------------------------
+
+
+-------------------------------------
+SHARK ORBITAL HESSIAN DIAGONALIZATION
+-------------------------------------
+
+Dimension of the orbital basis          ...    434
+Dimension of the eigenvalue-problem     ...  36717
+Number of operators                     ...      2
+Max. number of iterations               ...    128
+Max. reduced space dimension            ...    200
+Convergence Tolerance                   ... 1.0e-04
+Type of Hessian                         ... ELECTRIC (real)
+
+------------------------
+DAVIDSON-DIAGONALIZATION
+------------------------
+
+Dimension of the eigenvalue problem            ...  36717
+Number of roots to be determined               ...      3
+Maximum size of the expansion space            ...    600
+Maximum number of iterations                   ...    128
+Convergence tolerance for the residual         ...    1.000e-04
+Convergence tolerance for the energies         ...    1.000e-09
+Orthogonality tolerance                        ...    1.000e-14
+Level Shift                                    ...    0.000e+00
+Constructing the preconditioner                ... o.k.
+Building the initial guess                     ... o.k.
+Number of trial vectors determined             ...     15
+
+
+                       ****Iteration    0****
+   Size of expansion space: 9
+   Lowest Energy          :     0.016577437204
+   Maximum Energy change  :     0.075368226055 (vector 2)
+   Maximum residual norm  :     0.004234070039
+
+                       ****Iteration    1****
+   Size of expansion space: 12
+   Lowest Energy          :    -2.907015281665
+   Maximum Energy change  :     2.923592718869 (vector 0)
+   Maximum residual norm  : 326609.775611216202
+
+                       ****Iteration    2****
+   Size of expansion space: 15
+   Lowest Energy          : -100453.335645527783
+   Maximum Energy change  : 100450.428630246111 (vector 0)
+   Maximum residual norm  : 90085054.489788115025
+
+                       ****Iteration    3****
+   Size of expansion space: 18
+   Lowest Energy          : -101350.005034189366
+   Maximum Energy change  :   896.669388661583 (vector 0)
+   Maximum residual norm  :     0.000337812887
+
+                       ****Iteration    4****
+   Size of expansion space: 21
+   Lowest Energy          : -101350.005034192756
+   Maximum Energy change  :     0.000053142395 (vector 2)
+   Maximum residual norm  :     0.000011539669
+
+      *** CONVERGENCE OF RESIDUAL NORM REACHED ***
+
+Storing the converged CI vectors               ... trans_rad_stab.orbhessvec
+
+                 *** DAVIDSON DONE ***
+Lowest Eigenvalue of the stability matrix: -101350.005034192756
+Next eigenvalues:
+  E(  1) =   0.011776749619
+  E(  2) =   0.056745772469
+Largest orbital rotations:
+  30912: c=    0.295708  orbital pair   32( 1)->  47( 1)
+  30916: c=    0.130630  orbital pair   32( 1)->  51( 1)
+  30926: c=   -0.135788  orbital pair   32( 1)->  61( 1)
+  30927: c=    0.209683  orbital pair   32( 1)->  62( 1)
+  30929: c=   -0.113122  orbital pair   32( 1)->  64( 1)
+  30930: c=   -0.200061  orbital pair   32( 1)->  65( 1)
+  30931: c=   -0.202050  orbital pair   32( 1)->  66( 1)
+  30934: c=    0.161661  orbital pair   32( 1)->  69( 1)
+  30948: c=    0.113327  orbital pair   32( 1)->  83( 1)
+  31007: c=    0.106880  orbital pair   32( 1)-> 142( 1)
+  33621: c=   -0.228316  orbital pair   39( 1)->  47( 1)
+  33625: c=   -0.100859  orbital pair   39( 1)->  51( 1)
+  33635: c=    0.104842  orbital pair   39( 1)->  61( 1)
+  33636: c=   -0.161896  orbital pair   39( 1)->  62( 1)
+  33639: c=    0.154467  orbital pair   39( 1)->  65( 1)
+  33640: c=    0.156003  orbital pair   39( 1)->  66( 1)
+  33643: c=   -0.124818  orbital pair   39( 1)->  69( 1)
+
+Will attempt to displace the system along the offending eigenvector
+--------------------
+CPCM SOLVATION MODEL
+--------------------
+CPCM parameters:
+  Epsilon                                         ...      35.6880
+  Refrac                                          ...       1.3442
+  Rsolv                                           ...       1.3000
+  Surface type                                    ... GAUSSIAN VDW
+  Discretization scheme                           ... Constant charge density
+    Threshold for H atoms                         ...       5.0000 (charges/Ang^2)
+    Threshold for non-H atoms                     ...       5.0000 (charges/Ang^2)
+  Epsilon function type                           ...         CPCM
+Solvent:                                          ... ACETONITRILE
+SMD-CDS solvent descriptors:
+  Soln                                            ...       1.3442
+  Soln25                                          ...       1.3416
+  Sola                                            ...       0.0700
+  Solb                                            ...       0.3200
+  Solg                                            ...      41.2500
+  Solc                                            ...       0.0000
+  Solh                                            ...       0.0000
+Radii:
+  Scheme                                          ... Element-dependent radii
+  Radius for O  used is    4.0969 Bohr (=   2.1680 Ang.)
+  Radius for C  used is    3.4960 Bohr (=   1.8500 Ang.)
+  Radius for H  used is    2.2677 Bohr (=   1.2000 Ang.)
+  Radius for Li used is    3.4393 Bohr (=   1.8200 Ang.)
+Calculating surface                               ...        done! (  0.0s)
+Cavity surface points                             ...         1945
+Cavity Volume                                     ...    1571.9243
+Cavity Surface-area                               ...     854.2323
+Calculating surface distance matrix               ...        done! (  0.1s)
+Performing Cholesky decomposition & store         ...        done! (  0.1s)
+Overall time for CPCM initialization              ...                 0.2s
+
+                  **************************************************
+                  * The wavefunction in try  1/ 5 is unstable.     *
+                  *         Trying to re-converging now            *
+                  **************************************************
+
+----------------------------------------D-I-I-S--------------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     DIISErr   Damp  Time(sec)
+-------------------------------------------------------------------------------------------
+               ***  Starting incremental Fock matrix formation  ***
+    1    -692.6169230768099396     0.00e+00  1.48e-02  5.11e-01  1.18e-01  0.850   7.4
+    2    -692.6405391589413512    -2.36e-02  1.27e-02  4.36e-01  1.00e-01  0.850   4.1
+                               ***Turning on AO-DIIS***
+    3    -692.6610363587125221    -2.05e-02  1.09e-02  3.76e-01  8.54e-02  0.850   3.8
+    4    -692.6787264535452096    -1.77e-02  9.30e-03  3.21e-01  7.26e-02  0.850   3.8
+    5    -692.6940546245497217    -1.53e-02  7.92e-03  2.73e-01  6.18e-02  0.850   3.8
+    6    -692.7073024011223197    -1.32e-02  6.74e-03  2.32e-01  5.25e-02  0.850   3.9
+    7    -692.7187325840289986    -1.14e-02  5.73e-03  1.98e-01  4.46e-02  0.850   3.9
+    8    -692.7285705659006680    -9.84e-03  4.87e-03  1.68e-01  3.79e-02  0.850   3.7
+    9    -692.7370232688148235    -8.45e-03  4.14e-03  1.43e-01  3.22e-02  0.850   3.7
+   10    -692.7442760372185830    -7.25e-03  3.52e-03  1.22e-01  2.74e-02  0.850   3.6
+   11    -692.7504908483550707    -6.21e-03  2.00e-02  6.90e-01  2.33e-02  0.000   3.7
+                              *** Initializing SOSCF ***
+---------------------------------------S-O-S-C-F--------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     MaxGrad    Time(sec)
+--------------------------------------------------------------------------------------
+   12    -692.7866475392403345    -3.62e-02  8.10e-05  2.12e-03  4.52e-04     4.1
+               *** Restarting incremental Fock matrix formation ***
+   13    -692.7866595693470799    -1.20e-05  3.08e-05  6.93e-04  1.60e-04     7.1
+   14    -692.7866601338358805    -5.64e-07  1.32e-05  3.10e-04  5.70e-05     5.3
+   15    -692.7866603313963196    -1.98e-07  7.40e-06  1.73e-04  1.82e-05     4.9
+   16    -692.7866603580067704    -2.66e-08  2.70e-06  1.78e-04  1.38e-05     4.6
+   17    -692.7866603637588696    -5.75e-09  1.62e-06  1.54e-04  9.82e-06     4.5
+                 **** Energy Check signals convergence ****
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER  17 CYCLES          *
+               *****************************************************
+
+Recomputing exchange energy using gridx3       ... done (   11.519 sec)
+Old exchange energy                            :    -26.745499009 Eh
+New exchange energy                            :    -26.745508440 Eh
+Exchange energy change after final integration :     -0.000009430 Eh
+Total energy after final integration           :   -692.786669794 Eh
+
+SMD CDS free energy correction energy :                 0.73231     Kcal/mol
+Total Energy after SMD CDS correction =              -692.785502791 Eh
+             **** ENERGY FILE WAS UPDATED (trans_rad_stab.en.tmp) ****
+
+-------------------------------------------------------------------------------------------
+                              WAVEFUNCTION STABILITY ANALYSIS (RHF/UHF)
+-------------------------------------------------------------------------------------------
+
+
+-------------------------------------
+SHARK ORBITAL HESSIAN DIAGONALIZATION
+-------------------------------------
+
+Dimension of the orbital basis          ...    434
+Dimension of the eigenvalue-problem     ...  36717
+Number of operators                     ...      2
+Max. number of iterations               ...    128
+Max. reduced space dimension            ...    200
+Convergence Tolerance                   ... 1.0e-04
+Type of Hessian                         ... ELECTRIC (real)
+
+------------------------
+DAVIDSON-DIAGONALIZATION
+------------------------
+
+Dimension of the eigenvalue problem            ...  36717
+Number of roots to be determined               ...      3
+Maximum size of the expansion space            ...    600
+Maximum number of iterations                   ...    128
+Convergence tolerance for the residual         ...    1.000e-04
+Convergence tolerance for the energies         ...    1.000e-09
+Orthogonality tolerance                        ...    1.000e-14
+Level Shift                                    ...    0.000e+00
+Constructing the preconditioner                ... o.k.
+Building the initial guess                     ... o.k.
+Number of trial vectors determined             ...     15
+
+
+                       ****Iteration    0****
+   Size of expansion space: 9
+   Lowest Energy          :     0.016566426618
+   Maximum Energy change  :     0.075364211346 (vector 2)
+   Maximum residual norm  :     0.004234498387
+
+                       ****Iteration    1****
+   Size of expansion space: 12
+   Lowest Energy          :    -2.904107071197
+   Maximum Energy change  :     2.920673497815 (vector 0)
+   Maximum residual norm  : 326007.981854712241
+
+                       ****Iteration    2****
+   Size of expansion space: 15
+   Lowest Energy          : -100358.495332431412
+   Maximum Energy change  : 100355.591225360215 (vector 0)
+   Maximum residual norm  : 89979334.905210822821
+
+                       ****Iteration    3****
+   Size of expansion space: 18
+   Lowest Energy          : -101254.958732347572
+   Maximum Energy change  :   896.463399916160 (vector 0)
+   Maximum residual norm  :     0.000338271593
+
+                       ****Iteration    4****
+   Size of expansion space: 21
+   Lowest Energy          : -101254.958732350802
+   Maximum Energy change  :     0.000053214024 (vector 2)
+   Maximum residual norm  :     0.000011560660
+
+      *** CONVERGENCE OF RESIDUAL NORM REACHED ***
+
+Storing the converged CI vectors               ... trans_rad_stab.orbhessvec
+
+                 *** DAVIDSON DONE ***
+Lowest Eigenvalue of the stability matrix: -101254.958732350802
+Next eigenvalues:
+  E(  1) =   0.011765187622
+  E(  2) =   0.056743060717
+Largest orbital rotations:
+  30912: c=   -0.295681  orbital pair   32( 1)->  47( 1)
+  30916: c=    0.130606  orbital pair   32( 1)->  51( 1)
+  30926: c=    0.135810  orbital pair   32( 1)->  61( 1)
+  30927: c=    0.209683  orbital pair   32( 1)->  62( 1)
+  30929: c=   -0.113134  orbital pair   32( 1)->  64( 1)
+  30930: c=    0.199997  orbital pair   32( 1)->  65( 1)
+  30931: c=   -0.202033  orbital pair   32( 1)->  66( 1)
+  30934: c=    0.161653  orbital pair   32( 1)->  69( 1)
+  30948: c=    0.113314  orbital pair   32( 1)->  83( 1)
+  31007: c=   -0.106866  orbital pair   32( 1)-> 142( 1)
+  33621: c=    0.228383  orbital pair   39( 1)->  47( 1)
+  33625: c=   -0.100879  orbital pair   39( 1)->  51( 1)
+  33635: c=   -0.104899  orbital pair   39( 1)->  61( 1)
+  33636: c=   -0.161958  orbital pair   39( 1)->  62( 1)
+  33639: c=   -0.154477  orbital pair   39( 1)->  65( 1)
+  33640: c=    0.156050  orbital pair   39( 1)->  66( 1)
+  33643: c=   -0.124860  orbital pair   39( 1)->  69( 1)
+
+Will attempt to displace the system along the offending eigenvector
+--------------------
+CPCM SOLVATION MODEL
+--------------------
+CPCM parameters:
+  Epsilon                                         ...      35.6880
+  Refrac                                          ...       1.3442
+  Rsolv                                           ...       1.3000
+  Surface type                                    ... GAUSSIAN VDW
+  Discretization scheme                           ... Constant charge density
+    Threshold for H atoms                         ...       5.0000 (charges/Ang^2)
+    Threshold for non-H atoms                     ...       5.0000 (charges/Ang^2)
+  Epsilon function type                           ...         CPCM
+Solvent:                                          ... ACETONITRILE
+SMD-CDS solvent descriptors:
+  Soln                                            ...       1.3442
+  Soln25                                          ...       1.3416
+  Sola                                            ...       0.0700
+  Solb                                            ...       0.3200
+  Solg                                            ...      41.2500
+  Solc                                            ...       0.0000
+  Solh                                            ...       0.0000
+Radii:
+  Scheme                                          ... Element-dependent radii
+  Radius for O  used is    4.0969 Bohr (=   2.1680 Ang.)
+  Radius for C  used is    3.4960 Bohr (=   1.8500 Ang.)
+  Radius for H  used is    2.2677 Bohr (=   1.2000 Ang.)
+  Radius for Li used is    3.4393 Bohr (=   1.8200 Ang.)
+Calculating surface                               ...        done! (  0.0s)
+Cavity surface points                             ...         1945
+Cavity Volume                                     ...    1571.9243
+Cavity Surface-area                               ...     854.2323
+Calculating surface distance matrix               ...        done! (  0.1s)
+Performing Cholesky decomposition & store         ...        done! (  0.1s)
+Overall time for CPCM initialization              ...                 0.2s
+
+                  **************************************************
+                  * The wavefunction in try  2/ 5 is unstable.     *
+                  *         Trying to re-converging now            *
+                  **************************************************
+
+----------------------------------------D-I-I-S--------------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     DIISErr   Damp  Time(sec)
+-------------------------------------------------------------------------------------------
+               ***  Starting incremental Fock matrix formation  ***
+    1    -692.6168794291667155     0.00e+00  1.36e-02  4.24e-01  1.43e-01  0.850   7.2
+    2    -692.6405029363521635    -2.36e-02  1.16e-02  3.61e-01  1.22e-01  0.850   4.0
+                               ***Turning on AO-DIIS***
+    3    -692.6610022926521424    -2.05e-02  9.90e-03  3.05e-01  1.04e-01  0.850   3.8
+    4    -692.6786861621886828    -1.77e-02  8.43e-03  2.59e-01  8.81e-02  0.850   3.8
+    5    -692.6940114283426055    -1.53e-02  7.16e-03  2.20e-01  7.49e-02  0.850   3.7
+    6    -692.7072579933432053    -1.32e-02  6.09e-03  1.87e-01  6.37e-02  0.850   3.9
+    7    -692.7186895397695707    -1.14e-02  5.18e-03  1.59e-01  5.41e-02  0.850   3.8
+    8    -692.7285303220334072    -9.84e-03  4.40e-03  1.35e-01  4.60e-02  0.850   3.7
+    9    -692.7369866655702708    -8.46e-03  3.74e-03  1.15e-01  3.91e-02  0.850   3.7
+   10    -692.7442438882536635    -7.26e-03  3.18e-03  9.74e-02  3.32e-02  0.850   3.6
+   11    -692.7504636353686465    -6.22e-03  2.70e-03  8.28e-02  2.83e-02  0.850   3.7
+   12    -692.7557877916514144    -5.32e-03  1.53e-02  4.69e-01  2.40e-02  0.000   3.6
+                              *** Initializing SOSCF ***
+---------------------------------------S-O-S-C-F--------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     MaxGrad    Time(sec)
+--------------------------------------------------------------------------------------
+   13    -692.7866619617628885    -3.09e-02  5.99e-05  1.07e-03  4.51e-04     4.2
+               *** Restarting incremental Fock matrix formation ***
+   14    -692.7866594827418112     2.48e-06  3.68e-05  1.09e-03  1.54e-04     7.1
+   15    -692.7866602444233877    -7.62e-07  1.58e-05  4.12e-04  4.20e-05     5.3
+   16    -692.7866603173039266    -7.29e-08  8.11e-06  2.34e-04  2.82e-05     5.0
+   17    -692.7866603783132859    -6.10e-08  2.06e-06  1.37e-04  1.33e-05     4.8
+   18    -692.7866603850869751    -6.77e-09  1.67e-06  1.65e-04  1.04e-05     4.2
+                 **** Energy Check signals convergence ****
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER  18 CYCLES          *
+               *****************************************************
+
+Recomputing exchange energy using gridx3       ... done (   10.858 sec)
+Old exchange energy                            :    -26.745499687 Eh
+New exchange energy                            :    -26.745509296 Eh
+Exchange energy change after final integration :     -0.000009609 Eh
+Total energy after final integration           :   -692.786669993 Eh
+
+SMD CDS free energy correction energy :                 0.73231     Kcal/mol
+Total Energy after SMD CDS correction =              -692.785502990 Eh
+             **** ENERGY FILE WAS UPDATED (trans_rad_stab.en.tmp) ****
+
+-------------------------------------------------------------------------------------------
+                              WAVEFUNCTION STABILITY ANALYSIS (RHF/UHF)
+-------------------------------------------------------------------------------------------
+
+
+-------------------------------------
+SHARK ORBITAL HESSIAN DIAGONALIZATION
+-------------------------------------
+
+Dimension of the orbital basis          ...    434
+Dimension of the eigenvalue-problem     ...  36717
+Number of operators                     ...      2
+Max. number of iterations               ...    128
+Max. reduced space dimension            ...    200
+Convergence Tolerance                   ... 1.0e-04
+Type of Hessian                         ... ELECTRIC (real)
+
+------------------------
+DAVIDSON-DIAGONALIZATION
+------------------------
+
+Dimension of the eigenvalue problem            ...  36717
+Number of roots to be determined               ...      3
+Maximum size of the expansion space            ...    600
+Maximum number of iterations                   ...    128
+Convergence tolerance for the residual         ...    1.000e-04
+Convergence tolerance for the energies         ...    1.000e-09
+Orthogonality tolerance                        ...    1.000e-14
+Level Shift                                    ...    0.000e+00
+Constructing the preconditioner                ... o.k.
+Building the initial guess                     ... o.k.
+Number of trial vectors determined             ...     15
+
+
+                       ****Iteration    0****
+   Size of expansion space: 9
+   Lowest Energy          :     0.016565925577
+   Maximum Energy change  :     0.075366962210 (vector 2)
+   Maximum residual norm  :     0.004234323917
+
+                       ****Iteration    1****
+   Size of expansion space: 12
+   Lowest Energy          :    -2.918521320815
+   Maximum Energy change  :     2.935087246392 (vector 0)
+   Maximum residual norm  : 328492.726122162596
+
+                       ****Iteration    2****
+   Size of expansion space: 15
+   Lowest Energy          : -100675.428073938121
+   Maximum Energy change  : 100672.509552617310 (vector 0)
+   Maximum residual norm  : 90217450.334507882595
+
+                       ****Iteration    3****
+   Size of expansion space: 18
+   Lowest Energy          : -101571.434383099113
+   Maximum Energy change  :   896.006309160992 (vector 0)
+   Maximum residual norm  :     0.000336357762
+
+                       ****Iteration    4****
+   Size of expansion space: 21
+   Lowest Energy          : -101571.434383102460
+   Maximum Energy change  :     0.000053273325 (vector 2)
+   Maximum residual norm  :     0.000011579175
+
+      *** CONVERGENCE OF RESIDUAL NORM REACHED ***
+
+Storing the converged CI vectors               ... trans_rad_stab.orbhessvec
+
+                 *** DAVIDSON DONE ***
+Lowest Eigenvalue of the stability matrix: -101571.434383102460
+Next eigenvalues:
+  E(  1) =   0.011764096736
+  E(  2) =   0.056744399820
+Largest orbital rotations:
+  30912: c=   -0.295735  orbital pair   32( 1)->  47( 1)
+  30916: c=   -0.130628  orbital pair   32( 1)->  51( 1)
+  30926: c=    0.135843  orbital pair   32( 1)->  61( 1)
+  30927: c=   -0.209722  orbital pair   32( 1)->  62( 1)
+  30929: c=   -0.113162  orbital pair   32( 1)->  64( 1)
+  30930: c=    0.200019  orbital pair   32( 1)->  65( 1)
+  30931: c=   -0.202066  orbital pair   32( 1)->  66( 1)
+  30934: c=    0.161679  orbital pair   32( 1)->  69( 1)
+  30948: c=   -0.113333  orbital pair   32( 1)->  83( 1)
+  31007: c=   -0.106883  orbital pair   32( 1)-> 142( 1)
+  33621: c=   -0.228279  orbital pair   39( 1)->  47( 1)
+  33625: c=   -0.100833  orbital pair   39( 1)->  51( 1)
+  33635: c=    0.104858  orbital pair   39( 1)->  61( 1)
+  33636: c=   -0.161885  orbital pair   39( 1)->  62( 1)
+  33639: c=    0.154396  orbital pair   39( 1)->  65( 1)
+  33640: c=   -0.155976  orbital pair   39( 1)->  66( 1)
+  33643: c=    0.124800  orbital pair   39( 1)->  69( 1)
+
+Will attempt to displace the system along the offending eigenvector
+--------------------
+CPCM SOLVATION MODEL
+--------------------
+CPCM parameters:
+  Epsilon                                         ...      35.6880
+  Refrac                                          ...       1.3442
+  Rsolv                                           ...       1.3000
+  Surface type                                    ... GAUSSIAN VDW
+  Discretization scheme                           ... Constant charge density
+    Threshold for H atoms                         ...       5.0000 (charges/Ang^2)
+    Threshold for non-H atoms                     ...       5.0000 (charges/Ang^2)
+  Epsilon function type                           ...         CPCM
+Solvent:                                          ... ACETONITRILE
+SMD-CDS solvent descriptors:
+  Soln                                            ...       1.3442
+  Soln25                                          ...       1.3416
+  Sola                                            ...       0.0700
+  Solb                                            ...       0.3200
+  Solg                                            ...      41.2500
+  Solc                                            ...       0.0000
+  Solh                                            ...       0.0000
+Radii:
+  Scheme                                          ... Element-dependent radii
+  Radius for O  used is    4.0969 Bohr (=   2.1680 Ang.)
+  Radius for C  used is    3.4960 Bohr (=   1.8500 Ang.)
+  Radius for H  used is    2.2677 Bohr (=   1.2000 Ang.)
+  Radius for Li used is    3.4393 Bohr (=   1.8200 Ang.)
+Calculating surface                               ...        done! (  0.0s)
+Cavity surface points                             ...         1945
+Cavity Volume                                     ...    1571.9243
+Cavity Surface-area                               ...     854.2323
+Calculating surface distance matrix               ...        done! (  0.0s)
+Performing Cholesky decomposition & store         ...        done! (  0.2s)
+Overall time for CPCM initialization              ...                 0.2s
+
+                  **************************************************
+                  * The wavefunction in try  3/ 5 is unstable.     *
+                  *         Trying to re-converging now            *
+                  **************************************************
+
+----------------------------------------D-I-I-S--------------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     DIISErr   Damp  Time(sec)
+-------------------------------------------------------------------------------------------
+               ***  Starting incremental Fock matrix formation  ***
+    1    -692.6168813421726327     0.00e+00  1.36e-02  4.24e-01  1.43e-01  0.850   7.1
+    2    -692.6405044284578025    -2.36e-02  1.16e-02  3.61e-01  1.22e-01  0.850   3.9
+                               ***Turning on AO-DIIS***
+    3    -692.6610034450385456    -2.05e-02  9.90e-03  3.05e-01  1.04e-01  0.850   3.7
+    4    -692.6786870170252541    -1.77e-02  8.43e-03  2.59e-01  8.81e-02  0.850   3.7
+    5    -692.6940120763273399    -1.53e-02  7.16e-03  2.20e-01  7.49e-02  0.850   3.6
+    6    -692.7072584863634575    -1.32e-02  6.09e-03  1.87e-01  6.36e-02  0.850   3.6
+    7    -692.7186899173108259    -1.14e-02  5.18e-03  1.59e-01  5.41e-02  0.850   3.7
+    8    -692.7285306110485408    -9.84e-03  4.40e-03  1.35e-01  4.60e-02  0.850   3.6
+    9    -692.7369868862471094    -8.46e-03  3.74e-03  1.15e-01  3.91e-02  0.850   3.5
+   10    -692.7442440577498246    -7.26e-03  3.18e-03  9.74e-02  3.32e-02  0.850   3.5
+   11    -692.7504637663881795    -6.22e-03  2.70e-03  8.28e-02  2.82e-02  0.850   3.6
+   12    -692.7557878934468363    -5.32e-03  1.53e-02  4.69e-01  2.40e-02  0.000   3.6
+                              *** Initializing SOSCF ***
+---------------------------------------S-O-S-C-F--------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     MaxGrad    Time(sec)
+--------------------------------------------------------------------------------------
+   13    -692.7866619589561878    -3.09e-02  5.99e-05  1.07e-03  4.51e-04     4.1
+               *** Restarting incremental Fock matrix formation ***
+   14    -692.7866594784246672     2.48e-06  3.68e-05  1.09e-03  1.54e-04     7.2
+   15    -692.7866602406990069    -7.62e-07  1.58e-05  4.13e-04  4.21e-05     5.3
+   16    -692.7866603138444361    -7.31e-08  8.11e-06  2.34e-04  2.83e-05     4.9
+   17    -692.7866603749652086    -6.11e-08  2.10e-06  1.39e-04  1.39e-05     4.7
+   18    -692.7866603812614130    -6.30e-09  1.82e-06  1.76e-04  1.10e-05     4.2
+                 **** Energy Check signals convergence ****
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER  18 CYCLES          *
+               *****************************************************
+
+Recomputing exchange energy using gridx3       ... done (   10.851 sec)
+Old exchange energy                            :    -26.745499548 Eh
+New exchange energy                            :    -26.745508867 Eh
+Exchange energy change after final integration :     -0.000009319 Eh
+Total energy after final integration           :   -692.786669701 Eh
+
+SMD CDS free energy correction energy :                 0.73231     Kcal/mol
+Total Energy after SMD CDS correction =              -692.785502698 Eh
+             **** ENERGY FILE WAS UPDATED (trans_rad_stab.en.tmp) ****
+
+-------------------------------------------------------------------------------------------
+                              WAVEFUNCTION STABILITY ANALYSIS (RHF/UHF)
+-------------------------------------------------------------------------------------------
+
+
+-------------------------------------
+SHARK ORBITAL HESSIAN DIAGONALIZATION
+-------------------------------------
+
+Dimension of the orbital basis          ...    434
+Dimension of the eigenvalue-problem     ...  36717
+Number of operators                     ...      2
+Max. number of iterations               ...    128
+Max. reduced space dimension            ...    200
+Convergence Tolerance                   ... 1.0e-04
+Type of Hessian                         ... ELECTRIC (real)
+
+------------------------
+DAVIDSON-DIAGONALIZATION
+------------------------
+
+Dimension of the eigenvalue problem            ...  36717
+Number of roots to be determined               ...      3
+Maximum size of the expansion space            ...    600
+Maximum number of iterations                   ...    128
+Convergence tolerance for the residual         ...    1.000e-04
+Convergence tolerance for the energies         ...    1.000e-09
+Orthogonality tolerance                        ...    1.000e-14
+Level Shift                                    ...    0.000e+00
+Constructing the preconditioner                ... o.k.
+Building the initial guess                     ... o.k.
+Number of trial vectors determined             ...     15
+
+
+                       ****Iteration    0****
+   Size of expansion space: 9
+   Lowest Energy          :     0.016565340655
+   Maximum Energy change  :     0.075368132817 (vector 2)
+   Maximum residual norm  :     0.004234330152
+
+                       ****Iteration    1****
+   Size of expansion space: 12
+   Lowest Energy          :    -2.920526286964
+   Maximum Energy change  :     2.937091627619 (vector 0)
+   Maximum residual norm  : 328789.700360543793
+
+                       ****Iteration    2****
+   Size of expansion space: 15
+   Lowest Energy          : -100704.326033122925
+   Maximum Energy change  : 100701.405506835959 (vector 0)
+   Maximum residual norm  : 90223900.416851386428
+
+                       ****Iteration    3****
+   Size of expansion space: 18
+   Lowest Energy          : -101600.139271088177
+   Maximum Energy change  :   895.813237965252 (vector 0)
+   Maximum residual norm  :     0.000336092756
+
+                       ****Iteration    4****
+   Size of expansion space: 21
+   Lowest Energy          : -101600.139271091495
+   Maximum Energy change  :     0.000053289919 (vector 2)
+   Maximum residual norm  :     0.000011584301
+
+      *** CONVERGENCE OF RESIDUAL NORM REACHED ***
+
+Storing the converged CI vectors               ... trans_rad_stab.orbhessvec
+
+                 *** DAVIDSON DONE ***
+Lowest Eigenvalue of the stability matrix: -101600.139271091495
+Next eigenvalues:
+  E(  1) =   0.011763229248
+  E(  2) =   0.056744856874
+Largest orbital rotations:
+  30912: c=   -0.295738  orbital pair   32( 1)->  47( 1)
+  30916: c=   -0.130629  orbital pair   32( 1)->  51( 1)
+  30926: c=    0.135848  orbital pair   32( 1)->  61( 1)
+  30927: c=   -0.209728  orbital pair   32( 1)->  62( 1)
+  30929: c=   -0.113168  orbital pair   32( 1)->  64( 1)
+  30930: c=    0.200014  orbital pair   32( 1)->  65( 1)
+  30931: c=   -0.202068  orbital pair   32( 1)->  66( 1)
+  30934: c=    0.161683  orbital pair   32( 1)->  69( 1)
+  30948: c=   -0.113334  orbital pair   32( 1)->  83( 1)
+  31007: c=   -0.106884  orbital pair   32( 1)-> 142( 1)
+  33621: c=   -0.228272  orbital pair   39( 1)->  47( 1)
+  33625: c=   -0.100829  orbital pair   39( 1)->  51( 1)
+  33635: c=    0.104857  orbital pair   39( 1)->  61( 1)
+  33636: c=   -0.161883  orbital pair   39( 1)->  62( 1)
+  33639: c=    0.154385  orbital pair   39( 1)->  65( 1)
+  33640: c=   -0.155971  orbital pair   39( 1)->  66( 1)
+  33643: c=    0.124799  orbital pair   39( 1)->  69( 1)
+
+Will attempt to displace the system along the offending eigenvector
+--------------------
+CPCM SOLVATION MODEL
+--------------------
+CPCM parameters:
+  Epsilon                                         ...      35.6880
+  Refrac                                          ...       1.3442
+  Rsolv                                           ...       1.3000
+  Surface type                                    ... GAUSSIAN VDW
+  Discretization scheme                           ... Constant charge density
+    Threshold for H atoms                         ...       5.0000 (charges/Ang^2)
+    Threshold for non-H atoms                     ...       5.0000 (charges/Ang^2)
+  Epsilon function type                           ...         CPCM
+Solvent:                                          ... ACETONITRILE
+SMD-CDS solvent descriptors:
+  Soln                                            ...       1.3442
+  Soln25                                          ...       1.3416
+  Sola                                            ...       0.0700
+  Solb                                            ...       0.3200
+  Solg                                            ...      41.2500
+  Solc                                            ...       0.0000
+  Solh                                            ...       0.0000
+Radii:
+  Scheme                                          ... Element-dependent radii
+  Radius for O  used is    4.0969 Bohr (=   2.1680 Ang.)
+  Radius for C  used is    3.4960 Bohr (=   1.8500 Ang.)
+  Radius for H  used is    2.2677 Bohr (=   1.2000 Ang.)
+  Radius for Li used is    3.4393 Bohr (=   1.8200 Ang.)
+Calculating surface                               ...        done! (  0.0s)
+Cavity surface points                             ...         1945
+Cavity Volume                                     ...    1571.9243
+Cavity Surface-area                               ...     854.2323
+Calculating surface distance matrix               ...        done! (  0.0s)
+Performing Cholesky decomposition & store         ...        done! (  0.2s)
+Overall time for CPCM initialization              ...                 0.2s
+
+                  **************************************************
+                  * The wavefunction in try  4/ 5 is unstable.     *
+                  *         Trying to re-converging now            *
+                  **************************************************
+
+----------------------------------------D-I-I-S--------------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     DIISErr   Damp  Time(sec)
+-------------------------------------------------------------------------------------------
+               ***  Starting incremental Fock matrix formation  ***
+    1    -692.6168826421625226     0.00e+00  1.36e-02  4.24e-01  1.43e-01  0.850   7.3
+    2    -692.6405055225671958    -2.36e-02  1.16e-02  3.61e-01  1.22e-01  0.850   4.1
+                               ***Turning on AO-DIIS***
+    3    -692.6610043668864591    -2.05e-02  9.90e-03  3.05e-01  1.04e-01  0.850   3.7
+    4    -692.6786877941948433    -1.77e-02  8.43e-03  2.59e-01  8.81e-02  0.850   3.6
+    5    -692.6940127324518244    -1.53e-02  7.16e-03  2.20e-01  7.49e-02  0.850   3.6
+    6    -692.7072590407229882    -1.32e-02  6.09e-03  1.87e-01  6.36e-02  0.850   3.6
+    7    -692.7186903859752647    -1.14e-02  5.18e-03  1.59e-01  5.41e-02  0.850   3.6
+    8    -692.7285310073690425    -9.84e-03  4.40e-03  1.35e-01  4.60e-02  0.850   3.6
+    9    -692.7369872214359248    -8.46e-03  3.74e-03  1.15e-01  3.91e-02  0.850   3.5
+   10    -692.7442443413320916    -7.26e-03  3.18e-03  9.74e-02  3.32e-02  0.850   3.5
+   11    -692.7504640064245223    -6.22e-03  2.70e-03  8.28e-02  2.82e-02  0.850   3.5
+   12    -692.7557880966861603    -5.32e-03  1.53e-02  4.69e-01  2.40e-02  0.000   3.4
+                              *** Initializing SOSCF ***
+---------------------------------------S-O-S-C-F--------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     MaxGrad    Time(sec)
+--------------------------------------------------------------------------------------
+   13    -692.7866619557506738    -3.09e-02  5.99e-05  1.07e-03  4.51e-04     4.0
+               *** Restarting incremental Fock matrix formation ***
+   14    -692.7866594761304668     2.48e-06  3.68e-05  1.09e-03  1.54e-04     6.8
+   15    -692.7866602384643784    -7.62e-07  1.58e-05  4.13e-04  4.21e-05     5.0
+   16    -692.7866603116868873    -7.32e-08  8.11e-06  2.34e-04  2.83e-05     4.7
+   17    -692.7866603729347617    -6.12e-08  2.13e-06  1.40e-04  1.42e-05     4.5
+   18    -692.7866603802850705    -7.35e-09  1.91e-06  1.83e-04  1.13e-05     3.9
+                 **** Energy Check signals convergence ****
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER  18 CYCLES          *
+               *****************************************************
+
+Recomputing exchange energy using gridx3       ... done (   10.849 sec)
+Old exchange energy                            :    -26.745499499 Eh
+New exchange energy                            :    -26.745508649 Eh
+Exchange energy change after final integration :     -0.000009150 Eh
+Total energy after final integration           :   -692.786669532 Eh
+
+SMD CDS free energy correction energy :                 0.73231     Kcal/mol
+Total Energy after SMD CDS correction =              -692.785502529 Eh
+             **** ENERGY FILE WAS UPDATED (trans_rad_stab.en.tmp) ****
+
+-------------------------------------------------------------------------------------------
+                              WAVEFUNCTION STABILITY ANALYSIS (RHF/UHF)
+-------------------------------------------------------------------------------------------
+
+
+-------------------------------------
+SHARK ORBITAL HESSIAN DIAGONALIZATION
+-------------------------------------
+
+Dimension of the orbital basis          ...    434
+Dimension of the eigenvalue-problem     ...  36717
+Number of operators                     ...      2
+Max. number of iterations               ...    128
+Max. reduced space dimension            ...    200
+Convergence Tolerance                   ... 1.0e-04
+Type of Hessian                         ... ELECTRIC (real)
+
+------------------------
+DAVIDSON-DIAGONALIZATION
+------------------------
+
+Dimension of the eigenvalue problem            ...  36717
+Number of roots to be determined               ...      3
+Maximum size of the expansion space            ...    600
+Maximum number of iterations                   ...    128
+Convergence tolerance for the residual         ...    1.000e-04
+Convergence tolerance for the energies         ...    1.000e-09
+Orthogonality tolerance                        ...    1.000e-14
+Level Shift                                    ...    0.000e+00
+Constructing the preconditioner                ... o.k.
+Building the initial guess                     ... o.k.
+Number of trial vectors determined             ...     15
+
+
+                       ****Iteration    0****
+   Size of expansion space: 9
+   Lowest Energy          :     0.016565081131
+   Maximum Energy change  :     0.075368820062 (vector 2)
+   Maximum residual norm  :     0.004234333916
+
+                       ****Iteration    1****
+   Size of expansion space: 12
+   Lowest Energy          :    -2.921624690922
+   Maximum Energy change  :     2.938189772053 (vector 0)
+   Maximum residual norm  : 328955.664811012917
+
+                       ****Iteration    2****
+   Size of expansion space: 15
+   Lowest Energy          : -100721.119290633345
+   Maximum Energy change  : 100718.197665942425 (vector 0)
+   Maximum residual norm  : 90229072.926411345601
+
+                       ****Iteration    3****
+   Size of expansion space: 18
+   Lowest Energy          : -101616.834520867749
+   Maximum Energy change  :   895.715230234404 (vector 0)
+   Maximum residual norm  :     0.000335947208
+
+                       ****Iteration    4****
+   Size of expansion space: 21
+   Lowest Energy          : -101616.834520871111
+   Maximum Energy change  :     0.000053298595 (vector 2)
+   Maximum residual norm  :     0.000011586978
+
+      *** CONVERGENCE OF RESIDUAL NORM REACHED ***
+
+Storing the converged CI vectors               ... trans_rad_stab.orbhessvec
+
+                 *** DAVIDSON DONE ***
+Lowest Eigenvalue of the stability matrix: -101616.834520871111
+Next eigenvalues:
+  E(  1) =   0.011762828149
+  E(  2) =   0.056745065350
+Largest orbital rotations:
+  30912: c=   -0.295740  orbital pair   32( 1)->  47( 1)
+  30916: c=   -0.130629  orbital pair   32( 1)->  51( 1)
+  30926: c=    0.135850  orbital pair   32( 1)->  61( 1)
+  30927: c=   -0.209731  orbital pair   32( 1)->  62( 1)
+  30929: c=   -0.113173  orbital pair   32( 1)->  64( 1)
+  30930: c=    0.200010  orbital pair   32( 1)->  65( 1)
+  30931: c=   -0.202069  orbital pair   32( 1)->  66( 1)
+  30934: c=    0.161684  orbital pair   32( 1)->  69( 1)
+  30948: c=   -0.113334  orbital pair   32( 1)->  83( 1)
+  31007: c=   -0.106884  orbital pair   32( 1)-> 142( 1)
+  33621: c=   -0.228268  orbital pair   39( 1)->  47( 1)
+  33625: c=   -0.100826  orbital pair   39( 1)->  51( 1)
+  33635: c=    0.104856  orbital pair   39( 1)->  61( 1)
+  33636: c=   -0.161881  orbital pair   39( 1)->  62( 1)
+  33639: c=    0.154378  orbital pair   39( 1)->  65( 1)
+  33640: c=   -0.155968  orbital pair   39( 1)->  66( 1)
+  33643: c=    0.124796  orbital pair   39( 1)->  69( 1)
+
+Will attempt to displace the system along the offending eigenvector
+--------------------
+CPCM SOLVATION MODEL
+--------------------
+CPCM parameters:
+  Epsilon                                         ...      35.6880
+  Refrac                                          ...       1.3442
+  Rsolv                                           ...       1.3000
+  Surface type                                    ... GAUSSIAN VDW
+  Discretization scheme                           ... Constant charge density
+    Threshold for H atoms                         ...       5.0000 (charges/Ang^2)
+    Threshold for non-H atoms                     ...       5.0000 (charges/Ang^2)
+  Epsilon function type                           ...         CPCM
+Solvent:                                          ... ACETONITRILE
+SMD-CDS solvent descriptors:
+  Soln                                            ...       1.3442
+  Soln25                                          ...       1.3416
+  Sola                                            ...       0.0700
+  Solb                                            ...       0.3200
+  Solg                                            ...      41.2500
+  Solc                                            ...       0.0000
+  Solh                                            ...       0.0000
+Radii:
+  Scheme                                          ... Element-dependent radii
+  Radius for O  used is    4.0969 Bohr (=   2.1680 Ang.)
+  Radius for C  used is    3.4960 Bohr (=   1.8500 Ang.)
+  Radius for H  used is    2.2677 Bohr (=   1.2000 Ang.)
+  Radius for Li used is    3.4393 Bohr (=   1.8200 Ang.)
+Calculating surface                               ...        done! (  0.0s)
+Cavity surface points                             ...         1945
+Cavity Volume                                     ...    1571.9243
+Cavity Surface-area                               ...     854.2323
+Calculating surface distance matrix               ...        done! (  0.1s)
+Performing Cholesky decomposition & store         ...        done! (  0.1s)
+Overall time for CPCM initialization              ...                 0.2s
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 2]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 5]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 3]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 4]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 6]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 1]: Error (ORCA_LEANSCF): Convergence failure
+
+[n0334:2440740] *** Process received signal ***
+[n0334:2440740] Signal: Aborted (6)
+[n0334:2440740] Signal code:  (-6)
+[n0334:2440743] *** Process received signal ***
+[n0334:2440743] Signal: Aborted (6)
+[n0334:2440743] Signal code:  (-6)
+[n0334:2440741] *** Process received signal ***
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 7]: Error (ORCA_LEANSCF): Convergence failure
+
+[n0334:2440739] *** Process received signal ***
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 2]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 5]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 3]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 4]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 6]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 1]: Error (ORCA_LEANSCF): Convergence failure
+
+[n0334:2440739] Signal: Aborted (6)
+[n0334:2440739] Signal code:  (-6)
+[n0334:2440742] *** Process received signal ***
+[n0334:2440744] *** Process received signal ***
+[n0334:2440744] Signal: Aborted (6)
+[n0334:2440744] Signal code:  (-6)
+[n0334:2440741] Signal: Aborted (6)
+[n0334:2440741] Signal code:  (-6)
+[n0334:2440742] Signal: Aborted (6)
+[n0334:2440742] Signal code:  (-6)
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 7]: Error (ORCA_LEANSCF): Convergence failure
+
+[n0334:2440745] *** Process received signal ***
+[n0334:2440745] Signal: Aborted (6)
+[n0334:2440745] Signal code:  (-6)
+                  **************************************************
+                  * The wavefunction in try  5/ 5 is unstable.     *
+                  *         Trying to re-converging now            *
+                  **************************************************
+
+We have made 5 attempts to find a stable wavefunction.
+Unfortunately, the present wavefunction seems to be still unstable
+This means we have to abort the job - your best chance is to find a better structure or initial guess
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 0]: Error (ORCA_LEANSCF): Convergence failure
+
+[file orca_leanscf/orca_leanscf.cpp, line 330, Process 0]: Error (ORCA_LEANSCF): Convergence failure
+
+[n0334:2440738] *** Process received signal ***
+[n0334:2440738] Signal: Aborted (6)
+[n0334:2440738] Signal code:  (-6)
+[n0334:2440741] [ 0] [n0334:2440744] [ 0] [n0334:2440740] [ 0] [n0334:2440738] [ 0] /lib64/libc.so.6(+0x3e6f0)[0x1515b7a3e6f0]
+[n0334:2440738] [n0334:2440743] [ 0] /lib64/libc.so.6(+0x3e6f0)[0x146e9303e6f0]
+[n0334:2440743] [ 1] [n0334:2440742] [ 0] /lib64/libc.so.6(+0x3e6f0)[0x14b9eca3e6f0]
+[n0334:2440742] [ 1] [n0334:2440745] [ 0] /lib64/libc.so.6(+0x3e6f0)[0x1546b763e6f0]
+[n0334:2440740] [ 1] /lib64/libc.so.6(+0x3e6f0)[0x15184603e6f0]
+[n0334:2440741] [ 1] [ 1] /lib64/libc.so.6(+0x8b94c)[0x1515b7a8b94c]
+[n0334:2440738] [ 2] /lib64/libc.so.6(+0x3e6f0)[0x152e5323e6f0]
+[n0334:2440744] [ 1] /lib64/libc.so.6(+0x8b94c)[0x152e5328b94c]
+[n0334:2440744] [ 2] /lib64/libc.so.6(+0x3e6f0)[0x153f2923e6f0]
+[n0334:2440745] [ 1] /lib64/libc.so.6(+0x8b94c)[0x14b9eca8b94c]
+[n0334:2440742] [ 2] /lib64/libc.so.6(+0x8b94c)[0x1546b768b94c]
+[n0334:2440740] [ 2] /lib64/libc.so.6(+0x8b94c)[0x146e9308b94c]
+[n0334:2440743] [ 2] /lib64/libc.so.6(raise+0x16)[0x146e9303e646]
+[n0334:2440743] /lib64/libc.so.6(+0x8b94c)[0x15184608b94c]
+[n0334:2440741] [ 2] /lib64/libc.so.6(raise+0x16)[0x15184603e646]
+[n0334:2440741] [ 3] /lib64/libc.so.6(raise+0x16)[0x1515b7a3e646]
+[n0334:2440738] [ 3] /lib64/libc.so.6(raise+0x16)[0x1546b763e646]
+[n0334:2440740] [ 3] /lib64/libc.so.6(raise+0x16)[0x14b9eca3e646]
+[n0334:2440742] [ 3] [ 3] /lib64/libc.so.6(abort+0xd3)[0x146e930287f3]
+[n0334:2440743] [ 4] /lib64/libc.so.6(+0x8b94c)[0x153f2928b94c]
+[n0334:2440745] [ 2] /lib64/libc.so.6(raise+0x16)[0x153f2923e646]
+[n0334:2440745] /lib64/libc.so.6(raise+0x16)[0x152e5323e646]
+[n0334:2440744] [ 3] /lib64/libc.so.6(abort+0xd3)[0x152e532287f3]
+[n0334:2440744] [ 4] /lib64/libc.so.6(abort+0xd3)[0x1515b7a287f3]
+[n0334:2440738] [ 4] /lib64/libc.so.6(abort+0xd3)[0x1546b76287f3]
+[n0334:2440740] [ 4] /lib64/libc.so.6(abort+0xd3)[0x14b9eca287f3]
+[n0334:2440742] [ 4] /lib64/libc.so.6(abort+0xd3)[0x1518460287f3]
+[n0334:2440741] [ 4] [ 3] /lib64/libc.so.6(abort+0xd3)[0x153f292287f3]
+[n0334:2440745] [ 4] [n0334:2440739] [ 0] /lib64/libc.so.6(+0x3e6f0)[0x1531c7c3e6f0]
+[n0334:2440739] [ 1] /lib64/libc.so.6(+0x8b94c)[0x1531c7c8b94c]
+[n0334:2440739] [ 2] /lib64/libc.so.6(raise+0x16)[0x1531c7c3e646]
+[n0334:2440739] [ 3] /lib64/libc.so.6(abort+0xd3)[0x1531c7c287f3]
+[n0334:2440739] [ 4] /project/pengqihang/soft/orca7/lib/liborca_tools_7_0_0_mpi.so.7(_Z9PAL_Aborti+0x20)[0x1546c9454920]
+[n0334:2440740] [ 5] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x429e74]
+/project/pengqihang/soft/orca7/lib/liborca_tools_7_0_0_mpi.so.7(_Z9PAL_Aborti+0x20)[0x152e64f98920]
+[n0334:2440744] [ 5] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x429e74]
+[n0334:2440744] [n0334:2440740] [ 6] [ 6] /project/pengqihang/soft/orca7/lib/liborca_tools_7_0_0_mpi.so.7(_Z9PAL_Aborti+0x20)[0x151857d80920]
+[n0334:2440741] [ 5] /lib64/libc.so.6(+0x29590)[0x1546b7629590]
+[n0334:2440740] [ 7] /project/pengqihang/soft/orca7/lib/liborca_tools_7_0_0_mpi.so.7(_Z9PAL_Aborti+0x20)[0x1515c98be920]
+[n0334:2440738] [ 5] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x429e74]
+/home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x429e74]
+[n0334:2440741] [ 6] /lib64/libc.so.6(+0x29590)[0x152e53229590]
+[n0334:2440744] [ 7] /project/pengqihang/soft/orca7/lib/liborca_tools_7_0_0_mpi.so.7(_Z9PAL_Aborti+0x20)[0x14b9fe784920]
+[n0334:2440742] [ 5] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x429e74]
+[n0334:2440742] [ 6] [n0334:2440738] [ 6] /lib64/libc.so.6(__libc_start_main+0x80)[0x1546b7629640]
+[n0334:2440740] [ 8] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x42934e]
+[n0334:2440740] *** End of error message ***
+/project/pengqihang/soft/orca7/lib/liborca_tools_7_0_0_mpi.so.7(_Z9PAL_Aborti+0x20)[0x146ea4de8920]
+[n0334:2440743] [ 5] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x429e74]
+[n0334:2440743] [ 6] /lib64/libc.so.6(+0x29590)[0x151846029590]
+[n0334:2440741] [ 7] /lib64/libc.so.6(__libc_start_main+0x80)[0x152e53229640]
+[n0334:2440744] [ 8] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x42934e]
+[n0334:2440744] *** End of error message ***
+/lib64/libc.so.6(+0x29590)[0x1515b7a29590]
+[n0334:2440738] [ 7] /lib64/libc.so.6(__libc_start_main+0x80)[0x1515b7a29640]
+[n0334:2440738] [ 8] /lib64/libc.so.6(+0x29590)[0x14b9eca29590]
+[n0334:2440742] [ 7] /lib64/libc.so.6(__libc_start_main+0x80)[0x151846029640]
+[n0334:2440741] [ 8] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x42934e]
+[n0334:2440741] *** End of error message ***
+/project/pengqihang/soft/orca7/lib/liborca_tools_7_0_0_mpi.so.7(_Z9PAL_Aborti+0x20)[0x153f3af55920]
+[n0334:2440745] [ 5] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x429e74]
+/lib64/libc.so.6(+0x29590)[0x146e93029590]
+[n0334:2440743] [ 7] /lib64/libc.so.6(__libc_start_main+0x80)[0x146e93029640]
+[n0334:2440743] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x42934e]
+[n0334:2440738] *** End of error message ***
+/lib64/libc.so.6(__libc_start_main+0x80)[0x14b9eca29640]
+[n0334:2440742] [ 8] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x42934e]
+[n0334:2440742] *** End of error message ***
+[n0334:2440745] [ 6] [ 8] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x42934e]
+[n0334:2440743] *** End of error message ***
+/lib64/libc.so.6(+0x29590)[0x153f29229590]
+[n0334:2440745] [ 7] /lib64/libc.so.6(__libc_start_main+0x80)[0x153f29229640]
+[n0334:2440745] [ 8] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x42934e]
+[n0334:2440745] *** End of error message ***
+/project/pengqihang/soft/orca7/lib/liborca_tools_7_0_0_mpi.so.7(_Z9PAL_Aborti+0x20)[0x1531d9a8b920]
+[n0334:2440739] [ 5] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x429e74]
+[n0334:2440739] [ 6] /lib64/libc.so.6(+0x29590)[0x1531c7c29590]
+[n0334:2440739] [ 7] /lib64/libc.so.6(__libc_start_main+0x80)[0x1531c7c29640]
+[n0334:2440739] [ 8] /home/pengqihang/project/soft/orca7/orca_leanscf_mpi[0x42934e]
+[n0334:2440739] *** End of error message ***
+--------------------------------------------------------------------------
+prterun noticed that process rank 2 with PID 2440740 on node n0334 exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------
+
+ORCA finished by error termination in LEANSCF
+Calling Command: mpirun -np 8  /home/pengqihang/project/soft/orca7/orca_leanscf_mpi trans_rad_stab.gbw trans_rad_stab 
+[file orca_tools/qcmsg.cpp, line 424]: 
+  .... aborting the run
+
+[file orca_tools/qcmsg.cpp, line 424]: 
+  .... aborting the run
+

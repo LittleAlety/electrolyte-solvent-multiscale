@@ -1,6 +1,6 @@
 # UER v1.2 — BOUNDARY：00 MASTER PLAN
 
-生成时间：2026-12-26T23:37:32+08:00；分支 `research/uer-v1.2-boundary`；worktree `05_code/uer-v1.2-boundary`；基于 `research/uer-v1.0` @ `bce3ae5d`。
+生成时间：2026-12-27T00:45:31+08:00；分支 `research/uer-v1.2-boundary`；worktree `05_code/uer-v1.2-boundary`；基于 `research/uer-v1.0` @ `bce3ae5d`。
 
 ## 1. 最高级科学问题（Q1–Q5）
 

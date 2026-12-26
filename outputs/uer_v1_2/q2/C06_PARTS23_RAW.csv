@@ -1,0 +1,11 @@
+family,job,name,state,species,level,energy_Eh,terminated,stable_line,neg_eigenvalues
+c06b_stability,stab_job_5407123,trans_cat_stab,trans,cat,wB97X-D4/def2-TZVP/SMD,-692.779593618024,True,The lowest eigenvalue of the stability matrix of 2.176e-01 indicates that the wavefunction is stable,
+c06b_stability,stab_job_5407123,trans_rad_stab,trans,rad,wB97X-D4/def2-TZVP/SMD,,False,* The wavefunction in try  1/ 5 is unstable.     *,
+c06b_stability,stab_job_5407123,cis_cat_stab,cis,cat,wB97X-D4/def2-TZVP/SMD,-692.779667861755,True,The lowest eigenvalue of the stability matrix of 2.176e-01 indicates that the wavefunction is stable,
+c06b_stability,stab_job_5407123,cis_rad_stab,cis,rad,wB97X-D4/def2-TZVP/SMD,-692.81833504012,True,The lowest eigenvalue of the stability matrix of 1.540e-02 indicates that the wavefunction is stable,
+c06b_roks,5407055,trans_rad_roks,trans,rad,wB97X-D4/def2-TZVP/SMD (ROKS),-692.817019351269,True,,
+c06b_roks,5407055,cis_rad_roks,cis,rad,wB97X-D4/def2-TZVP/SMD (ROKS),-692.81830919132,True,,
+c06c_dme_tzvpd,5407234,dme_cn4_relaxed_cat,dme_cn4_relaxed,cat,wB97X-D4/def2-TZVPD/SMD,-625.714926333007,True,,
+c06c_dme_tzvpd,5407234,dme_cn4_relaxed_rad,dme_cn4_relaxed,rad,wB97X-D4/def2-TZVPD/SMD,-625.751482768819,True,,
+c06c_dme_tzvpd,5407234,dme_cn4_vertical_cat,dme_cn4_vertical,cat,wB97X-D4/def2-TZVPD/SMD,-625.72577552015,True,,
+c06c_dme_tzvpd,5407234,dme_cn4_vertical_rad,dme_cn4_vertical,rad,wB97X-D4/def2-TZVPD/SMD,-625.758100586506,True,,

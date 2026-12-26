@@ -1,0 +1,22 @@
+{
+  "schema": "uer.v1_2.c06c_stage/1.0",
+  "geometries": {
+    "dme_cn4_relaxed": {
+      "source": "cfm08_cn4v_wb97x_radical_freq",
+      "sha256": "cc4d6c1c86ea45297b7423e9609101af4c55b338bd6c04b30470725dd4ab0857",
+      "n_atoms": 33
+    },
+    "dme_cn4_vertical": {
+      "source": "cfm08_cn4v_wb97x_cation_opt",
+      "sha256": "95629bf1b4cf4fe137580ff309a419f76d0897d15f08bc3b2884e6ec9579a782",
+      "n_atoms": 33
+    }
+  },
+  "jobs": [
+    "dme_cn4_relaxed_cat",
+    "dme_cn4_relaxed_rad",
+    "dme_cn4_vertical_cat",
+    "dme_cn4_vertical_rad"
+  ],
+  "purpose": "def2-TZVP -> def2-TZVPD shift for the two DME CN=4 wB97X states (generality of the EC2 basis effect)"
+}

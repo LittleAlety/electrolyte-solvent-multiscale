@@ -175,8 +175,8 @@ def test_v12_registry_asset_hashes_and_state_consistency():
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 26 and st["wp_counts"]["IN_PROGRESS"] == 0 and st["wp_counts"]["PARTIAL"] == 11 and st["wp_counts"]["NOT_STARTED"] == 43
-    assert abs(st["new_core_hours"] - 11.3536) < 1e-6 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 27 and st["wp_counts"]["IN_PROGRESS"] == 0 and st["wp_counts"]["PARTIAL"] == 10 and st["wp_counts"]["NOT_STARTED"] == 43
+    assert abs(st["new_core_hours"] - 20.1025) < 1e-6 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
 
@@ -839,10 +839,10 @@ def test_e13_paired_model_differences():
 
 def test_final_report_and_novelty_assessment_drafts():
     fr = (ROOT / "docs/uer_v1_2/14_FINAL_REPORT.md").read_text(encoding="utf-8")
-    assert "14 FINAL REPORT（草案，Round 53/120；非结题）" in fr and "NOT_ACCEPTED" in fr and "MPIST = NOT_IDENTIFIABLE" in fr
-    assert "DONE 26 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 43" in fr and "DONE 20 / PARTIAL 6 / IN_PROGRESS 0" in fr
-    assert "11.35 core-h" in fr and "0/14" in fr and "12 条假说全部仍为 **PROPOSED**" in fr
-    assert "B004" in fr and "G02" in fr and "59 条" in fr
+    assert "14 FINAL REPORT（草案，Round 54/120；非结题）" in fr and "NOT_ACCEPTED" in fr and "MPIST = NOT_IDENTIFIABLE" in fr
+    assert "DONE 27 / PARTIAL 10 / IN_PROGRESS 0 / NOT_STARTED 43" in fr and "DONE 20 / PARTIAL 6 / IN_PROGRESS 0" in fr
+    assert "20.10 core-h" in fr and "0/14" in fr and "12 条假说全部仍为 **PROPOSED**" in fr
+    assert "B004" in fr and "G02" in fr and "60 条" in fr
     nv = (ROOT / "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md").read_text(encoding="utf-8")
     assert "12 NOVELTY ASSESSMENT（草案，Round 24/120；临时判断）" in nv and "不是新的" in nv and "1/(12√3)" in nv
     assert "N1" in nv and "N9" in nv and "NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE" in nv
@@ -852,7 +852,7 @@ def test_final_report_and_novelty_assessment_drafts():
     ids = {a["asset_id"] for a in assets}
     assert {"V12-FINAL-REPORT-DRAFT", "V12-NOVELTY-ASSESSMENT-DRAFT"} <= ids
     st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
-    assert st["wp_counts"]["DONE"] == 26 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
+    assert st["wp_counts"]["DONE"] == 27 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert all(h["status"] == "PROPOSED" for h in _csv(ROOT / "registry/uer_v1_2/HYPOTHESIS_STATUS.csv"))
 
 
@@ -1426,7 +1426,7 @@ def test_final_report_external_evaluation_annex():
     assert fr.count("## 附录 V（外部数据评估，Round 37–48）") == 1
     assert "G04–G11" in fr and "零偏差基线" in fr and "0.3295" in fr
     assert "8. **外部评估（G04–G11，回顾性）**" in fr
-    assert "Round 53/120" in fr and "58 passed" in fr and "59 条" in fr and "172 项" in fr
+    assert "Round 54/120" in fr and "59 passed" in fr and "60 条" in fr and "174 项" in fr
     assert "GATE-6 仍未通过" in fr
     nr = (ROOT / "docs/uer_v1_2/15_NEXT_RESEARCH.md").read_text(encoding="utf-8")
     assert "G01–G11" in nr and "B005 收口" in nr
@@ -1497,7 +1497,7 @@ def test_c06_basis_audit_new_compute():
     loc = [r for r in led if r["job_id"] == "LOCAL-PYSCF-PILOT"]
     assert len(loc) == 1 and abs(float(loc[0]["core_hours"]) - 6.3114) < 0.01
     st = _j(REG / "RESEARCH_STATE.json")
-    assert abs(st["new_core_hours"] - 11.3536) < 1e-6
+    assert abs(st["new_core_hours"] - 20.1025) < 1e-6
     assert st["new_core_hours_breakdown"]["whu_hpc_job_5406025"] == 3.66
     c06 = st["first_batch_results"]["C06_basis_audit"]
     assert c06["reproduction_delta_vs_frozen_C02_eV"] == {"trans": 0.0, "cis": 0.0}
@@ -1529,7 +1529,7 @@ def test_c05_ndo_wb97x_new_compute():
     hpc = [x for x in led if x["job_id"] == "5406783"]
     assert len(hpc) == 1 and abs(float(hpc[0]["core_hours"]) - 1.3822) < 1e-4
     st = _j(REG / "RESEARCH_STATE.json")
-    assert abs(st["new_core_hours"] - 11.3536) < 1e-6
+    assert abs(st["new_core_hours"] - 20.1025) < 1e-6
     assert st["new_core_hours_breakdown"]["whu_hpc_job_5406783"] == 1.3822
     wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
     assert wp["V12-C05"]["status"] == "DONE"
@@ -1537,3 +1537,35 @@ def test_c05_ndo_wb97x_new_compute():
     assert "59. **C05 wB97X NDO 补全" in neg
     fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
     assert "## 37. C05（**第二个新算力作业**" in fb
+
+
+def test_c06_parts23_stability_and_basis():
+    """C06 parts 2-3: SCF stability, ROKS alternative root, DME def2-TZVPD basis shift (WHU-HPC 5407055/5407123/5407234)."""
+    d = _j(OUT / "q2/C06_PARTS23.json")
+    assert d["schema"] == "uer.v1_2.c06_parts23/1.0"
+    der = d["derived"]
+    st = der["scf_stability"]
+    assert st["trans_cat_stab"]["terminated"] is True and "stable" in str(st["trans_cat_stab"]["stable_line"])
+    assert st["cis_cat_stab"]["terminated"] is True and st["cis_rad_stab"]["terminated"] is True
+    assert st["trans_rad_stab"]["terminated"] is False and "unstable" in str(st["trans_rad_stab"]["stable_line"]).lower()
+    rk = der["roks_vs_uks_radical"]
+    assert 0.5 < rk["trans"]["delta_meV"] < 1.3 and 0.4 < rk["cis"]["delta_meV"] < 1.0   # ROKS above UKS
+    bs = der["dme_cn4_basis_shift"]
+    assert abs(bs["dme_cn4_relaxed"]["basis_shift_eV"] - (-0.09074)) < 5e-4
+    assert bs["dme_cn4_vertical"]["E_diff_tzvp_eV"] > 0 > bs["dme_cn4_vertical"]["E_diff_tzvpd_eV"]   # sign flip
+    assert abs(bs["dme_cn4_vertical"]["basis_shift_eV"] - (-0.9204)) < 5e-3
+    assert len(_csv(OUT / "q2/C06_PARTS23_RAW.csv")) >= 10
+    led = _csv(REG / "COMPUTE_LEDGER.csv")
+    got = {x["job_id"]: float(x["core_hours"]) for x in led}
+    for j, v in (("5407055", 1.0778), ("5407123", 2.6444), ("5407234", 5.0267)):
+        assert j in got and abs(got[j] - v) < 1e-4
+    assert abs(sum(got.values()) - 20.1025) < 1e-3
+    stj = _j(REG / "RESEARCH_STATE.json")
+    assert abs(stj["new_core_hours"] - 20.1025) < 1e-6
+    assert stj["first_batch_results"]["C06_parts23"]["dme_cn4_basis_shift_eV"]["vertical"]["sign_flip"] is True
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-C06"]["status"] == "DONE"
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "60. **C06 后半两条硬负面结果" in neg
+    fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
+    assert "## 38. C06 后半（WHU-HPC 5407055 / 5407123 / 5407234）" in fb

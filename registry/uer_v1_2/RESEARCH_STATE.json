@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T23:37:32+08:00",
+  "generated_at": "2026-12-27T00:45:31+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,10 +8,10 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 26,
+    "DONE": 27,
     "IN_PROGRESS": 0,
     "NOT_STARTED": 43,
-    "PARTIAL": 11
+    "PARTIAL": 10
   },
   "done_wps": [
     "V12-A01",
@@ -29,6 +29,7 @@
     "V12-C03",
     "V12-C04",
     "V12-C05",
+    "V12-C06",
     "V12-D01",
     "V12-D03",
     "V12-E01",
@@ -68,10 +69,13 @@
     "GATE-8": "NOT_TESTED",
     "GATE-9": "NOT_TESTED"
   },
-  "new_core_hours": 11.3536,
+  "new_core_hours": 20.1025,
   "new_core_hours_breakdown": {
     "whu_hpc_job_5406025": 3.66,
     "whu_hpc_job_5406783": 1.3822,
+    "whu_hpc_job_5407055": 1.0778,
+    "whu_hpc_job_5407123": 2.6444,
+    "whu_hpc_job_5407234": 5.0267,
     "local_pyscf_pilot": 6.3114,
     "authorized_by": "user instruction 2026-12-26 (开启新算力吧 / use WHU-HPC)"
   },
@@ -105,6 +109,43 @@
     "note": "thresholds fixed BEFORE any confirmatory (external / prospective) test; all previous analyses are exploratory"
   },
   "first_batch_results": {
+    "C06_parts23": {
+      "jobs": {
+        "roks": "5407055",
+        "stability": "5407123",
+        "dme_tzvpd": "5407234"
+      },
+      "scf_stability": {
+        "trans_cation": "stable (+0.2176)",
+        "cis_cation": "stable (+0.2176)",
+        "cis_radical": "stable (+0.0154)",
+        "trans_radical": "UNSTABLE (5/5 tries, ORCA aborted)"
+      },
+      "roks_gap_meV": {
+        "trans": 0.921,
+        "cis": 0.703
+      },
+      "dme_cn4_basis_shift_eV": {
+        "relaxed": {
+          "tzvp": -0.90401,
+          "tzvpd": -0.99475,
+          "shift": -0.09074
+        },
+        "vertical": {
+          "tzvp": 0.04079,
+          "tzvpd": -0.87961,
+          "shift": -0.9204,
+          "sign_flip": true
+        }
+      },
+      "verdict": "the trans EC2 radical UKS wavefunction is NOT stable (the trans EA_vert rests on an unstable reference); no lower ROKS root; and the DME CN=4 vertical attachment flips from unbound (+0.041 eV at def2-TZVP) to bound (-0.880 eV at def2-TZVPD), so that published conclusion is basis-limited",
+      "core_hours": {
+        "5407055": 1.0778,
+        "5407123": 2.6444,
+        "5407234": 5.0267
+      },
+      "new_core_hours": 20.1025
+    },
     "C05_ndo_wb97x": {
       "job": "WHU-HPC hpxg 5406783 (ORCA 7.0.0 wB97X-D4/def2-TZVP/SMD(acetonitrile))",
       "states": {

@@ -1,0 +1,7 @@
+! wB97X-D4 def2-TZVP TightSCF SlowConv SMD(acetonitrile) ROKS
+%maxcore 3000
+%pal nprocs 8 end
+%scf
+  MaxIter 500 
+end
+* xyzfile 0 2 geom_cis.xyz

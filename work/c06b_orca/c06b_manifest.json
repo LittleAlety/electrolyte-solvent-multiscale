@@ -1,0 +1,20 @@
+{
+  "schema": "uer.v1_2.c06b_stage/1.0",
+  "jobs": [
+    "trans_cat_stab",
+    "trans_rad_stab",
+    "cis_cat_stab",
+    "cis_rad_stab"
+  ],
+  "geometries": {
+    "trans": {
+      "source": "rci13_ec2_trans_wb97x_cation_opt2",
+      "sha256": "27b2337b8bc5223f7b75ed2ddfee217286245bcca3a69a3364972c3ecd176dea"
+    },
+    "cis": {
+      "source": "rci13_ec2_cis_wb97x_cation_opt",
+      "sha256": "586f9d16501d96379d0963a73ba3480f0590bad52fb09d3080d9da401f70c6b2"
+    }
+  },
+  "purpose": "SCF stability (StabPerform) + ROKS alternative-root check, same level/geometry as the C06 basis audit"
+}
