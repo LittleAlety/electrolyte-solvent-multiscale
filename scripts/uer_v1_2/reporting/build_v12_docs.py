@@ -154,6 +154,10 @@ reg("V12-A05-LEAKAGE-AUDIT-V2", "A05 leakage audit v2 (16 items, OPEN items reso
 reg("V12-A05-LEAKAGE-AUDIT-V2-JSON", "A05 leakage audit v2 summary JSON", "outputs/uer_v1_2/audit/A05_LEAKAGE_AUDIT_V2.json", "json", "a04_a05_v2.py")
 reg("V12-E01-MODEL-INTERFACE", "E01 unified model interface spec + per-model cards (fit/predict/interval/cost/provenance/applicability/abstain/save/load)", "outputs/uer_v1_2/q4/E01_MODEL_INTERFACE.json", "json", "e01_model_interface.py")
 reg("V12-E01-PREDICT-INTERVALS", "E01 per-pair predictions with 90% intervals, applicability and abstain states (1428 rows)", "outputs/uer_v1_2/q4/E01_PREDICT_INTERVALS.csv", "csv", "e01_model_interface.py")
+reg("V12-E02-CURVE-LEVEL-RULES", "E02 curve-level classical rules (11 rules x 368 curves)", "outputs/uer_v1_2/q4/E02_CURVE_LEVEL_RULES.csv", "csv", "e02_curve_level_rules.py")
+reg("V12-E02-CURVE-LEVEL-SUMMARY", "E02 curve-level rules summary JSON (rule aggregate, KF coverage, implied Kirkwood g, Box-Cox)", "outputs/uer_v1_2/q4/E02_CURVE_LEVEL_RULES.json", "json", "e02_curve_level_rules.py")
+reg("V12-D02-VOLUME-UNIT-AUDIT", "D02 molar-volume unit audit (per paper: L/mol vs cm3/mol) with pair-level effect", "outputs/uer_v1_2/q3/D02_VOLUME_UNIT_AUDIT.csv", "csv", "d02_volume_unit_audit.py")
+reg("V12-D02-VOLUME-UNIT-SENSITIVITY", "D02 unit audit summary + model sensitivity to normalised molar volumes", "outputs/uer_v1_2/q3/D02_VOLUME_UNIT_SENSITIVITY.json", "json", "d02_volume_unit_audit.py")
 reg("V12-NOVELTY-ASSESSMENT-DRAFT", "Novelty assessment draft (Round 24, provisional)", "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md", "md", "hand-written")
 reg("V12-E08-BLOCK-ABLATION", "E08 physics-information block ablation (add-one / leave-one-out)", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv", "csv", "e08_block_ablation.py")
 reg("V12-E08-BLOCK-ABLATION-JSON", "E08 block ablation summary JSON", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json", "json", "e08_block_ablation.py")
@@ -320,6 +324,8 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "36. **模型间配对差异大多不显著；唯一稳健的 MAE 排序是 L0a huber 优于 L0a ridge/EN（E13）**：30 个配对比较（cluster bootstrap，34 分量，B=2000）中仅 2 个 ΔMAE 的 95% CI 不含 0：L0a ridge vs huber +0.215 [0.116, 0.317]、elasticnet vs huber +0.206 [0.112, 0.306]；0/30 个 ΔRMSE CI 不含 0；L0b 无任何显著配对差异；huber 在 L0a 的逐对胜率仅 30.2%/26.0%（靠尾部大误差对取胜）。→ 不能声称 L0b 线性模型优于 EN/huber/SVR，也不能声称 huber 在多数对上更好；30 个比较未做多重性校正。",
  "37. **泄漏审计 v2：三个 OPEN 项解决，但四个 RISK 保留（A05）**：L0b 列来源机检 PASS（13 数值列 + stratum，无目标/测量列）；折内插补/标准化扰动检验 PASS（测试折特征 +1000/−500 后重拟合参数与未改动行预测不变；全数据 scaler 会差 3.1118）；温度项 PASS（87/124 对有 >1 个 T、最多 11 个，但同对同折，无跨折温度泄漏）。保留 RISK：37 个溶剂跨图分量折（共享溶剂重叠）、有效样本量 < 行数（119 对在 36 分量）；新增 v1.2 特有 RISK：缺失模式有信息（缺失标志 R² 0.4412）、外部集组分重叠/许可未清/非盲回顾性。→ RCI10/RCI11 保持 EXPLORATORY，无确认性依据。",
  "38. **E01 区间未校准、弃权规则未对照 GATE-6 验证（E01）**：名义 90% 区间（训练折内留一折残差的经验分位数）实测覆盖仅 0.8403–0.9160（L0b EN 0.8403、huber 0.8992）；适用域为逐特征 min/max 盒，L0a 0.8908 / L0b 0.7647（13 vs 28 对出域）；L0b 弃权后 RECOMMEND 仅 84–91/119；save/load 往返预测一致（6/6）；弃权规则用零偏差参照与训练折残差容差，未对照冻结 GATE-6 阈值（0.50 / 0.90 / 0.10）→ GATE-6 保持 NOT_TESTED，不能声称区间可作置信区间或弃权已校准。",
+ "39. **design06 的摩尔体积在论文之间混用两种尺度，且它是 L0b 优势的一部分来源（D02/E02）**：150 个（论文×组分）记录中 45 个在 cm³/mol、105 个在 L/mol（37 个 DOI 中 13 个用 cm³/mol）；同一溶剂在不同论文中尺度不同；两类样本目标分布差异大（mean|dev| 1.839 vs 0.860）；把 V 归一化到 L/mol 后 Ridge α=1 L0a R² 0.3064→0.3865、L0b 0.4811→0.4281，Huber L0a 0.3211→0.3914、L0b 0.4585→0.3917 → L0b 优势仍在但其大小依赖单位尺度，且 Ridge/Huber 的 L0a/L0b 排序翻转。同一原因使 Kirkwood–Frohlich 偶极分支（84 条曲线 18.4505）比无偶极分支（271 条 0.9973）更差，隐解 Kirkwood g 中位数 2.7×10⁸ 非物理。→ 任何把 V 用于确认性结论前必须先恢复每篇论文的体积单位；本次审计不修改 v1.1 冻结产物与 design06 输出。",
+ "40. **Box–Cox 目标变换的对对级拟合提升是探索性的（E02）**：λ=0.25 使 L0a 的 OOF R² 0.6079 / MAE 0.9025，λ=0.5 使 L0b 0.5636 / 0.8953（对照未变换 L0b ElasticNet 0.4890）——但 λ 为本轮探索性选取、无预注册、无 CI 检验，不能声称改进成立。Redlich–Kister 逐曲线内拟合的 eps RMSE 很低（K=3 为 0.0687）但相对线性参照的偏差反而大（1.6794），说明它吸收过剩量却不遵循线性参照约定，低 RMSE 不可读作更好的混合规则。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -682,7 +688,27 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- **区间覆盖率（名义 90%）实测只有 0.8403–0.9160**（L0b huber 0.8992、L0b EN 0.8403）→ 区间是粗糙/保守的经验区间，**不是校准过的预测分布**，不可当作置信区间使用。",
  "- **适用域**：落在训练 min/max 盒内的对比例 L0a 0.8908、L0b 0.7647 → 119 对中 13（L0a）与 28（L0b）被判为出域；L0b 因特征范围更宽而出域更多。",
  "- **弃权统计**：L0b ridge 28 出域 + 7 区间不含目标 = 84 RECOMMEND/119；L0b EN 84、huber 85、SVR 86、均值基线 91。",
- "- **诚实限制**：弃权规则用经典零偏差参照与训练折残差容差，**未对照冻结的 GATE-6 阈值验证**（release_rate_min 0.50 / post_release_hit_rate_min 0.90 / false_release_upper_bound_95 0.10）→ **GATE-6 仍 NOT_TESTED**；适用域只是逐特征 min/max 盒（只能发现粗外推，不能发现联合分布偏移）；成本 0.0 只针对新增计算，历史特征生产成本未计价；仅 6 个主模型接入接口。", ""]), encoding="utf-8")
+ "- **诚实限制**：弃权规则用经典零偏差参照与训练折残差容差，**未对照冻结的 GATE-6 阈值验证**（release_rate_min 0.50 / post_release_hit_rate_min 0.90 / false_release_upper_bound_95 0.10）→ **GATE-6 仍 NOT_TESTED**；适用域只是逐特征 min/max 盒（只能发现粗外推，不能发现联合分布偏移）；成本 0.0 只针对新增计算，历史特征生产成本未计价；仅 6 个主模型接入接口。", "",
+ "## 23. E02 曲线级经典规则 + D02 摩尔体积单位审计——**发现跨论文的体积单位不一致，且它是 L0b 优势的一部分来源**", "",
+ "### 23.1 E02 曲线级规则（368 条曲线 × 11 条规则 = 3931 行；参照 = 实测 φ 线性）", "",
+ "| 规则 | 相对线性参照的平均曲线 RMSE（dev） | 平均曲线 RMSE(eps) |", "|---|---|---|",
+ "| 体积线性（φ_ideal） | **0.0085** | 1.6861 |",
+ "| Kirkwood–Frohlich（无偶极分支，g=1） | 0.9973 | 1.8758 |",
+ "| Looyenga | 1.2019 | 1.8211 |",
+ "| Redlich–Kister K=1 / K=2 / K=3（逐曲线内拟合） | 1.6230 / 1.6657 / 1.6794 | **0.3011 / 0.1223 / 0.0687** |",
+ "| Lichtenecker | 1.8089 | 2.2095 |",
+ "| Kirkwood–Frohlich（Debye/KF 偶极项，g=1） | 5.1271 | 5.9376 |",
+ "| 摩尔线性（以 x 为组成） | 8.8134 | 9.1109 |",
+ "| Clausius–Mossotti | 16.5192（平均带符号偏差 −15.78） | 16.5688 |", "",
+ "- **RK 的两副面孔**：逐曲线内拟合时它能很好重构曲线本身（eps RMSE 0.069–0.301），但相对线性参照的偏差反而大（1.62–1.68）——**RK 吸收了过剩量，却不遵循“线性参照”这一约定**；因此 RK 的低 eps RMSE 不能读作“更好的混合规则”。",
+ "- **Kirkwood–Frohlich 在本数据上失效**：偶极分支（84 条两个组分都有偶极矩的曲线）比无偶极分支（271 条）更差（18.4505 vs 0.9973）；逐曲线反解的 Kirkwood g 因子中位数 2.7×10⁸、100% 大于 1 → **物理上不合理的 g**。原因见下一节：design06 的 ρ/V 在不同论文间尺度不一致，导致数密度无法正确构造。",
+ "- **Box–Cox 目标变换对配对级拟合有效**：用与 E03 兼容的特征集（L0a 不含 stratum 哑变量、L0b 含）时，λ=0.25 使 L0a 的 OOF R² 达 **0.6079** / MAE 0.9025，λ=0.5 使 L0b 达 **0.5636** / MAE 0.8953（对照：未变换的 L0b ElasticNet 0.4890）。**但 λ 是本轮探索性选取、没有预注册、也未做 CI 检验** → 不能声称改进成立。", "",
+ "### 23.2 D02 摩尔体积单位审计（`D02_VOLUME_UNIT_AUDIT.csv`、`D02_VOLUME_UNIT_SENSITIVITY.json`）", "",
+ "- **发现**：design06 的纯组分摩尔体积 V_a/V_b **在不同论文间使用了两种尺度**——150 个（论文 × 组分）记录中，**45 个在 cm³/mol 尺度、105 个在 L/mol 尺度**（37 个 DOI 中有 **13 个**用 cm³/mol 尺度）。检测方法：隐含摩尔质量 M = ρ·V 落在 10–400 g/mol 的合理窗口内；**同一溶剂在不同论文中分别以 L/mol 与 cm³/mol 出现**。",
+ "- **后果一（规则层）**：124 对中 **36 对（13 个 DOI）** 的体积在 cm³/mol 尺度、88 对在 L/mol 尺度；两类样本的目标分布差异很大（mean|dev|：L/mol 组均值 1.839 / 中位 1.036；cm³/mol 组均值 0.860 / 中位 0.448）→ **尺度标志是强协变量，不是噪声**。",
+ "- **后果二（模型层）**：把 V 统一到 L/mol 后（同一 119 对、同一 graph5 折），R² 由 [原值 → 归一化]：Ridge α=1：L0a 0.3064→**0.3865**、L0b 0.4811→**0.4281**；ElasticNet：L0a 0.3079→0.3702、L0b 0.4927→0.4588；Huber：L0a 0.3211→0.3914、L0b 0.4585→0.3917。→ **L0b 的线性优势在归一化后仍存在，但其大小明显变化，且 Ridge 与 Huber 的 L0a/L0b 排序发生翻转** → L0b 相对 L0a 的部分差距来自单位尺度这一人为因素。",
+ "- **诚实说明**：本审计**不修改任何 v1.1 冻结产物，也不重写 design06 输出**；按论文分类后各对内部是自洽的（归一化对 mean|dev| 的最大改变仅 7.1×10⁻¹⁵），不一致只存在于**论文之间**；因此建议在任何把 V 用于确认性结论之前，先从原始表格恢复每篇论文的体积单位。",
+ "- 这也解释了 23.1 中 Kirkwood–Frohlich 偶极项的反常（数密度用到了错误尺度的 ρ/V）与隐解 g 的非物理值。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -809,6 +835,16 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                    "interval90_coverage_range": [0.8403, 0.916], "inside_applicability_fraction": {"L0a": 0.8908, "L0b": 0.7647},
                                                    "n_abstain_out_of_applicability": {"L0a": 13, "L0b": 28}, "n_recommend_L0b": {"ridge_a1": 84, "elasticnet_a0.03": 84, "huber": 85, "svr_C10": 86, "mean_baseline": 91},
                                                    "oof_r2_reproduces_earlier": True, "gate6_validated": False, "new_core_hours": 0.0},
+                                 "E02_curve_level_rules": {"n_curves": 368, "n_rows": 3931, "rules": 11, "reference": "measured-phi linear",
+                                                           "mean_curve_rmse_dev_vs_linear": {"volume_linear_phi_ideal": 0.0085, "kirkwood_frohlich_no_dipole": 0.9973, "looyenga": 1.2019, "redlich_kister_K1": 1.623, "redlich_kister_K2": 1.6657, "redlich_kister_K3": 1.6794, "lichtenecker": 1.8089, "molar_linear_x": 8.8134, "claudius_mossotti": 16.5192, "kirkwood_frohlich_g1": 5.1271},
+                                                           "kirkwood_frohlich_coverage": {"dipole_available_curves": 84, "dipole_subset_mean_rmse_dev_vs_linear": 18.4505, "no_dipole_curves": 271, "no_dipole_subset_mean_rmse_dev_vs_linear": 0.9973},
+                                                           "implied_kirkwood_g": {"n_curves": 282, "median": 270454878.1, "fraction_above_1": 1.0},
+                                                           "boxcox_best": {"L0a": {"lambda": 0.25, "oof_r2": 0.6079, "oof_mae": 0.9025}, "L0b": {"lambda": 0.5, "oof_r2": 0.5636, "oof_mae": 0.8953}}, "lambda_preregistered": False},
+                                 "D02_volume_unit_audit": {"n_paper_component_records": 150, "n_cm3_per_mol": 45, "n_l_per_mol": 105, "n_dois_cm3_scale": 13, "n_dois_total": 37,
+                                                           "pairs_cm3_scale": 36, "pairs_l_scale": 88, "mean_dev_by_scale": {"L/mol": {"mean": 1.839, "median": 1.036}, "cm3/mol": {"mean": 0.86, "median": 0.448}},
+                                                           "max_abs_delta_pair_mean_abs_dev": 7.105427357601002e-15,
+                                                           "model_sensitivity": {"ridge_a1": {"L0a": [0.3064, 0.3865], "L0b": [0.4811, 0.4281]}, "elasticnet_a0.03": {"L0a": [0.3079, 0.3702], "L0b": [0.4927, 0.4588]}, "huber": {"L0a": [0.3211, 0.3914], "L0b": [0.4585, 0.3917]}},
+                                                           "reading": "[shipped, normalised]; the L0b> L0a R2 gap survives but its SIZE and the L0a/L0b ordering for Ridge and Huber depend on the unit scale -> part of the gap is a unit-scale artefact; frozen v1.1 artefacts and design06 outputs are NOT modified"},
                                  "E14_learning_curves": {"n_rows": 50, "fractions": [0.2, 0.4, 0.6, 0.8, 1.0], "n_seeds": 20, "approx_train_pairs_per_fold": [19, 38, 57, 76, 95],
                                                           "L0a_ridge_r2": [0.2993, 0.2661, 0.2732, 0.3132, 0.3064], "L0a_elasticnet_r2": [0.2796, 0.2598, 0.2705, 0.3122, 0.3079], "L0a_huber_r2": [0.1808, 0.2735, 0.2626, 0.3126, 0.3211], "L0a_huber_mae": [1.3106, 1.1528, 1.1364, 1.0867, 1.0559], "L0a_svr_r2": [-0.0156, 0.0636, 0.0749, 0.0969, 0.0919],
                                                           "L0b_ridge_r2": [0.135, 0.2854, 0.3689, 0.4557, 0.4793], "L0b_elasticnet_r2": [0.0919, 0.283, 0.3661, 0.4578, 0.489], "L0b_huber_r2": [-1.4272, 0.1683, 0.3798, 0.4584, 0.4577], "L0b_huber_r2_sd_at_0.2": 1.2452, "L0b_huber_mae": [2.3864, 1.2962, 1.1346, 1.053, 1.0828], "L0b_svr_r2": [0.0048, 0.0554, 0.0782, 0.0968, 0.0968],

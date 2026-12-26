@@ -1,0 +1,225 @@
+{
+  "schema": "uer.v1_2.e02_curve_level_rules/1.0",
+  "generated_at": "2026-12-26T17:43:43+08:00",
+  "n_curves_evaluated": 368,
+  "n_rows": 3931,
+  "reference": "measured-phi linear (the pair-level target reference); deviation metrics are |rule - linear reference|",
+  "rule_aggregate": [
+    {
+      "rule": "molar_linear_x_zero",
+      "n_curves": 355,
+      "mean_curve_rmse_eps": 1.6899245070422533,
+      "median_curve_rmse_eps": 0.9449,
+      "mean_curve_rmse_dev_vs_linear": 0.0,
+      "mean_abs_dev": 0.0,
+      "mean_signed_dev": 0.0,
+      "mean_bias_correction": 0.030912394366197183
+    },
+    {
+      "rule": "volume_linear_phi_ideal",
+      "n_curves": 368,
+      "mean_curve_rmse_eps": 1.6861217391304348,
+      "median_curve_rmse_eps": 0.9955499999999999,
+      "mean_curve_rmse_dev_vs_linear": 0.00849887323943662,
+      "mean_abs_dev": 0.00798112676056338,
+      "mean_signed_dev": -0.00797718309859155,
+      "mean_bias_correction": 0.022934647887323953
+    },
+    {
+      "rule": "kirkwood_frohlich_no_dipole",
+      "n_curves": 355,
+      "mean_curve_rmse_eps": 1.8757819718309858,
+      "median_curve_rmse_eps": 0.9005,
+      "mean_curve_rmse_dev_vs_linear": 0.997276338028169,
+      "mean_abs_dev": 0.9970343661971831,
+      "mean_signed_dev": -0.9970343661971831,
+      "mean_bias_correction": -0.9661194366197183
+    },
+    {
+      "rule": "looyenga",
+      "n_curves": 355,
+      "mean_curve_rmse_eps": 1.8211211267605636,
+      "median_curve_rmse_eps": 0.5567,
+      "mean_curve_rmse_dev_vs_linear": 1.20187661971831,
+      "mean_abs_dev": 1.097490704225352,
+      "mean_signed_dev": -1.097490704225352,
+      "mean_bias_correction": -1.066582253521127
+    },
+    {
+      "rule": "redlich_kister_K1",
+      "n_curves": 355,
+      "mean_curve_rmse_eps": 0.3011019718309859,
+      "median_curve_rmse_eps": 0.09,
+      "mean_curve_rmse_dev_vs_linear": 1.6230033802816901,
+      "mean_abs_dev": 1.5087323943661972,
+      "mean_signed_dev": -0.051350985915492975,
+      "mean_bias_correction": -0.02043718309859155
+    },
+    {
+      "rule": "redlich_kister_K2",
+      "n_curves": 355,
+      "mean_curve_rmse_eps": 0.1223461971830986,
+      "median_curve_rmse_eps": 0.0346,
+      "mean_curve_rmse_dev_vs_linear": 1.6656754929577464,
+      "mean_abs_dev": 1.5210225352112674,
+      "mean_signed_dev": -0.05160281690140844,
+      "mean_bias_correction": -0.020690704225352113
+    },
+    {
+      "rule": "redlich_kister_K3",
+      "n_curves": 355,
+      "mean_curve_rmse_eps": 0.06866112676056338,
+      "median_curve_rmse_eps": 0.0143,
+      "mean_curve_rmse_dev_vs_linear": 1.679427323943662,
+      "mean_abs_dev": 1.5345202816901407,
+      "mean_signed_dev": -0.03510281690140847,
+      "mean_bias_correction": -0.0041895774647887326
+    },
+    {
+      "rule": "lichtenecker",
+      "n_curves": 355,
+      "mean_curve_rmse_eps": 2.2094988732394367,
+      "median_curve_rmse_eps": 0.7201,
+      "mean_curve_rmse_dev_vs_linear": 1.8088664788732394,
+      "mean_abs_dev": 1.6439174647887322,
+      "mean_signed_dev": -1.6439174647887322,
+      "mean_bias_correction": -1.613005352112676
+    },
+    {
+      "rule": "kirkwood_frohlich_g1",
+      "n_curves": 355,
+      "mean_curve_rmse_eps": 5.937600281690141,
+      "median_curve_rmse_eps": 1.1601,
+      "mean_curve_rmse_dev_vs_linear": 5.127053802816901,
+      "mean_abs_dev": 5.040579436619718,
+      "mean_signed_dev": -5.040579436619718,
+      "mean_bias_correction": -5.009665915492958
+    },
+    {
+      "rule": "molar_linear_x",
+      "n_curves": 368,
+      "mean_curve_rmse_eps": 9.110905163043478,
+      "median_curve_rmse_eps": 6.8401499999999995,
+      "mean_curve_rmse_dev_vs_linear": 8.813365352112676,
+      "mean_abs_dev": 7.69469661971831,
+      "mean_signed_dev": 0.307796338028169,
+      "mean_bias_correction": 0.3387104225352113
+    },
+    {
+      "rule": "claudius_mossotti",
+      "n_curves": 355,
+      "mean_curve_rmse_eps": 16.568838873239436,
+      "median_curve_rmse_eps": 14.4509,
+      "mean_curve_rmse_dev_vs_linear": 16.519161408450707,
+      "mean_abs_dev": 15.782315774647888,
+      "mean_signed_dev": -15.782315774647888,
+      "mean_bias_correction": -15.75140338028169
+    }
+  ],
+  "kirkwood_frohlich_coverage": {
+    "dipole_available_curves": 84,
+    "dipole_subset_mean_rmse_dev_vs_linear": 18.4505,
+    "no_dipole_curves": 271,
+    "no_dipole_subset_mean_rmse_dev_vs_linear": 0.9973,
+    "g1_rule_curves": 355,
+    "g1_rule_mean_rmse_dev_vs_linear": 5.1271
+  },
+  "implied_kirkwood_g": {
+    "n_curves_with_implied_g": 282,
+    "median_implied_g": 270454.8781,
+    "mean_implied_g": 13513009665.15,
+    "p10_implied_g": 155.8744,
+    "p90_implied_g": 49936289673.4644,
+    "fraction_implied_g_above_1": 1.0
+  },
+  "boxcox_pair_target": [
+    {
+      "feature_set": "L0a",
+      "lambda": 0.0,
+      "oof_r2": -46.4403,
+      "oof_mae": 3.289,
+      "transform": "log"
+    },
+    {
+      "feature_set": "L0a",
+      "lambda": 0.25,
+      "oof_r2": 0.6079,
+      "oof_mae": 0.9025,
+      "transform": "power 0.25"
+    },
+    {
+      "feature_set": "L0a",
+      "lambda": 0.5,
+      "oof_r2": 0.5107,
+      "oof_mae": 0.9822,
+      "transform": "power 0.5"
+    },
+    {
+      "feature_set": "L0a",
+      "lambda": 0.75,
+      "oof_r2": 0.4056,
+      "oof_mae": 1.0675,
+      "transform": "power 0.75"
+    },
+    {
+      "feature_set": "L0a",
+      "lambda": 1.0,
+      "oof_r2": 0.3184,
+      "oof_mae": 1.2065,
+      "transform": "power 1.0"
+    },
+    {
+      "feature_set": "L0b",
+      "lambda": 0.0,
+      "oof_r2": 0.3173,
+      "oof_mae": 1.0459,
+      "transform": "log"
+    },
+    {
+      "feature_set": "L0b",
+      "lambda": 0.25,
+      "oof_r2": 0.5249,
+      "oof_mae": 0.9082,
+      "transform": "power 0.25"
+    },
+    {
+      "feature_set": "L0b",
+      "lambda": 0.5,
+      "oof_r2": 0.5636,
+      "oof_mae": 0.8953,
+      "transform": "power 0.5"
+    },
+    {
+      "feature_set": "L0b",
+      "lambda": 0.75,
+      "oof_r2": 0.5444,
+      "oof_mae": 0.9753,
+      "transform": "power 0.75"
+    },
+    {
+      "feature_set": "L0b",
+      "lambda": 1.0,
+      "oof_r2": 0.4986,
+      "oof_mae": 1.1185,
+      "transform": "power 1.0"
+    }
+  ],
+  "best_rule_by_mean_curve_rmse_dev_vs_linear": {
+    "rule": "molar_linear_x_zero",
+    "n_curves": 355,
+    "mean_curve_rmse_eps": 1.6899245070422533,
+    "median_curve_rmse_eps": 0.9449,
+    "mean_curve_rmse_dev_vs_linear": 0.0,
+    "mean_abs_dev": 0.0,
+    "mean_signed_dev": 0.0,
+    "mean_bias_correction": 0.030912394366197183
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Curve-level rules predict eps_mix directly; the pair-level target (mean |dev|) is a different quantity, so these numbers are NOT comparable with the E03/E13 pair-level R2/MAE values.",
+    "Kirkwood-Frohlich is implemented as the Debye/KF molar-polarization form with the orientational correlation factor g = 1; where a pure-component dipole moment is missing the measured-polarization branch is used instead. The true Kirkwood g factor (g > 1, needs a correlation model) is NOT modelled, but the implied g per curve is reported for diagnosis.",
+    "Redlich-Kister K=1/2/3 is FITTED on the same curve it is evaluated on (in-sample), so its RMSE is optimistic; it measures how well a low-order symmetric excess can represent a curve, not predictive skill.",
+    "Box-Cox on the pair target uses the same graph5 folds and Ridge alpha=1 as E03; lambda is chosen here (exploratory grid) and no preregistered lambda exists -> the best lambda must not be read as a confirmed result.",
+    "Only permittivity rules are implemented; viscosity/density/conductivity mixing rules and CRAFT-eps (which needs the full potential function) are not covered."
+  ]
+}

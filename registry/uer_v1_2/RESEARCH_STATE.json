@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T17:28:06+08:00",
+  "generated_at": "2026-12-26T17:43:50+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1037,6 +1037,101 @@
       "oof_r2_reproduces_earlier": true,
       "gate6_validated": false,
       "new_core_hours": 0.0
+    },
+    "E02_curve_level_rules": {
+      "n_curves": 368,
+      "n_rows": 3931,
+      "rules": 11,
+      "reference": "measured-phi linear",
+      "mean_curve_rmse_dev_vs_linear": {
+        "volume_linear_phi_ideal": 0.0085,
+        "kirkwood_frohlich_no_dipole": 0.9973,
+        "looyenga": 1.2019,
+        "redlich_kister_K1": 1.623,
+        "redlich_kister_K2": 1.6657,
+        "redlich_kister_K3": 1.6794,
+        "lichtenecker": 1.8089,
+        "molar_linear_x": 8.8134,
+        "claudius_mossotti": 16.5192,
+        "kirkwood_frohlich_g1": 5.1271
+      },
+      "kirkwood_frohlich_coverage": {
+        "dipole_available_curves": 84,
+        "dipole_subset_mean_rmse_dev_vs_linear": 18.4505,
+        "no_dipole_curves": 271,
+        "no_dipole_subset_mean_rmse_dev_vs_linear": 0.9973
+      },
+      "implied_kirkwood_g": {
+        "n_curves": 282,
+        "median": 270454878.1,
+        "fraction_above_1": 1.0
+      },
+      "boxcox_best": {
+        "L0a": {
+          "lambda": 0.25,
+          "oof_r2": 0.6079,
+          "oof_mae": 0.9025
+        },
+        "L0b": {
+          "lambda": 0.5,
+          "oof_r2": 0.5636,
+          "oof_mae": 0.8953
+        }
+      },
+      "lambda_preregistered": false
+    },
+    "D02_volume_unit_audit": {
+      "n_paper_component_records": 150,
+      "n_cm3_per_mol": 45,
+      "n_l_per_mol": 105,
+      "n_dois_cm3_scale": 13,
+      "n_dois_total": 37,
+      "pairs_cm3_scale": 36,
+      "pairs_l_scale": 88,
+      "mean_dev_by_scale": {
+        "L/mol": {
+          "mean": 1.839,
+          "median": 1.036
+        },
+        "cm3/mol": {
+          "mean": 0.86,
+          "median": 0.448
+        }
+      },
+      "max_abs_delta_pair_mean_abs_dev": 7.105427357601002e-15,
+      "model_sensitivity": {
+        "ridge_a1": {
+          "L0a": [
+            0.3064,
+            0.3865
+          ],
+          "L0b": [
+            0.4811,
+            0.4281
+          ]
+        },
+        "elasticnet_a0.03": {
+          "L0a": [
+            0.3079,
+            0.3702
+          ],
+          "L0b": [
+            0.4927,
+            0.4588
+          ]
+        },
+        "huber": {
+          "L0a": [
+            0.3211,
+            0.3914
+          ],
+          "L0b": [
+            0.4585,
+            0.3917
+          ]
+        }
+      },
+      "reading": "[shipped, normalised]; the L0b> L0a R2 gap survives but its SIZE and the L0a/L0b ordering for Ridge and Huber depend on the unit scale -> part of the gap is a unit-scale artefact; frozen v1.1 artefacts and design06 outputs are NOT modified"
     },
     "E14_learning_curves": {
       "n_rows": 50,

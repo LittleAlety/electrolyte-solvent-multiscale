@@ -1,0 +1,834 @@
+{
+  "schema": "uer.v1_2.d02_volume_unit_audit/1.0",
+  "generated_at": "2026-12-26T17:39:21+08:00",
+  "n_pairs": 119,
+  "n_curves": 368,
+  "unit_rule": "M = rho * V must land in 20..400 g/mol: V recorded in L/mol; otherwise the cm3/mol branch (M = rho*V/1000) applies",
+  "component_unit_counts": {
+    "n_paper_component_records": 150,
+    "n_cm3_per_mol": 45,
+    "n_l_per_mol": 105,
+    "n_inconsistent": 0,
+    "n_unknown": 0
+  },
+  "paper_component_unit_table": {
+    "10.1007/s10765-011-1086-8|HZAXFHJVJLSVMW-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 61.102,
+      "n_curves": 1
+    },
+    "10.1007/s10765-011-1086-8|ZHNUHDYFZUAESO-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 45.025,
+      "n_curves": 1
+    },
+    "10.1007/s10765-011-1086-8|ZMXDDKWLCZADIW-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 73.31,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2007.09.009|HXJUTPCZVOIRIF-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 120.173,
+      "n_curves": 4
+    },
+    "10.1016/j.fluid.2007.09.009|LYCAIKOWRPUZTN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 62.093,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2007.09.009|MTHSVFCYNBDYFN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 106.152,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2007.09.009|UWHCKJMYHZGTIT-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 193.869,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2007.09.009|ZIBGPFATKBEMQZ-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 150.257,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2010.02.038|FXHOOIRPVKKKFG-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 86.714,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2010.02.038|HZAXFHJVJLSVMW-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 61.102,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2010.02.038|LFQSCWFLJHTTHZ-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 46.072,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2010.02.038|LYCAIKOWRPUZTN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 62.093,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2010.02.038|PEDCQBHIVMGVHV-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 91.923,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2010.02.038|ZHNUHDYFZUAESO-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 45.025,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2010.02.038|ZMXDDKWLCZADIW-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 73.31,
+      "n_curves": 1
+    },
+    "10.1016/j.fluid.2018.04.007|AMQJEAYHLZJPGS-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 88.211,
+      "n_curves": 3
+    },
+    "10.1016/j.fluid.2018.04.007|BBMCTIGTTCKYKF-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 116.194,
+      "n_curves": 3
+    },
+    "10.1016/j.fluid.2018.04.007|BDERNNFJNOPAEC-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 60.053,
+      "n_curves": 3
+    },
+    "10.1016/j.fluid.2018.04.007|BMVXCPBXGZKUPN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 101.193,
+      "n_curves": 9
+    },
+    "10.1016/j.fluid.2018.04.007|LRHPLDYGYMQRHN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 74.123,
+      "n_curves": 3
+    },
+    "10.1016/j.fluid.2018.04.007|OKKJLVBELUTLKV-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 32.039,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2004.09.017|DKGAVHZHDRPRBM-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 74.158,
+      "n_curves": 1
+    },
+    "10.1016/j.jct.2004.09.017|LFQSCWFLJHTTHZ-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 46.053,
+      "n_curves": 1
+    },
+    "10.1016/j.jct.2004.09.017|LRHPLDYGYMQRHN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 74.098,
+      "n_curves": 1
+    },
+    "10.1016/j.jct.2004.09.017|YIWUKEYIRIRTPP-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 130.294,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2006.09.015|MTHSVFCYNBDYFN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 106.152,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2006.09.015|UWHCKJMYHZGTIT-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 194.331,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2006.09.015|XNWFRZJHXBZDAG-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 76.101,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2006.09.015|ZIBGPFATKBEMQZ-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 150.199,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2007.09.004|MTHSVFCYNBDYFN-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 106.166,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2007.09.004|UWHCKJMYHZGTIT-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 194.083,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2007.09.004|YEYKMVJDLWJFOA-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 104.151,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2007.09.004|ZIBGPFATKBEMQZ-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 150.19,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2008.02.015|IEJIGPNLZYLLBP-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 91.952,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2008.02.015|OIFBSDVPJOWBCH-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 118.132,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2008.02.015|YFNKIDBQEZZDLK-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 178.268,
+      "n_curves": 10
+    },
+    "10.1016/j.jct.2008.09.006|BKIMMITUMNQMOS-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 128.279,
+      "n_curves": 12
+    },
+    "10.1016/j.jct.2008.09.006|SBZXBUIDTXKZTM-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 134.18,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2008.09.006|XTHFKEDIFFGKHM-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 90.136,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2010.03.011|OWBTYPJTUOEWEK-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 90.122,
+      "n_curves": 1
+    },
+    "10.1016/j.jct.2010.03.011|YIWUKEYIRIRTPP-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 130.294,
+      "n_curves": 1
+    },
+    "10.1016/j.jct.2010.09.008|IMNFDUFMRHMDMM-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 101.545,
+      "n_curves": 12
+    },
+    "10.1016/j.jct.2010.09.008|SBZXBUIDTXKZTM-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 134.175,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2010.09.008|XTHFKEDIFFGKHM-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 90.14,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2010.09.008|YFNKIDBQEZZDLK-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 178.268,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2010.09.008|ZUHZGEOKBKGPSW-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 222.354,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2010.10.016|LYGJENNIWJXYER-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 61.04,
+      "n_curves": 10
+    },
+    "10.1016/j.jct.2010.10.016|POAOYUHQDCAZBD-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 118.145,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2010.10.016|XNWFRZJHXBZDAG-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 76.109,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2011.07.021|BMRWNKZVCUKKSR-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 90.122,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2011.07.021|RYHBNJHYFVUHQT-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 88.106,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2011.07.021|YIWUKEYIRIRTPP-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 130.231,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2012.02.011|LQNUZADURLCDLV-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 123.106,
+      "n_curves": 20
+    },
+    "10.1016/j.jct.2012.02.011|POAOYUHQDCAZBD-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 118.145,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2012.02.011|XNWFRZJHXBZDAG-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 76.109,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2012.02.011|YEYKMVJDLWJFOA-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 104.149,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2012.02.011|ZNQVEEAIQZEUHB-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 90.122,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2013.07.003|KBPLFHHGFOOTCA-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 130.771,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2013.07.003|PUPZLCDOIYMWBV-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 90.122,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2013.07.003|RYHBNJHYFVUHQT-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 88.106,
+      "n_curves": 5
+    },
+    "10.1016/j.jct.2014.09.015|HDGQICNBXPAKLR-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 114.232,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2014.09.015|LAIUFBWHERIJIH-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 114.232,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2014.09.015|LPSXSORODABQKT-FIRGSJFUSA-N": {
+      "unit": "L/mol",
+      "M_median": 136.251,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2014.09.015|NHTMVDHEPJAVLT-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 114.236,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2014.09.015|TVMXDCGIABBOFY-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 117.591,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.03.001|BSPCSKHALVHRSR-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 92.569,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2015.03.001|IMNFDUFMRHMDMM-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 100.176,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.03.001|NBRKLOOSMBRFMH-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 92.595,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.03.001|QTBFPMKWQKYFLR-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 92.569,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.03.001|VFWCMGCRMGJXDK-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 94.62,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.03.001|VLKZOEOYAKHREP-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 87.601,
+      "n_curves": 12
+    },
+    "10.1016/j.jct.2015.05.006|SNRUBQQJIBEYMU-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 170.34,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.05.006|TVMXDCGIABBOFY-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 114.296,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.05.006|VLKZOEOYAKHREP-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 86.244,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.05.006|XDTMQSROBMDMFD-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 85.022,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.05.006|XTHFKEDIFFGKHM-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 89.873,
+      "n_curves": 12
+    },
+    "10.1016/j.jct.2015.07.032|BBMCTIGTTCKYKF-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 116.194,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.07.032|BDERNNFJNOPAEC-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 60.053,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.07.032|LRHPLDYGYMQRHN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 74.123,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.07.032|MWKFXSUHUHTGQN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 158.275,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2015.07.032|PAFZNILMFXTMIY-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 99.168,
+      "n_curves": 12
+    },
+    "10.1016/j.jct.2015.08.021|AMQJEAYHLZJPGS-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 88.091,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2015.08.021|PHTQWCKDNZKARW-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 88.169,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2015.08.021|RYHBNJHYFVUHQT-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 88.126,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2015.08.021|WERYXYBDKMZEQL-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 90.134,
+      "n_curves": 6
+    },
+    "10.1016/j.jct.2016.07.002|XLYOFNOQVPJJNP-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 18.015,
+      "n_curves": 11
+    },
+    "10.1016/j.jct.2016.07.002|YEYKMVJDLWJFOA-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 104.149,
+      "n_curves": 11
+    },
+    "10.1016/j.jct.2017.06.020|AMQJEAYHLZJPGS-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 88.211,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2017.06.020|CSCPPACGZOOCGX-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 58.045,
+      "n_curves": 1
+    },
+    "10.1016/j.jct.2017.06.020|KWOLFJPFCHCOCG-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 120.151,
+      "n_curves": 1
+    },
+    "10.1016/j.jct.2017.06.020|PHTQWCKDNZKARW-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 88.423,
+      "n_curves": 2
+    },
+    "10.1016/j.jct.2017.06.020|ZWEHNKRNPOVVGH-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 72.107,
+      "n_curves": 2
+    },
+    "10.1016/j.jct.2017.11.011|BMVXCPBXGZKUPN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 101.193,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2017.11.011|FXHOOIRPVKKKFG-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 86.714,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2017.11.011|HQABUPZFAYXKJW-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 73.036,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2017.11.011|JQVDAXLFBXTEQA-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 128.871,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2017.11.011|PAYRUJLWNCNPSJ-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 93.098,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2017.11.011|WEHWNAOGRSTTBQ-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 101.193,
+      "n_curves": 3
+    },
+    "10.1016/j.jct.2017.11.011|ZMXDDKWLCZADIW-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 73.107,
+      "n_curves": 3
+    },
+    "10.1016/j.tca.2010.04.013|ATHHXGZTWNVVOU-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 59.365,
+      "n_curves": 2
+    },
+    "10.1016/j.tca.2010.04.013|FXHOOIRPVKKKFG-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 86.714,
+      "n_curves": 2
+    },
+    "10.1016/j.tca.2010.04.013|LFQSCWFLJHTTHZ-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 46.072,
+      "n_curves": 2
+    },
+    "10.1016/j.tca.2010.04.013|LYCAIKOWRPUZTN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 62.093,
+      "n_curves": 2
+    },
+    "10.1016/j.tca.2010.04.013|ZHNUHDYFZUAESO-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 45.025,
+      "n_curves": 2
+    },
+    "10.1016/j.tca.2010.04.013|ZMXDDKWLCZADIW-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 73.31,
+      "n_curves": 2
+    },
+    "10.1016/j.tca.2012.05.036|AMQJEAYHLZJPGS-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 88.212,
+      "n_curves": 10
+    },
+    "10.1016/j.tca.2012.05.036|DURPTKYDGMDSBL-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 131.02,
+      "n_curves": 5
+    },
+    "10.1016/j.tca.2012.05.036|TVMXDCGIABBOFY-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 114.295,
+      "n_curves": 10
+    },
+    "10.1016/j.tca.2012.10.004|CRVGTESFCCXCTH-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 119.037,
+      "n_curves": 8
+    },
+    "10.1016/j.tca.2012.10.004|HXJUTPCZVOIRIF-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 120.111,
+      "n_curves": 8
+    },
+    "10.1016/j.tca.2012.10.024|AMQJEAYHLZJPGS-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 88.212,
+      "n_curves": 3
+    },
+    "10.1016/j.tca.2012.10.024|TVMXDCGIABBOFY-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 114.241,
+      "n_curves": 3
+    },
+    "10.1016/j.tca.2012.10.024|ZUHZGEOKBKGPSW-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 222.904,
+      "n_curves": 6
+    },
+    "10.1016/j.tca.2013.05.022|BDERNNFJNOPAEC-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 60.096,
+      "n_curves": 3
+    },
+    "10.1016/j.tca.2013.05.022|KFZMGEQAYNKOFK-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 60.158,
+      "n_curves": 3
+    },
+    "10.1016/j.tca.2013.05.022|LFQSCWFLJHTTHZ-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 46.069,
+      "n_curves": 3
+    },
+    "10.1016/j.tca.2013.05.022|OKKJLVBELUTLKV-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 32.042,
+      "n_curves": 3
+    },
+    "10.1016/j.tca.2013.05.022|YXFVVABEGXRONW-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 92.4,
+      "n_curves": 12
+    },
+    "10.1016/j.tca.2016.03.002|OKKJLVBELUTLKV-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 32.039,
+      "n_curves": 3
+    },
+    "10.1016/j.tca.2016.03.002|PAFZNILMFXTMIY-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 99.168,
+      "n_curves": 3
+    },
+    "10.1021/acs.jced.5b00256|BDERNNFJNOPAEC-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 60.076,
+      "n_curves": 4
+    },
+    "10.1021/acs.jced.5b00256|PLDWAJLZAAHOGG-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 187.036,
+      "n_curves": 1
+    },
+    "10.1021/acs.jced.8b00217|BGTOWKSIORTVQH-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 84.091,
+      "n_curves": 6
+    },
+    "10.1021/acs.jced.8b00217|KBPLFHHGFOOTCA-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 130.069,
+      "n_curves": 1
+    },
+    "10.1021/acs.jced.8b00217|LFQSCWFLJHTTHZ-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 46.087,
+      "n_curves": 1
+    },
+    "10.1021/acs.jced.8b00217|LRHPLDYGYMQRHN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 74.092,
+      "n_curves": 1
+    },
+    "10.1021/acs.jced.8b00217|MWKFXSUHUHTGQN-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 158.275,
+      "n_curves": 1
+    },
+    "10.1021/acs.jced.8b00217|XDTMQSROBMDMFD-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 84.179,
+      "n_curves": 1
+    },
+    "10.1021/acs.jced.8b00217|ZSIAUFGUXNUGDI-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 102.642,
+      "n_curves": 1
+    },
+    "10.1021/je050353j|PEDCQBHIVMGVHV-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 92.087,
+      "n_curves": 1
+    },
+    "10.1021/je050353j|XLYOFNOQVPJJNP-UHFFFAOYSA-N": {
+      "unit": "L/mol",
+      "M_median": 18.015,
+      "n_curves": 1
+    },
+    "10.1021/je3007666|BTANRVKWQNVYAZ-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 74.295,
+      "n_curves": 13
+    },
+    "10.1021/je3007666|DKGAVHZHDRPRBM-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 74.362,
+      "n_curves": 4
+    },
+    "10.1021/je3007666|LRHPLDYGYMQRHN-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 74.13,
+      "n_curves": 9
+    },
+    "10.1021/je3007666|ZXEKIIBDNHEJCQ-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 74.321,
+      "n_curves": 12
+    },
+    "10.1021/je400149j|IAZDPXIOMUYVGZ-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 78.342,
+      "n_curves": 6
+    },
+    "10.1021/je400149j|XLYOFNOQVPJJNP-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 18.007,
+      "n_curves": 6
+    },
+    "10.1021/je600515j|CRVGTESFCCXCTH-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 118.969,
+      "n_curves": 1
+    },
+    "10.1021/je600515j|XLYOFNOQVPJJNP-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 17.993,
+      "n_curves": 1
+    },
+    "10.1021/je800593p|BDERNNFJNOPAEC-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 60.116,
+      "n_curves": 5
+    },
+    "10.1021/je800593p|BTANRVKWQNVYAZ-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 74.295,
+      "n_curves": 5
+    },
+    "10.1021/je800593p|DKGAVHZHDRPRBM-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 74.362,
+      "n_curves": 4
+    },
+    "10.1021/je800593p|KFZMGEQAYNKOFK-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 60.073,
+      "n_curves": 5
+    },
+    "10.1021/je800593p|LFQSCWFLJHTTHZ-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 46.077,
+      "n_curves": 4
+    },
+    "10.1021/je800593p|LRHPLDYGYMQRHN-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 74.13,
+      "n_curves": 5
+    },
+    "10.1021/je800593p|OKKJLVBELUTLKV-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 32.038,
+      "n_curves": 28
+    },
+    "10.1021/je800593p|ZXEKIIBDNHEJCQ-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 74.321,
+      "n_curves": 4
+    },
+    "10.1021/je900503p|BTANRVKWQNVYAZ-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 75.421,
+      "n_curves": 4
+    },
+    "10.1021/je900503p|LRHPLDYGYMQRHN-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 74.129,
+      "n_curves": 4
+    },
+    "10.1021/je900503p|YEJRWHAVMIAJKC-UHFFFAOYSA-N": {
+      "unit": "cm3/mol",
+      "M_median": 86.125,
+      "n_curves": 8
+    }
+  },
+  "n_paper_component_records": 150,
+  "pair_level": {
+    "n_pairs": 124,
+    "n_pairs_mixed_units": 0,
+    "mixed_pairs": [],
+    "max_abs_delta_mean_abs_dev": 7.105427357601002e-15,
+    "mean_abs_delta_mean_abs_dev": 1.71905500587121e-16,
+    "n_pairs_with_abs_delta_gt_0.1": 0,
+    "n_pairs_with_abs_delta_gt_1": 0
+  },
+  "model_sensitivity": {
+    "ridge_a1|L0a_shipped": {
+      "r2": 0.3064,
+      "mae": 1.2707
+    },
+    "ridge_a1|L0a_normalised": {
+      "r2": 0.3865,
+      "mae": 1.2461
+    },
+    "ridge_a1|L0b_shipped": {
+      "r2": 0.4811,
+      "mae": 1.1763
+    },
+    "ridge_a1|L0b_normalised": {
+      "r2": 0.4281,
+      "mae": 1.19
+    },
+    "elasticnet_a0.03|L0a_shipped": {
+      "r2": 0.3079,
+      "mae": 1.2624
+    },
+    "elasticnet_a0.03|L0a_normalised": {
+      "r2": 0.3702,
+      "mae": 1.233
+    },
+    "elasticnet_a0.03|L0b_shipped": {
+      "r2": 0.4927,
+      "mae": 1.1653
+    },
+    "elasticnet_a0.03|L0b_normalised": {
+      "r2": 0.4588,
+      "mae": 1.1595
+    },
+    "huber|L0a_shipped": {
+      "r2": 0.3211,
+      "mae": 1.0559
+    },
+    "huber|L0a_normalised": {
+      "r2": 0.3914,
+      "mae": 1.0672
+    },
+    "huber|L0b_shipped": {
+      "r2": 0.4585,
+      "mae": 1.0813
+    },
+    "huber|L0b_normalised": {
+      "r2": 0.3917,
+      "mae": 1.1632
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "The unit classification is heuristic (molar-mass plausibility); it is not a fix, only a detector, and it cannot repair a wrongly recorded value that still yields a plausible molar mass.",
+    "Only two pairs (one of them with rho_b missing) have both components on different volume scales; the remaining inconsistency is between DIFFERENT pairs (i.e. the same feature column mixes L/mol and cm3/mol across the panel).",
+    "Normalising V changes the pair-level mean|dev| of the volume-based reference for the affected pairs only; all other pairs are unchanged by construction.",
+    "The model sensitivity compares as-shipped features with unit-normalised V under the same graph5 folds; both variants are exploratory (the panel was used for development).",
+    "This audit does not modify any frozen v1.1 artefact and does not rewrite design06 outputs."
+  ]
+}

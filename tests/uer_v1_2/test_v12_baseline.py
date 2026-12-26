@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 98
+    assert len(rows) >= 102
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -915,3 +915,41 @@ def test_e01_unified_model_interface():
     assert st["first_batch_results"]["E01_interface"]["gate6_validated"] is False and st["first_batch_results"]["E01_interface"]["save_load_roundtrip_identical_predictions"] is True
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "38. **E01 区间未校准、弃权规则未对照 GATE-6 验证（E01）**" in neg
+
+
+def test_e02_curve_level_rules_and_d02_volume_unit_audit():
+    d = _j(OUT / "q4/E02_CURVE_LEVEL_RULES.json")
+    assert d["n_curves_evaluated"] == 368 and d["n_rows"] == 3931 and d["new_core_hours"] == 0.0
+    agg = {r["rule"]: r for r in d["rule_aggregate"]}
+    assert abs(agg["volume_linear_phi_ideal"]["mean_curve_rmse_dev_vs_linear"] - 0.0085) < 5e-4
+    assert abs(agg["kirkwood_frohlich_no_dipole"]["mean_curve_rmse_dev_vs_linear"] - 0.9973) < 5e-4
+    assert abs(agg["looyenga"]["mean_curve_rmse_dev_vs_linear"] - 1.2019) < 5e-4 and abs(agg["lichtenecker"]["mean_curve_rmse_dev_vs_linear"] - 1.8089) < 5e-4
+    assert abs(agg["redlich_kister_K3"]["mean_curve_rmse_eps"] - 0.0687) < 5e-4 and abs(agg["redlich_kister_K3"]["mean_curve_rmse_dev_vs_linear"] - 1.6794) < 5e-4
+    assert abs(agg["claudius_mossotti"]["mean_curve_rmse_dev_vs_linear"] - 16.5192) < 5e-4 and abs(agg["molar_linear_x"]["mean_curve_rmse_dev_vs_linear"] - 8.8134) < 5e-4
+    assert abs(agg["kirkwood_frohlich_g1"]["mean_curve_rmse_dev_vs_linear"] - 5.1271) < 5e-4
+    kf = d["kirkwood_frohlich_coverage"]
+    assert kf["dipole_available_curves"] == 84 and abs(kf["dipole_subset_mean_rmse_dev_vs_linear"] - 18.4505) < 5e-4 and kf["no_dipole_curves"] == 271
+    g = d["implied_kirkwood_g"]
+    assert g["n_curves_with_implied_g"] == 282 and g["fraction_implied_g_above_1"] == 1.0
+    bc = {(r["feature_set"], r["lambda"]): r for r in d["boxcox_pair_target"]}
+    assert abs(bc[("L0a", 0.25)]["oof_r2"] - 0.6079) < 5e-4 and abs(bc[("L0a", 0.25)]["oof_mae"] - 0.9025) < 5e-4
+    assert abs(bc[("L0b", 0.5)]["oof_r2"] - 0.5636) < 5e-4 and abs(bc[("L0b", 0.5)]["oof_mae"] - 0.8953) < 5e-4
+    assert d["boxcox_pair_target"][0]["feature_set"] == "L0a"
+    u2 = _j(OUT / "q3/D02_VOLUME_UNIT_SENSITIVITY.json")
+    cu = u2["component_unit_counts"]
+    assert cu["n_paper_component_records"] == 150 and cu["n_cm3_per_mol"] == 45 and cu["n_l_per_mol"] == 105 and cu["n_inconsistent"] == 0
+    pl = u2["pair_level"]
+    assert pl["n_pairs"] == 124 and pl["n_pairs_mixed_units"] == 0 and pl["max_abs_delta_mean_abs_dev"] < 1e-10
+    assert pl["n_pairs_with_abs_delta_gt_0.1"] == 0
+    ms = u2["model_sensitivity"]
+    assert abs(ms["ridge_a1|L0a_shipped"]["r2"] - 0.3064) < 5e-4 and abs(ms["ridge_a1|L0a_normalised"]["r2"] - 0.3865) < 5e-4
+    assert abs(ms["ridge_a1|L0b_shipped"]["r2"] - 0.4811) < 5e-4 and abs(ms["ridge_a1|L0b_normalised"]["r2"] - 0.4281) < 5e-4
+    assert abs(ms["huber|L0a_normalised"]["r2"] - 0.3914) < 5e-4 and abs(ms["huber|L0b_normalised"]["r2"] - 0.3917) < 5e-4
+    rows = _csv(OUT / "q3/D02_VOLUME_UNIT_AUDIT.csv")
+    assert len(rows) == 124
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert "E02_CURVE_LEVEL_RULES" in wp["V12-E02"]["note"] and "D02_VOLUME_UNIT_AUDIT" in wp["V12-D02"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["n_cm3_per_mol"] == 45 and st["first_batch_results"]["E02_curve_level_rules"]["n_rows"] == 3931
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "39. **design06 的摩尔体积在论文之间混用两种尺度" in neg and "40. **Box–Cox 目标变换的对对级拟合提升是探索性的（E02）**" in neg
