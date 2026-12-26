@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 87
+    assert len(rows) >= 89
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -772,3 +772,36 @@ def test_g02_retrospective_eps_only_external_evaluation():
     assert st["first_batch_results"]["G02_retrospective_eps_only"]["external"]["model_mae"] == 5.5126 and st["first_batch_results"]["G02_retrospective_eps_only"]["external"]["r2_across_T"] == -0.432
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "34. **G02 回顾性（非盲）外部评估" in neg
+
+
+def test_e13_failure_coverage_cost_and_gate4_formal_check():
+    d = _j(OUT / "q4/E13_FAILURE_COVERAGE_GATE4.json")
+    assert d["models_passing_GATE4"] == [] and d["n_models_evaluated"] == 14 and d["B"] == 2000 and d["n_components"] == 34 and d["n_pairs"] == 119 and d["new_core_hours"] == 0.0
+    assert d["frozen_thresholds"]["relative_MAE_or_RMSE_improvement_min"] == 0.10 and d["frozen_thresholds"]["ci95_excludes_zero"] is True
+    m = {(r["feature_set"], r["model"]): r for r in d["per_model"]}
+    h = m[("L0a_endpoints", "huber")]
+    assert h["rel_mae_improvement"] == 0.2265 and h["rel_rmse_improvement"] == 0.1872 and h["rel_mae_impr_ci95_low"] == 0.0903 and h["rel_mae_impr_ci95_high"] == 0.3932
+    assert h["own_bootstrap_rel_improvement_CI_excludes_zero"] is True and h["e13_delta_mae_bootstrap_CI_excludes_zero"] is False and h["C2_bootstrap_CI_excludes_zero_conservative_AND"] is False
+    assert h["C1_effect_size_ge_10pct"] is True and h["C3_component_extrapolation_LOCO_LOSO_LOFO_ge_10pct"] is False and h["C4_single_component_removal_no_reversal_ge_10pct"] is True and h["GATE4_PASS"] is False
+    assert h["e13_delta_mae_ci95_low"] == -1.0397 and h["e13_delta_mae_ci95_high"] == 0.4101 and h["lofo_rel_mae_improvement"] == -0.0166
+    s = m[("L0a_endpoints", "svr_C10")]
+    assert s["rel_mae_improvement"] == 0.1751 and s["C2_bootstrap_CI_excludes_zero_conservative_AND"] is False and s["C3_component_extrapolation_LOCO_LOSO_LOFO_ge_10pct"] is True and s["C4_single_component_removal_no_reversal_ge_10pct"] is False
+    assert s["loso_rel_mae_improvement"] == 0.4 and s["loco_rel_mae_improvement"] == 0.1769 and s["lofo_rel_mae_improvement"] == 0.1818 and s["drop_largest_residual_rel_mae_improvement"] == 0.042
+    sb = m[("L0b_pure_component_extended", "svr_C10")]
+    assert sb["rel_mae_improvement"] == 0.2127 and sb["pairwise_win_rate_vs_mean_baseline"] == 0.7059 and sb["pairwise_failure_rate_worse_than_mean_baseline"] == 0.2941 and sb["C4_single_component_removal_no_reversal_ge_10pct"] is True and sb["C3_component_extrapolation_LOCO_LOSO_LOFO_ge_10pct"] is False
+    en = m[("L0b_pure_component_extended", "elasticnet_a0.03")]
+    assert en["rel_mae_improvement"] == 0.1505 and en["rel_rmse_improvement"] == 0.2949 and en["own_bootstrap_rel_improvement_CI_excludes_zero"] is False and en["C2_bootstrap_CI_excludes_zero_conservative_AND"] is False
+    assert en["lofo_rel_mae_improvement"] == -1.5534 and en["drop_largest_residual_rel_mae_improvement"] == 0.0329
+    rf = m[("L0b_pure_component_extended", "random_forest")]
+    assert rf["C1_effect_size_ge_10pct"] is False and rf["rel_mae_improvement"] == 0.02 and rf["rel_rmse_improvement"] == -0.0242
+    assert m[("L0a_endpoints", "ridge_a1")]["pairwise_failure_rate_worse_than_mean_baseline"] == 0.4454
+    assert m[("L0b_pure_component_extended", "extra_trees")]["coverage_abs_error_le_1.0"] == 0.7899 and m[("L0a_endpoints", "mean_baseline")]["coverage_abs_error_le_1.0"] == 0.5546
+    assert m[("L0a_endpoints", "huber")]["coverage_abs_error_le_mean_baseline_MAE"] == 0.8403
+    assert all(r["GATE4_PASS"] is False and r["new_core_hours"] == 0.0 for r in d["per_model"])
+    assert len(_csv(OUT / "q4/E13_FAILURE_COVERAGE_GATE4.csv")) == 14
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-E13"]["status"] == "PARTIAL" and "NO model passes GATE-4 (0/14)" in wp["V12-E13"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["E13_gate4_failure_coverage"]["models_passing_GATE4"] == [] and st["first_batch_results"]["E13_gate4_failure_coverage"]["C2_bootstrap_CI_excludes_zero_conservative_AND"]["n_pass"] == 0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "35. **按冻结 GATE-4 阈值的探索性判定：0/14 模型通过（E13）**" in neg

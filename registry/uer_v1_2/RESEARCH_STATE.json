@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T16:35:18+08:00",
+  "generated_at": "2026-12-26T16:48:45+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -371,6 +371,93 @@
         13.3371
       ],
       "verdict": "eps-only reduced model beats zero and training-mean baselines in MAE (5.5126 vs 14.8971 / 13.354) but is worse than a constant oracle mean (4.4666) and has negative R2 across T (-0.432): its T-slope is too flat and it under-predicts at every T (largest error 11.18 at 303.15 K, smallest 1.58 at 393.15 K); stress test of the reduced model on a strongly non-ideal amide-amide mixture far outside the design06 dev_mean range; NOT a test of full L0a/L0b models; blind external test NOT done"
+    },
+    "E13_gate4_failure_coverage": {
+      "models_passing_GATE4": [],
+      "n_models_evaluated": 14,
+      "B": 2000,
+      "n_components": 34,
+      "n_pairs": 119,
+      "C1_effect_size_ge_10pct": {
+        "L0a_huber": [
+          0.2265,
+          0.1872
+        ],
+        "L0b_elasticnet": [
+          0.1505,
+          0.2949
+        ],
+        "L0b_svr": [
+          0.2127,
+          0.0625
+        ],
+        "L0b_random_forest_fails": [
+          0.02,
+          -0.0242
+        ],
+        "n_pass": 12
+      },
+      "C2_bootstrap_CI_excludes_zero_conservative_AND": {
+        "n_pass": 0,
+        "note": "E13 absolute delta-MAE cluster bootstrap CIs include 0 for all models (e.g. L0a huber -0.3092 [-1.0397, 0.4101]); own relative-improvement bootstrap CI excludes zero for L0a huber rel MAE [0.0903, 0.3932], L0b huber rel RMSE and L0a/L0b SVR -> implementations disagree, conservative AND used"
+      },
+      "C3_component_extrapolation_LOCO_LOSO_LOFO": {
+        "n_pass": 1,
+        "only_pass": "L0a svr_C10 (LOCO 0.1769, LOSO 0.4000, LOFO 0.1818)",
+        "L0b_ridge_LOFO": -1.7113,
+        "L0b_EN_LOFO": -1.5534,
+        "L0b_huber_LOFO": -1.1985,
+        "L0a_huber_LOFO": -0.0166
+      },
+      "C4_single_component_removal": {
+        "n_pass": 3,
+        "pass": [
+          "L0a huber (0.1231, 0.1935)",
+          "L0b huber (0.1710, 0.1160)",
+          "L0b SVR (0.1692, 0.1943)"
+        ],
+        "L0b_ridge": [
+          0.0997,
+          0.0359
+        ],
+        "L0b_EN": [
+          0.1062,
+          0.0329
+        ],
+        "L0a_SVR": [
+          0.1604,
+          0.042
+        ]
+      },
+      "pairwise_failure_rate_worse_than_mean_baseline": {
+        "L0a_ridge": 0.4454,
+        "L0a_EN": 0.4454,
+        "L0a_huber": 0.3613,
+        "L0a_SVR": 0.3277,
+        "L0a_RF": 0.3445,
+        "L0a_ET": 0.3361,
+        "L0b_ridge": 0.4118,
+        "L0b_EN": 0.3697,
+        "L0b_huber": 0.3613,
+        "L0b_SVR": 0.2941,
+        "L0b_RF": 0.3529,
+        "L0b_ET": 0.3193
+      },
+      "pairwise_win_rate_range": [
+        0.5546,
+        0.7059
+      ],
+      "coverage_abs_error_le_1.0": {
+        "mean_baseline": 0.5546,
+        "best_L0b_extra_trees": 0.7899,
+        "L0b_SVR": 0.7731
+      },
+      "coverage_abs_error_le_mean_baseline_MAE": {
+        "best_L0a_extra_trees": 0.8487,
+        "L0a_huber": 0.8403
+      },
+      "new_core_hours": 0.0,
+      "verdict": "NO model passes GATE-4 (0/14) under the frozen thresholds: effect size passes for 12/14, CI criterion fails for all under conservative conjunction, component extrapolation passes only L0a SVR (fails single-component removal), single-component-removal criterion passes only L0a huber / L0b huber / L0b SVR (all fail CI and/or extrapolation); pairwise models are worse than the mean baseline on 29.4-44.5% of pairs; this is an exploratory application on design06, not a confirmatory test"
     },
     "E04_E06": {
       "graph5_best_by_class": {
