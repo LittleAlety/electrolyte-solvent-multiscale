@@ -74,6 +74,21 @@ w.writerow(["asset_id", "title", "path", "kind", "generated_by", "sha256", "new_
 def reg(aid, title, rel, kind, gen, hours=0.0, status="produced"):
     p = ROOT / rel
     w.writerow([aid, title, rel, kind, gen, rg.sha256_file(p) if p.exists() else "", hours, status])
+reg("V12-G03-JCED9B01100-MIXTURE-ROWS", "G03 mixture rows (permittivity + density + refractive index)", "outputs/uer_v1_2/external/G03_JCED9B01100_MIXTURE_ROWS.csv", "csv", "g03_jced9b01100.py")
+reg("V12-G03-JCED9B01100-PURE-DENSITY", "G03 pure-component densities and molar volumes", "outputs/uer_v1_2/external/G03_JCED9B01100_PURE_DENSITY.csv", "csv", "g03_jced9b01100.py")
+reg("V12-G03-JCED9B01100-RAW-TIDY", "G03 full parsed property table", "outputs/uer_v1_2/external/G03_JCED9B01100_RAW_TIDY.csv", "csv", "g03_jced9b01100.py")
+reg("V12-G03-JCED9B01100-SUMMARY", "G03 new external source (density-bearing ThermoML) summary JSON", "outputs/uer_v1_2/external/G03_JCED9B01100_SUMMARY.json", "json", "g03_jced9b01100.py")
+reg("V12-D02-VOLUME-CHECK-INDEPENDENT", "D02 independent molar-volume check (new external source vs design06)", "outputs/uer_v1_2/q3/D02_VOLUME_CHECK_INDEPENDENT.csv", "csv", "d02_volume_check_independent.py")
+reg("V12-D02-VOLUME-UNITS-VERIFIED", "D02 unit decision verified against upstream molecular weights", "outputs/uer_v1_2/q3/D02_VOLUME_UNITS_VERIFIED.csv", "csv", "d02_volume_units_verified.py")
+reg("V12-E01-SAVED-ELASTICNET-A0.03", "E01 saved model state (elasticnet_a0.03)", "outputs/uer_v1_2/q4/E01_SAVED_elasticnet_a0.03.json", "json", "e01_model_interface.py")
+reg("V12-E01-SAVED-HUBER", "E01 saved model state (huber)", "outputs/uer_v1_2/q4/E01_SAVED_huber.json", "json", "e01_model_interface.py")
+reg("V12-E01-SAVED-MEAN-BASELINE", "E01 saved model state (mean_baseline)", "outputs/uer_v1_2/q4/E01_SAVED_mean_baseline.json", "json", "e01_model_interface.py")
+reg("V12-E01-SAVED-RIDGE-A1", "E01 saved model state (ridge_a1)", "outputs/uer_v1_2/q4/E01_SAVED_ridge_a1.json", "json", "e01_model_interface.py")
+reg("V12-E01-SAVED-RIDGE-A10", "E01 saved model state (ridge_a10)", "outputs/uer_v1_2/q4/E01_SAVED_ridge_a10.json", "json", "e01_model_interface.py")
+reg("V12-E01-SAVED-SVR-C10", "E01 saved model state (svr_C10)", "outputs/uer_v1_2/q4/E01_SAVED_svr_C10.json", "json", "e01_model_interface.py")
+reg("V12-C01-STATE-TRANSITION-TABLE", "C01 state transition table summary JSON", "outputs/uer_v1_2/q2/C01_STATE_TRANSITION_TABLE.json", "json", "c01_state_table.py")
+reg("V12-D02-VOLUME-UNITS-VERIFIED", "D02 unit verification summary JSON", "outputs/uer_v1_2/q3/D02_VOLUME_UNITS_VERIFIED.json", "json", "d02_volume_units_verified.py")
+reg("V12-D02-VOLUME-CHECK-INDEPENDENT", "D02 independent volume check summary JSON", "outputs/uer_v1_2/q3/D02_VOLUME_CHECK_INDEPENDENT.json", "json", "d02_volume_check_independent.py")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -352,6 +367,8 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "46. **E08 的不含 V 的块结论存活，但摩尔体积块由“无增益”翻为“有增益”（E08 单位修正重跑）**：eps 基准两变体同为 0.3392；add-one：经典描述符 0.4726→0.4726、氢键/组成对 0.4127→0.4127、stratum 0.4398→0.4398，三者在两个变体下都高于各自 20 次置换的 95% 分位（0.3300/0.3819、0.3611/0.3646、0.3631/0.3643）；删除经典描述符的伤害最大（0.2613→0.4650）；而**摩尔体积块 0.3064→0.3865，由低于置换 p95（0.3633）变为高于 p95（0.3411）与置换最大值** → 单位正确后 V 本身携带真实信息；同时“L0b 相对 L0a 的优势主要来自单位假象”仍成立（V 在扩展块里只有两列）。",
  "47. **单位假象的合并台账：95 行数值配对中 75 行变化、5 行符号翻转；核心负面结论单位无关，但特征集/模型/鲁棒性/C4 结论必须重述（UNIT_ARTEFACT_CONSOLIDATED）**：L0b−L0a 差距 Ridge 0.1729→0.0381、EN 0.1811→0.0851、Huber 0.1366→−0.0076（翻转）；L0b Huber 嵌套 0.4798→0.4010、L0a Huber 0.3212→0.3920（成为最佳嵌套模型）；L0b LOFO ridge −1.7113→−2.0586；L0b 去 formamide 0.0996→0.0282（跌破 10%）；GATE-4 的 C4 由通过变不通过。单位无关者：经典描述符 0.4726、氢键/组成对 0.4127、stratum 0.4398、eps-only 0.3392，且任何变体下都没有模型的相对 MAE 改善通过 bootstrap CI → 核心负面结论成立。B005 仍 OPEN，修正数字应视为候选而非定稿。",
  "48. **仓库内不存在可用的逐组分独立参照：B005 只能靠原始文献收口（D02 验证）**：design04 源表的 mw1/mw2 在 2788 行中有 1264 行（45%）与 ik_a/ik_b **互换**（直接误差中位 0.0，互换 0.0453），故上游 mw 不能充当逐组分参照；用其做单位检验在 114 条可比记录中有 4 条与结构参照不一致（残差中位 0.0742 vs 0.000289，p95 0.885）；InChIKey 键控的结构推导摩尔质量是唯一无顺序歧义的参照（2.9e−4），各修正重算据此；真正核对原始论文写明的摩尔体积属外部工作 → B005 仍 OPEN，修正数字仍为候选。",
+ "49. **B005 部分推进：新外部源 10.1021/acs.jced.9b01100 既是首个含密度的外部源（解锁 B004），也给出首个逐组分独立摩尔体积参照（5/5 吻合 ≤0.19%、5/5 与 D02 判定一致）**：原始 XML 284795 B / sha256 dcfaed7698d49413，解析 318 行（介电常数 110 + 密度 98 + 折射率 110）、298 条混合物行、6 条纯组分密度行；V = M_式/ρ 给出参照摩尔体积，与 design06 记录值在两种尺度解释下比较后全部判为 L/mol 且残差 ≤0.19%；但该源只覆盖 6 个组分，其余溶剂仍需回原始论文核对，许可未正式核查、原始 XML 不入库。",
+ "50. **资产登记完整性曾静默丢失 15 项（第 33 轮 git 恢复 builder 造成），已修复并加永久守卫**：现 135 个登记项 / 127 个在盘产物 / 0 个未登记；新增 scripts/uer_v1_2/audit/asset_register_completeness.py（audit/repair 两种模式），测试套件包含该守卫。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -823,7 +840,20 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "design04 源表带有 `mw1/mw2` 分子量，本可作为单位判定的独立交叉检验，但**对齐检验发现它们并不总是与 `ik_a/ik_b` 对应**：在 2788 行里，1524 行直接对应、**1264 行（45%）与另一个组分互换**（直接误差中位数 0.0，互换情形 0.0453）。因此：",
  "- 以上游 mw 做的单位检验在 114 条可比记录里有 **4 条与结构参照不一致**，其残差也大得多（中位 0.0742 vs 0.000289，p95 0.885）——分歧源自上游 mw 的**顺序错位**，不是体积单位判定的错误；",
  "- **InChIKey 键控的结构推导摩尔质量是唯一不受顺序影响的参照**（中位相对误差 2.9×10⁻⁴），也是各修正重算的依据；",
- "- **B005 仍 OPEN**：真正能收口的是**原始论文里写明的摩尔体积**，而仓库本身提供不了——这一核对必须回到文献（属于外部工作，未做）。", ""]), encoding="utf-8")
+ "- **B005 仍 OPEN**：真正能收口的是**原始论文里写明的摩尔体积**，而仓库本身提供不了——这一核对必须回到文献（属于外部工作，未做）。", "",
+ "### 28.2 B005 部分推进：新外部源（10.1021/acs.jced.9b01100）既解锁 V 缺失，也首次给出**逐组分独立摩尔体积参照**", "",
+ "本轮抓取并解析了第三个 NIST ThermoML 源：**10.1021/acs.jced.9b01100**（Gilani & Dafrazi, *J. Chem. Eng. Data* 2020, 65, 1886–1899；环己酮/异佛尔酮 + C2–C5 二醇，298.15 K、0.1 MPa）。原始 XML 284795 B、sha256 `dcfaed7698d49413`，解析出 318 行、**298 条混合物行**、6 条纯组分密度行，性质覆盖**相对介电常数 110 行 + 质量密度 98 行 + 折射率 110 行**。",
+ "- **它解锁了 B004（缺 V）**：这是目前检索到的**唯一同时含介电常数与质量密度**的外部源 → 纯组分摩尔体积 V = M/ρ 可算 → 完整 L0a/L0b 对级模型可以在这批外部对上评估（NMA+DMA 那个文件仍无密度，仍受限）。",
+ "- **它同时给出了第一个逐组分独立摩尔体积参照**：用**分子式质量 M 与该论文自身的密度 ρ**（既不是被检验的 ρ·V 乘积，也不是仓库里顺序错位的 mw1/mw2 列）计算参照 V，再与 design06 记录值在两种尺度解释下比较：", "",
+ "| 溶剂 | DOI | 侧 | design06 记录值 | 参照 V (L/mol) | 判定尺度 | 相对误差 | 与 D02 判定一致 |", "|---|---|---|---|---|---|---|---|",
+ "| 1,2-乙二醇 | 10.1016/j.fluid.2007.09.009 | b | 0.056101 | 0.055996 | L/mol | 0.00188 | 是 |",
+ "| 1,2-乙二醇 | 10.1016/j.fluid.2010.02.038 | b | 0.056101 | 0.055996 | L/mol | 0.00188 | 是 |",
+ "| 1,2-乙二醇 | 10.1016/j.tca.2010.04.013 | a / b | 0.056101 | 0.055996 | L/mol | 0.00188 | 是 |",
+ "| 1,4-丁二醇 | 10.1016/j.jct.2015.08.021 | b | 0.089001 | 0.088914 | L/mol | 0.00097 | 是 |", "",
+ "- → **5/5 检查都在 0.19% 以内吻合，且 5/5 与 D02 的结构推导判定一致** → 单位判定在**有独立外部参照的组分**上得到确认（B005 部分推进）。",
+ "- **仍未闭合**：该源只覆盖 6 个纯组分（多元醇/酮），design06 的其余溶剂仍需回到各自原始论文核对；新源许可未正式核查，原始 XML 只保存在本地工作区证据区、不入库。", "",
+ "### 28.3 资产登记完整性修复（Round 37）", "",
+ "审计发现：**15 个已存在于磁盘的产物没有登记在 `ASSET_REGISTER.csv` 中**——原因是第 33 轮用 `git checkout` 从 git 恢复被括号错误破坏的 reporting builder 时，丢失了那些 `reg(...)` 调用。已全部补回（现为 135 个登记项、127 个在盘产物、**0 个未登记**），并新增永久守卫脚本 `scripts/uer_v1_2/audit/asset_register_completeness.py`（`audit` 模式返回未登记清单并以非零码退出，`repair` 模式补登记），测试套件已包含该守卫 → **这类静默丢失不会再发生**。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -997,6 +1027,14 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                                      "upstream_mw_alignment": {"rows_checked": 2788, "direct": 1524, "swapped": 1264, "ambiguous": 0, "median_direct_err": 0.0, "median_swap_err": 0.0453},
                                                                                      "conclusion": "the upstream mw1/mw2 columns are swapped relative to ik_a/ik_b in 45% of rows and therefore cannot serve as a per-component reference; the InChIKey-keyed structure-derived mass (median relative error 2.9e-4) is the only ordering-safe reference and is the basis of the corrected re-runs; B005 stays OPEN because the ORIGINAL PAPER's stated molar volume still has to be checked, which the repository cannot supply"},
                                                              "open_blocker": "B005",
+                                                             "B005_progress": {"independent_check": {"source": "10.1021/acs.jced.9b01100 (pure-component densities; M from formula)", "n_checks": 5, "n_within_2pct": 5, "max_rel_err_of_matching_interpretation": 0.00188, "agree_with_D02_structure_decision": 5, "disagree": 0},
+                                                                                "new_external_source": {"doi": "10.1021/acs.jced.9b01100", "raw_bytes": 284795, "raw_sha256": "dcfaed7698d49413", "n_raw_rows": 318, "n_mixture_rows": 298, "pure_density_rows": 6,
+                                                                                                                                                "property_counts": {"Relative permittivity at zero frequency": 110, "Mass density, kg/m3": 98, "Refractive index (Na D-line)": 110},
+                                                                                                                                                "value": "the only retrieved external source carrying BOTH permittivity and mass density -> pure-component molar volumes computable (unlocks the full L0a/L0b models for an external evaluation, i.e. removes the B004 blocker for this source) and supplies the first per-component independent molar-volume reference",
+                                                                                                                                                "licence": "not formally cleared; raw XML kept in the workspace evidence area, not committed"},
+                                                                                "asset_register_completeness": {"script": "scripts/uer_v1_2/audit/asset_register_completeness.py", "n_present": 127, "n_registered": 135, "n_unregistered": 0,
+                                                                                                            "note": "round-37 repair: 15 on-disk outputs had lost their registration when the reporting builder was recovered from git in round 33; all are registered again and the audit is now a permanent guard"},
+                                                                                "status": "B005 partially advanced: the unit decision is confirmed for the components covered by the new source (5/5 checks, <=0.19% residual, 5/5 agreement with the D02 decision); the remaining components still need their original papers' stated molar volumes"},
                                                              "narrative_rewrite": {"script": "scripts/uer_v1_2/reporting/apply_unit_correction_to_docs.py", "documents": ["docs/uer_v1_2/14_FINAL_REPORT.md", "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md"],
                                                                                      "annex_title": "附录 U（单位尺度更正，Round 29–35）", "idempotent": True,
                                                                                      "annotated_claims": 11, "note": "the annex and the inline shipped/corrected pairs were added to the two hand-written narrative documents (the builder does not regenerate 11/14)"}},

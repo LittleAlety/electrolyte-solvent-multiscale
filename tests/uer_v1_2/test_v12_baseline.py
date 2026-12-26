@@ -1199,3 +1199,36 @@ def test_unit_correction_annex_applied_to_narrative_documents():
     st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
     nr = st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["narrative_rewrite"]
     assert nr["annotated_claims"] == 11 and nr["idempotent"] is True and len(nr["documents"]) == 2
+
+
+def test_asset_register_completeness_guard_and_g03_new_source():
+    import importlib.util, subprocess, sys
+    spec = importlib.util.spec_from_file_location("arc", ROOT / "scripts/uer_v1_2/audit/asset_register_completeness.py")
+    arc = importlib.util.module_from_spec(spec); spec.loader.exec_module(arc)
+    a = arc.audit()
+    assert a["n_unregistered"] == 0, a["unregistered"]
+    assert a["n_present"] >= 127 and a["n_registered"] >= a["n_present"]
+    # the guard must fail loudly if something is unregistered
+    reg = _csv(REG / "ASSET_REGISTER.csv")
+    ids = {r["asset_id"] for r in reg}
+    for need in ("V12-G03-JCED9B01100-SUMMARY", "V12-D02-VOLUME-CHECK-INDEPENDENT", "V12-D02-VOLUME-UNITS-VERIFIED", "V12-E01-SAVED-HUBER"):
+        assert need in ids, need
+    # new external source: the first density-bearing external source
+    g = _j(OUT / "external/G03_JCED9B01100_SUMMARY.json")
+    assert g["doi"] == "10.1021/acs.jced.9b01100" and g["n_raw_rows"] == 318 and g["n_mixture_rows"] == 298 and g["pure_density_rows"] == 6
+    assert g["property_counts"] == {"Relative permittivity at zero frequency": 110, "Mass density, kg/m3": 98, "Refractive index (Na D-line)": 110}
+    assert g["raw_bytes"] == 284795 and g["raw_sha256"].startswith("dcfaed7698d49413") and g["new_core_hours"] == 0.0
+    pure = _csv(OUT / "external/G03_JCED9B01100_PURE_DENSITY.csv")
+    assert len(pure) == 6 and all(float(r["V_L_per_mol"]) > 0 for r in pure)
+    # independent molar-volume check
+    c = _j(OUT / "q3/D02_VOLUME_CHECK_INDEPENDENT.json")
+    assert c["n_checks"] == 5 and c["n_within_2pct"] == 5
+    assert c["agreement_with_D02_structure_decision"]["agree"] == 5 and c["agreement_with_D02_structure_decision"]["disagree"] == 0
+    assert c["max_rel_err_of_matching_interpretation"] <= 0.002
+    rows = _csv(OUT / "q3/D02_VOLUME_CHECK_INDEPENDENT.csv")
+    assert len(rows) == 5 and all(r["recorded_value_is"] == "L/mol" and r["agrees_with_D02_decision"] == "True" for r in rows)
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    bp = st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["B005_progress"]
+    assert bp["independent_check"]["n_checks"] == 5 and bp["asset_register_completeness"]["n_unregistered"] == 0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "49. **B005 部分推进：新外部源 10.1021/acs.jced.9b01100" in neg and "50. **资产登记完整性曾静默丢失 15 项" in neg

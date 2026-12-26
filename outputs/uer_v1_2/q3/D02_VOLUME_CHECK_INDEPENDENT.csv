@@ -1,0 +1,6 @@
+solvent,formula,inchikey,doi,side,V_recorded_in_design06,V_reference_L_per_mol,V_reference_cm3_per_mol,rel_err_if_recorded_is_L,rel_err_if_recorded_is_cm3,recorded_value_is,matches_reference_within_2pct,source_of_reference,decision_d02,agrees_with_D02_decision
+"1,2-ethanediol",C2H6O2,LYCAIKOWRPUZTN-UHFFFAOYSA-N,10.1016/j.fluid.2007.09.009,b,0.0561010882533714,0.055996,55.995999999999995,0.00188,0.999,L/mol,True,"10.1021/acs.jced.9b01100 (M from formula, rho from paper)",L/mol,True
+"1,2-ethanediol",C2H6O2,LYCAIKOWRPUZTN-UHFFFAOYSA-N,10.1016/j.fluid.2010.02.038,b,0.0561010882533714,0.055996,55.995999999999995,0.00188,0.999,L/mol,True,"10.1021/acs.jced.9b01100 (M from formula, rho from paper)",L/mol,True
+"1,2-ethanediol",C2H6O2,LYCAIKOWRPUZTN-UHFFFAOYSA-N,10.1016/j.tca.2010.04.013,a,0.0561010882533714,0.055996,55.995999999999995,0.00188,0.999,L/mol,True,"10.1021/acs.jced.9b01100 (M from formula, rho from paper)",L/mol,True
+"1,2-ethanediol",C2H6O2,LYCAIKOWRPUZTN-UHFFFAOYSA-N,10.1016/j.tca.2010.04.013,b,0.0561010882533714,0.055996,55.995999999999995,0.00188,0.999,L/mol,True,"10.1021/acs.jced.9b01100 (M from formula, rho from paper)",L/mol,True
+"1,4-butanediol",C4H10O2,WERYXYBDKMZEQL-UHFFFAOYSA-N,10.1016/j.jct.2015.08.021,b,0.0890005925340707,0.088914,88.914,0.00097,0.999,L/mol,True,"10.1021/acs.jced.9b01100 (M from formula, rho from paper)",L/mol,True

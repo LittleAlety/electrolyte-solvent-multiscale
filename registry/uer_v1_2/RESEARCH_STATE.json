@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T18:23:16+08:00",
+  "generated_at": "2026-12-26T18:44:37+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1536,6 +1536,39 @@
           "conclusion": "the upstream mw1/mw2 columns are swapped relative to ik_a/ik_b in 45% of rows and therefore cannot serve as a per-component reference; the InChIKey-keyed structure-derived mass (median relative error 2.9e-4) is the only ordering-safe reference and is the basis of the corrected re-runs; B005 stays OPEN because the ORIGINAL PAPER's stated molar volume still has to be checked, which the repository cannot supply"
         },
         "open_blocker": "B005",
+        "B005_progress": {
+          "independent_check": {
+            "source": "10.1021/acs.jced.9b01100 (pure-component densities; M from formula)",
+            "n_checks": 5,
+            "n_within_2pct": 5,
+            "max_rel_err_of_matching_interpretation": 0.00188,
+            "agree_with_D02_structure_decision": 5,
+            "disagree": 0
+          },
+          "new_external_source": {
+            "doi": "10.1021/acs.jced.9b01100",
+            "raw_bytes": 284795,
+            "raw_sha256": "dcfaed7698d49413",
+            "n_raw_rows": 318,
+            "n_mixture_rows": 298,
+            "pure_density_rows": 6,
+            "property_counts": {
+              "Relative permittivity at zero frequency": 110,
+              "Mass density, kg/m3": 98,
+              "Refractive index (Na D-line)": 110
+            },
+            "value": "the only retrieved external source carrying BOTH permittivity and mass density -> pure-component molar volumes computable (unlocks the full L0a/L0b models for an external evaluation, i.e. removes the B004 blocker for this source) and supplies the first per-component independent molar-volume reference",
+            "licence": "not formally cleared; raw XML kept in the workspace evidence area, not committed"
+          },
+          "asset_register_completeness": {
+            "script": "scripts/uer_v1_2/audit/asset_register_completeness.py",
+            "n_present": 127,
+            "n_registered": 135,
+            "n_unregistered": 0,
+            "note": "round-37 repair: 15 on-disk outputs had lost their registration when the reporting builder was recovered from git in round 33; all are registered again and the audit is now a permanent guard"
+          },
+          "status": "B005 partially advanced: the unit decision is confirmed for the components covered by the new source (5/5 checks, <=0.19% residual, 5/5 agreement with the D02 decision); the remaining components still need their original papers' stated molar volumes"
+        },
         "narrative_rewrite": {
           "script": "scripts/uer_v1_2/reporting/apply_unit_correction_to_docs.py",
           "documents": [

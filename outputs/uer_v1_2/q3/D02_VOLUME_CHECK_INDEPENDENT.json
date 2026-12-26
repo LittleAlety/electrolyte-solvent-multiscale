@@ -1,0 +1,25 @@
+{
+  "schema": "uer.v1_2.d02_volume_check_independent/1.0",
+  "generated_at": "2026-12-26T18:40:13+08:00",
+  "method": "for every (doi, solvent) where the new external source gives a pure-component density, compute the reference molar volume V = M_formula / rho; compare with the value recorded in design06 under both scale interpretations; the interpretation with the smaller relative error says which scale design06 used",
+  "reference": "10.1021/acs.jced.9b01100 (Gilani & Dafrazi, J. Chem. Eng. Data 2020, 65, 1886-1899); six pure components with mass density",
+  "n_checks": 5,
+  "n_within_2pct": 5,
+  "scale_decisions": {
+    "1,2-ethanediol|L/mol": 4,
+    "1,4-butanediol|L/mol": 1
+  },
+  "agreement_with_D02_structure_decision": {
+    "agree": 5,
+    "disagree": 0,
+    "not_compared": 0
+  },
+  "max_rel_err_of_matching_interpretation": 0.00188,
+  "verdict": "the independent density-based molar volumes confirm which scale design06 used for these components",
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Covers only the six pure components of the new external source (all diols/ketones); it does not cover the design06 components whose unit remains unchecked.",
+    "The reference molar volume uses the formula mass and the paper's density at 298.15 K; the recorded design06 value may correspond to a different temperature, so a few-percent residual is expected.",
+    "This verifies the SCALE of the recorded numbers for these components; it does not repair them and does not cover the other 68 solvents."
+  ]
+}

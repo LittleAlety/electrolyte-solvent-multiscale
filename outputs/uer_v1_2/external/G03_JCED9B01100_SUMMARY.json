@@ -1,0 +1,132 @@
+{
+  "schema": "uer.v1_2.g03_jced9b01100/1.0",
+  "generated_at": "2026-12-26T18:39:31+08:00",
+  "doi": "10.1021/acs.jced.9b01100",
+  "url": "https://trc.nist.gov/ThermoML/10.1021/acs.jced.9b01100.xml",
+  "raw_file": "E:/Claude Code/electrolyte-solvent-workspace/08_evidence/uer_v1_2/external/raw/10.1021_acs.jced.9b01100.xml",
+  "raw_bytes": 284795,
+  "raw_sha256": "dcfaed7698d4941314f3608f1809b8c5ce4443e6f33037f9fa4fd71be8567c20",
+  "citation": {
+    "authors": "Gilani, A. G.; Dafrazi, A. A.",
+    "journal": "J. Chem. Eng. Data",
+    "year": 2020,
+    "volume": 65,
+    "pages": "1886-1899",
+    "title": "Systematic Study on Physicochemical and Related Excess Properties of Several Binary Systems of Cyclic Ketones and Alkanediols (C2-C5)"
+  },
+  "compounds": [
+    {
+      "reg": 1,
+      "name": "cyclohexanone",
+      "formula": "C6H10O",
+      "inchikey": "JHIVVAPYMSGYDF-UHFFFAOYSA-N",
+      "inchi": "InChI=1S/C6H10O/c7-6-4-2-1-3-5-6/h1-5H2"
+    },
+    {
+      "reg": 2,
+      "name": "3,5,5-trimethyl-2-cyclohexen-1-one",
+      "formula": "C9H14O",
+      "inchikey": "HJOVHMDZYOCNQW-UHFFFAOYSA-N",
+      "inchi": "InChI=1S/C9H14O/c1-7-4-8(10)6-9(2,3)5-7/h4H,5-6H2,1-3H3"
+    },
+    {
+      "reg": 3,
+      "name": "1,2-ethanediol",
+      "formula": "C2H6O2",
+      "inchikey": "LYCAIKOWRPUZTN-UHFFFAOYSA-N",
+      "inchi": "InChI=1S/C2H6O2/c3-1-2-4/h3-4H,1-2H2"
+    },
+    {
+      "reg": 4,
+      "name": "propan-1,3-diol",
+      "formula": "C3H8O2",
+      "inchikey": "YPFDHNVEDLHUCE-UHFFFAOYSA-N",
+      "inchi": "InChI=1S/C3H8O2/c4-2-1-3-5/h4-5H,1-3H2"
+    },
+    {
+      "reg": 5,
+      "name": "1,4-butanediol",
+      "formula": "C4H10O2",
+      "inchikey": "WERYXYBDKMZEQL-UHFFFAOYSA-N",
+      "inchi": "InChI=1S/C4H10O2/c5-3-1-2-4-6/h5-6H,1-4H2"
+    },
+    {
+      "reg": 6,
+      "name": "1,5-pentanediol",
+      "formula": "C5H12O2",
+      "inchikey": "ALQSHHUCVQOPAS-UHFFFAOYSA-N",
+      "inchi": "InChI=1S/C5H12O2/c6-4-2-1-3-5-7/h6-7H,1-5H2"
+    },
+    {
+      "reg": 7,
+      "name": "cyclohexane",
+      "formula": "C6H12",
+      "inchikey": "XDTMQSROBMDMFD-UHFFFAOYSA-N",
+      "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2"
+    }
+  ],
+  "n_raw_rows": 318,
+  "property_counts": {
+    "Refractive index (Na D-line)": 110,
+    "Relative permittivity at zero frequency": 110,
+    "Mass density, kg/m3": 98
+  },
+  "n_mixture_rows": 298,
+  "pure_density_rows": 6,
+  "molar_volumes_from_density": [
+    {
+      "name": "cyclohexanone",
+      "formula": "C6H10O",
+      "M_g_per_mol": 98.145,
+      "density_kg_m3": 942.47,
+      "V_L_per_mol": 0.104136,
+      "V_cm3_per_mol": 104.1359
+    },
+    {
+      "name": "3,5,5-trimethyl-2-cyclohexen-1-one",
+      "formula": "C9H14O",
+      "M_g_per_mol": 138.211,
+      "density_kg_m3": 921.1,
+      "V_L_per_mol": 0.15005,
+      "V_cm3_per_mol": 150.0499
+    },
+    {
+      "name": "1,2-ethanediol",
+      "formula": "C2H6O2",
+      "M_g_per_mol": 62.068,
+      "density_kg_m3": 1108.44,
+      "V_L_per_mol": 0.055996,
+      "V_cm3_per_mol": 55.9958
+    },
+    {
+      "name": "propan-1,3-diol",
+      "formula": "C3H8O2",
+      "M_g_per_mol": 76.095,
+      "density_kg_m3": 1049.97,
+      "V_L_per_mol": 0.072473,
+      "V_cm3_per_mol": 72.4735
+    },
+    {
+      "name": "1,4-butanediol",
+      "formula": "C4H10O2",
+      "M_g_per_mol": 90.121,
+      "density_kg_m3": 1013.57,
+      "V_L_per_mol": 0.088914,
+      "V_cm3_per_mol": 88.9144
+    },
+    {
+      "name": "1,5-pentanediol",
+      "formula": "C5H12O2",
+      "M_g_per_mol": 104.149,
+      "density_kg_m3": 988.01,
+      "V_L_per_mol": 0.105413,
+      "V_cm3_per_mol": 105.4129
+    }
+  ],
+  "value": "the only retrieved external source so far that carries BOTH permittivity and mass density -> pure-component molar volumes are computable, which removes the V-missing blocker (B004) for an external evaluation of the full L0a/L0b models, and gives an INDEPENDENT per-component molar-volume reference (M from the molecular formula, rho from this paper) that is not derived from the repository's own mw1/mw2 columns (order-corrupted) nor from the density x volume product being checked",
+  "licence": {
+    "status": "not_formally_cleared",
+    "note": "the file is publicly served by NIST TRC; the ACS JCED reuse terms were not reviewed; the raw XML is kept in the local workspace evidence area and is not redistributed or committed"
+  },
+  "new_core_hours": 0.0
+}
