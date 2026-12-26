@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 56
+    assert len(rows) >= 65
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 21 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 8
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 21 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 9
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -511,3 +511,30 @@ def test_a07_preregistration_freeze_and_e13_worst_family():
     assert gf[("stratum", "water", "L0b_pure_component_extended", "huber")]["mae"] == "5.4148"
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "26. **最差家族/最差层" in neg
+
+
+def test_e10_grouped_generalisation_loco_lofo_sensitivity():
+    d = _j(OUT / "q4/E10_GROUPED_GENERALISATION.json")
+    assert d["n_pairs"] == 119 and d["n_components"] == 34 and d["n_primary_families"] == 7 and d["n_formamide_pairs"] == 4 and d["new_core_hours"] == 0.0
+    loco = d["leave_one_component_out"]
+    assert loco["L0b_pure_component_extended|ridge_a1"]["r2"] == 0.503 and loco["L0b_pure_component_extended|ridge_a1"]["mae"] == 1.1183
+    assert loco["L0b_pure_component_extended|elasticnet_a0.03"]["r2"] == 0.508 and loco["L0b_pure_component_extended|huber"]["r2"] == 0.4917 and loco["L0b_pure_component_extended|huber"]["mae"] == 1.0212
+    assert loco["L0a_endpoints|ridge_a1"]["r2"] == 0.3502 and loco["L0b_pure_component_extended|svr_C10"]["r2"] == 0.1138 and loco["L0a_endpoints|svr_C10"]["r2"] == 0.1193
+    assert loco["L0a_endpoints|mean_baseline"]["r2"] == -0.0342
+    lofo = d["leave_one_family_out"]
+    assert lofo["L0a_endpoints|svr_C10"]["r2"] == 0.5864 and lofo["L0a_endpoints|ridge_a1"]["r2"] == 0.4535 and lofo["L0a_endpoints|huber"]["r2"] == 0.3526
+    assert lofo["L0b_pure_component_extended|ridge_a1"]["r2"] == -6.4422 and lofo["L0b_pure_component_extended|elasticnet_a0.03"]["r2"] == -5.584
+    assert lofo["L0b_pure_component_extended|huber"]["r2"] == -1.5761 and lofo["L0b_pure_component_extended|svr_C10"]["r2"] == 0.2781
+    so = d["leave_one_stratum_out"]
+    assert so["L0a_endpoints|ridge_a1"]["r2"] == 0.1975 and so["L0b_pure_component_extended|ridge_a1"]["r2"] == -8.6261 and so["L0b_pure_component_extended|huber"]["r2"] == -4.6199
+    rf = d["sensitivity_remove_formamide"]
+    assert rf["L0b_pure_component_extended|ridge_a1"]["r2"] == 0.1768 and rf["L0b_pure_component_extended|ridge_a1"]["n_total"] == 115
+    assert rf["L0b_pure_component_extended|elasticnet_a0.03"]["r2"] == 0.1795 and rf["L0b_pure_component_extended|huber"]["r2"] == 0.3476 and rf["L0a_endpoints|ridge_a1"]["r2"] == 0.3729
+    dl = d["sensitivity_drop_largest_residual_component"]
+    assert dl["L0b_pure_component_extended|ridge_a1"]["r2"] == 0.1631 and dl["L0b_pure_component_extended|elasticnet_a0.03"]["r2"] == 0.0718 and dl["L0a_endpoints|huber"]["r2"] == 0.2465 and dl["L0b_pure_component_extended|ridge_a1"]["n_total"] == 111
+    rows = _csv(OUT / "q4/E10_GROUPED_GENERALISATION.csv")
+    assert len(rows) == 60
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-E10"]["status"] == "PARTIAL" and "LOCO (34 graph components)" in wp["V12-E10"]["note"]
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "27. **LOCO 稳健但 LOFO/去 formamide/去最大残差分量暴露 L0b 线性模型的脆弱性" in neg

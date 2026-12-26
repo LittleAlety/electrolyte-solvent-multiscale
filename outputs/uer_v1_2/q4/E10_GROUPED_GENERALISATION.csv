@@ -1,0 +1,61 @@
+n,mae,rmse,r2,feature_set,model,grouping,protocol,n_groups_scored,n_total,note
+119,1.3745,2.6969,-0.0342,L0a_endpoints,mean_baseline,component,leave_one_group_out,34.0,119,
+119,1.3268,2.6863,-0.0261,L0a_endpoints,mean_baseline,primary_family,leave_one_group_out,7.0,119,
+119,1.4321,2.8619,-0.1646,L0a_endpoints,mean_baseline,stratum,leave_one_group_out,3.0,119,
+119,1.2408,2.1377,0.3502,L0a_endpoints,ridge_a1,component,leave_one_group_out,34.0,119,
+119,1.3438,1.9605,0.4535,L0a_endpoints,ridge_a1,primary_family,leave_one_group_out,7.0,119,
+119,1.3226,2.3757,0.1975,L0a_endpoints,ridge_a1,stratum,leave_one_group_out,3.0,119,
+119,1.2376,2.146,0.3452,L0a_endpoints,elasticnet_a0.03,component,leave_one_group_out,34.0,119,
+119,1.3303,1.9563,0.4558,L0a_endpoints,elasticnet_a0.03,primary_family,leave_one_group_out,7.0,119,
+119,1.3219,2.3867,0.19,L0a_endpoints,elasticnet_a0.03,stratum,leave_one_group_out,3.0,119,
+119,1.0472,2.1578,0.338,L0a_endpoints,huber,component,leave_one_group_out,34.0,119,
+119,1.3488,2.1337,0.3526,L0a_endpoints,huber,primary_family,leave_one_group_out,7.0,119,
+119,1.2473,2.4719,0.1312,L0a_endpoints,huber,stratum,leave_one_group_out,3.0,119,
+119,1.1314,2.4888,0.1193,L0a_endpoints,svr_C10,component,leave_one_group_out,34.0,119,
+119,1.0856,1.7056,0.5864,L0a_endpoints,svr_C10,primary_family,leave_one_group_out,7.0,119,
+119,1.2244,2.5114,0.1032,L0a_endpoints,svr_C10,stratum,leave_one_group_out,3.0,119,
+119,1.3745,2.6969,-0.0342,L0b_pure_component_extended,mean_baseline,component,leave_one_group_out,34.0,119,
+119,1.3268,2.6863,-0.0261,L0b_pure_component_extended,mean_baseline,primary_family,leave_one_group_out,7.0,119,
+119,1.4321,2.8619,-0.1646,L0b_pure_component_extended,mean_baseline,stratum,leave_one_group_out,3.0,119,
+119,1.1183,1.8697,0.503,L0b_pure_component_extended,ridge_a1,component,leave_one_group_out,34.0,119,
+119,3.5974,7.2346,-6.4422,L0b_pure_component_extended,ridge_a1,primary_family,leave_one_group_out,7.0,119,
+119,4.9379,8.228,-8.6261,L0b_pure_component_extended,ridge_a1,stratum,leave_one_group_out,3.0,119,
+119,1.1142,1.8602,0.508,L0b_pure_component_extended,elasticnet_a0.03,component,leave_one_group_out,34.0,119,
+119,3.3879,6.8047,-5.584,L0b_pure_component_extended,elasticnet_a0.03,primary_family,leave_one_group_out,7.0,119,
+119,3.4491,5.3045,-3.0009,L0b_pure_component_extended,elasticnet_a0.03,stratum,leave_one_group_out,3.0,119,
+119,1.0212,1.8907,0.4917,L0b_pure_component_extended,huber,component,leave_one_group_out,34.0,119,
+119,2.917,4.2565,-1.5761,L0b_pure_component_extended,huber,primary_family,leave_one_group_out,7.0,119,
+119,4.4808,6.2868,-4.6199,L0b_pure_component_extended,huber,stratum,leave_one_group_out,3.0,119,
+119,1.0515,2.4965,0.1138,L0b_pure_component_extended,svr_C10,component,leave_one_group_out,34.0,119,
+119,1.5516,2.2532,0.2781,L0b_pure_component_extended,svr_C10,primary_family,leave_one_group_out,7.0,119,
+119,1.7042,2.9161,-0.2092,L0b_pure_component_extended,svr_C10,stratum,leave_one_group_out,3.0,119,
+119,1.3651,2.6884,-0.0277,L0a_endpoints,mean_baseline,pre_registered_graph5,reference,5.0,119,
+119,1.2707,2.2087,0.3064,L0a_endpoints,ridge_a1,pre_registered_graph5,reference,5.0,119,
+119,1.2624,2.2063,0.3079,L0a_endpoints,elasticnet_a0.03,pre_registered_graph5,reference,5.0,119,
+119,1.0559,2.1851,0.3211,L0a_endpoints,huber,pre_registered_graph5,reference,5.0,119,
+119,1.1261,2.5271,0.0919,L0a_endpoints,svr_C10,pre_registered_graph5,reference,5.0,119,
+119,1.3651,2.6884,-0.0277,L0b_pure_component_extended,mean_baseline,pre_registered_graph5,reference,5.0,119,
+119,1.1707,1.9137,0.4793,L0b_pure_component_extended,ridge_a1,pre_registered_graph5,reference,5.0,119,
+119,1.1597,1.8957,0.489,L0b_pure_component_extended,elasticnet_a0.03,pre_registered_graph5,reference,5.0,119,
+119,1.0828,1.9529,0.4577,L0b_pure_component_extended,huber,pre_registered_graph5,reference,5.0,119,
+119,1.0747,2.5203,0.0968,L0b_pure_component_extended,svr_C10,pre_registered_graph5,reference,5.0,119,
+115,1.1389,2.3683,-0.0223,L0a_endpoints,mean_baseline,sensitivity,remove_formamide,,115,dropped pairs containing formamide
+111,1.0219,1.8688,-0.0428,L0a_endpoints,mean_baseline,sensitivity,drop_largest_residual_component,,111,"dropped component ('pair', 'LYCAIKOWRPUZTN-UHFFFAOYSA-N|ZMXDDKWLCZADIW-UHFFFAOYSA-N') (sum|err| 36.124)"
+115,1.0687,1.8549,0.3729,L0a_endpoints,ridge_a1,sensitivity,remove_formamide,,115,dropped pairs containing formamide
+111,0.9476,1.6971,0.1399,L0a_endpoints,ridge_a1,sensitivity,drop_largest_residual_component,,111,"dropped component ('pair', 'LYCAIKOWRPUZTN-UHFFFAOYSA-N|ZMXDDKWLCZADIW-UHFFFAOYSA-N') (sum|err| 33.201)"
+115,1.0544,1.8555,0.3725,L0a_endpoints,elasticnet_a0.03,sensitivity,remove_formamide,,115,dropped pairs containing formamide
+111,0.9461,1.7188,0.1178,L0a_endpoints,elasticnet_a0.03,sensitivity,drop_largest_residual_component,,111,"dropped component ('pair', 'LYCAIKOWRPUZTN-UHFFFAOYSA-N|ZMXDDKWLCZADIW-UHFFFAOYSA-N') (sum|err| 32.956)"
+115,0.9987,1.9607,0.2993,L0a_endpoints,huber,sensitivity,remove_formamide,,115,dropped pairs containing formamide
+111,0.8242,1.5885,0.2465,L0a_endpoints,huber,sensitivity,drop_largest_residual_component,,111,"dropped component ('pair', 'LYCAIKOWRPUZTN-UHFFFAOYSA-N|ZMXDDKWLCZADIW-UHFFFAOYSA-N') (sum|err| 29.438)"
+115,0.9562,2.2785,0.0538,L0a_endpoints,svr_C10,sensitivity,remove_formamide,,115,dropped pairs containing formamide
+111,0.979,1.8421,-0.0133,L0a_endpoints,svr_C10,sensitivity,drop_largest_residual_component,,111,"dropped component ('pair', 'LYCAIKOWRPUZTN-UHFFFAOYSA-N|ZMXDDKWLCZADIW-UHFFFAOYSA-N') (sum|err| 36.987)"
+115,1.1389,2.3683,-0.0223,L0b_pure_component_extended,mean_baseline,sensitivity,remove_formamide,,115,dropped pairs containing formamide
+111,1.0219,1.8688,-0.0428,L0b_pure_component_extended,mean_baseline,sensitivity,drop_largest_residual_component,,111,"dropped component ('pair', 'LYCAIKOWRPUZTN-UHFFFAOYSA-N|ZMXDDKWLCZADIW-UHFFFAOYSA-N') (sum|err| 36.124)"
+115,1.0254,2.1252,0.1768,L0b_pure_component_extended,ridge_a1,sensitivity,remove_formamide,,115,dropped pairs containing formamide
+111,0.9852,1.6741,0.1631,L0b_pure_component_extended,ridge_a1,sensitivity,drop_largest_residual_component,,111,"dropped component ('pair', 'LYCAIKOWRPUZTN-UHFFFAOYSA-N|ZMXDDKWLCZADIW-UHFFFAOYSA-N') (sum|err| 26.214)"
+115,1.0179,2.1217,0.1795,L0b_pure_component_extended,elasticnet_a0.03,sensitivity,remove_formamide,,115,dropped pairs containing formamide
+111,0.9883,1.7631,0.0718,L0b_pure_component_extended,elasticnet_a0.03,sensitivity,drop_largest_residual_component,,111,"dropped component ('pair', 'LYCAIKOWRPUZTN-UHFFFAOYSA-N|ZMXDDKWLCZADIW-UHFFFAOYSA-N') (sum|err| 26.610)"
+115,0.9441,1.892,0.3476,L0b_pure_component_extended,huber,sensitivity,remove_formamide,,115,dropped pairs containing formamide
+111,0.9034,1.6608,0.1763,L0b_pure_component_extended,huber,sensitivity,drop_largest_residual_component,,111,"dropped component ('pair', 'LYCAIKOWRPUZTN-UHFFFAOYSA-N|ZMXDDKWLCZADIW-UHFFFAOYSA-N') (sum|err| 22.212)"
+115,0.9462,2.273,0.0583,L0b_pure_component_extended,svr_C10,sensitivity,remove_formamide,,115,dropped pairs containing formamide
+111,0.8233,1.7673,0.0673,L0b_pure_component_extended,svr_C10,sensitivity,drop_largest_residual_component,,111,"dropped component ('pair', 'LYCAIKOWRPUZTN-UHFFFAOYSA-N|ZMXDDKWLCZADIW-UHFFFAOYSA-N') (sum|err| 38.461)"

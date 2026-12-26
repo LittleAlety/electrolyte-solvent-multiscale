@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T15:55:50+08:00",
+  "generated_at": "2026-12-26T16:03:37+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -10,8 +10,8 @@
     "total": 80,
     "DONE": 21,
     "IN_PROGRESS": 2,
-    "NOT_STARTED": 49,
-    "PARTIAL": 8
+    "NOT_STARTED": 48,
+    "PARTIAL": 9
   },
   "done_wps": [
     "V12-A01",
@@ -452,6 +452,50 @@
         "mae": 0.9785
       },
       "structure_only_beats_L0b": false
+    },
+    "E10_grouped": {
+      "LOCO_34_components": {
+        "L0b_ridge_r2": 0.503,
+        "L0b_elasticnet_r2": 0.508,
+        "L0b_huber_r2": 0.4917,
+        "L0b_huber_mae": 1.0212,
+        "L0a_ridge_r2": 0.3502,
+        "L0b_svr_r2": 0.1138
+      },
+      "LOFO_7_families": {
+        "L0a_ridge_r2": 0.4535,
+        "L0a_elasticnet_r2": 0.4558,
+        "L0a_huber_r2": 0.3526,
+        "L0a_svr_r2": 0.5864,
+        "L0b_ridge_r2": -6.4422,
+        "L0b_elasticnet_r2": -5.584,
+        "L0b_huber_r2": -1.5761,
+        "L0b_svr_r2": 0.2781
+      },
+      "leave_stratum_out": {
+        "L0a_ridge_r2": 0.1975,
+        "L0b_ridge_r2": -8.6261,
+        "L0b_elasticnet_r2": -3.0009,
+        "L0b_huber_r2": -4.6199,
+        "L0b_svr_r2": -0.2092
+      },
+      "remove_formamide_n115": {
+        "L0b_ridge_r2": 0.1768,
+        "L0b_elasticnet_r2": 0.1795,
+        "L0b_huber_r2": 0.3476,
+        "L0a_ridge_r2": 0.3729
+      },
+      "drop_largest_residual_component_n111": {
+        "L0b_ridge_r2": 0.1631,
+        "L0b_elasticnet_r2": 0.0718,
+        "L0b_huber_r2": 0.1763,
+        "L0a_huber_r2": 0.2465
+      },
+      "n_formamide_pairs": 4,
+      "n_pairs": 119,
+      "n_components": 34,
+      "n_primary_families": 7,
+      "verdict": "L0b extended linear models pass LOCO (R2 0.49-0.51) but collapse under LOFO/stratum-out and lose most R2 when formamide pairs or the largest-residual component are removed -> not robust to family/component extrapolation; L0a models and SVR degrade less; GATE-4 not passed"
     }
   },
   "overall_scientific_status": {

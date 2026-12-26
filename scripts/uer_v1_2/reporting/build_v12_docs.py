@@ -136,6 +136,8 @@ reg("V12-MIDTERM-AUDIT-R10-MD", "Round-10 mid-term audit report", "docs/uer_v1_2
 reg("V12-E13-WORST-FAMILY", "E13 worst-family/stratum MAE/R2 table", "outputs/uer_v1_2/q4/E13_WORST_FAMILY.csv", "csv", "e13_worst_family.py")
 reg("V12-E13-WORST-FAMILY-JSON", "E13 worst-family summary JSON", "outputs/uer_v1_2/q4/E13_WORST_FAMILY.json", "json", "e13_worst_family.py")
 reg("V12-PREREGISTRATION-FREEZE", "A07 preregistration freeze record (sha256 of frozen configs)", "configs/uer_v1_2/PREREGISTRATION_FREEZE.json", "json", "a07_preregistration_freeze.py")
+reg("V12-E10-GROUPED-GENERALISATION", "E10 grouped generalisation (LOCO/LOFO/stratum-out/sensitivity)", "outputs/uer_v1_2/q4/E10_GROUPED_GENERALISATION.csv", "csv", "e10_grouped_generalisation.py")
+reg("V12-E10-GROUPED-GENERALISATION-JSON", "E10 grouped generalisation JSON", "outputs/uer_v1_2/q4/E10_GROUPED_GENERALISATION.json", "json", "e10_grouped_generalisation.py")
 reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10", "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md", "md", "hand-written")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
@@ -273,6 +275,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "24. **有 SMILES 的 86 对子集比全 119 对难得多（E07 覆盖偏差）**：L0b ridge α=1 全 119 对 R² 0.4793，但在 86 对子集上仅 0.0023（α=10 时 0.0514）；缺 SMILES 的 33 对（17 个溶剂）承载了 L0b 可预测性的绝大部分。→ 只在有结构标识的子集上评估表示学习会引入覆盖偏差，必须用共同分母（同一 86 对上的 L0b 参照）比较。",
  "25. **E07 跟进：覆盖偏差得到确认；全 119 对上结构表示仍低于 L0b**：17 个缺失溶剂经 PubChem PUG REST 全部补全 SMILES（17/17，仅结构标识符）→ 73/73 溶剂、119/119 对。全 119 对上 L0b ridge α=1 R² 回到 0.4793（与 E03 一致），证实 86 对子集的 0.0023 是覆盖/样本构成效应。全 119 对 graph5：结构表示最佳 RDKit-desc ExtraTrees R² 0.1677 / MAE 1.2411，Morgan RF 0.0603，MACCS SVR 0.0195，Morgan SVR −0.0245，Tanimoto −0.0034；远低于 L0b 线性 0.46–0.49。LOSO：Morgan Ridge α=10 R² 0.5359、RDKit-desc ExtraTrees 0.5021 / MAE 1.0507，仍低于 L0b ElasticNet 0.6380 / MAE 0.9785。→ 结构-only 表示在该面板上未超过 L0b 物理描述符；其表现同样依赖拆分类型。",
  "26. **最差家族/最差层与“模型比均值基线更差”的家族（E13）**：graph5 OOF 下最差家族按 MAE 为 sulfone（n=2；L0b ElasticNet 3.8668、Huber 4.1373、SVR 8.1722、均值基线 8.7653），最差层为 water（n=3；MAE 3.76–5.41、R² −1.36 至 −3.71）；amide 主家族 5 对（dev_mean 1.04–1.64）上均值基线 OOF MAE 0.2032 优于所有拟合模型（L0b ElasticNet 1.6777、Ridge 1.5455、Huber 1.3026、SVR 0.3432）。→ 不存在全家族最优模型；模型的“平均改善”会掩盖某些家族上的失败。",
+ "27. **LOCO 稳健但 LOFO/去 formamide/去最大残差分量暴露 L0b 线性模型的脆弱性（E10）**：留一图分量（34 折）L0b ridge R² 0.5030、EN 0.5080、huber 0.4917（优于 graph5 的 0.48–0.49）；但留一主家族（7 折）时 L0b ridge R² −6.4422、EN −5.5840、huber −1.5761（塌缩），留一层时 −8.63/−3.00/−4.62；去掉含 formamide 的 4 对后 L0b ridge 0.4793→0.1768、EN 0.4890→0.1795；去掉最大残差分量（8 对）后 L0b ridge 0.1631、EN 0.0718。L0a 模型与 SVR 退化较小（LOFO L0a SVR 0.5864）。→ L0b 线性模型的高 R² 依赖少数高偏差对与最大残差分量，不满足 GATE-4 的“去掉关键单一组分不得决定性反转”。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -489,7 +492,19 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- **最差家族（按 MAE）：sulfone（n=2）**——L0b 各模型 MAE：ElasticNet 3.8668、Huber 4.1373、Ridge α=1 3.7965、SVR 8.1722、均值基线 8.7653；**最差层：water（n=3）** MAE 3.7562（ElasticNet）至 5.4148（Huber）、R² −1.36 至 −3.71。",
  "- **拟合模型可以比均值基线更差（按家族）**：amide 主家族 5 对的 dev_mean 在 1.04–1.64，均值基线 OOF MAE 仅 **0.2032**，而 L0b ElasticNet 1.6777、Ridge 1.5455、Huber 1.3026、SVR 0.3432——模型在这些中等偏差的酰胺-烃/砜对上失败。",
  "- 相对地，在 alcohol（81 对）上 SVR/L0b MAE 1.1249 最佳（Huber 1.2270、均值基线 1.3268）；ether 上 Ridge 0.3053 最佳；carbonate（2 对）上 ElasticNet 0.6965 最佳、SVR 1.8441 最差。→ **最优模型依赖家族；不存在全家族最优的模型**（另一条 H1209 证据）。",
- "- 局限：sulfone/water/carbonate 等组 n=2–4，MAE 与 R² 极不稳定；分组为主家族（首段标签）而非预注册的最差家族门；失败率/覆盖率/成本未做。", ""]), encoding="utf-8")
+ "- 局限：sulfone/water/carbonate 等组 n=2–4，MAE 与 R² 极不稳定；分组为主家族（首段标签）而非预注册的最差家族门；失败率/覆盖率/成本未做。", "",
+ "## 11. E10 分组泛化（部分）：LOCO 稳健、LOFO/去掉 formamide/去掉最大残差分量则暴露 L0b 线性模型的脆弱性", "",
+ "| 协议（119 对面板，L0a/L0b 特征） | L0a ridge R² / MAE | L0a huber R² / MAE | L0a SVR R² | **L0b ridge R² / MAE** | **L0b ElasticNet R² / MAE** | L0b Huber R² / MAE | L0b SVR R² |", "|---|---|---|---|---|---|---|---|",
+ "| 预注册 graph5（参照） | 0.3064 / 1.2707 | 0.3211 / 1.0559 | 0.0919 | 0.4793 / 1.1707 | 0.4890 / 1.1597 | 0.4577 / 1.0828 | 0.0968 |",
+ "| 留一图分量 LOCO（34 折） | 0.3502 / 1.2408 | 0.3380 / 1.0472 | 0.1193 | **0.5030 / 1.1183** | **0.5080 / 1.1142** | **0.4917 / 1.0212** | 0.1138 |",
+ "| 留一主家族 LOFO（7 折） | 0.4535 / 1.3438 | 0.3526 / 1.3488 | **0.5864** | **−6.4422 / 3.5974** | **−5.5840 / 3.3879** | **−1.5761 / 2.9170** | 0.2781 |",
+ "| 留一层（water/aprotic/protic） | 0.1975 / 1.3226 | 0.1312 / 1.2473 | 0.1032 | **−8.6261 / 4.9379** | **−3.0009 / 3.4491** | **−4.6199 / 4.4808** | −0.2092 |",
+ "| 去掉含 formamide 的 4 对（n=115） | 0.3729 / 1.0687 | 0.2993 / 0.9987 | 0.0538 | **0.1768 / 1.0254** | **0.1795 / 1.0179** | 0.3476 / 0.9441 | 0.0583 |",
+ "| 去掉最大残差分量（8 对，n=111） | 0.1399 / 0.9476 | 0.2465 / 0.8242 | −0.0133 | **0.1631 / 0.9852** | **0.0718 / 0.9883** | 0.1763 / 0.9034 | 0.0673 |", "",
+ "→ **LOCO 稳健**：留出 34 个图分量中的任一个，L0b 线性模型仍保持 R² 0.49–0.51（甚至略优于 graph5），说明 graph5 的成绩不是某一个分量的功劳。",
+ "→ **LOFO / 留层 / 去 formamide / 去最大残差分量则暴露脆弱性**：留出一整个主家族时，L0b ridge/EN/huber 的聚合 R² 变成 −6.44/−5.58/−1.58（预测塌缩）；留出一层时 −8.63/−3.00/−4.62；**去掉含 formamide 的 4 对后 L0b ridge R² 从 0.4793 掉到 0.1768、EN 从 0.4890 掉到 0.1795**（huber 0.3476）；去掉最大残差分量（8 对）后 L0b ridge 0.1631、EN 0.0718。",
+ "→ 相对地，**L0a 模型与 SVR 退化更小**（LOFO：L0a SVR R² 0.5864；去 formamide 后 L0a ridge 0.3729 反而上升）。→ 扩展纯组分描述符（L0b）的线性模型的高 R² 很大程度上由少数含 formamide 的高偏差对与最大残差分量驱动，**不满足 GATE-4 的“去掉关键单一组分不出现决定性反转”**。",
+ "- 尚未做：leave-pair-out、LODO/来源外推、温度插值/外推、新二元外推（纯液体面板）；去掉主导溶剂（尚未识别并按溶剂逐一检验）。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -551,7 +566,14 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                  "graph5_morgan_rf_r2": 0.0603, "graph5_maccs_svr_r2": 0.0195, "graph5_morgan_svr_r2": -0.0245,
                                                  "loso_best_structure": {"representation": "morgan2_1024_mean", "model": "ridge_a10", "r2": 0.5359, "mae": 1.163},
                                                  "loso_rdkit_desc_extra_trees": {"r2": 0.5021, "mae": 1.0507}, "loso_L0b_elasticnet": {"r2": 0.638, "mae": 0.9785},
-                                                 "structure_only_beats_L0b": False}}, 
+                                                 "structure_only_beats_L0b": False},
+                                 "E10_grouped": {"LOCO_34_components": {"L0b_ridge_r2": 0.503, "L0b_elasticnet_r2": 0.508, "L0b_huber_r2": 0.4917, "L0b_huber_mae": 1.0212, "L0a_ridge_r2": 0.3502, "L0b_svr_r2": 0.1138},
+                                                 "LOFO_7_families": {"L0a_ridge_r2": 0.4535, "L0a_elasticnet_r2": 0.4558, "L0a_huber_r2": 0.3526, "L0a_svr_r2": 0.5864, "L0b_ridge_r2": -6.4422, "L0b_elasticnet_r2": -5.584, "L0b_huber_r2": -1.5761, "L0b_svr_r2": 0.2781},
+                                                 "leave_stratum_out": {"L0a_ridge_r2": 0.1975, "L0b_ridge_r2": -8.6261, "L0b_elasticnet_r2": -3.0009, "L0b_huber_r2": -4.6199, "L0b_svr_r2": -0.2092},
+                                                 "remove_formamide_n115": {"L0b_ridge_r2": 0.1768, "L0b_elasticnet_r2": 0.1795, "L0b_huber_r2": 0.3476, "L0a_ridge_r2": 0.3729},
+                                                 "drop_largest_residual_component_n111": {"L0b_ridge_r2": 0.1631, "L0b_elasticnet_r2": 0.0718, "L0b_huber_r2": 0.1763, "L0a_huber_r2": 0.2465},
+                                                 "n_formamide_pairs": 4, "n_pairs": 119, "n_components": 34, "n_primary_families": 7,
+                                                 "verdict": "L0b extended linear models pass LOCO (R2 0.49-0.51) but collapse under LOFO/stratum-out and lose most R2 when formamide pairs or the largest-residual component are removed -> not robust to family/component extrapolation; L0a models and SVR degrade less; GATE-4 not passed"}}, 
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)
