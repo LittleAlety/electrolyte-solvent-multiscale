@@ -1226,14 +1226,18 @@ def test_asset_register_completeness_guard_and_g03_new_source():
     # G04: the first external evaluation that includes the molar volume
     e4 = _j(OUT / "external/G04_EXTERNAL_WITH_V_SUMMARY.json")
     assert e4["evaluation_type"].startswith("RETROSPECTIVE") and e4["dataset"]["n_binary_pairs"] == 8 and e4["dataset"]["T_K"] == 298.15
-    assert e4["observed_mean_abs_dev_range"] == [3.7164, 11.3132] and e4["observed_mean_signed_dev_range"] == [-11.3132, 2.0144]
-    assert abs(e4["baselines"]["zero_deviation"]["mae"] - 7.6014) < 5e-4 and abs(e4["baselines"]["design06_training_mean"]["mae"] - 6.0583) < 5e-4
-    assert abs(e4["models"]["shipped|L0b|ridge_a1"]["mae"] - 5.8816) < 5e-4 and abs(e4["models"]["resolved|L0a|ridge_a1"]["mae"] - 5.8627) < 5e-4
-    assert all(v["bias"] < 0 for v in e4["models"].values())
+    # CORRECTED numbers (the composition convention was fixed: the source's mole fraction belongs to component B)
+    assert e4["observed_mean_abs_dev_range"] == [0.3175, 1.3228] and e4["observed_mean_signed_dev_range"] == [-1.3228, 0.0928]
+    assert abs(e4["baselines"]["zero_deviation"]["mae"] - 0.8063) < 5e-4 and abs(e4["baselines"]["design06_training_mean"]["mae"] - 0.7368) < 5e-4
+    assert abs(e4["models"]["shipped|L0a|svr_C10"]["mae"] - 0.3763) < 5e-4 and abs(e4["models"]["resolved|L0b|huber"]["mae"] - 0.4634) < 5e-4
+    assert abs(e4["models"]["shipped|L0a|ridge_a1"]["mae"] - 0.9126) < 5e-4
+    assert all(v["bias"] > 0 for k, v in e4["models"].items() if k != "resolved|L0a|svr_C10")   # models over-predict (one resolved L0a SVR case is unbiased)
+    assert e4["models"]["shipped|L0a|svr_C10"]["mae"] < e4["baselines"]["zero_deviation"]["mae"] < e4["baselines"]["design06_training_mean"]["mae"] * 1.1
     ev4 = _csv(OUT / "external/G04_EXTERNAL_WITH_V_EVAL.csv")
     assert len(ev4) == 8
     signed = [float(r["observed_mean_signed_dev"]) for r in ev4]
-    assert sum(1 for s in signed if s < 0) == 6 and sum(1 for s in signed if s > 0) == 2   # 6 negative, 2 positive
+    assert sum(1 for s in signed if s < 0) == 7 and sum(1 for s in signed if s > 0) == 1   # 7 negative, 1 positive (corrected)
+    assert all(int(r["x_ref_reg"]) in (int(r["reg_a"]), int(r["reg_b"])) for r in ev4)      # the composition reference is resolved per pair
     assert all(abs(s) <= float(r["observed_mean_abs_dev"]) + 1e-9 for s, r in zip(signed, ev4))
     # independent molar-volume check
     c = _j(OUT / "q3/D02_VOLUME_CHECK_INDEPENDENT.json")

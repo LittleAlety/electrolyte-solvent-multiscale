@@ -72,10 +72,15 @@ for pd_ in root.findall(NSU + "PureOrMixtureData"):
         vid = v.find(NSU + "VariableID")
         vtype = None; vreg = None
         if vid is not None:
+            # the component of a composition variable is given by VariableID/RegNum/nOrgNum (a direct child of VariableID)
+            rn = vid.find(NSU + "RegNum")
+            if rn is not None and rn.find(NSU + "nOrgNum") is not None:
+                vreg = int(rn.find(NSU + "nOrgNum").text)
             for el in vid.iter():
                 tag = el.tag.rsplit("}", 1)[-1]
-                if tag == "eComponentComposition" and vtype is None: vtype = (el.text or "").strip()
-                if tag == "nOrgNum" and vreg is None: vreg = int(el.text)
+                if tag == "eComponentComposition":
+                    # tag says it is a component composition; the TEXT is the composition variable name ("Mole fraction")
+                    vtype = "ComponentComposition:" + (el.text or "").strip()
         varlist.append({"type": vtype, "reg": vreg})
     vals = []
     for nv in pd_.findall(NSU + "NumValues"):
@@ -121,7 +126,7 @@ for b in blocks:
     for v in b["vars"]:
         if v["type"] and "ComponentComposition" in v["type"]: reg = v["reg"]
     for (xv, pv, unc) in b["vals"]:
-        mix_rows.append({"block": b["n"], "reg_a": b["regs"][0], "reg_b": b["regs"][1], "x_reg": reg, "x": xv, "property": b["prop"], "value": pv, "expanded_uncertainty": unc,
+        mix_rows.append({"block": b["n"], "reg_a": b["regs"][0], "reg_b": b["regs"][1], "x_reg": reg, "x_is_mole_fraction_of_reg": reg, "x": xv, "property": b["prop"], "value": pv, "expanded_uncertainty": unc,
                          "temperature_K": b["T"], "pressure_kPa": b["P"], "method": b["method"], "source": DOI})
 mix_df = pd.DataFrame(mix_rows); mix_df.to_csv(EXT / "G03_JCED9B01100_MIXTURE.csv", index=False)
 # pair summary: which pairs, x-grid, eps range, and the mixture density available?

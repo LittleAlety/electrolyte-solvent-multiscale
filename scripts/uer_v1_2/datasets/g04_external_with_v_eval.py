@@ -76,11 +76,17 @@ for (ra, rb), g in eps_mix.groupby(["reg_a", "reg_b"]):
     if not np.isfinite(a.V_L_per_mol) or not np.isfinite(b.V_L_per_mol): continue
     gd = dens_mix[(dens_mix.reg_a == ra) & (dens_mix.reg_b == rb)].set_index("x")["value"].to_dict()
     Va, Vb = float(a.V_L_per_mol), float(b.V_L_per_mol)
+    # the source's mole-fraction variable refers to a SPECIFIC component (ThermoML VariableID/RegNum): x is the mole fraction of
+    # that component. Resolve it per pair from the mixture table; if the reference is component A, x = x_A, otherwise x = 1 - x_B.
+    xref = g.x_is_mole_fraction_of_reg.dropna().unique()
+    xref = int(xref[0]) if len(xref) else None
     devs = []; rowsx = []
     for r in g.itertuples():
         if r.x is None or not np.isfinite(r.x): continue
         if r.x in (0.0, 1.0): continue          # endpoints are pure components
-        phi = r.x * Va / (r.x * Va + (1 - r.x) * Vb)
+        x_B = float(r.x) if xref == rb else (1.0 - float(r.x))
+        x_A = 1.0 - x_B
+        phi = x_A * Va / (x_A * Va + x_B * Vb)
         ref = phi * float(a.eps_pure) + (1 - phi) * float(b.eps_pure)
         dev = float(r.value) - ref
         devs.append(abs(dev)); rowsx.append({"x": r.x, "eps_mix": r.value, "phi": phi, "dev": dev, "eps_unc": r.expanded_uncertainty})
@@ -91,10 +97,12 @@ for (ra, rb), g in eps_mix.groupby(["reg_a", "reg_b"]):
     Vmix = None
     if dens:
         Ma, Mb = float(a.M_g_per_mol), float(b.M_g_per_mol)
-        xbar = float(np.mean([k for k in gd if k not in (0.0, 1.0)]))
-        rho_bar = float(np.mean(dens)); Mbar = xbar * Ma + (1 - xbar) * Mb
+        xs = [k for k in gd if k not in (0.0, 1.0)]
+        xb_bar = float(np.mean(xs)) if xref == rb else float(np.mean([1.0 - k for k in xs]))
+        xa_bar = 1.0 - xb_bar
+        rho_bar = float(np.mean(dens)); Mbar = xa_bar * Ma + xb_bar * Mb
         Vmix = Mbar / rho_bar
-    rec = {"pair": f"{a['name']} + {b['name']}", "reg_a": int(ra), "reg_b": int(rb), "n_interior_points": len(devs), "T_K": 298.15,
+    rec = {"pair": f"{a['name']} + {b['name']}", "reg_a": int(ra), "reg_b": int(rb), "x_ref_reg": xref, "n_interior_points": len(devs), "T_K": 298.15,
            "eps_a": float(a.eps_pure), "eps_b": float(b.eps_pure), "rho_a": float(a.density_kg_m3), "rho_b": float(b.density_kg_m3),
            "V_a_L": Va, "V_b_L": Vb, "V_mixture_L": Vmix, "observed_mean_abs_dev": round(obs, 4),
            "observed_mean_signed_dev": round(float(np.mean([d["dev"] for d in rowsx])), 4),
