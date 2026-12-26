@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T19:24:49+08:00",
+  "generated_at": "2026-12-26T21:18:04+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1566,6 +1566,84 @@
             "shipped|L0a|ridge_a1": 0.9126
           },
           "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively",
+          "new_core_hours": 0.0
+        },
+        "G07_recalibration": {
+          "question": "can a post-hoc recalibration repair the G06 compression without destroying the ranking?",
+          "design": {
+            "outer": "frozen design06 graph5 folds (grouped by component), 5 folds",
+            "recalibrators": [
+              "identity",
+              "linear",
+              "isotonic"
+            ],
+            "leakage_control": "the recalibrator is fitted on the TRAINING fold predictions only",
+            "pairs": 119
+          },
+          "out_of_fold_slope_identity": {
+            "shipped|L0b|huber": 1.0107,
+            "shipped|L0a|ridge_a1": 0.9831,
+            "shipped|L0a|svr_C10": 1.3536,
+            "resolved|L0b|huber": 0.9668
+          },
+          "out_of_fold_pearson": {
+            "shipped|L0b|huber": 0.6842,
+            "shipped|L0a|ridge_a1": 0.5564,
+            "shipped|L0a|svr_C10": 0.3799,
+            "resolved|L0b|huber": 0.6274
+          },
+          "recalibration_mae": {
+            "shipped|L0b|huber": {
+              "identity": 1.0828,
+              "linear": 1.0923,
+              "isotonic": 0.9948,
+              "baseline": 1.3651
+            },
+            "shipped|L0a|ridge_a1": {
+              "identity": 1.2707,
+              "linear": 1.278,
+              "isotonic": 1.1069,
+              "baseline": 1.3651
+            },
+            "shipped|L0a|svr_C10": {
+              "identity": 1.1261,
+              "isotonic": 1.1456,
+              "baseline": 1.3651
+            }
+          },
+          "finding": "OUT-OF-FOLD the slope of predicted-vs-true is about 1.0 (huber L0b shipped 1.0107, ridge_a1 L0a 0.9831, huber L0b corrected 0.9668) instead of the 0.60-0.74 measured in-sample in G06 -> part of the apparent compression was an IN-SAMPLE artifact; the low-end over-prediction nevertheless SURVIVES out-of-fold (bias +0.17 to +0.40 in the two lowest bins) and the high-end under-prediction gets worse (bias -8.2 for huber in the >10 bin); isotonic recalibration lowers the out-of-fold MAE for the LINEAR models (huber L0b 1.0828 -> 0.9948, ridge_a1 1.2707 -> 1.1069) but not for SVR C=10 (1.1261 -> 1.1456), and linear recalibration does not help any of them (1.0923 / 1.278)",
+          "new_core_hours": 0.0
+        },
+        "G08_external_recalibrated": {
+          "question": "does the recalibration that helps out-of-fold also improve the EXTERNAL (G04) predictions?",
+          "procedure": "recalibrator fitted on OUT-OF-FOLD design06 predictions (no leakage), applied to the external predictions of the full-panel model",
+          "external_mae": {
+            "shipped|L0a|svr_C10": {
+              "raw": 0.3763,
+              "linear": 0.8039,
+              "isotonic": 0.4003,
+              "baseline_const": 0.7368
+            },
+            "shipped|L0b|huber": {
+              "raw": 0.6155,
+              "linear": 0.7793,
+              "isotonic": 0.6146,
+              "baseline_const": 0.7368
+            },
+            "resolved|L0b|huber": {
+              "raw": 0.4634,
+              "linear": 0.6329,
+              "isotonic": 0.3245,
+              "baseline_const": 0.7368
+            },
+            "shipped|L0a|ridge_a1": {
+              "raw": 0.9126,
+              "linear": 1.0552,
+              "isotonic": 0.4924,
+              "baseline_const": 0.7368
+            }
+          },
+          "verdict": "the recalibration does NOT transfer cleanly: linear recalibration makes the external predictions clearly WORSE for every model (L0a SVR 0.3763 -> 0.8039) because the out-of-fold slope is ~1 and the linear map therefore amplifies the low-end over-prediction; isotonic recalibration HELPS the linear models (huber L0b corrected 0.4634 -> 0.3245, ridge_a1 0.9126 -> 0.4924) and is neutral for huber L0b shipped (0.6155 -> 0.6146) but HURTS the best model (L0a SVR 0.3763 -> 0.4003) -> no recalibration improves every model, and with 8 external pairs the differences of a few hundredths are not significant; the honest conclusion is that post-hoc recalibration is NOT a general fix for the magnitude problem",
           "new_core_hours": 0.0
         },
         "G06_symmetric_regime": {

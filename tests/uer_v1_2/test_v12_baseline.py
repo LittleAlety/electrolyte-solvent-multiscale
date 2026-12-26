@@ -1323,3 +1323,36 @@ def test_g06_symmetric_regime_check():
     assert "53. **对称性检验证明这是“对训练均值的幅度压缩”而非单边偏差（G06）**" in neg
     fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
     assert "## 31. G06：对称性检验" in fb
+
+
+def test_g07_g08_recalibration():
+    d7 = _j(OUT / "q4/G07_RECALIBRATION_CV.json")
+    assert d7["schema"] == "uer.v1_2.g07_recalibration_cv/1.0" and d7["new_core_hours"] == 0.0
+    assert d7["design"]["pairs"] == 119 and d7["design"]["recalibrators"] == ["identity", "linear", "isotonic"]
+    sl = d7["out_of_fold_slopes"]
+    assert abs(sl["shipped|L0b|huber"]["slope"] - 1.0107) < 5e-4 and abs(sl["shipped|L0a|ridge_a1"]["slope"] - 0.9831) < 5e-4
+    assert abs(sl["resolved|L0b|huber"]["slope"] - 0.9668) < 5e-4
+    rm = d7["results"]["shipped|L0b|huber|isotonic"]
+    assert abs(rm["mae_calibrated"] - 0.9948) < 5e-4 and abs(rm["mae_raw"] - 1.0828) < 5e-4
+    rm2 = d7["results"]["shipped|L0b|huber|linear"]
+    assert rm2["mae_calibrated"] > rm2["mae_raw"]          # linear recalibration does not help out-of-fold
+    ob = d7["out_of_fold_bins"]["shipped|L0b|huber"]
+    assert ob["0-0.5"]["bias"] > 0 and ob["0.5-1.5"]["bias"] > 0 and ob[">10"]["bias"] < 0
+    rows7 = _csv(OUT / "q4/G07_RECALIBRATION_CV.csv")
+    assert len(rows7) > 1000 and {r["recalibration"] for r in rows7} == {"identity", "linear", "isotonic"}
+    # G08: does the recalibration transfer to the external set?
+    d8 = _j(OUT / "external/G08_EXTERNAL_RECALIBRATED.json")
+    assert d8["schema"] == "uer.v1_2.g08_external_recalibrated/1.0" and d8["n_external_pairs"] == 8
+    r8 = d8["results"]
+    assert abs(r8["shipped|L0a|svr_C10"]["prediction_raw"]["mae"] - 0.3763) < 5e-4
+    assert r8["shipped|L0a|svr_C10"]["prediction_linear"]["mae"] > r8["shipped|L0a|svr_C10"]["prediction_raw"]["mae"]   # linear hurts
+    assert r8["shipped|L0a|svr_C10"]["prediction_isotonic"]["mae"] > r8["shipped|L0a|svr_C10"]["prediction_raw"]["mae"]  # isotonic hurts the best model
+    assert r8["resolved|L0b|huber"]["prediction_isotonic"]["mae"] < r8["resolved|L0b|huber"]["prediction_raw"]["mae"]    # isotonic helps the linear model
+    assert r8["shipped|L0a|ridge_a1"]["prediction_isotonic"]["mae"] < r8["shipped|L0a|ridge_a1"]["prediction_raw"]["mae"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    u8 = st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]
+    assert u8["G07_recalibration"]["new_core_hours"] == 0.0 and u8["G08_external_recalibrated"]["new_core_hours"] == 0.0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "54. **再标定不是“幅度问题”的通用修复（G07+G08）**" in neg
+    fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
+    assert "## 32. G07 + G08：再标定能否修好“幅度”" in fb

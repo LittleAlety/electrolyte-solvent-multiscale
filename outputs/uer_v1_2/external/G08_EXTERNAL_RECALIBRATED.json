@@ -1,0 +1,529 @@
+{
+  "schema": "uer.v1_2.g08_external_recalibrated/1.0",
+  "generated_at": "2026-12-26T19:26:44+08:00",
+  "question": "does the recalibration that helps out-of-fold on design06 also improve the EXTERNAL (G04) predictions?",
+  "procedure": "recalibrator fitted on the OUT-OF-FOLD design06 predictions (no leakage), applied to the external predictions of the full-panel model",
+  "n_external_pairs": 8,
+  "results": {
+    "resolved|L0a|elasticnet_a0.03": {
+      "prediction_raw": {
+        "mae": 0.9037,
+        "bias": 0.9037,
+        "rmse": 1.1556,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 1.1137,
+        "bias": 1.1137,
+        "rmse": 1.3384,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.7677,
+        "bias": 0.5072,
+        "rmse": 0.9278,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "resolved|L0a|huber": {
+      "prediction_raw": {
+        "mae": 0.6678,
+        "bias": 0.5441,
+        "rmse": 0.8594,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 0.9069,
+        "bias": 0.8949,
+        "rmse": 1.2087,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.7981,
+        "bias": 0.4634,
+        "rmse": 0.9306,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "resolved|L0a|ridge_a1": {
+      "prediction_raw": {
+        "mae": 0.9324,
+        "bias": 0.9324,
+        "rmse": 1.202,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 1.1325,
+        "bias": 1.1325,
+        "rmse": 1.372,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.5883,
+        "bias": 0.5883,
+        "rmse": 0.7671,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "resolved|L0a|svr_C10": {
+      "prediction_raw": {
+        "mae": 0.4802,
+        "bias": -0.1004,
+        "rmse": 0.5121,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 0.5055,
+        "bias": 0.2399,
+        "rmse": 0.585,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.3948,
+        "bias": 0.0767,
+        "rmse": 0.412,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "resolved|L0b|elasticnet_a0.03": {
+      "prediction_raw": {
+        "mae": 0.6397,
+        "bias": 0.5805,
+        "rmse": 0.7627,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 0.765,
+        "bias": 0.7449,
+        "rmse": 0.8961,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.374,
+        "bias": 0.1765,
+        "rmse": 0.4259,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "resolved|L0b|huber": {
+      "prediction_raw": {
+        "mae": 0.4634,
+        "bias": 0.3306,
+        "rmse": 0.5673,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 0.6329,
+        "bias": 0.5926,
+        "rmse": 0.7432,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.3245,
+        "bias": 0.1234,
+        "rmse": 0.3581,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "resolved|L0b|ridge_a1": {
+      "prediction_raw": {
+        "mae": 0.8435,
+        "bias": 0.8435,
+        "rmse": 0.9832,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 1.0132,
+        "bias": 1.0132,
+        "rmse": 1.1273,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.492,
+        "bias": 0.3651,
+        "rmse": 0.7094,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "resolved|L0b|svr_C10": {
+      "prediction_raw": {
+        "mae": 0.406,
+        "bias": 0.194,
+        "rmse": 0.4692,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 0.5069,
+        "bias": 0.4857,
+        "rmse": 0.646,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.4844,
+        "bias": 0.2535,
+        "rmse": 0.5589,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "shipped|L0a|elasticnet_a0.03": {
+      "prediction_raw": {
+        "mae": 0.8887,
+        "bias": 0.8887,
+        "rmse": 1.0255,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 1.0339,
+        "bias": 1.0339,
+        "rmse": 1.1543,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.3887,
+        "bias": 0.2561,
+        "rmse": 0.4657,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "shipped|L0a|huber": {
+      "prediction_raw": {
+        "mae": 0.5304,
+        "bias": 0.5254,
+        "rmse": 0.691,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 0.9337,
+        "bias": 0.9337,
+        "rmse": 1.0617,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.4352,
+        "bias": 0.345,
+        "rmse": 0.5409,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "shipped|L0a|ridge_a1": {
+      "prediction_raw": {
+        "mae": 0.9126,
+        "bias": 0.9126,
+        "rmse": 1.0478,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 1.0552,
+        "bias": 1.0552,
+        "rmse": 1.173,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.4924,
+        "bias": 0.3725,
+        "rmse": 0.6364,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "shipped|L0a|svr_C10": {
+      "prediction_raw": {
+        "mae": 0.3763,
+        "bias": 0.2391,
+        "rmse": 0.4587,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 0.8039,
+        "bias": 0.8039,
+        "rmse": 0.899,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.4003,
+        "bias": 0.3197,
+        "rmse": 0.4995,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "shipped|L0b|elasticnet_a0.03": {
+      "prediction_raw": {
+        "mae": 0.7277,
+        "bias": 0.6598,
+        "rmse": 0.8831,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 0.8271,
+        "bias": 0.7954,
+        "rmse": 0.9876,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.5351,
+        "bias": 0.3793,
+        "rmse": 0.6631,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "shipped|L0b|huber": {
+      "prediction_raw": {
+        "mae": 0.6155,
+        "bias": 0.4798,
+        "rmse": 0.7386,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 0.7793,
+        "bias": 0.7502,
+        "rmse": 0.9385,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.6146,
+        "bias": 0.3471,
+        "rmse": 0.8431,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "shipped|L0b|ridge_a1": {
+      "prediction_raw": {
+        "mae": 0.9257,
+        "bias": 0.9135,
+        "rmse": 1.0935,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 1.0494,
+        "bias": 1.0494,
+        "rmse": 1.2012,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.7407,
+        "bias": 0.6983,
+        "rmse": 0.9482,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    },
+    "shipped|L0b|svr_C10": {
+      "prediction_raw": {
+        "mae": 0.3888,
+        "bias": 0.2254,
+        "rmse": 0.4528,
+        "n": 8
+      },
+      "prediction_linear": {
+        "mae": 0.5492,
+        "bias": 0.5492,
+        "rmse": 0.6738,
+        "n": 8
+      },
+      "prediction_isotonic": {
+        "mae": 0.3775,
+        "bias": 0.1251,
+        "rmse": 0.4172,
+        "n": 8
+      },
+      "baseline_zero": {
+        "mae": 0.8063,
+        "bias": -0.8063,
+        "rmse": 0.8952,
+        "n": 8
+      },
+      "baseline_training_mean": {
+        "mae": 0.7368,
+        "bias": 0.7368,
+        "rmse": 0.8332,
+        "n": 8
+      }
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "The external set has 8 pairs, so the external MAE differences of a few hundredths are not statistically meaningful; this is a direction check, not a test.",
+    "Isotonic regression clips outside the training prediction range, and the external predictions (about 1-2) sit at the LOW end of the design06 prediction range, so the isotonic map is evaluated exactly where it is least constrained.",
+    "The recalibrator is fitted on the design06 pair-level target while the external target is defined from the paper's own pure-component molar volumes - internally consistent but not identical definitions.",
+    "Recalibration is a post-hoc map; it cannot create information the features do not carry, and it does not address the volume-unit artefact inside the features.",
+    "No external data was used to fit anything in this round; the external set was used only for evaluation."
+  ]
+}

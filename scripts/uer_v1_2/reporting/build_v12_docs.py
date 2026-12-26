@@ -99,6 +99,10 @@ reg("V12-G05-CALIBRATION-DIAGNOSTIC", "G05 calibration diagnostic (low-deviation
 reg("V12-G05-CALIBRATION-DIAGNOSTIC", "G05 calibration diagnostic summary JSON", "outputs/uer_v1_2/external/G05_CALIBRATION_DIAGNOSTIC.json", "json", "g05_calibration_diagnostic.py")
 reg("V12-G06-SYMMETRIC-REGIME-CHECK", "G06 per-training-pair predictions used for the symmetric regime check", "outputs/uer_v1_2/external/G06_SYMMETRIC_REGIME_CHECK.csv", "csv", "g06_symmetric_regime_check.py")
 reg("V12-G06-SYMMETRIC-REGIME-CHECK", "G06 symmetric regime check summary (bin biases and pred-on-true slopes)", "outputs/uer_v1_2/external/G06_SYMMETRIC_REGIME_CHECK.json", "json", "g06_symmetric_regime_check.py")
+reg("V12-G07-RECALIBRATION-CV", "G07 out-of-fold recalibration CV (identity / linear / isotonic per pair and fold)", "outputs/uer_v1_2/q4/G07_RECALIBRATION_CV.csv", "csv", "g07_recalibration_cv.py")
+reg("V12-G07-RECALIBRATION-CV", "G07 recalibration CV summary (MAE, slopes, out-of-fold bins)", "outputs/uer_v1_2/q4/G07_RECALIBRATION_CV.json", "json", "g07_recalibration_cv.py")
+reg("V12-G08-EXTERNAL-RECALIBRATED", "G08 external predictions with and without recalibration", "outputs/uer_v1_2/external/G08_EXTERNAL_RECALIBRATED.csv", "csv", "g08_external_recalibrated.py")
+reg("V12-G08-EXTERNAL-RECALIBRATED", "G08 external recalibration summary JSON", "outputs/uer_v1_2/external/G08_EXTERNAL_RECALIBRATED.json", "json", "g08_external_recalibrated.py")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -382,6 +386,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "51. **第一次含摩尔体积的外部评估（组合约定修正后）：冻结模型在弱非理想酮+二醇体系上高估但优于常数基线；round 38 的“量化迁移失败”结论作废（G04）**：新源 10.1021/acs.jced.9b01100 的 8 个二元体系（298.15 K，含密度）观测 mean abs dev 为 **0.3175–1.3228**（带符号 7 负 1 正 +0.0928），模型高估（偏差 +0.23 至 +0.91），最佳模型 L0a SVR（shipped 体积）MAE **0.3763**、单位修正后 L0b Huber 0.4634，均优于基线（训练均值 0.7368、零偏差 0.8063）→ 模型在这类**弱非理想**体系上可用；真实问题是外部偏差幅度比 design06 面板小一个量级，模型按训练分布给出 1–2 的预测而相对高估（标定问题，不是符号或排序问题）。过程教训：ThermoML 的摩尔分数变量属于 `VariableID/RegNum` 指定的组分（本源为组分 B）；按“组分 A”处理会让外部目标放大约一个量级并把结论从“可用”翻成“失败”，故外部数据解析必须先做端点自洽性检查（x=0 时 ε 应等于 ε_A）。评估仍为回顾性（非盲）、组分为酮+二醇、L0b 的 RDKit 块不可得故其实为 eps+V、仅 8 对。",
  "52. **外部高估被归因为回归均值效应而非分布外失效（G05）**：外部 regime 与训练分布几乎同分布（点级 |dev| 中位数 0.5141 vs 0.5081；对级 mean|dev| 范围 0.2646–1.0110 完全落在训练 0.0068–17.6043 内），故“分布外”解释被排除；在 design06 自身 87 个低偏差对（真实均值 0.6225）上，冻结模型样本内**平均**高估 +0.1072 至 +0.3631（相对 +17.2% 至 +56.9%；逐对为 59 对高估、28 对低估，高估的是整体水平而非每一对），而常数训练均值基线高估 +147.9% → 高估是“高偏差为主的训练分布”带来的系统性上偏（回归均值），模型在两个 regime 下都优于常数基线，但**不能把模型给出的偏差幅度当作可信的偏差估计**（直接关系 GATE-6）；限制：低偏差子集只是外部体系的代理、使用样本内预测、外部集仅 8 对。",
  "53. **对称性检验证明这是“对训练均值的幅度压缩”而非单边偏差（G06）**：在全部 119 个 design06 训练对上分箱，所有模型在最低箱（真实 0.2641）高估 +0.15 至 +0.36（SVR 在 0.5–1.5 箱几乎无偏 −0.0129）、在最高两箱（真实 7.091 / 15.9595）低估 −2.3 至 −6.3，预测对真实的斜率仅 0.6003（ridge_a1）/ 0.7351（SVR）/ 0.6569（huber，shipped）/ 0.6097（huber，修正后），而常数基线为 0.0；因此 G04 的外部高估被完全解释（外部体系真实偏差偏小，正落在压缩的高估区）；且模型在 6 个箱中的 5 个箱 |偏差| 小于常数基线（ridge_a1 与 huber 为 6/6；SVR 在 1.5–3 箱例外：0.565 > 0.500；最高箱 5.82 vs 14.42），排序远胜（Pearson r 0.78–0.90）→ **模型可用于排序/相对判断，但偏差幅度不可直接当作可信估计**（GATE-6 相关）；限制：样本内预测、最高两箱仅 5 对、外部集仅 8 对无法分箱。",
+ "54. **再标定不是“幅度问题”的通用修复（G07+G08）**：分组交叉验证下外折的“预测对真实”斜率约为 1.0（huber L0b 1.0107、ridge_a1 L0a 0.9831、修正后 huber 0.9668），说明 G06 样本内测到的 0.60–0.74 **有一部分是样本内假象**；但低端高估在外折依然存在（最低两箱 +0.17 至 +0.40），高端低估更糟（huber >10 箱 −8.2）；保序再标定降低线性模型的外折 MAE（huber 1.0828→0.9948、ridge_a1 1.2707→1.1069），但对 SVR 无效（1.1261→1.1456）；线性再标定对谁都无效（SVR 1.1261→1.1738）。外部集上：线性再标定对**每个**模型都变差（L0a SVR 0.3763→0.8039），保序再标定帮到线性模型（修正后 huber 0.4634→0.3245、ridge_a1 0.9126→0.4924）但**让最好的模型变差**（L0a SVR 0.3763→0.4003）；外部仅 8 对，差异不具统计意义 → 结论：模型可用于排序，但其偏差幅度在两个 regime 下都需额外验证才可引用（GATE-6 仍未通过）。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -930,7 +935,25 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- → **G04 的外部高估因此被完全解释**：外部体系真实偏差偏小（0.26–1.01），正好落在压缩效应的高估区；模型不是“失效”，而是**系统性低估大偏差、高估小偏差**。",
  "- → **模型在绝大多数箱里比常数基线标定更好**：ridge_a1 与 huber（shipped / 修正后）在 6 个箱中全部 |偏差| 更小（最高箱 5.82 vs 14.42，最低箱 0.35 vs 1.28）；SVR C=10 在 5/6 个箱更小，唯一例外是 1.5–3 箱（|偏差| 0.565 > 基线 0.500）。排序能力则远胜（Pearson r 0.78–0.90 vs 常数的未定义）。",
  "- **对 GATE-6 的含义**：模型**可用于排序与相对判断**，但其**偏差幅度不可直接当作可信的偏差估计**；若要给出“偏差有多大”的结论，必须先做幅度再标定（de-biasing / isotonic 之类），而这需要新的验证数据。",
- "- **诚实限制**：全部为**样本内**预测（隔离标定效应，不含泛化误差）；最高两箱只有 5 对，统计脆弱；本检验基于 design06 训练面板，外部集仅 8 对无法做分箱。", ""]), encoding="utf-8")
+ "- **诚实限制**：全部为**样本内**预测（隔离标定效应，不含泛化误差）；最高两箱只有 5 对，统计脆弱；本检验基于 design06 训练面板，外部集仅 8 对无法做分箱。",
+ "",
+ "## 32. G07 + G08：再标定能否修好“幅度”——**部分能，但没有一个通用解**", "",
+ "**(a) G07（设计06 内部，分组交叉验证）**：用冻结的 graph5 折（按组分分组，5 折）做外层评估，再标定器**只在训练折的预测上拟合**（无泄漏）：", "",
+ "| 模型 | 原始 MAE | 线性再标定 MAE | 保序再标定 MAE | 常数基线 MAE | 外折斜率（理想 1.0） |", "|---|---|---|---|---|---|",
+ "| L0b huber（shipped） | 1.0828 | 1.0923 | **0.9948** | 1.3651 | 1.0107 |",
+ "| L0a ridge_a1（shipped） | 1.2707 | 1.2780 | **1.1069** | 1.3651 | 0.9831 |",
+ "| L0a SVR C=10（shipped） | 1.1261 | 1.1738 | 1.1456 | 1.3651 | 1.3536 |", "",
+ "→ **重要修正**：**外折**的“预测对真实”斜率约为 **1.0**（huber 1.0107、ridge_a1 0.9831、修正后 huber 0.9668），而不是 G06 样本内测到的 0.60–0.74 → **G06 的“幅度压缩”有一部分是样本内假象**。",
+ "→ 但低端高估**在外折依然存在**（最低两箱偏差 +0.17 至 +0.40），高端低估反而更糟（huber 在 >10 箱 −8.2）；**保序（isotonic）再标定能降低线性模型的外折 MAE**（huber、ridge_a1），但对 SVR C=10 无效（1.1261→1.1456）；**线性再标定对谁都无效**（huber 1.0923、ridge_a1 1.2780、SVR 1.1738，均差于原值）。", "",
+ "**(b) G08（外部集，8 对）**：把在**外折**预测上拟合的再标定器应用到 G04 的外部预测：", "",
+ "| 模型 | 原始 MAE | 线性再标定 | 保序再标定 | 常数基线 |", "|---|---|---|---|---|",
+ "| L0a SVR C=10（shipped） | **0.3763** | 0.8039 ✗ | 0.4003 ✗ | 0.7368 |",
+ "| L0b huber（shipped） | 0.6155 | 0.7793 ✗ | 0.6146 ≈ | 0.7368 |",
+ "| L0b huber（单位修正后） | 0.4634 | 0.6329 ✗ | **0.3245 ✓** | 0.7368 |",
+ "| L0a ridge_a1（shipped） | 0.9126 | 1.0552 ✗ | **0.4924 ✓** | 0.7368 |", "",
+ "→ **再标定不是通用解**：线性再标定对**每个**模型都让外部预测明显变差（外折斜率≈1，线性映射反而放大了低端高估）；保序再标定**帮到线性模型**（huber 修正后 0.4634→0.3245、ridge_a1 0.9126→0.4924），对 huber（shipped）中性，但**让最好的模型 L0a SVR 变差**（0.3763→0.4003）。且外部只有 8 对，几百分之几的差异**不具统计意义**。",
+ "- **诚实结论**：事后校准**不能**作为“幅度问题”的通用修复；模型**可用于排序**，但其**偏差幅度**在两个 regime 下都需要额外验证才可引用。",
+ "- **限制**：再标定器只由约 90–100 对拟合，斜率估计噪声大；保序回归在训练预测范围外只能裁剪，而外部预测（约 1–2）恰好位于 design06 预测范围的**低端**、即约束最弱处；再标定是事后映射，**不创造特征里没有的信息**，也不解决特征内部的单位尺度假象；本轮未用任何外部数据拟合任何东西。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -1111,6 +1134,24 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                                       "models_mae": {"shipped|L0a|svr_C10": 0.3763, "shipped|L0b|svr_C10": 0.3888, "resolved|L0b|svr_C10": 0.406, "resolved|L0b|huber": 0.4634, "resolved|L0a|svr_C10": 0.4802, "shipped|L0a|huber": 0.5304, "resolved|L0b|elasticnet_a0.03": 0.6397, "resolved|L0b|ridge_a1": 0.8435, "shipped|L0a|ridge_a1": 0.9126},
                                                                                       "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively",
                                                                                       "new_core_hours": 0.0},
+"G07_recalibration": {"question": "can a post-hoc recalibration repair the G06 compression without destroying the ranking?",
+                                                                                     "design": {"outer": "frozen design06 graph5 folds (grouped by component), 5 folds", "recalibrators": ["identity", "linear", "isotonic"],
+                                                                                                "leakage_control": "the recalibrator is fitted on the TRAINING fold predictions only", "pairs": 119},
+                                                                                     "out_of_fold_slope_identity": {"shipped|L0b|huber": 1.0107, "shipped|L0a|ridge_a1": 0.9831, "shipped|L0a|svr_C10": 1.3536, "resolved|L0b|huber": 0.9668},
+                                                                                     "out_of_fold_pearson": {"shipped|L0b|huber": 0.6842, "shipped|L0a|ridge_a1": 0.5564, "shipped|L0a|svr_C10": 0.3799, "resolved|L0b|huber": 0.6274},
+                                                                                     "recalibration_mae": {"shipped|L0b|huber": {"identity": 1.0828, "linear": 1.0923, "isotonic": 0.9948, "baseline": 1.3651},
+                                                                                                            "shipped|L0a|ridge_a1": {"identity": 1.2707, "linear": 1.278, "isotonic": 1.1069, "baseline": 1.3651},
+                                                                                                            "shipped|L0a|svr_C10": {"identity": 1.1261, "isotonic": 1.1456, "baseline": 1.3651}},
+                                                                                     "finding": "OUT-OF-FOLD the slope of predicted-vs-true is about 1.0 (huber L0b shipped 1.0107, ridge_a1 L0a 0.9831, huber L0b corrected 0.9668) instead of the 0.60-0.74 measured in-sample in G06 -> part of the apparent compression was an IN-SAMPLE artifact; the low-end over-prediction nevertheless SURVIVES out-of-fold (bias +0.17 to +0.40 in the two lowest bins) and the high-end under-prediction gets worse (bias -8.2 for huber in the >10 bin); isotonic recalibration lowers the out-of-fold MAE for the LINEAR models (huber L0b 1.0828 -> 0.9948, ridge_a1 1.2707 -> 1.1069) but not for SVR C=10 (1.1261 -> 1.1456), and linear recalibration does not help any of them (1.0923 / 1.278)",
+                                                                                     "new_core_hours": 0.0},
+"G08_external_recalibrated": {"question": "does the recalibration that helps out-of-fold also improve the EXTERNAL (G04) predictions?",
+                                                                                                      "procedure": "recalibrator fitted on OUT-OF-FOLD design06 predictions (no leakage), applied to the external predictions of the full-panel model",
+                                                                                                      "external_mae": {"shipped|L0a|svr_C10": {"raw": 0.3763, "linear": 0.8039, "isotonic": 0.4003, "baseline_const": 0.7368},
+                                                                                                                       "shipped|L0b|huber": {"raw": 0.6155, "linear": 0.7793, "isotonic": 0.6146, "baseline_const": 0.7368},
+                                                                                                                       "resolved|L0b|huber": {"raw": 0.4634, "linear": 0.6329, "isotonic": 0.3245, "baseline_const": 0.7368},
+                                                                                                                       "shipped|L0a|ridge_a1": {"raw": 0.9126, "linear": 1.0552, "isotonic": 0.4924, "baseline_const": 0.7368}},
+                                                                                                      "verdict": "the recalibration does NOT transfer cleanly: linear recalibration makes the external predictions clearly WORSE for every model (L0a SVR 0.3763 -> 0.8039) because the out-of-fold slope is ~1 and the linear map therefore amplifies the low-end over-prediction; isotonic recalibration HELPS the linear models (huber L0b corrected 0.4634 -> 0.3245, ridge_a1 0.9126 -> 0.4924) and is neutral for huber L0b shipped (0.6155 -> 0.6146) but HURTS the best model (L0a SVR 0.3763 -> 0.4003) -> no recalibration improves every model, and with 8 external pairs the differences of a few hundredths are not significant; the honest conclusion is that post-hoc recalibration is NOT a general fix for the magnitude problem",
+                                                                                                      "new_core_hours": 0.0},
 "G06_symmetric_regime": {"question": "is the low-end over-prediction one-sided, or is the whole range compressed towards the training mean?",
                                                                                           "training_pairs": 119, "train_mean_target": 1.5431, "true_deviation_range": [0.0068, 17.6043],
                                                                                           "bins": {"0-0.5": {"n": 44, "true": 0.2641}, "0.5-1.5": {"n": 43, "true": 0.9892}, "1.5-3": {"n": 22, "true": 2.0435}, "3-6": {"n": 5, "true": 4.4905}, "6-10": {"n": 2, "true": 7.091}, ">10": {"n": 3, "true": 15.9595}},
