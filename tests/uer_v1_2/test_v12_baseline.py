@@ -349,3 +349,5 @@ def test_g01_thermoml_retrieval_parse_and_crosscheck():
     dev = _csv(OUT / "external/G01_THERMOML_DEVIATIONS.csv")
     assert len(dev) >= 180 and sum(1 for r in dev if r["is_interior"] == "True") == 90 + 42 + 48
     assert a["new_core_hours"] == 0.0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "18. **G01 更新" in neg and "17. **G01 外部数据" in neg and "12. **“L0 混合物基线弱可预测”" in neg
