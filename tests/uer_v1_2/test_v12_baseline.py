@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 89
+    assert len(rows) >= 91
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 21 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 12 and st["wp_counts"]["NOT_STARTED"] == 45
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 22 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 11 and st["wp_counts"]["NOT_STARTED"] == 45
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -800,8 +800,34 @@ def test_e13_failure_coverage_cost_and_gate4_formal_check():
     assert all(r["GATE4_PASS"] is False and r["new_core_hours"] == 0.0 for r in d["per_model"])
     assert len(_csv(OUT / "q4/E13_FAILURE_COVERAGE_GATE4.csv")) == 14
     wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
-    assert wp["V12-E13"]["status"] == "PARTIAL" and "NO model passes GATE-4 (0/14)" in wp["V12-E13"]["note"]
+    assert wp["V12-E13"]["status"] == "DONE" and "NO model passes GATE-4 (0/14)" in wp["V12-E13"]["note"] and "PAIRED DIFFERENCES" in wp["V12-E13"]["note"]
     st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
     assert st["first_batch_results"]["E13_gate4_failure_coverage"]["models_passing_GATE4"] == [] and st["first_batch_results"]["E13_gate4_failure_coverage"]["C2_bootstrap_CI_excludes_zero_conservative_AND"]["n_pass"] == 0
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "35. **按冻结 GATE-4 阈值的探索性判定：0/14 模型通过（E13）**" in neg
+
+
+def test_e13_paired_model_differences():
+    d = _j(OUT / "q4/E13_PAIRED_MODEL_DIFFERENCES.json")
+    assert d["n_pairs"] == 119 and d["B"] == 2000 and d["n_pairwise_comparisons"] == 30 and d["n_components"] == 34 and d["new_core_hours"] == 0.0
+    assert d["n_delta_mae_ci_excluding_zero"] == 2 and d["n_delta_rmse_ci_excluding_zero"] == 0
+    sig = d["significant_delta_mae"]
+    assert len(sig) == 2
+    assert sig[0] == {"feature_set": "L0a_endpoints", "model_a": "ridge_a1", "model_b": "huber", "delta_mae_a_minus_b": 0.2147, "ci95": [0.1162, 0.3171], "bootstrap_prob_a_better": 0.0}
+    assert sig[1] == {"feature_set": "L0a_endpoints", "model_a": "elasticnet_a0.03", "model_b": "huber", "delta_mae_a_minus_b": 0.2065, "ci95": [0.1124, 0.3055], "bootstrap_prob_a_better": 0.0}
+    rows = _csv(OUT / "q4/E13_PAIRED_MODEL_DIFFERENCES.csv")
+    assert len(rows) == 30
+    g = {(r["feature_set"], r["model_a"], r["model_b"]): r for r in rows}
+    h = g[("L0a_endpoints", "ridge_a1", "huber")]
+    assert h["mae_a"] == "1.2707" and h["mae_b"] == "1.0559" and h["delta_mae_ci_excludes_zero"] == "True" and h["paired_pairwise_win_fraction_a_better"] == "0.3025" and h["delta_mae_ci95_low"] == "0.1162" and h["delta_mae_ci95_high"] == "0.3171" and h["delta_rmse_ci_excludes_zero"] == "False"
+    assert g[("L0a_endpoints", "elasticnet_a0.03", "huber")]["delta_mae_a_minus_b"] == "0.2065" and g[("L0a_endpoints", "elasticnet_a0.03", "huber")]["paired_pairwise_win_fraction_a_better"] == "0.2605"
+    assert g[("L0a_endpoints", "huber", "svr_C10")]["delta_mae_a_minus_b"] == "-0.0702" and g[("L0a_endpoints", "huber", "svr_C10")]["delta_mae_ci_excludes_zero"] == "False"
+    assert g[("L0b_pure_component_extended", "ridge_a1", "elasticnet_a0.03")]["delta_mae_a_minus_b"] == "0.011" and g[("L0b_pure_component_extended", "ridge_a1", "elasticnet_a0.03")]["delta_mae_ci_excludes_zero"] == "False"
+    assert g[("L0b_pure_component_extended", "svr_C10", "random_forest")]["delta_mae_a_minus_b"] == "-0.2631" and g[("L0b_pure_component_extended", "svr_C10", "random_forest")]["delta_mae_ci_excludes_zero"] == "False"
+    assert sum(1 for r in rows if r["delta_mae_ci_excludes_zero"] == "True") == 2 and sum(1 for r in rows if r["delta_rmse_ci_excludes_zero"] == "True") == 0
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-E13"]["status"] == "DONE" and "PAIRED DIFFERENCES" in wp["V12-E13"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["E13_paired_differences"]["n_delta_mae_ci_excluding_zero"] == 2 and st["first_batch_results"]["E13_paired_differences"]["E13_status"] == "DONE"
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "36. **模型间配对差异大多不显著" in neg

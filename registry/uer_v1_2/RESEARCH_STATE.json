@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T16:48:45+08:00",
+  "generated_at": "2026-12-26T16:50:14+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,10 +8,10 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 21,
+    "DONE": 22,
     "IN_PROGRESS": 2,
     "NOT_STARTED": 45,
-    "PARTIAL": 12
+    "PARTIAL": 11
   },
   "done_wps": [
     "V12-A01",
@@ -33,6 +33,7 @@
     "V12-E05",
     "V12-E06",
     "V12-E07",
+    "V12-E13",
     "V12-F01",
     "V12-F03"
   ],
@@ -458,6 +459,65 @@
       },
       "new_core_hours": 0.0,
       "verdict": "NO model passes GATE-4 (0/14) under the frozen thresholds: effect size passes for 12/14, CI criterion fails for all under conservative conjunction, component extrapolation passes only L0a SVR (fails single-component removal), single-component-removal criterion passes only L0a huber / L0b huber / L0b SVR (all fail CI and/or extrapolation); pairwise models are worse than the mean baseline on 29.4-44.5% of pairs; this is an exploratory application on design06, not a confirmatory test"
+    },
+    "E13_paired_differences": {
+      "n_pairwise_comparisons": 30,
+      "n_delta_mae_ci_excluding_zero": 2,
+      "n_delta_rmse_ci_excluding_zero": 0,
+      "significant_delta_mae": [
+        {
+          "feature_set": "L0a_endpoints",
+          "model_a": "ridge_a1",
+          "model_b": "huber",
+          "delta_mae_a_minus_b": 0.215,
+          "ci95": [
+            0.116,
+            0.317
+          ],
+          "bootstrap_prob_a_better": 0.0
+        },
+        {
+          "feature_set": "L0a_endpoints",
+          "model_a": "elasticnet_a0.03",
+          "model_b": "huber",
+          "delta_mae_a_minus_b": 0.206,
+          "ci95": [
+            0.112,
+            0.306
+          ],
+          "bootstrap_prob_a_better": 0.0
+        }
+      ],
+      "reading": "delta_mae = MAE(model_a) - MAE(model_b); the two significant rows have model_a = ridge/elasticnet and model_b = huber with positive delta, i.e. huber has lower MAE; huber wins on only 30.2%/26.0% of pairs by count but wins big on tail pairs",
+      "not_significant_examples": {
+        "L0a huber vs SVR": [
+          -0.07,
+          -0.279,
+          0.1
+        ],
+        "L0b ridge vs EN": [
+          0.011,
+          -0.04,
+          0.071
+        ],
+        "L0b EN vs huber": [
+          0.077,
+          -0.052,
+          0.195
+        ],
+        "L0b huber vs SVR": [
+          0.008,
+          -0.295,
+          0.29
+        ],
+        "L0b SVR vs RF": [
+          -0.263,
+          -0.766,
+          0.048
+        ]
+      },
+      "multiplicity": "no adjustment across 30 comparisons (exploratory)",
+      "E13_status": "DONE"
     },
     "E04_E06": {
       "graph5_best_by_class": {

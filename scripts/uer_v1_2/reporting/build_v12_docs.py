@@ -146,6 +146,8 @@ reg("V12-G02-RETROSPECTIVE-EVAL", "G02 retrospective eps-only external evaluatio
 reg("V12-G02-RETROSPECTIVE-EVAL-JSON", "G02 retrospective evaluation summary JSON", "outputs/uer_v1_2/external/G02_RETROSPECTIVE_EVAL.json", "json", "g02_retrospective_eps_only_eval.py")
 reg("V12-E13-FAILURE-COVERAGE-GATE4", "E13 failure rate/coverage/cost + exploratory frozen GATE-4 evaluation (14 model x feature-set rows)", "outputs/uer_v1_2/q4/E13_FAILURE_COVERAGE_GATE4.csv", "csv", "e13_failure_coverage_gate4.py")
 reg("V12-E13-FAILURE-COVERAGE-GATE4-JSON", "E13 GATE-4 evaluation summary JSON", "outputs/uer_v1_2/q4/E13_FAILURE_COVERAGE_GATE4.json", "json", "e13_failure_coverage_gate4.py")
+reg("V12-E13-PAIRED-MODEL-DIFFERENCES", "E13 paired model-vs-model differences (cluster bootstrap, 30 comparisons)", "outputs/uer_v1_2/q4/E13_PAIRED_MODEL_DIFFERENCES.csv", "csv", "e13_paired_model_differences.py")
+reg("V12-E13-PAIRED-MODEL-DIFFERENCES-JSON", "E13 paired differences summary JSON", "outputs/uer_v1_2/q4/E13_PAIRED_MODEL_DIFFERENCES.json", "json", "e13_paired_model_differences.py")
 reg("V12-E08-BLOCK-ABLATION", "E08 physics-information block ablation (add-one / leave-one-out)", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv", "csv", "e08_block_ablation.py")
 reg("V12-E08-BLOCK-ABLATION-JSON", "E08 block ablation summary JSON", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json", "json", "e08_block_ablation.py")
 reg("V12-E08-CONTROLS", "E08 dimension-matched noise and permutation controls", "outputs/uer_v1_2/q4/E08_CONTROLS.csv", "csv", "e08_block_ablation_controls.py")
@@ -308,6 +310,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "33. **L0b 扩展特征的优势依赖训练样本量；约 19 个训练对时 L0b huber 崩塌（E14/E12 学习曲线）**：graph5 折内子采样（~19/38/57/76/95 训练对）：L0a ridge R² 0.2993→0.3064（早饱和），L0b ridge 0.1350→0.2854→0.3689→0.4557→0.4793，L0b EN 0.0919→0.4890；L0b huber 在 ~19 对时 R² −1.4272±1.2452、MAE 2.3864±0.5390，到 ~38 对才回到 0.1683；20% 训练量下 L0a ridge/huber/EN 均优于对应 L0b 模型。SVR 在 graph5 下各规模均弱（R² ≤0.097）。→ 小样本下简单 L0a 更稳；L0b 优势需 ~57+ 训练对。",
  "34. **G02 回顾性（非盲）外部评估：eps-only 简化模型在 NMA+DMA 上优于零/训练均值基线，但劣于神谕常数、跨 T R² 为负（G02）**：Ridge(α=1) [eps_a, eps_b] 训练于 119 个 design06 对（graph5 OOF R² 0.3392），应用于 NMA+DMA 10 个温度：预测 13.3371→6.3153，观测 mean|dev| 24.5170→7.8951；模型 MAE 5.5126、RMSE 6.2903、偏差 −5.5126、跨 T R² −0.432；零偏差基线 MAE 14.8971、训练均值基线 13.354、神谕常数（观测 T 均值）MAE 4.4666/RMSE 5.2565/R² 0。→ 简化模型只捕捉到趋势方向，T 斜率太平、全程低估；强非理想酰胺体系是压力测试，不是对完整 L0a/L0b 模型的检验；明确非盲、非确认性；L0a/L0b 因缺 V 仍无法评估（B004）。",
  "35. **按冻结 GATE-4 阈值的探索性判定：0/14 模型通过（E13）**：C1 效应量 12/14 通过（仅 L0b RF 不过）；C2 保守合取（E13 绝对 ΔMAE 聚类 bootstrap CI 上界<0 且本轮相对改善 bootstrap CI 下界>0）全部不通过——既有 E13 CI 对所有模型含 0（L0a huber −0.3092 [−1.0397,0.4101]），而本轮相对改善 CI 对 L0a huber 相对 MAE [0.0903,0.3932] 等不含 0（两套 bootstrap 分歧，已记录）；C3 仅 L0a SVR 通过（LOCO 0.1769、LOSO 0.4000、LOFO 0.1818；L0b ridge LOFO −1.7113）；C4 仅 L0a huber、L0b huber、L0b SVR 通过。逐对失败率（模型比均值基线差的对比例）29.41–44.54%（最佳 L0b SVR 29.41%、胜率 70.59%）；覆盖率 |err|≤1.0 最高 78.99%（L0b ET），均值基线 55.46%。→ 无模型满足 GATE-4 全部条件；这是探索性应用，非确认性检验。",
+ "36. **模型间配对差异大多不显著；唯一稳健的 MAE 排序是 L0a huber 优于 L0a ridge/EN（E13）**：30 个配对比较（cluster bootstrap，34 分量，B=2000）中仅 2 个 ΔMAE 的 95% CI 不含 0：L0a ridge vs huber +0.215 [0.116, 0.317]、elasticnet vs huber +0.206 [0.112, 0.306]；0/30 个 ΔRMSE CI 不含 0；L0b 无任何显著配对差异；huber 在 L0a 的逐对胜率仅 30.2%/26.0%（靠尾部大误差对取胜）。→ 不能声称 L0b 线性模型优于 EN/huber/SVR，也不能声称 huber 在多数对上更好；30 个比较未做多重性校正。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -631,7 +634,25 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- **逐对失败率**（模型 |误差| > 均值基线 |误差| 的对比例）：L0a ridge/EN 44.54%、huber 36.13%、SVR 32.77%、RF 34.45%、ET 33.61%；L0b ridge 41.18%、EN 36.97%、huber 36.13%、**SVR 29.41%（最佳胜率 70.59%）**、RF 35.29%、ET 31.93%；胜率范围 55.46–70.59%。→ 即使是平均最好的模型，也在约三成到四成的对上不如零信息均值基线。",
  "- **描述性覆盖率**：|误差| ≤ 1.0 的对比例从均值基线的 55.46% 提升到最高 **78.99%**（L0b extra_trees；L0b SVR 77.31%）；|误差| ≤ 均值基线 MAE（1.3651）的覆盖率最高 84.87%（L0a ET）/ 84.03%（L0a huber）。",
  "- **成本**：所有被评估模型 0.0 新 core-h（均为已有数据/已有计算）；这并不计量特征本身的历史计算成本。",
- "- **诚实局限**：这是把冻结阈值**探索性**地套到 design06 上（非确认性检验，无独立来源）；C3 用 LOCO/LOSO/LOFO 代替“独立来源”；C4 只检验了两种移除，未逐一移除其它单个组分；RF/ET 未进入 E10 的分组协议，其 C3/C4 未评估（记为 False）；两套 bootstrap 的分歧说明 CI 结论对重抽细节敏感，需在最终报告中保留；E13 仍 PARTIAL（模型间配对差异检验未做）。", ""]), encoding="utf-8")
+ "- **诚实局限**：这是把冻结阈值**探索性**地套到 design06 上（非确认性检验，无独立来源）；C3 用 LOCO/LOSO/LOFO 代替“独立来源”；C4 只检验了两种移除，未逐一移除其它单个组分；RF/ET 未进入 E10 的分组协议，其 C3/C4 未评估（记为 False）；两套 bootstrap 的分歧说明 CI 结论对重抽细节敏感，需在最终报告中保留。", "",
+ "## 20. E13 最后一项：模型间配对差异（cluster bootstrap，30 个比较）——只有 L0a huber 对 L0a ridge/EN 的 MAE 差异稳健", "",
+ "六个拟合主模型两两比较 × 2 特征集 = 30 个比较（graph5 OOF；ΔMAE = MAE_A − MAE_B，负值表示 A 更好；对 34 个图分量做聚类 bootstrap，B=2000，seed 20261226）：", "",
+ "| 特征集 | A vs B | MAE_A | MAE_B | ΔMAE（A−B） | 95% CI | P(A 更好) | A 逐对胜率 |", "|---|---|---|---|---|---|---|---|",
+ "| L0a | ridge_a1 vs huber | 1.2707 | 1.0559 | **+0.215** | **[0.116, 0.317]** | 0.000 | 0.302 |",
+ "| L0a | elasticnet vs huber | 1.2624 | 1.0559 | **+0.206** | **[0.112, 0.306]** | 0.000 | 0.260 |",
+ "| L0a | ridge vs elasticnet | 1.2707 | 1.2624 | +0.008 | [−0.006, 0.023] | 0.122 | 0.370 |",
+ "| L0a | ridge vs SVR | 1.2707 | 1.1261 | +0.145 | [−0.081, 0.351] | 0.108 | 0.387 |",
+ "| L0a | huber vs SVR | 1.0559 | 1.1261 | −0.070 | [−0.279, 0.100] | 0.767 | 0.571 |",
+ "| L0a | huber vs RF | 1.0559 | 1.1705 | −0.114 | [−0.350, 0.062] | 0.864 | 0.563 |",
+ "| L0a | SVR vs RF | 1.1261 | 1.1705 | −0.044 | [−0.205, 0.122] | 0.672 | 0.538 |",
+ "| L0b | ridge vs EN | 1.1707 | 1.1597 | +0.011 | [−0.040, 0.071] | 0.322 | 0.580 |",
+ "| L0b | EN vs huber | 1.1597 | 1.0828 | +0.077 | [−0.052, 0.195] | 0.120 | 0.429 |",
+ "| L0b | huber vs SVR | 1.0828 | 1.0747 | +0.008 | [−0.295, 0.290] | 0.427 | 0.462 |",
+ "| L0b | SVR vs RF | 1.0747 | 1.3378 | −0.263 | [−0.766, 0.048] | 0.912 | 0.521 |",
+ "| L0b | ridge vs extra_trees | 1.1707 | 1.1256 | +0.045 | [−0.264, 0.327] | 0.338 | 0.370 |", "",
+ "- → **30 个 ΔMAE 比较中只有 2 个的 95% CI 不含 0**：都是 L0a huber 优于 L0a ridge（+0.215 [0.116, 0.317]）与 L0a elasticnet（+0.206 [0.112, 0.306]）；**0/30 个 ΔRMSE 比较的 CI 不含 0**；L0b 内没有任何一对差异显著（ridge vs EN +0.011 [−0.040, 0.071] 等）；L0a huber vs SVR 也不显著（−0.070 [−0.279, 0.100]）。",
+ "- 注意：huber 在 L0a 的**逐对胜率只有 30.2%/26.0%**（按对数它常输给 ridge/EN），但它在尾部大误差对上赢得更多，因而平均 MAE 更低——“平均 MAE 更优”不等于“在多数对上更好”。",
+ "- 30 个比较未做多重性校正（探索性）；结论：**唯一稳健的配对 MAE 排序是 L0a huber 优于 L0a ridge/elasticnet，其余所有模型排序都在聚类 bootstrap 噪声内**。E13 至此完成（→ DONE）。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -688,7 +709,13 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                  "C4_single_component_removal": {"n_pass": 3, "pass": ["L0a huber (0.1231, 0.1935)", "L0b huber (0.1710, 0.1160)", "L0b SVR (0.1692, 0.1943)"], "L0b_ridge": [0.0997, 0.0359], "L0b_EN": [0.1062, 0.0329], "L0a_SVR": [0.1604, 0.0420]},
                                                                  "pairwise_failure_rate_worse_than_mean_baseline": {"L0a_ridge": 0.4454, "L0a_EN": 0.4454, "L0a_huber": 0.3613, "L0a_SVR": 0.3277, "L0a_RF": 0.3445, "L0a_ET": 0.3361, "L0b_ridge": 0.4118, "L0b_EN": 0.3697, "L0b_huber": 0.3613, "L0b_SVR": 0.2941, "L0b_RF": 0.3529, "L0b_ET": 0.3193},
                                                                  "pairwise_win_rate_range": [0.5546, 0.7059], "coverage_abs_error_le_1.0": {"mean_baseline": 0.5546, "best_L0b_extra_trees": 0.7899, "L0b_SVR": 0.7731}, "coverage_abs_error_le_mean_baseline_MAE": {"best_L0a_extra_trees": 0.8487, "L0a_huber": 0.8403}, "new_core_hours": 0.0,
-                                                                 "verdict": "NO model passes GATE-4 (0/14) under the frozen thresholds: effect size passes for 12/14, CI criterion fails for all under conservative conjunction, component extrapolation passes only L0a SVR (fails single-component removal), single-component-removal criterion passes only L0a huber / L0b huber / L0b SVR (all fail CI and/or extrapolation); pairwise models are worse than the mean baseline on 29.4-44.5% of pairs; this is an exploratory application on design06, not a confirmatory test"}, 
+                                                                 "verdict": "NO model passes GATE-4 (0/14) under the frozen thresholds: effect size passes for 12/14, CI criterion fails for all under conservative conjunction, component extrapolation passes only L0a SVR (fails single-component removal), single-component-removal criterion passes only L0a huber / L0b huber / L0b SVR (all fail CI and/or extrapolation); pairwise models are worse than the mean baseline on 29.4-44.5% of pairs; this is an exploratory application on design06, not a confirmatory test"},
+                                 "E13_paired_differences": {"n_pairwise_comparisons": 30, "n_delta_mae_ci_excluding_zero": 2, "n_delta_rmse_ci_excluding_zero": 0,
+                                                            "significant_delta_mae": [{"feature_set": "L0a_endpoints", "model_a": "ridge_a1", "model_b": "huber", "delta_mae_a_minus_b": 0.215, "ci95": [0.116, 0.317], "bootstrap_prob_a_better": 0.0},
+                                                                                      {"feature_set": "L0a_endpoints", "model_a": "elasticnet_a0.03", "model_b": "huber", "delta_mae_a_minus_b": 0.206, "ci95": [0.112, 0.306], "bootstrap_prob_a_better": 0.0}],
+                                                            "reading": "delta_mae = MAE(model_a) - MAE(model_b); the two significant rows have model_a = ridge/elasticnet and model_b = huber with positive delta, i.e. huber has lower MAE; huber wins on only 30.2%/26.0% of pairs by count but wins big on tail pairs",
+                                                            "not_significant_examples": {"L0a huber vs SVR": [-0.07, -0.279, 0.1], "L0b ridge vs EN": [0.011, -0.04, 0.071], "L0b EN vs huber": [0.077, -0.052, 0.195], "L0b huber vs SVR": [0.008, -0.295, 0.29], "L0b SVR vs RF": [-0.263, -0.766, 0.048]},
+                                                            "multiplicity": "no adjustment across 30 comparisons (exploratory)", "E13_status": "DONE"}, 
                                  "E04_E06": {"graph5_best_by_class": {"E04_kernel": {"model": "svr_rbf_C10", "feature_set": "L0b_pure_component_extended", "r2": 0.0968, "mae": 1.0747},
                                                                        "E05_trees": {"model": "hist_gbr", "feature_set": "L0b_pure_component_extended", "r2": 0.164, "mae": 1.29},
                                                                        "E06_small_sample": {"model": "poly2_ridge", "feature_set": "L0b_pure_component_extended", "r2": 0.4127, "mae": 1.1208}},
