@@ -1,0 +1,75 @@
+{
+  "schema": "uer.v1_2.e02_e03/1.0",
+  "generated_at": "2026-12-26T13:15:11+08:00",
+  "seed": 20261226,
+  "n_pairs": 119,
+  "n_folds_graph": 5,
+  "n_solvents_loso": 73,
+  "target": "pair dev_mean = mean(|eps_meas - (phi_meas eps_a + (1-phi_meas) eps_b)|)",
+  "feature_sets": {
+    "L0a_endpoints": [
+      "eps_a",
+      "eps_b",
+      "V_a",
+      "V_b"
+    ],
+    "L0b_pure_component_extended": [
+      "eps_a",
+      "eps_b",
+      "V_a",
+      "V_b",
+      "MW_mean",
+      "MW_diff",
+      "TPSA_mean",
+      "TPSA_diff",
+      "HBD_mean",
+      "HBA_mean",
+      "LogP_mean",
+      "dipole_product",
+      "hb_complement",
+      "stratum_aprotic",
+      "stratum_protic",
+      "stratum_water"
+    ]
+  },
+  "reproduction_of_RCI10": {
+    "mean_baseline": {
+      "ours_r2": -0.0277,
+      "ours_mae": 1.3651,
+      "rci10_mae": 1.3651,
+      "rci10_r2": null,
+      "mae_abs_diff": 0.0
+    },
+    "ridge_a1": {
+      "ours_r2": 0.3064,
+      "ours_mae": 1.2707,
+      "rci10_mae": 1.2707,
+      "rci10_r2": 0.3064,
+      "mae_abs_diff": 0.0
+    },
+    "elasticnet_a0.03": {
+      "ours_r2": 0.3079,
+      "ours_mae": 1.2624,
+      "rci10_mae": 1.2624,
+      "rci10_r2": 0.3079,
+      "mae_abs_diff": 0.0
+    }
+  },
+  "best_graph5_by_mae": {
+    "model": "huber",
+    "feature_set": "L0a_endpoints",
+    "class": "E03",
+    "r2": 0.3211,
+    "mae": 1.0559,
+    "rmse": 2.1851
+  },
+  "E02_classical_baselines_note": "At pair level every classical mixing rule that assumes ideal mixing (molar linear, volume linear, Lichtenecker, Looyenga) predicts zero deviation; they are one and the same zero predictor for dev_mean and score r2 <= 0. They are reported as the physics-null baseline, not as competitive models.",
+  "LOSO_note": "Leave-one-solvent-out: every pair containing the held-out solvent is in the test set; shared-solvent leakage of the graph5 protocol is thereby removed. Pairs with no held-out solvent in a fold are still scored once per solvent; n_scored is reported.",
+  "new_core_hours": 0.0,
+  "limitations": [
+    "119 pairs, 36 graph components: R2 estimates are noisy; no confidence intervals yet (E13).",
+    "Hyperparameters fixed a priori (no nested tuning yet) -> E13 will add nested grouped CV.",
+    "Only L0 feature sets; L1/L2/L3 blocks not present for these 119 pairs (coverage: L1 9/124, L2 4/124).",
+    "LOSO folds overlap in training sets (a pair with two solvents is tested twice) -> scores are per (pair, held-out solvent) predictions, not independent replicates."
+  ]
+}

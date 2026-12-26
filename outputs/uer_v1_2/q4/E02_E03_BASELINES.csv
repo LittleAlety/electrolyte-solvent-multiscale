@@ -1,0 +1,37 @@
+r2,mae,rmse,model,class,description,feature_set,split,n_scored
+-0.0277,1.3651,2.6884,mean_baseline,E02,classical/empirical baseline: training mean,L0a_endpoints,graph5,119
+-0.3386,1.5431,3.0682,zero_deviation_classical,E02,"classical mixing rules (molar linear, volume linear, Lichtenecker, Looyenga) predict zero pair-level deviation; identical predictor at pair level",L0a_endpoints,graph5,119
+0.3018,1.2801,2.2159,ols,E03,OLS,L0a_endpoints,graph5,119
+0.3023,1.279,2.2151,ridge_a0.1,E03,Ridge alpha=0.1,L0a_endpoints,graph5,119
+0.3064,1.2707,2.2087,ridge_a1,E03,Ridge alpha=1 (RCI10 reference),L0a_endpoints,graph5,119
+0.3285,1.2134,2.1732,ridge_a10,E03,Ridge alpha=10,L0a_endpoints,graph5,119
+0.3079,1.2624,2.2063,elasticnet_a0.03,E03,ElasticNet alpha=0.03 l1=0.5 (RCI10 reference),L0a_endpoints,graph5,119
+0.3091,1.224,2.2043,elasticnet_a0.1,E03,ElasticNet alpha=0.1 l1=0.5,L0a_endpoints,graph5,119
+0.3862,1.2465,2.0776,pls2,E03,PLS 2 components,L0a_endpoints,graph5,119
+0.3211,1.0559,2.1851,huber,E03,HuberRegressor,L0a_endpoints,graph5,119
+0.3125,1.2554,2.1989,bayesian_ridge,E03,BayesianRidge,L0a_endpoints,graph5,119
+0.2973,1.2511,2.223,ard,E03,ARDRegression,L0a_endpoints,graph5,119
+-0.0277,1.3651,2.6884,mean_baseline,E02,classical/empirical baseline: training mean,L0b_pure_component_extended,graph5,119
+-0.3386,1.5431,3.0682,zero_deviation_classical,E02,"classical mixing rules (molar linear, volume linear, Lichtenecker, Looyenga) predict zero pair-level deviation; identical predictor at pair level",L0b_pure_component_extended,graph5,119
+0.4597,1.2028,1.9493,ols,E03,OLS,L0b_pure_component_extended,graph5,119
+0.4647,1.195,1.9403,ridge_a0.1,E03,Ridge alpha=0.1,L0b_pure_component_extended,graph5,119
+0.4793,1.1707,1.9137,ridge_a1,E03,Ridge alpha=1 (RCI10 reference),L0b_pure_component_extended,graph5,119
+0.4607,1.1042,1.9475,ridge_a10,E03,Ridge alpha=10,L0b_pure_component_extended,graph5,119
+0.489,1.1597,1.8957,elasticnet_a0.03,E03,ElasticNet alpha=0.03 l1=0.5 (RCI10 reference),L0b_pure_component_extended,graph5,119
+0.4477,1.124,1.9708,elasticnet_a0.1,E03,ElasticNet alpha=0.1 l1=0.5,L0b_pure_component_extended,graph5,119
+0.2726,1.3296,2.2618,pls2,E03,PLS 2 components,L0b_pure_component_extended,graph5,119
+0.4577,1.0828,1.9529,huber,E03,HuberRegressor,L0b_pure_component_extended,graph5,119
+0.4815,1.1587,1.9096,bayesian_ridge,E03,BayesianRidge,L0b_pure_component_extended,graph5,119
+0.4873,1.2109,1.8988,ard,E03,ARDRegression,L0b_pure_component_extended,graph5,119
+-0.0236,1.3748,2.6831,mean_baseline,E02,classical/empirical baseline: training mean,L0a_endpoints,loso,119
+-0.3386,1.5431,3.0682,zero_deviation_classical,E02,"classical mixing rules (molar linear, volume linear, Lichtenecker, Looyenga) predict zero pair-level deviation; identical predictor at pair level",L0a_endpoints,loso,119
+0.5117,1.1694,1.8532,ols,E03,OLS,L0a_endpoints,loso,119
+0.5129,1.1645,1.8509,ridge_a1,E03,Ridge alpha=1 (RCI10 reference),L0a_endpoints,loso,119
+0.5091,1.1656,1.8581,elasticnet_a0.03,E03,ElasticNet alpha=0.03 l1=0.5 (RCI10 reference),L0a_endpoints,loso,119
+0.5255,1.1853,1.8268,pls2,E03,PLS 2 components,L0a_endpoints,loso,119
+-0.0236,1.3748,2.6831,mean_baseline,E02,classical/empirical baseline: training mean,L0b_pure_component_extended,loso,119
+-0.3386,1.5431,3.0682,zero_deviation_classical,E02,"classical mixing rules (molar linear, volume linear, Lichtenecker, Looyenga) predict zero pair-level deviation; identical predictor at pair level",L0b_pure_component_extended,loso,119
+0.6092,1.0208,1.6579,ols,E03,OLS,L0b_pure_component_extended,loso,119
+0.6313,0.9869,1.6102,ridge_a1,E03,Ridge alpha=1 (RCI10 reference),L0b_pure_component_extended,loso,119
+0.638,0.9785,1.5957,elasticnet_a0.03,E03,ElasticNet alpha=0.03 l1=0.5 (RCI10 reference),L0b_pure_component_extended,loso,119
+0.411,1.3088,2.0352,pls2,E03,PLS 2 components,L0b_pure_component_extended,loso,119

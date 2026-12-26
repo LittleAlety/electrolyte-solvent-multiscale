@@ -101,6 +101,9 @@ reg("V12-B01-B04-SUMMARY", "B01-B04 summary JSON", "outputs/uer_v1_2/q1/B01_B04_
 reg("V12-D01-PAIR-MASTER", "D01 124-pair master table", "outputs/uer_v1_2/q3/D01_PAIR_MASTER.csv", "csv", "d01_d02_pair_master_endpoints.py")
 reg("V12-D02-NONIDEALITY-ENDPOINTS", "D02 non-ideality endpoints", "outputs/uer_v1_2/q3/D02_NONIDEALITY_ENDPOINTS.csv", "csv", "d01_d02_pair_master_endpoints.py")
 reg("V12-D01-D02-SUMMARY", "D01-D02 summary JSON", "outputs/uer_v1_2/q3/D01_D02_SUMMARY.json", "json", "d01_d02_pair_master_endpoints.py")
+reg("V12-E01-MODEL-CARDS", "E01 model cards (interface first version)", "outputs/uer_v1_2/q4/E01_MODEL_CARDS.json", "json", "e01_e03_baselines.py")
+reg("V12-E02-E03-BASELINES", "E02/E03 classical + linear/sparse baselines", "outputs/uer_v1_2/q4/E02_E03_BASELINES.csv", "csv", "e01_e03_baselines.py")
+reg("V12-E02-E03-SUMMARY", "E02/E03 summary JSON", "outputs/uer_v1_2/q4/E02_E03_SUMMARY.json", "json", "e01_e03_baselines.py")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
  "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
@@ -271,7 +274,14 @@ reg("V12-D01-D02-SUMMARY", "D01-D02 summary JSON", "outputs/uer_v1_2/q3/D01_D02_
  "## 3. D01/D02 混合物面板主表与非理想性终点", "",
  "- D01：124 对、5190 个点；按 RCI04 定义重算的 `dev_mean` 与 RCI04 面板逐对一致（最大差 5e-7，来自舍入）：min 0.006774、median 0.808311、max 17.604289、mean 1.5431（RCI04 报告 0.0068/0.8083/17.6043/1.5431）。118 对在 118-train 子集内；9 对映射到 n=9 L1 表。",
  "- D02（首版）：119 个有目标的对上，MAD 中位数：摩尔线性 0.8083、Lichtenecker 0.7640、Looyenga 0.6122；同时给出带符号均值、最大绝对偏差、正偏差比例、曲线不对称度（max−min）与相对偏差。**带符号均值接近零是线性终点的构造性质，绝不能单独作为主终点**（会掩盖正负抵消）。",
- "- 局限：L2/L3 逐对标记在 v1.1 证据中只有汇总计数（4/124、6/124），未伪造逐对标记；RK 系数与曲线级拟合留待下一轮。", ""]), encoding="utf-8")
+ "- 局限：L2/L3 逐对标记在 v1.1 证据中只有汇总计数（4/124、6/124），未伪造逐对标记；RK 系数与曲线级拟合留待下一轮。", "",
+ "## 4. E01–E03 统一模型接口与经典/线性基线（design06，119 对，target dev_mean）", "",
+ "- **E01**：`outputs/uer_v1_2/q4/E01_MODEL_CARDS.json`；12 个模型的卡片（类别、描述、特征来源、成本类别）；所有预处理（中位数插补 + 标准化）在训练折内拟合。",
+ "- **E02**：成对层面的经典混合规则（摩尔线性/体积线性/Lichtenecker/Looyenga）都预测偏差为零 → 同一个零预测器（R² −0.3386，MAE 1.5431）；训练均值基线 R² −0.0277、MAE 1.3651。它们是物理零基线，不是竞争模型。",
+ "- **E03（graph5 折，与 RCI10 完全复现）**：mean 1.3651；ridge_a1 R² 0.3064 / MAE 1.2707；elasticnet R² 0.3079 / MAE 1.2624（与 RCI10 数值逐位一致）。新增：OLS 0.3018/1.2801、ridge_a0.1 0.3023/1.2790、ridge_a10 0.3285/1.2134、elasticnet_a0.1 0.3091/1.2240、PLS2 **0.3862**/1.2465、Huber 0.3211/**1.0559**、BayesianRidge 0.3125/1.2554、ARD 0.2973/1.2511（L0a 端点特征）。",
+ "- L0b 扩展纯组分特征：OLS 0.4597、ridge_a1 0.4793、elasticnet_a0.03 **0.4890**、BayesianRidge 0.4815、ARD 0.4873；PLS2 降到 0.2726。→ **在相同分母下，线性模型用扩展纯组分描述符可到 R²≈0.49，已超过 RCI10 报告的 L0a 最佳 0.31**；RCI10 的“弱可预测”表述主要受端点特征集限制。",
+ "- **LOSO 诊断**（每个对在其任一溶剂被留出时进入测试；每对只保留最后一次折的预测）：L0a ridge R² 0.5129 / MAE 1.1645；L0b elasticnet R² **0.6380** / MAE 0.9785、ridge 0.6313 / 0.9869。→ 去掉共享溶剂泄漏后误差并未变差，反而更好；说明 graph5 折的难度来自别的结构（成分簇），而不是共享溶剂本身。但 LOSO 的训练集包含同一对的另一溶剂 → 仍非独立来源验证。",
+ "- 局限：超参数先验固定（无嵌套调参）；无置信区间（E13）；仅 L0 特征；LOSO 的 n_scored=119 是逐对一次预测，不是独立重复。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -286,7 +296,11 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                  "B02": {"r2SCAN_vs_wB97X_TZVP_EA_MAE_eV": 0.1158, "pearson": 0.9089, "spearman": 0.4, "kendall_tau_b": 0.3333, "TZVPD_vs_TZVP_EA_MAE_eV": 0.0157},
                                  "B03": {"protocol_pairs": 10, "pairs_with_inversion": 9, "bare_vs_Li_complex_spearman": -1.0},
                                  "B04": {"mean_shift_eV": 0.1158, "sd_shift_eV": 0.0144, "MAE_before_eV": 0.1158, "MAE_after_constant_offset_eV": 0.0121},
-                                 "D01_D02": {"pairs": 124, "points": 5190, "dev_mean_reproduction_max_abs_diff": 5e-07, "median_MAD_molar_linear": 0.8083, "median_MAD_lichtenecker": 0.764, "median_MAD_looyenga": 0.6122}},
+                                 "D01_D02": {"pairs": 124, "points": 5190, "dev_mean_reproduction_max_abs_diff": 5e-07, "median_MAD_molar_linear": 0.8083, "median_MAD_lichtenecker": 0.764, "median_MAD_looyenga": 0.6122},
+                                 "E02_E03": {"reproduced_RCI10": {"ridge_a1_r2": 0.3064, "ridge_a1_mae": 1.2707, "elasticnet_r2": 0.3079, "elasticnet_mae": 1.2624, "mean_mae": 1.3651},
+                                              "graph5_best_mae": {"model": "huber", "feature_set": "L0a_endpoints", "mae": 1.0559, "r2": 0.3211},
+                                              "graph5_best_r2": {"model": "elasticnet_a0.03", "feature_set": "L0b_pure_component_extended", "r2": 0.489, "mae": 1.1597},
+                                              "loso_best": {"model": "elasticnet_a0.03", "feature_set": "L0b_pure_component_extended", "r2": 0.638, "mae": 0.9785}}},
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

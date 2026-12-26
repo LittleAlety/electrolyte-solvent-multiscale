@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 26
+    assert len(rows) >= 29
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 10 and st["wp_counts"]["IN_PROGRESS"] == 4 and st["wp_counts"]["PARTIAL"] == 3
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 11 and st["wp_counts"]["IN_PROGRESS"] == 4 and st["wp_counts"]["PARTIAL"] == 5
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -217,3 +217,24 @@ def test_d01_d02_pair_master_and_endpoints():
     assert len(end) == 124 and sum(1 for r in end if r["molar_linear_MAD"] != "") == 119
     # Lichtenecker and Looyenga medians must be below the molar-linear median on this panel
     assert e["looyenga_MAD"]["median"] < e["lichtenecker_MAD"]["median"] < e["molar_linear_MAD"]["median"]
+
+
+def test_e02_e03_baselines_reproduce_rci10_and_loso():
+    d = _j(OUT / "q4/E02_E03_SUMMARY.json")
+    rep = d["reproduction_of_RCI10"]
+    assert rep["ridge_a1"]["ours_r2"] == 0.3064 and rep["ridge_a1"]["ours_mae"] == 1.2707 and rep["ridge_a1"]["mae_abs_diff"] == 0.0
+    assert rep["elasticnet_a0.03"]["ours_r2"] == 0.3079 and rep["elasticnet_a0.03"]["ours_mae"] == 1.2624
+    assert rep["mean_baseline"]["ours_mae"] == 1.3651 and rep["mean_baseline"]["ours_r2"] == -0.0277
+    assert d["n_pairs"] == 119 and d["n_folds_graph"] == 5 and d["n_solvents_loso"] == 73  # 73 unique solvent InChIKeys across 119 pairs (37 is the DOI count)
+    best = d["best_graph5_by_mae"]
+    assert best["model"] == "huber" and best["feature_set"] == "L0a_endpoints" and best["mae"] == 1.0559 and best["r2"] == 0.3211
+    rows = _csv(OUT / "q4/E02_E03_BASELINES.csv")
+    g = {(r["feature_set"], r["model"], r["split"]): r for r in rows}
+    assert g[("L0a_endpoints", "zero_deviation_classical", "graph5")]["mae"] == "1.5431" and g[("L0a_endpoints", "zero_deviation_classical", "graph5")]["r2"] == "-0.3386"
+    assert g[("L0b_pure_component_extended", "elasticnet_a0.03", "graph5")]["r2"] == "0.489" and g[("L0b_pure_component_extended", "elasticnet_a0.03", "graph5")]["mae"] == "1.1597"
+    assert g[("L0b_pure_component_extended", "elasticnet_a0.03", "loso")]["r2"] == "0.638" and g[("L0b_pure_component_extended", "elasticnet_a0.03", "loso")]["mae"] == "0.9785"
+    assert g[("L0a_endpoints", "pls2", "graph5")]["r2"] == "0.3862"
+    assert len([r for r in rows if r["split"] == "graph5"]) == 24 and len([r for r in rows if r["split"] == "loso"]) == 12
+    cards = _j(OUT / "q4/E01_MODEL_CARDS.json")
+    assert len(cards["models"]) == 12 and "fit" in cards["interface"]
+    assert d["new_core_hours"] == 0.0

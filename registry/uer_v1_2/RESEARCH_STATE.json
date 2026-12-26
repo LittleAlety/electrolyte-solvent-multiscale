@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T13:13:56+08:00",
+  "generated_at": "2026-12-26T13:15:45+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,10 +8,10 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 10,
+    "DONE": 11,
     "IN_PROGRESS": 4,
-    "NOT_STARTED": 63,
-    "PARTIAL": 3
+    "NOT_STARTED": 60,
+    "PARTIAL": 5
   },
   "done_wps": [
     "V12-A01",
@@ -23,7 +23,8 @@
     "V12-B03",
     "V12-B04",
     "V12-C02",
-    "V12-D01"
+    "V12-D01",
+    "V12-E03"
   ],
   "in_progress_wps": [
     "V12-A04",
@@ -124,6 +125,33 @@
       "median_MAD_molar_linear": 0.8083,
       "median_MAD_lichtenecker": 0.764,
       "median_MAD_looyenga": 0.6122
+    },
+    "E02_E03": {
+      "reproduced_RCI10": {
+        "ridge_a1_r2": 0.3064,
+        "ridge_a1_mae": 1.2707,
+        "elasticnet_r2": 0.3079,
+        "elasticnet_mae": 1.2624,
+        "mean_mae": 1.3651
+      },
+      "graph5_best_mae": {
+        "model": "huber",
+        "feature_set": "L0a_endpoints",
+        "mae": 1.0559,
+        "r2": 0.3211
+      },
+      "graph5_best_r2": {
+        "model": "elasticnet_a0.03",
+        "feature_set": "L0b_pure_component_extended",
+        "r2": 0.489,
+        "mae": 1.1597
+      },
+      "loso_best": {
+        "model": "elasticnet_a0.03",
+        "feature_set": "L0b_pure_component_extended",
+        "r2": 0.638,
+        "mae": 0.9785
+      }
     }
   },
   "overall_scientific_status": {

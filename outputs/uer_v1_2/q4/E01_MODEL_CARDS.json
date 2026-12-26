@@ -1,0 +1,97 @@
+{
+  "schema": "uer.v1_2.e01_model_cards/1.0",
+  "interface": [
+    "fit",
+    "predict",
+    "estimate_cost",
+    "get_feature_provenance",
+    "save",
+    "load"
+  ],
+  "models": [
+    {
+      "name": "mean_baseline",
+      "class": "E02",
+      "description": "classical/empirical baseline: training mean",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "zero_deviation_classical",
+      "class": "E02",
+      "description": "classical mixing rules (molar linear, volume linear, Lichtenecker, Looyenga) predict zero pair-level deviation; identical predictor at pair level",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "ols",
+      "class": "E03",
+      "description": "OLS",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "ridge_a0.1",
+      "class": "E03",
+      "description": "Ridge alpha=0.1",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "ridge_a1",
+      "class": "E03",
+      "description": "Ridge alpha=1 (RCI10 reference)",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "ridge_a10",
+      "class": "E03",
+      "description": "Ridge alpha=10",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "elasticnet_a0.03",
+      "class": "E03",
+      "description": "ElasticNet alpha=0.03 l1=0.5 (RCI10 reference)",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "elasticnet_a0.1",
+      "class": "E03",
+      "description": "ElasticNet alpha=0.1 l1=0.5",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "pls2",
+      "class": "E03",
+      "description": "PLS 2 components",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "huber",
+      "class": "E03",
+      "description": "HuberRegressor",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "bayesian_ridge",
+      "class": "E03",
+      "description": "BayesianRidge",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    },
+    {
+      "name": "ard",
+      "class": "E03",
+      "description": "ARDRegression",
+      "cost_class": "zero_new_compute",
+      "feature_provenance": "design06 curves.csv pure-component descriptors; no mixture measurement in features"
+    }
+  ]
+}
