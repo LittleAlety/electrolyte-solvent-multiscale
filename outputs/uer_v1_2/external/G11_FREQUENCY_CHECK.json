@@ -1,0 +1,35 @@
+{
+  "schema": "uer.v1_2.g11_frequency_check/1.0",
+  "question": "does the 1 MHz measurement frequency of the G11 source (vs static eps in design06) threaten the G11 conclusion?",
+  "comparison": [
+    {
+      "solvent": "DMC",
+      "eps_1MHz_298K": 3.13,
+      "design06_static_eps_min": 3.131,
+      "design06_static_eps_max": 3.149,
+      "design06_static_eps_median": 3.141,
+      "n_design06_values": 5,
+      "within_design06_range": false
+    },
+    {
+      "solvent": "DEC",
+      "eps_1MHz_298K": 2.84,
+      "design06_static_eps_min": 2.834,
+      "design06_static_eps_max": 2.841,
+      "design06_static_eps_median": 2.837,
+      "n_design06_values": 5,
+      "within_design06_range": true
+    },
+    {
+      "solvent": "tetraglyme",
+      "eps_1MHz_298K": 7.79,
+      "design06_static_eps_min": 7.55,
+      "design06_static_eps_max": 8.04,
+      "design06_static_eps_median": 7.78,
+      "n_design06_values": 9,
+      "within_design06_range": true
+    }
+  ],
+  "verdict": "the 1 MHz pure-component values are essentially identical to the design06 static values: DEC 2.84 (design06 2.834-2.841) and tetraglyme 7.79 (7.55-8.04) fall inside the design06 range, and DMC 3.13 is 0.001 below its design06 minimum 3.131 (0.03% difference) -> the frequency difference is negligible for these low-loss liquids and does NOT explain the G11 result; the chemical nature of the external pairs (tetraglyme + carbonate) remains the relevant limitation",
+  "new_core_hours": 0.0
+}

@@ -72,6 +72,34 @@
 
 ---
 
+## 附录 U（单位尺度更正，Round 29–35）
+
+**背景**：design06 的纯组分摩尔体积 V_a/V_b 在不同论文之间混用了两种尺度（L/mol 与 cm³/mol；150 个（论文 × 组分）记录中 45 个在 cm³/mol 尺度，74 个溶剂中 19 个在不同论文里带有两种尺度）。该问题继承自上游数据摄入（design06 逐行复制 design04/design05 的体积列），并非 v1.2 引入。
+
+**判定**：用 **InChIKey 键控的结构推导摩尔质量**（RDKit MolWt，来自仓库 identity master + E07 的 PubChem 缓存）判定每条记录的单位分支（ρ·V 对 L/mol、ρ·V/1000 对 cm³/mol）。171 条记录全部有参照，**模糊 0 条**（相对误差 >5%），所选分支的相对误差中位数 **2.9×10⁻⁴**。
+
+**影响台账**（`outputs/uer_v1_2/q4/UNIT_ARTEFACT_CONSOLIDATED.csv`，127 行；其中 95 行有数值配对、**75 行变化、5 行符号翻转**）：
+
+| 条目 | 原值 | 单位修正后 |
+|---|---|---|
+| L0b−L0a R² 差距（Ridge） | 0.1729 | **0.0381** |
+| L0b−L0a R² 差距（ElasticNet） | 0.1811 | **0.0851** |
+| L0b−L0a R² 差距（Huber） | 0.1366 | **-0.0076**（符号翻转） |
+| L0b Huber 嵌套 CV R² | 0.4798 | 0.401 |
+| L0a Huber 嵌套 CV R² | 0.3212 | **0.392**（成为最佳嵌套模型） |
+| L0b LOFO（ridge）相对 MAE 改善 | -1.7113 | **-2.0586**（崩溃更严重） |
+| L0b 去 formamide（ridge） | 0.0996 | **0.0282**（跌破 10%） |
+| 摩尔体积块高于置换 p95？ | 否 | **是** |
+| GATE-4 的 C4（L0b ridge） | 通过 | **不通过** |
+
+**单位无关（结论不变）**：classical descriptors 0.4726；hbond-pair descriptors 0.4127；stratum 0.4398；eps-only base 0.3392；no model's relative MAE improvement passes a bootstrap CI in either variant。
+
+**必须重述的结论**：特征集优劣（L0b vs L0a）、模型优劣（Huber 在 L0a 还是 L0b）、鲁棒性四连击（LOFO / 去 formamide）、CI 排除集合、GATE-4 的 C4。
+
+**未闭合**：B005 —— 仓库内没有可用的逐组分独立参照（design04 源表的 `mw1/mw2` 在 2788 行中有 1264 行（45%）与 `ik_a/ik_b` **互换**，不能充当参照），真正核对**原始论文写明的摩尔体积**属外部工作。**因此所有“单位修正后”数字是候选而非定稿。**
+
+---
+
 ## 附录 V（外部数据评估，Round 37–48）
 
 **背景**：Round 37–48 把外部数据工作从「G01 源检索 + G02 回顾性 eps-only 评估」推进到**含摩尔体积的完整模型外部评估**，并暴露了模型的幅度失准问题。

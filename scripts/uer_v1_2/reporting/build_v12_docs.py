@@ -117,6 +117,7 @@ reg("V12-G10-10.1016-J.JCT.2003.11.007-MIXTURE", "G10 mixture rows of the densit
 reg("V12-G10-10.1016-J.JCT.2003.11.007-PURE", "G10 pure rows of the density-only carbonate+dodecane source", "outputs/uer_v1_2/external/G10_10.1016_j.jct.2003.11.007_PURE.csv", "csv", "g10_carbonate_sources.py")
 reg("V12-G11-EXTERNAL-TETRAGLYME-EVAL", "G11 external evaluation on tetraglyme + DMC/DEC (10 pair-temperature conditions)", "outputs/uer_v1_2/external/G11_EXTERNAL_TETRAGLYME_EVAL.csv", "csv", "g11_external_tetraglyme.py")
 reg("V12-G11-EXTERNAL-TETRAGLYME-EVAL", "G11 external tetraglyme evaluation summary JSON", "outputs/uer_v1_2/external/G11_EXTERNAL_TETRAGLYME_EVAL.json", "json", "g11_external_tetraglyme.py")
+reg("V12-G11-FREQUENCY-CHECK", "G11 frequency check: the 1 MHz pure eps values vs the design06 static ranges", "outputs/uer_v1_2/external/G11_FREQUENCY_CHECK.json", "json", "g11_external_tetraglyme.py")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -1024,6 +1025,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- → **没有任何冻结模型胜过“零偏差”基线（0.3295）**：观测 mean|dev| 只有 0.27–0.37（全部带符号为负，即 ε 低于体积分数线性参照），而模型预测的是 0.5–1.4 → **在高偏差为主的训练分布下学到的幅度对这类低偏差体系过大**，正是 G06/G07 诊断的“范围压缩/回归均值”在外的体现。",
  "- → 8 个模型中有 7 个优于训练均值基线（1.2136），但 **L0b SVR C=10（1.3750）反而比常数基线更差** → 多数模型仍携带**排序信息**，但其**幅度**对这类体系严重失准。",
  "- → 这是比 G04（酮+二醇）更贴近真实电解液化学的外部检验，且结论更不利：在**碳酸酯/甘醇醚**体系上模型输给了最简单的零偏差预测。",
+ "- **1 MHz 频率担忧已被界定**：该源纯组分 1 MHz 值（四甘醇 7.79、DMC 3.13、DEC 2.84 @298.15 K）与 design06 静态 ε 范围几乎相同（DEC 2.834–2.841、四甘醇 7.55–8.04 之内；DMC 3.13 比最小 3.131 仅低 0.001，即 0.03%）→ **频率差异不是 G11 结论的原因**；真正的限制是外部体系的化学类型（四甘醇+碳酸酯）。",
  "- **限制**：该源的 ε 在 1 MHz 下测得（非零频）；三个组分在 design06 中已出现（来自其他对），故这是**新体系**检验而非新组分检验；每条件 9–10 点；外部 V 用该论文自身密度、无单位歧义；n=10 个条件，几百分之几的差异不具统计意义；仍为回顾性（本轮才首次见到该源）。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------

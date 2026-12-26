@@ -34,8 +34,15 @@ ANNEX = ANNEX_MARK + """
 **对外部评估的诚实定位**：全部为**回顾性**（源在评估前才首次解析，非盲）；G11 的 ε 在 1 MHz 下测得（非零频）；外部集小（8 对 / 10 条件）；G04 组分（酮+二醇）不是典型电解液溶剂。**结论：模型可用于排序/相对判断并优于常数基线（G04），但在低偏差体系上幅度严重失准（G11 不如零偏差基线）；GATE-6 仍未通过，外部评估不能作为部署许可。**
 """
 def clean(text: str) -> str:
+    # remove ONLY this script's own annex (from its heading up to the next annex or the end of the file) so that
+    # other annexes (e.g. appendix U written by apply_unit_correction_to_docs.py) are preserved
     i = text.find(ANNEX_MARK)
-    if i >= 0: text = text[:i].rstrip() + "\n"
+    if i >= 0:
+        nxt = text.find("\n---\n\n## 附录 ", i + len(ANNEX_MARK))
+        if nxt >= 0:
+            text = text[:i] + text[nxt:]
+        else:
+            text = text[:i].rstrip() + "\n"
     # also drop a previously inserted point 8 (so re-running the script is idempotent)
     text = re.sub(r"\n8\. \*\*外部评估（G04–G11，回顾性）\*\*[^\n]*", "", text)
     return text
