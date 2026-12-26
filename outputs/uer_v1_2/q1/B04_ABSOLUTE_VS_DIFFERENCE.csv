@@ -1,0 +1,5 @@
+system,r2SCAN_EA_eV,wB97X_TZVP_EA_eV,difference_eV,residual_after_constant_offset_eV,abs_error_before_offset,abs_error_after_offset,ratio_surrogate_over_reference
+acetonitrile,1.4201,1.5504,0.1303,0.0145,0.1303,0.0145,0.916
+dmc,1.476,1.5834,0.1074,-0.0084,0.1074,0.0084,0.9322
+dme,1.4874,1.5874,0.1,-0.0158,0.1,0.0158,0.937
+ec,1.4693,1.5947,0.1254,0.0096,0.1254,0.0096,0.9214

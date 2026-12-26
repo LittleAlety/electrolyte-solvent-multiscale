@@ -1,0 +1,11 @@
+protocol_A,protocol_B,spearman,kendall_tau_b,top1_match,top2_overlap,pairwise_inversions,max_abs_rank_diff,ranking_A,ranking_B,max_abs_EA_diff_eV
+bare_adiabatic_r2scan3c_SMD_electronic,bare_adiabatic_highlevel_SMD_electronic,0.8,0.6667,True,2,1,1,acetonitrile>ec>dmc>dme,acetonitrile>ec>dme>dmc,0.4588
+bare_adiabatic_r2scan3c_SMD_electronic,bare_vertical_gas_r2scan3c,0.4,0.3333,False,1,2,2,acetonitrile>ec>dmc>dme,ec>dmc>acetonitrile>dme,3.7782
+bare_adiabatic_r2scan3c_SMD_electronic,Li_complex_vertical_r2scan3c_SMD_electronic,-1.0,-1.0,False,0,6,3,acetonitrile>ec>dmc>dme,dme>dmc>ec>acetonitrile,1.0524
+bare_adiabatic_r2scan3c_SMD_electronic,Li_complex_adiabatic_r2scan3c_SMD_electronic,-1.0,-1.0,False,0,6,3,acetonitrile>ec>dmc>dme,dme>dmc>ec>acetonitrile,1.0553
+bare_adiabatic_highlevel_SMD_electronic,bare_vertical_gas_r2scan3c,0.0,0.0,False,1,3,2,acetonitrile>ec>dme>dmc,ec>dmc>acetonitrile>dme,4.237
+bare_adiabatic_highlevel_SMD_electronic,Li_complex_vertical_r2scan3c_SMD_electronic,-0.8,-0.6667,False,0,5,3,acetonitrile>ec>dme>dmc,dme>dmc>ec>acetonitrile,0.7158
+bare_adiabatic_highlevel_SMD_electronic,Li_complex_adiabatic_r2scan3c_SMD_electronic,-0.8,-0.6667,False,0,5,3,acetonitrile>ec>dme>dmc,dme>dmc>ec>acetonitrile,0.7183
+bare_vertical_gas_r2scan3c,Li_complex_vertical_r2scan3c_SMD_electronic,-0.4,-0.3333,False,1,4,3,ec>dmc>acetonitrile>dme,dme>dmc>ec>acetonitrile,4.8306
+bare_vertical_gas_r2scan3c,Li_complex_adiabatic_r2scan3c_SMD_electronic,-0.4,-0.3333,False,1,4,3,ec>dmc>acetonitrile>dme,dme>dmc>ec>acetonitrile,4.8335
+Li_complex_vertical_r2scan3c_SMD_electronic,Li_complex_adiabatic_r2scan3c_SMD_electronic,1.0,1.0,True,2,0,0,dme>dmc>ec>acetonitrile,dme>dmc>ec>acetonitrile,0.0029

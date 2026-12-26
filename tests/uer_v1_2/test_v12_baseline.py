@@ -169,13 +169,51 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 18
+    assert len(rows) >= 26
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 6 and st["wp_counts"]["IN_PROGRESS"] == 4 and st["wp_counts"]["PARTIAL"] == 1
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 10 and st["wp_counts"]["IN_PROGRESS"] == 4 and st["wp_counts"]["PARTIAL"] == 3
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
+
+
+def test_b01_b04_method_boundary():
+    d = _j(OUT / "q1/B01_B04_SUMMARY.json")
+    b = d["B02"]
+    assert b["r2SCAN3c_vs_wB97X_TZVP_EA"]["MAE"] == 0.1158 and b["r2SCAN3c_vs_wB97X_TZVP_EA"]["bias"] == -0.1158
+    assert b["r2SCAN3c_vs_wB97X_TZVP_EA"]["max_abs"] == 0.1303 and b["r2SCAN3c_vs_wB97X_TZVP_EA"]["spearman_rank"] == 0.4
+    assert b["r2SCAN3c_vs_wB97X_TZVP_EA"]["kendall_tau_b"] == 0.3333
+    assert b["wB97X_TZVPD_vs_TZVP_EA"]["MAE"] == 0.0157 and b["wB97X_TZVPD_vs_TZVP_EA"]["spearman_rank"] == 1.0
+    assert b["li_spin_loewdin_r2SCAN_vs_wB97X_TZVP"]["MAE"] == 0.005
+    assert b["li_spin_loewdin_wB97X_TZVPD_vs_TZVP"]["MAE"] == 0.1055  # diffuse augmentation changes Li spin much more than EA
+    assert d["B01"]["aligned_rows"] == 12 and d["n_systems"] == 4
+    assert d["B03"]["n_pairs"] == 10 and d["B03"]["n_pairs_with_inversion"] == 9 and d["B03"]["min_spearman"] == -1.0
+    rows = _csv(OUT / "q1/B03_RANK_STABILITY.csv")
+    anti = [r for r in rows if r["spearman"] == "-1.0"]
+    assert len(anti) == 2 and all("bare_adiabatic_r2scan3c_SMD_electronic" in (r["protocol_A"] + r["protocol_B"]) for r in anti)
+    assert d["B04"]["mean_shift_wB97X_minus_r2SCAN_eV"] == 0.1158 and d["B04"]["sd_shift_eV"] == 0.0144
+    assert d["B04"]["MAE_before_offset_eV"] == 0.1158 and d["B04"]["MAE_after_constant_offset_eV"] == 0.0121
+    assert d["B04"]["pearson_r"] == 0.9089 and d["B04"]["spearman"] == 0.4
+    assert d["new_core_hours"] == 0.0
+
+
+def test_d01_d02_pair_master_and_endpoints():
+    d = _j(OUT / "q3/D01_D02_SUMMARY.json")
+    assert d["n_pairs"] == 124 and d["n_points_total"] == 5190 and d["n_pairs_with_L1"] == 9 and d["n_pairs_with_target"] == 119
+    rep = d["reproduction_of_RCI04_dev_mean"]
+    assert rep["max_abs_diff"] < 1e-6 and rep["n_pairs_matching_within_1e-5"] == 119
+    cd = rep["computed_distribution"]
+    assert abs(cd["min"] - 0.006774) < 1e-9 and abs(cd["median"] - 0.808311) < 1e-6 and abs(cd["max"] - 17.604289) < 1e-6 and cd["mean"] == 1.5431
+    e = d["nonideality_endpoint_distributions_119_pairs_with_target"]
+    assert e["molar_linear_MAD"]["median"] == 0.8083 and e["lichtenecker_MAD"]["median"] == 0.764 and e["looyenga_MAD"]["median"] == 0.6122
+    rows = _csv(OUT / "q3/D01_PAIR_MASTER.csv")
+    assert len(rows) == 124 and sum(1 for r in rows if r["L1_exchange"] == "yes") == 9
+    assert all(r["L2_trimer"] == "not_per_pair_in_v1_1_evidence" for r in rows)
+    end = _csv(OUT / "q3/D02_NONIDEALITY_ENDPOINTS.csv")
+    assert len(end) == 124 and sum(1 for r in end if r["molar_linear_MAD"] != "") == 119
+    # Lichtenecker and Looyenga medians must be below the molar-linear median on this panel
+    assert e["looyenga_MAD"]["median"] < e["lichtenecker_MAD"]["median"] < e["molar_linear_MAD"]["median"]

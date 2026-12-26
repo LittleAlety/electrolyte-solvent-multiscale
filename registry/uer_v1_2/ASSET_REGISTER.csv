@@ -5,7 +5,7 @@ V12-BASELINE-AUDIT,A01 baseline audit md,docs/uer_v1_2/01_BASELINE_AUDIT.md,md,a
 V12-BASELINE-DELTA-AUDIT,A01 baseline delta audit md,docs/uer_v1_2/audits/BASELINE_DELTA_AUDIT.md,md,a01_baseline_freeze.py,eb9ede7d487af62964c0ae2167a302eee7126bb4febd8f617ac3b308369f0b69,0.0,produced
 V12-RECOVERY-ACCEPTANCE,A02 RECOVERY acceptance RCI01-18,registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv,csv,a02_a03_acceptance_traceability.py,fdf208d0357a14da20816477823fbc7cdd7615db53c1e78b34a7d1161dd5f48a,0.0,produced
 V12-QUESTION-TRACEABILITY,A03 20-question traceability,docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv,csv,a02_a03_acceptance_traceability.py,212064a3bde0edd01146fca150ccc4b141d501340ad75d637f49260beb05fb16,0.0,produced
-V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,34c6ea9d5eb33afa61190beba8e1766717525d38e03bb7e732e0e3a1b21cc49a,0.0,produced
+V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,2c14e42dbead52e53c0dd7dfb3faf0ec1fed0dea1605031955474517854e68bd,0.0,produced
 V12-WP-DEPENDENCIES,A07 153-edge dependency DAG,registry/uer_v1_2/WP_DEPENDENCIES.csv,csv,build_wp_register.py,b0aa633171f0204684cfc2a2ca92577c102114c690c95d60a0295bce0757c6a9,0.0,produced
 V12-HYPOTHESIS-STATUS,A07 12 hypotheses,registry/uer_v1_2/HYPOTHESIS_STATUS.csv,csv,build_wp_register.py,7ddb9a86b0fc69017aa2ed84dada455afccfd2a3d3c6c6e949ba8f901eee9258,0.0,produced
 V12-GATE-STATUS,A07 gate status,registry/uer_v1_2/GATE_STATUS.csv,csv,build_wp_register.py,944bca5b3e54bdf064feb944a740fb6bafca914a5ad26442fedae0c0a301353b,0.0,produced
@@ -18,3 +18,11 @@ V12-C02-FOUR-POINT-CYCLE,C02 four-point cycle,outputs/uer_v1_2/q2/C02_FOUR_POINT
 V12-C02-FOUR-POINT-CYCLE-CSV,C02 four-point cycle csv,outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.csv,csv,c02_four_point_cycle.py,ba2ad88f6976b826a0ba63e09704f17108326172474aa12d53a911790ee2c476,0.0,produced
 V12-RUN-GUARD,A08 run guard,scripts/uer_v1_2/common/run_guard.py,code,hand-written,d534acc40574408c15c1568d7c9b4d86fa70ebfc70d0be0630d9942060565f8c,0.0,produced
 V12-C01-STATE-TRANSITION-TABLE,"C01 state transition table (first version, 19 state pairs)",outputs/uer_v1_2/q2/STATE_TRANSITION_TABLE.csv,csv,c01_state_table.py,5978f5495c75e20d4d542e4928b7e307e1499161736d0b361d156673c04f840e,0.0,produced
+V12-B01-METHOD-ALIGNMENT,B01 method alignment (4 complexes x 3 levels),outputs/uer_v1_2/q1/B01_METHOD_ALIGNMENT.csv,csv,b01_b04_method_boundary.py,b11e0a0b28b4bec268f0236b0f05c7356c8f2e4004fd11ac908c7f326d2983e6,0.0,produced
+V12-B02-SURROGATE-ACCURACY,"B02 surrogate accuracy (EA vertical, Li spin)",outputs/uer_v1_2/q1/B02_SURROGATE_ACCURACY.csv,csv,b01_b04_method_boundary.py,4f477c42468e29a48d2aa4d5ba7e1e73d8c5e8225ea4409c5e6110ae3a49d2c2,0.0,produced
+V12-B03-RANK-STABILITY,B03 rank stability across 5 protocol datasets,outputs/uer_v1_2/q1/B03_RANK_STABILITY.csv,csv,b01_b04_method_boundary.py,a38e7cc1df2a17d4ae0cf34f83637941630c8e4e0f6253927492045018680c9a,0.0,produced
+V12-B04-ABSOLUTE-VS-DIFFERENCE,B04 absolute vs difference separation,outputs/uer_v1_2/q1/B04_ABSOLUTE_VS_DIFFERENCE.csv,csv,b01_b04_method_boundary.py,6a094ecc6ae2bfc5dd181559d3ee1c8e417655e1feb57777c719638aa4874bb1,0.0,produced
+V12-B01-B04-SUMMARY,B01-B04 summary JSON,outputs/uer_v1_2/q1/B01_B04_SUMMARY.json,json,b01_b04_method_boundary.py,e44656b1ae4512253cfd07c7f98b1f3f6c69088651ff500b439ed58b75055a72,0.0,produced
+V12-D01-PAIR-MASTER,D01 124-pair master table,outputs/uer_v1_2/q3/D01_PAIR_MASTER.csv,csv,d01_d02_pair_master_endpoints.py,155f7a430f8822e15fe20b7cbd3531145caf2a969f58c09e2c61ce4cd5b17b13,0.0,produced
+V12-D02-NONIDEALITY-ENDPOINTS,D02 non-ideality endpoints,outputs/uer_v1_2/q3/D02_NONIDEALITY_ENDPOINTS.csv,csv,d01_d02_pair_master_endpoints.py,aace5685058e34a6c4703070997a624e71029a25ea523c9fe2ec03f1a796fd53,0.0,produced
+V12-D01-D02-SUMMARY,D01-D02 summary JSON,outputs/uer_v1_2/q3/D01_D02_SUMMARY.json,json,d01_d02_pair_master_endpoints.py,7955646d5765046f84a72469b63edf490ad922c7fad643f3dc2efeef436c6a6d,0.0,produced

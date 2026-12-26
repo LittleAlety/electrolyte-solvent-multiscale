@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T13:11:01+08:00",
+  "generated_at": "2026-12-26T13:13:56+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,10 +8,10 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 6,
+    "DONE": 10,
     "IN_PROGRESS": 4,
-    "NOT_STARTED": 69,
-    "PARTIAL": 1
+    "NOT_STARTED": 63,
+    "PARTIAL": 3
   },
   "done_wps": [
     "V12-A01",
@@ -19,7 +19,11 @@
     "V12-A03",
     "V12-A06",
     "V12-A08",
-    "V12-C02"
+    "V12-B01",
+    "V12-B03",
+    "V12-B04",
+    "V12-C02",
+    "V12-D01"
   ],
   "in_progress_wps": [
     "V12-A04",
@@ -94,6 +98,32 @@
       "solvents_in_multiple_folds": 37,
       "effective_n_icc_0.1": 96.7,
       "effective_n_icc_0.2": 81.4
+    },
+    "B02": {
+      "r2SCAN_vs_wB97X_TZVP_EA_MAE_eV": 0.1158,
+      "pearson": 0.9089,
+      "spearman": 0.4,
+      "kendall_tau_b": 0.3333,
+      "TZVPD_vs_TZVP_EA_MAE_eV": 0.0157
+    },
+    "B03": {
+      "protocol_pairs": 10,
+      "pairs_with_inversion": 9,
+      "bare_vs_Li_complex_spearman": -1.0
+    },
+    "B04": {
+      "mean_shift_eV": 0.1158,
+      "sd_shift_eV": 0.0144,
+      "MAE_before_eV": 0.1158,
+      "MAE_after_constant_offset_eV": 0.0121
+    },
+    "D01_D02": {
+      "pairs": 124,
+      "points": 5190,
+      "dev_mean_reproduction_max_abs_diff": 5e-07,
+      "median_MAD_molar_linear": 0.8083,
+      "median_MAD_lichtenecker": 0.764,
+      "median_MAD_looyenga": 0.6122
     }
   },
   "overall_scientific_status": {

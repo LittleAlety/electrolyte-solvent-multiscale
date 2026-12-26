@@ -1,0 +1,103 @@
+{
+  "schema": "uer.v1_2.b01_b04/1.0",
+  "generated_at": "2026-12-26T13:13:36+08:00",
+  "n_systems": 4,
+  "systems": [
+    "acetonitrile",
+    "dmc",
+    "dme",
+    "ec"
+  ],
+  "levels": [
+    "r2SCAN-3c/def2-mTZVPP",
+    "wB97X-D4/DEF2-TZVP",
+    "wB97X-D4/DEF2-TZVPD"
+  ],
+  "B01": {
+    "aligned_rows": 12,
+    "geometry": "vertical SP at frozen r2SCAN cation geometry for all 12 rows",
+    "state": "vertical radical SP",
+    "units": "eV"
+  },
+  "B02": {
+    "reference": "wB97X-D4/DEF2-TZVP",
+    "r2SCAN3c_vs_wB97X_TZVP_EA": {
+      "n": 4,
+      "MAE": 0.1158,
+      "bias": -0.1158,
+      "max_abs": 0.1303,
+      "RMSE": 0.1164,
+      "spearman_rank": 0.4,
+      "kendall_tau_b": 0.3333
+    },
+    "wB97X_TZVPD_vs_TZVP_EA": {
+      "n": 4,
+      "MAE": 0.0157,
+      "bias": 0.0157,
+      "max_abs": 0.0179,
+      "RMSE": 0.0158,
+      "spearman_rank": 1.0
+    },
+    "li_spin_loewdin_r2SCAN_vs_wB97X_TZVP": {
+      "n": 4,
+      "MAE": 0.005,
+      "bias": -0.005,
+      "max_abs": 0.0096,
+      "RMSE": 0.0059
+    },
+    "li_spin_loewdin_wB97X_TZVPD_vs_TZVP": {
+      "n": 4,
+      "MAE": 0.1055,
+      "bias": -0.1055,
+      "max_abs": 0.1327,
+      "RMSE": 0.115
+    },
+    "properties_covered": [
+      "EA_vertical (eV)",
+      "Li Loewdin/Mulliken spin fraction",
+      "electron localization label"
+    ],
+    "properties_not_yet_covered": [
+      "mu",
+      "alpha",
+      "HOMO",
+      "LUMO",
+      "gap",
+      "IP",
+      "oxidation free energy (not yet aligned across methods in a single frozen table)"
+    ]
+  },
+  "B03": {
+    "n_protocols": 5,
+    "n_solvents": 4,
+    "n_pairs": 10,
+    "min_spearman": -1.0,
+    "max_spearman": 1.0,
+    "n_pairs_with_inversion": 9,
+    "protocols": [
+      "bare_adiabatic_r2scan3c_SMD_electronic",
+      "bare_adiabatic_highlevel_SMD_electronic",
+      "bare_vertical_gas_r2scan3c",
+      "Li_complex_vertical_r2scan3c_SMD_electronic",
+      "Li_complex_adiabatic_r2scan3c_SMD_electronic"
+    ]
+  },
+  "B04": {
+    "mean_shift_wB97X_minus_r2SCAN_eV": 0.1158,
+    "sd_shift_eV": 0.0144,
+    "MAE_before_offset_eV": 0.1158,
+    "MAE_after_constant_offset_eV": 0.0121,
+    "pearson_r": 0.9089,
+    "spearman": 0.4,
+    "ranking_r2SCAN": "dme>dmc>ec>acetonitrile",
+    "ranking_wB97X_TZVP": "ec>dme>dmc>acetonitrile",
+    "note": "A constant mean shift does not change Pearson correlation or ranks; the residual spread of the shift is the part a constant calibration cannot remove."
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Only EA_vertical and Li spin/localization are aligned across methods here (4 systems x 3 levels); other properties (mu, alpha, HOMO/LUMO/gap, IP, oxidation free energy) are not yet in one frozen aligned table -> B02 partial.",
+    "All EA rows are vertical SP at frozen r2SCAN cation geometry; no adiabatic comparison across methods here.",
+    "n=4 systems: rank correlations (Spearman/Kendall) are descriptive only, with no statistical power; they are NOT a surrogate-certification result.",
+    "The five ranking protocols in EA_RANKING_COMPRESSION differ in state (bare vs Li-complex, vertical vs adiabatic, gas vs SMD) as well as method, so B03 differences mix protocol and method effects."
+  ]
+}

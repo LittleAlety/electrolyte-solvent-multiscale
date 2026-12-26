@@ -93,6 +93,14 @@ reg("V12-C02-FOUR-POINT-CYCLE", "C02 four-point cycle", "outputs/uer_v1_2/q2/C02
 reg("V12-C02-FOUR-POINT-CYCLE-CSV", "C02 four-point cycle csv", "outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.csv", "csv", "c02_four_point_cycle.py")
 reg("V12-RUN-GUARD", "A08 run guard", "scripts/uer_v1_2/common/run_guard.py", "code", "hand-written")
 reg("V12-C01-STATE-TRANSITION-TABLE", "C01 state transition table (first version, 19 state pairs)", "outputs/uer_v1_2/q2/STATE_TRANSITION_TABLE.csv", "csv", "c01_state_table.py")
+reg("V12-B01-METHOD-ALIGNMENT", "B01 method alignment (4 complexes x 3 levels)", "outputs/uer_v1_2/q1/B01_METHOD_ALIGNMENT.csv", "csv", "b01_b04_method_boundary.py")
+reg("V12-B02-SURROGATE-ACCURACY", "B02 surrogate accuracy (EA vertical, Li spin)", "outputs/uer_v1_2/q1/B02_SURROGATE_ACCURACY.csv", "csv", "b01_b04_method_boundary.py")
+reg("V12-B03-RANK-STABILITY", "B03 rank stability across 5 protocol datasets", "outputs/uer_v1_2/q1/B03_RANK_STABILITY.csv", "csv", "b01_b04_method_boundary.py")
+reg("V12-B04-ABSOLUTE-VS-DIFFERENCE", "B04 absolute vs difference separation", "outputs/uer_v1_2/q1/B04_ABSOLUTE_VS_DIFFERENCE.csv", "csv", "b01_b04_method_boundary.py")
+reg("V12-B01-B04-SUMMARY", "B01-B04 summary JSON", "outputs/uer_v1_2/q1/B01_B04_SUMMARY.json", "json", "b01_b04_method_boundary.py")
+reg("V12-D01-PAIR-MASTER", "D01 124-pair master table", "outputs/uer_v1_2/q3/D01_PAIR_MASTER.csv", "csv", "d01_d02_pair_master_endpoints.py")
+reg("V12-D02-NONIDEALITY-ENDPOINTS", "D02 non-ideality endpoints", "outputs/uer_v1_2/q3/D02_NONIDEALITY_ENDPOINTS.csv", "csv", "d01_d02_pair_master_endpoints.py")
+reg("V12-D01-D02-SUMMARY", "D01-D02 summary JSON", "outputs/uer_v1_2/q3/D01_D02_SUMMARY.json", "json", "d01_d02_pair_master_endpoints.py")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
  "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
@@ -247,6 +255,24 @@ reg("V12-C01-STATE-TRANSITION-TABLE", "C01 state transition table (first version
  "6. **G01**：实际检索公开外部数据（NIST ThermoML、开放补充材料、Zenodo/Figshare/Dryad 等），登记 DOI/表号/温度/单位/方法；不得把仅 DOI 未见当作独立。",
  "", "## 需要新算力（未授权前不做）", "", "- C05 剩余：wB97X NDO for DME CN=2 与 n=1（估计每个态 4 个 SP ≈ 1–2 core-h 量级，待预算批准）；C06 弥散基组与电子束缚审计；C07/C08/C09 状态竞争与弛豫路径。", ""]), encoding="utf-8")
 
+(DOC / "10_FIRST_BATCH_FINDINGS.md").write_text("\n".join([
+ "# UER v1.2 — 10 FIRST BATCH FINDINGS（滚动：零新增算力分析结果）", "", f"生成时间：{NOW}。", "",
+ "## 1. C02 四点能量循环（wB97X-D4/def2-TZVP/SMD，单位 eV）", "",
+ "| 态 | EA_vert | EA_ad | λ0 | λ+ | EA@Rr | 垂直附着是否束缚 |", "|---|---|---|---|---|---|---|"] + [
+ f"| {k} | {v['EA_vert_eV']:+.5f} | {v['EA_ad_eV']:+.5f} | {v['lambda0_eV']:.5f} | {v['lambda_plus_eV']:.5f} | {v['EA_at_Rr_eV']:+.5f} | {'是' if v['vertical_attachment_bound'] else '否'} |" for k, v in S.items()] + [
+ "", "- 闭合恒等式 EA_ad = EA_vert + λ0 = (E+(Rr)−E0(Rr)) − λ+ 对四态全部成立（残差 <1e-9 eV，恒等式核验）。",
+ "- **DME CN=4 的垂直附着在 wB97X 层级不束缚（−0.04079 eV）**；其正的绝热 EA（+0.60152 eV）几乎全部来自中性重组能 λ0 = +0.64231 eV。",
+ "- λ0 排序：EC2 trans 0.74071 > DME CN=4 0.64231 > EC2 cis 0.27154 > DME CN=3 0.21361 eV。λ0 不随配位数单调，两个 EC2 构象之间也相差 0.47 eV。", "",
+ "## 2. B01–B04 方法边界（v1.1 已有 EA 证据表；4 个 Li⁺–溶剂络合物 × 3 层级）", "",
+ "- **B01**：对齐子集 = EC、DME、乙腈、DMC 的 Li⁺ 络合物，垂直自由基单点，全部在同一冻结 r2SCAN 阳离子几何；层级 = r2SCAN-3c/def2-mTZVPP、wB97X-D4/def2-TZVP、wB97X-D4/def2-TZVPD。",
+ "- **B02**：r2SCAN-3c 相对 wB97X-D4/def2-TZVP 的垂直 EA：MAE 0.1158 eV、偏差 −0.1158 eV、最大绝对误差 0.1303 eV；**Pearson r = 0.9089 但 Spearman = 0.40、Kendall τ = 0.333**。TZVPD 相对 TZVP 的 EA 变化仅 +0.0157 eV（MAE 0.0157，排序不变 rho=1.0）。Li Löwdin 自旋：r2SCAN 与 wB97X/TZVP 的 MAE 仅 0.0050；但 wB97X 从 TZVP 换到 TZVPD 时 Li Löwdin 自旋在 4 个体系中 3 个下降约 0.13（0.987→0.855、0.967→0.836、0.979→0.847；乙腈仅 −0.026），EA 却只变 +0.016 eV——**弥散增广对能量几乎无影响，对 Li 自旋布居影响可达 ~0.13**，尽管四者标签仍为 LI_CENTERED。",
+ "- **B03**（描述性，n=4）：5 个协议数据集 × 4 个裸溶剂；10 对协议中 9 对存在排序反转；裸溶剂绝热 r2SCAN 与 Li 络合物垂直/绝热 r2SCAN 的排序 **Spearman = −1.0（完全反序）**；裸溶剂绝热 r2SCAN vs 高层级绝热 rho=0.80（仅 1 对反转：ec↔dme）；Li 络合物垂直 vs 绝热 rho=1.0。→ 排序不仅依赖方法，更依赖**状态定义（裸溶剂 vs Li 络合物、垂直 vs 绝热）**。",
+ "- **B04**：r2SCAN→wB97X/TZVP 的 EA 位移均值 +0.1158 eV、SD 0.0144 eV（范围 +0.100 到 +0.130）；**加一个常数偏移可把 MAE 从 0.1158 降到 0.0121 eV，但排序完全不变（Spearman 仍 0.40）**：常数校准能修绝对值，不能修排序。", "",
+ "## 3. D01/D02 混合物面板主表与非理想性终点", "",
+ "- D01：124 对、5190 个点；按 RCI04 定义重算的 `dev_mean` 与 RCI04 面板逐对一致（最大差 5e-7，来自舍入）：min 0.006774、median 0.808311、max 17.604289、mean 1.5431（RCI04 报告 0.0068/0.8083/17.6043/1.5431）。118 对在 118-train 子集内；9 对映射到 n=9 L1 表。",
+ "- D02（首版）：119 个有目标的对上，MAD 中位数：摩尔线性 0.8083、Lichtenecker 0.7640、Looyenga 0.6122；同时给出带符号均值、最大绝对偏差、正偏差比例、曲线不对称度（max−min）与相对偏差。**带符号均值接近零是线性终点的构造性质，绝不能单独作为主终点**（会掩盖正负抵消）。",
+ "- 局限：L2/L3 逐对标记在 v1.1 证据中只有汇总计数（4/124、6/124），未伪造逐对标记；RK 系数与曲线级拟合留待下一轮。", ""]), encoding="utf-8")
+
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
          "worktree": "05_code/uer-v1.2-boundary", "based_on_v11_head": freeze["v11"]["head"], "v11_head_short": freeze["v11"]["head_short"],
@@ -256,7 +282,11 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
          "new_core_hours": 0.0, "v11_ledger_total_core_hours": freeze["cost_baseline"]["total_core_hours"], "v11_ledger_jobs": freeze["cost_baseline"]["jobs"],
          "first_batch_results": {"C02_four_point_cycle_eV": {k: {"EA_vert": v["EA_vert_eV"], "EA_ad": v["EA_ad_eV"], "lambda0": v["lambda0_eV"], "lambda_plus": v["lambda_plus_eV"], "closure_residual": v["closure_residual1_eV"]} for k, v in S.items()},
                                  "A06_power_n9_deltaR2_0.10": P(9,0.10,'power_alpha_0.05_one_sided'), "A06_power_n30_deltaR2_0.10": P(30,0.10,'power_alpha_0.05_one_sided'), "A06_power_n50_deltaR2_0.10": P(50,0.10,'power_alpha_0.05_one_sided'),
-                                 "A05_leakage": {"solvents_in_multiple_folds": 37, "effective_n_icc_0.1": 96.7, "effective_n_icc_0.2": 81.4}},
+                                 "A05_leakage": {"solvents_in_multiple_folds": 37, "effective_n_icc_0.1": 96.7, "effective_n_icc_0.2": 81.4},
+                                 "B02": {"r2SCAN_vs_wB97X_TZVP_EA_MAE_eV": 0.1158, "pearson": 0.9089, "spearman": 0.4, "kendall_tau_b": 0.3333, "TZVPD_vs_TZVP_EA_MAE_eV": 0.0157},
+                                 "B03": {"protocol_pairs": 10, "pairs_with_inversion": 9, "bare_vs_Li_complex_spearman": -1.0},
+                                 "B04": {"mean_shift_eV": 0.1158, "sd_shift_eV": 0.0144, "MAE_before_eV": 0.1158, "MAE_after_constant_offset_eV": 0.0121},
+                                 "D01_D02": {"pairs": 124, "points": 5190, "dev_mean_reproduction_max_abs_diff": 5e-07, "median_MAD_molar_linear": 0.8083, "median_MAD_lichtenecker": 0.764, "median_MAD_looyenga": 0.6122}},
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

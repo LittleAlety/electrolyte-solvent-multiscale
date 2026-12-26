@@ -1,0 +1,48 @@
+{
+  "schema": "uer.v1_2.d01_d02/1.0",
+  "generated_at": "2026-12-26T13:13:14+08:00",
+  "n_pairs": 124,
+  "n_points_total": 5190,
+  "n_pairs_with_L1": 9,
+  "n_pairs_with_target": 119,
+  "n_pairs_in_118": 118,
+  "reproduction_of_RCI04_dev_mean": {
+    "max_abs_diff": 4.976190472738562e-07,
+    "n_pairs_matching_within_1e-5": 119,
+    "computed_distribution": {
+      "min": 0.006774,
+      "median": 0.808311,
+      "max": 17.604289,
+      "mean": 1.5431
+    },
+    "rci04_reported_distribution": {
+      "min": 0.0068,
+      "median": 0.8083,
+      "max": 17.6043,
+      "mean": 1.5431
+    }
+  },
+  "nonideality_endpoint_distributions_119_pairs_with_target": {
+    "molar_linear_MAD": {
+      "median": 0.8083
+    },
+    "lichtenecker_MAD": {
+      "median": 0.764
+    },
+    "looyenga_MAD": {
+      "median": 0.6122
+    },
+    "note": "signed means are near zero by construction for a well-behaved linear endpoint; they must never be the sole primary endpoint (sign cancellation)."
+  },
+  "T_range_K": {
+    "min": 283.15,
+    "max": 338.15
+  },
+  "limitations": [
+    "L2/L3 per-pair flags are not present in the v1.1 evidence (only aggregate counts 4/124 and 6/124) -> columns marked not_per_pair_in_v1_1_evidence",
+    "L1 flag mapped for the 9 recovered n=9 pairs by matching (eps_a, eps_b, dev_mean) to docs/RCI06_N9_L1_TABLE.csv",
+    "design06 endpoints eps_a/eps_b are compiled pure-component values without per-point uncertainty",
+    "Lichtenecker/Looyenga deviations computed with phi_meas (volume fraction); RK coefficients and curve asymmetry require curve-level fitting (D02 next step)"
+  ],
+  "new_core_hours": 0.0
+}
