@@ -103,6 +103,9 @@ reg("V12-G07-RECALIBRATION-CV", "G07 out-of-fold recalibration CV (identity / li
 reg("V12-G07-RECALIBRATION-CV", "G07 recalibration CV summary (MAE, slopes, out-of-fold bins)", "outputs/uer_v1_2/q4/G07_RECALIBRATION_CV.json", "json", "g07_recalibration_cv.py")
 reg("V12-G08-EXTERNAL-RECALIBRATED", "G08 external predictions with and without recalibration", "outputs/uer_v1_2/external/G08_EXTERNAL_RECALIBRATED.csv", "csv", "g08_external_recalibrated.py")
 reg("V12-G08-EXTERNAL-RECALIBRATED", "G08 external recalibration summary JSON", "outputs/uer_v1_2/external/G08_EXTERNAL_RECALIBRATED.json", "json", "g08_external_recalibrated.py")
+reg("V12-G09-EXTERNAL-L0B-FULL", "G09 external L0b evaluation with the full RDKit descriptor block", "outputs/uer_v1_2/external/G09_EXTERNAL_L0B_FULL.csv", "csv", "g09_external_l0b_full_descriptors.py")
+reg("V12-G09-EXTERNAL-L0B-FULL", "G09 external L0b full-descriptor summary JSON", "outputs/uer_v1_2/external/G09_EXTERNAL_L0B_FULL.json", "json", "g09_external_l0b_full_descriptors.py")
+reg("V12-G09-EXTERNAL-SOLVENT-DESCRIPTORS", "G09 RDKit descriptors of the 7 external solvents (from the source InChI)", "outputs/uer_v1_2/external/G09_EXTERNAL_SOLVENT_DESCRIPTORS.csv", "csv", "g09_external_l0b_full_descriptors.py")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -387,6 +390,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "52. **外部高估被归因为回归均值效应而非分布外失效（G05）**：外部 regime 与训练分布几乎同分布（点级 |dev| 中位数 0.5141 vs 0.5081；对级 mean|dev| 范围 0.2646–1.0110 完全落在训练 0.0068–17.6043 内），故“分布外”解释被排除；在 design06 自身 87 个低偏差对（真实均值 0.6225）上，冻结模型样本内**平均**高估 +0.1072 至 +0.3631（相对 +17.2% 至 +56.9%；逐对为 59 对高估、28 对低估，高估的是整体水平而非每一对），而常数训练均值基线高估 +147.9% → 高估是“高偏差为主的训练分布”带来的系统性上偏（回归均值），模型在两个 regime 下都优于常数基线，但**不能把模型给出的偏差幅度当作可信的偏差估计**（直接关系 GATE-6）；限制：低偏差子集只是外部体系的代理、使用样本内预测、外部集仅 8 对。",
  "53. **对称性检验证明这是“对训练均值的幅度压缩”而非单边偏差（G06）**：在全部 119 个 design06 训练对上分箱，所有模型在最低箱（真实 0.2641）高估 +0.15 至 +0.36（SVR 在 0.5–1.5 箱几乎无偏 −0.0129）、在最高两箱（真实 7.091 / 15.9595）低估 −2.3 至 −6.3，预测对真实的斜率仅 0.6003（ridge_a1）/ 0.7351（SVR）/ 0.6569（huber，shipped）/ 0.6097（huber，修正后），而常数基线为 0.0；因此 G04 的外部高估被完全解释（外部体系真实偏差偏小，正落在压缩的高估区）；且模型在 6 个箱中的 5 个箱 |偏差| 小于常数基线（ridge_a1 与 huber 为 6/6；SVR 在 1.5–3 箱例外：0.565 > 0.500；最高箱 5.82 vs 14.42），排序远胜（Pearson r 0.78–0.90）→ **模型可用于排序/相对判断，但偏差幅度不可直接当作可信估计**（GATE-6 相关）；限制：样本内预测、最高两箱仅 5 对、外部集仅 8 对无法分箱。",
  "54. **再标定不是“幅度问题”的通用修复（G07+G08）**：分组交叉验证下外折的“预测对真实”斜率约为 1.0（huber L0b 1.0107、ridge_a1 L0a 0.9831、修正后 huber 0.9668），说明 G06 样本内测到的 0.60–0.74 **有一部分是样本内假象**；但低端高估在外折依然存在（最低两箱 +0.17 至 +0.40），高端低估更糟（huber >10 箱 −8.2）；保序再标定降低线性模型的外折 MAE（huber 1.0828→0.9948、ridge_a1 1.2707→1.1069），但对 SVR 无效（1.1261→1.1456）；线性再标定对谁都无效（SVR 1.1261→1.1738）。外部集上：线性再标定对**每个**模型都变差（L0a SVR 0.3763→0.8039），保序再标定帮到线性模型（修正后 huber 0.4634→0.3245、ridge_a1 0.9126→0.4924）但**让最好的模型变差**（L0a SVR 0.3763→0.4003）；外部仅 8 对，差异不具统计意义 → 结论：模型可用于排序，但其偏差幅度在两个 regime 下都需额外验证才可引用（GATE-6 仍未通过）。",
+ "55. **补全外部溶剂的 RDKit 描述符块后 L0b 结果逐模型改变，G04 的 L0b 数字（eps+V + 中位数插补）作废（G09）**：7 个外部溶剂的 MW/TPSA/HBD/HBA/LogP 全部由源 InChI 经 RDKit 算出，dipole_product 置 0（训练对中仅 20.2% 非零）。L0b（单位修正后体积，8 对）MAE：ridge_a1 0.8435→0.5772、elasticnet 0.6397→0.6099、huber 0.4634→**0.6144（变差）**、SVR C=10 0.4060→**0.3622（最佳，优于 L0a SVR 0.4802）**；基线为训练均值 0.7368、零偏差 0.8063 → 补全描述符后最佳外部模型是 L0b SVR C=10（MAE 0.3622、偏差 +0.2641），仍优于基线但仍高估；外部仅 8 对、stratum 全 0、dipole 置 0，差异不具统计意义。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -895,7 +899,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- → **修正后的真实图景与 round 38 的结论相反**：外部体系的 mean abs dev 只有 0.32–1.32（不是 3.7–11.3），冻结模型**高估**（偏差 +0.23 至 +0.91），最佳模型 L0a SVR 的 MAE 0.3763 **优于**两个常数基线（训练均值 0.7368、零偏差 0.8063）。",
  "- → **“量化迁移失败”的说法不成立**：模型在**弱非理想**的酮+二醇体系上可用（优于常数基线约 2 倍）；真正的问题是这些体系的偏差幅度比 design06 面板小一个量级（0.3–1.3 vs 0–17.6），模型按训练分布给出 1–2 的预测，因而**相对高估**——这是**标定/幅度**问题，不是符号或排序问题。",
  "- → **单位修正改变了模型排序**：shipped 体积下 L0a SVR 0.3763 最佳，修正后 L0b Huber 0.4634 最佳、L0a SVR 0.4802 —— 与前几轮“单位修正会改排序”的总体图景一致，但此处幅度影响只有 0.1 量级。",
- "- **诚实限制**：**回顾性**评估（该源在 round 37 才首次抓到并解析，不构成盲测）；外部组分（酮+二醇）不是典型电解液溶剂，且基本在 design06 组分池之外；L0b 的 RDKit 描述符块对这批溶剂不可得（源表无 SMILES）→ L0b 数字实为 eps+V，描述符块由管线内中位数插补；全部体系在 298.15 K；外部目标用论文自身的纯组分摩尔体积定义参照线，与 design06 的目标定义内部一致但不完全相同；仅 8 对、样本很小。",
+ "- **诚实限制**：**回顾性**评估（该源在 round 37 才首次抓到并解析，不构成盲测）；外部组分（酮+二醇）不是典型电解液溶剂，且基本在 design06 组分池之外；L0b 的 RDKit 描述符块对这批溶剂不可得（源表无 SMILES）→ L0b 数字实为 eps+V，描述符块由管线内中位数插补；**这些 L0b 数字已被 §33（G09，补全描述符块后重跑）取代**；全部体系在 298.15 K；外部目标用论文自身的纯组分摩尔体积定义参照线，与 design06 的目标定义内部一致但不完全相同；仅 8 对、样本很小。",
  "- **过程教训（已记入负结果）**：把 ThermoML 的摩尔分数变量当成“组分 A 的分数”会让外部目标放大约一个量级并把结论从“可用”翻成“失败”——外部数据解析必须先用端点自洽性检查（x=0 时 ε 应等于 ε_A）验证组合约定。",
  "",
  "## 30. G05：把“外部高估”归因清楚——**不是分布外失效，而是回归均值（regression to the mean）的内在高估偏置**", "",
@@ -953,7 +957,26 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "| L0a ridge_a1（shipped） | 0.9126 | 1.0552 ✗ | **0.4924 ✓** | 0.7368 |", "",
  "→ **再标定不是通用解**：线性再标定对**每个**模型都让外部预测明显变差（外折斜率≈1，线性映射反而放大了低端高估）；保序再标定**帮到线性模型**（huber 修正后 0.4634→0.3245、ridge_a1 0.9126→0.4924），对 huber（shipped）中性，但**让最好的模型 L0a SVR 变差**（0.3763→0.4003）。且外部只有 8 对，几百分之几的差异**不具统计意义**。",
  "- **诚实结论**：事后校准**不能**作为“幅度问题”的通用修复；模型**可用于排序**，但其**偏差幅度**在两个 regime 下都需要额外验证才可引用。",
- "- **限制**：再标定器只由约 90–100 对拟合，斜率估计噪声大；保序回归在训练预测范围外只能裁剪，而外部预测（约 1–2）恰好位于 design06 预测范围的**低端**、即约束最弱处；再标定是事后映射，**不创造特征里没有的信息**，也不解决特征内部的单位尺度假象；本轮未用任何外部数据拟合任何东西。", ""]), encoding="utf-8")
+ "- **限制**：再标定器只由约 90–100 对拟合，斜率估计噪声大；保序回归在训练预测范围外只能裁剪，而外部预测（约 1–2）恰好位于 design06 预测范围的**低端**、即约束最弱处；再标定是事后映射，**不创造特征里没有的信息**，也不解决特征内部的单位尺度假象；本轮未用任何外部数据拟合任何东西。",
+ "",
+ "## 33. G09：给外部溶剂补上真实 RDKit 描述符块后重跑 L0b——**G04 的 L0b 数字必须作废（当时是 eps+V + 中位数插补）**", "",
+ "G04 里 L0b 的 RDKit 描述符块对 7 个外部溶剂不可得，被中位数插补，所以那些数字其实是“eps+V + 伪描述符”。本轮从 ThermoML 化合物记录自带的 InChI 用 RDKit 算出 MW / TPSA / HBD / HBA / LogP（7 个溶剂全部成功），并按 design05 的定义补齐 E03 块（MW_mean/diff、TPSA_mean/diff、HBD_mean、HBA_mean、LogP_mean、hb_complement、dipole_product）：", "",
+ "| 溶剂 | MW | TPSA | HBD | HBA | LogP |", "|---|---|---|---|---|---|",
+ "| 环己酮 | 98.14 | 17.07 | 0 | 1 | 1.52 |",
+ "| 异佛尔酮 | 138.21 | 17.07 | 0 | 1 | 2.32 |",
+ "| 1,2-乙二醇 | 62.07 | 40.46 | 2 | 2 | −1.03 |",
+ "| 1,3-丙二醇 | 76.09 | 40.46 | 2 | 2 | −0.64 |",
+ "| 1,4-丁二醇 | 90.12 | 40.46 | 2 | 2 | −0.25 |",
+ "| 1,5-戊二醇 | 104.15 | 40.46 | 2 | 2 | 0.14 |",
+ "| 环己烷 | 84.16 | 0.00 | 0 | 0 | 2.34 |", "",
+ "| 模型（单位修正后体积，8 对） | L0b 完整描述符块 MAE | L0b 中位数插补（G04 原值） | L0a 参照 MAE |", "|---|---|---|---|",
+ "| ridge_a1 | **0.5772** | 0.8435 | 0.9324 |",
+ "| elasticnet_a0.03 | **0.6099** | 0.6397 | 0.9037 |",
+ "| huber | **0.6144** | 0.4634 | 0.6678 |",
+ "| svr_C10 | **0.3622（最佳）** | 0.4060 | 0.4802 |", "",
+ "- 基线：训练均值常数 0.7368、零偏差 0.8063。",
+ "- → **补全描述符块后 L0b 的结果逐模型变化**：ridge_a1 0.8435→0.5772（大幅改善）、SVR 0.4060→0.3622（改善，**成为整体最佳，且优于 L0a SVR 0.4802**）、elasticnet 0.6397→0.6099（略好）、huber 0.4634→0.6144（**变差**）。→ G04 的 L0b 数字**不得再被当作 L0b 的真实表现**；补全后最佳外部模型为 **L0b SVR C=10，MAE 0.3622、偏差 +0.2641**，仍优于两个基线（0.7368 / 0.8063）但仍高估。",
+ "- **限制**：dipole_product 置 0（GFN2 电子偶极对这批溶剂不可得；design06 训练对中仅 20.2% 有非零 dipole_product，故与多数模式一致）；stratum 哑变量全 0 并由中位数插补；只跑了单位修正后（L/mol）体积（外部源只有一套内部一致的摩尔体积，不存在“shipped-scale”对应物）；外部仅 8 对，几百分之几的差异不具统计意义；描述符来自 ThermoML 自带的 InChI，不是新的结构查询。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -1132,8 +1155,15 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                                       "observed_mean_abs_dev_range": [0.3175, 1.3228], "observed_mean_signed_dev_range": [-1.3228, 0.0928], "n_pairs_signed_dev_negative": 7, "n_pairs_signed_dev_positive": 1,
                                                                                       "baselines": {"zero_deviation_mae": 0.8063, "design06_training_mean_mae": 0.7368},
                                                                                       "models_mae": {"shipped|L0a|svr_C10": 0.3763, "shipped|L0b|svr_C10": 0.3888, "resolved|L0b|svr_C10": 0.406, "resolved|L0b|huber": 0.4634, "resolved|L0a|svr_C10": 0.4802, "shipped|L0a|huber": 0.5304, "resolved|L0b|elasticnet_a0.03": 0.6397, "resolved|L0b|ridge_a1": 0.8435, "shipped|L0a|ridge_a1": 0.9126},
-                                                                                      "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively",
+                                                                                      "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively. NOTE: the L0b numbers in this block used a MEDIAN-IMPUTED descriptor block (RDKit descriptors were unavailable for these solvents) and are superseded by G09, where the real block gives L0b ridge_a1 0.5772, elasticnet 0.6099, huber 0.6144, SVR C=10 0.3622 (the best external model overall)",
                                                                                       "new_core_hours": 0.0},
+"G09_external_l0b_full": {"question": "does giving the external solvents a real RDKit descriptor block (instead of the median imputation used in G04) change the L0b external result?",
+                                                                                     "solvents": {"with_descriptors": 7, "source": "InChI given in the ThermoML compound records -> RDKit (MolWt, TPSA, HBD, HBA, MolLogP)", "dipole_product": "set to 0 (GFN2 electronic dipole not available; only 20.2% of the design06 training pairs have a nonzero dipole_product)"},
+                                                                                     "l0b_resolved_mae": {"ridge_a1": {"with_full_block": 0.5772, "with_imputed_block_g04": 0.8435}, "elasticnet_a0.03": {"with_full_block": 0.6099, "with_imputed_block_g04": 0.6397}, "huber": {"with_full_block": 0.6144, "with_imputed_block_g04": 0.4634}, "svr_C10": {"with_full_block": 0.3622, "with_imputed_block_g04": 0.406}},
+                                                                                     "l0a_reference_mae": {"ridge_a1": 0.9324, "elasticnet_a0.03": 0.9037, "huber": 0.6678, "svr_C10": 0.4802},
+                                                                                     "baselines": {"constant_training_mean": 0.7368, "zero_deviation": 0.8063},
+                                                                                     "verdict": "with the real descriptor block the L0b models change model by model: ridge_a1 0.8435 -> 0.5772 (big improvement), svr_C10 0.406 -> 0.3622 (improvement; now the best model overall and better than L0a SVR 0.4802), elasticnet 0.6397 -> 0.6099 (slight improvement), huber 0.4634 -> 0.6144 (WORSE) -> the G04 L0b numbers were eps+V-only and must not be read as L0b's real performance; with descriptors the best external model is L0b SVR C=10 at MAE 0.3622 (bias +0.2641), still beating both baselines (0.7368 / 0.8063) but still over-predicting",
+                                                                                     "new_core_hours": 0.0},
 "G07_recalibration": {"question": "can a post-hoc recalibration repair the G06 compression without destroying the ranking?",
                                                                                      "design": {"outer": "frozen design06 graph5 folds (grouped by component), 5 folds", "recalibrators": ["identity", "linear", "isotonic"],
                                                                                                 "leakage_control": "the recalibrator is fitted on the TRAINING fold predictions only", "pairs": 119},

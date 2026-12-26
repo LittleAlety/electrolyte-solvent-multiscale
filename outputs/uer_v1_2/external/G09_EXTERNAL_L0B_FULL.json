@@ -1,0 +1,140 @@
+{
+  "schema": "uer.v1_2.g09_external_l0b_full/1.0",
+  "generated_at": "2026-12-26T21:18:55+08:00",
+  "question": "does giving the external solvents a real RDKit descriptor block (instead of medians) change the L0b external result?",
+  "solvent_descriptors": [
+    {
+      "reg": 1,
+      "name": "cyclohexanone",
+      "inchikey": "JHIVVAPYMSGYDF-UHFFFAOYSA-N",
+      "MW": 98.145,
+      "TPSA": 17.07,
+      "HBD": 0.0,
+      "HBA": 1.0,
+      "LogP": 1.5196
+    },
+    {
+      "reg": 2,
+      "name": "3,5,5-trimethyl-2-cyclohexen-1-one",
+      "inchikey": "HJOVHMDZYOCNQW-UHFFFAOYSA-N",
+      "MW": 138.21,
+      "TPSA": 17.07,
+      "HBD": 0.0,
+      "HBA": 1.0,
+      "LogP": 2.3218000000000005
+    },
+    {
+      "reg": 3,
+      "name": "1,2-ethanediol",
+      "inchikey": "LYCAIKOWRPUZTN-UHFFFAOYSA-N",
+      "MW": 62.068000000000005,
+      "TPSA": 40.46,
+      "HBD": 2.0,
+      "HBA": 2.0,
+      "LogP": -1.029
+    },
+    {
+      "reg": 4,
+      "name": "propan-1,3-diol",
+      "inchikey": "YPFDHNVEDLHUCE-UHFFFAOYSA-N",
+      "MW": 76.095,
+      "TPSA": 40.46,
+      "HBD": 2.0,
+      "HBA": 2.0,
+      "LogP": -0.6389
+    },
+    {
+      "reg": 5,
+      "name": "1,4-butanediol",
+      "inchikey": "WERYXYBDKMZEQL-UHFFFAOYSA-N",
+      "MW": 90.12199999999999,
+      "TPSA": 40.46,
+      "HBD": 2.0,
+      "HBA": 2.0,
+      "LogP": -0.24880000000000002
+    },
+    {
+      "reg": 6,
+      "name": "1,5-pentanediol",
+      "inchikey": "ALQSHHUCVQOPAS-UHFFFAOYSA-N",
+      "MW": 104.14899999999999,
+      "TPSA": 40.46,
+      "HBD": 2.0,
+      "HBA": 2.0,
+      "LogP": 0.1413000000000001
+    },
+    {
+      "reg": 7,
+      "name": "cyclohexane",
+      "inchikey": "XDTMQSROBMDMFD-UHFFFAOYSA-N",
+      "MW": 84.162,
+      "TPSA": 0.0,
+      "HBD": 0.0,
+      "HBA": 0.0,
+      "LogP": 2.3406000000000002
+    }
+  ],
+  "n_pairs": 8,
+  "models_resolved": {
+    "L0b|ridge_a1": {
+      "mae": 0.5772,
+      "bias": 0.5452,
+      "rmse": 0.7744
+    },
+    "L0b|elasticnet_a0.03": {
+      "mae": 0.6099,
+      "bias": 0.4898,
+      "rmse": 0.7819
+    },
+    "L0b|huber": {
+      "mae": 0.6144,
+      "bias": 0.5983,
+      "rmse": 0.7747
+    },
+    "L0b|svr_C10": {
+      "mae": 0.3622,
+      "bias": 0.2641,
+      "rmse": 0.4339
+    }
+  },
+  "l0a_reference": {
+    "L0a|ridge_a1": {
+      "mae": 0.9324,
+      "bias": 0.9324,
+      "rmse": 1.202
+    },
+    "L0a|elasticnet_a0.03": {
+      "mae": 0.9037,
+      "bias": 0.9037,
+      "rmse": 1.1556
+    },
+    "L0a|huber": {
+      "mae": 0.6678,
+      "bias": 0.5441,
+      "rmse": 0.8594
+    },
+    "L0a|svr_C10": {
+      "mae": 0.4802,
+      "bias": -0.1004,
+      "rmse": 0.5121
+    }
+  },
+  "g04_l0b_with_imputed_block": {
+    "shipped|L0b|ridge_a1": 0.9257,
+    "shipped|L0b|elasticnet_a0.03": 0.7278,
+    "shipped|L0b|huber": 0.6155,
+    "shipped|L0b|svr_C10": 0.3888,
+    "resolved|L0b|ridge_a1": 0.8435,
+    "resolved|L0b|elasticnet_a0.03": 0.6397,
+    "resolved|L0b|huber": 0.4634,
+    "resolved|L0b|svr_C10": 0.406
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "dipole_product is set to 0 for the external pairs because the GFN2 electronic dipole is not available for these solvents; in the design06 training panel only a small fraction of pairs have a nonzero dipole_product, so this matches the majority pattern but not every pair.",
+    "The stratum dummies are all zero for the external pairs (no design06 stratum), and the imputer fills them with the training median.",
+    "Only the unit-corrected (resolved, L/mol) volumes are used for the external L0b run: the external source provides one internally consistent molar volume per solvent, so there is no 'shipped-scale' external counterpart.",
+    "n=8 external pairs: differences of a few hundredths are not statistically meaningful.",
+    "The RDKit descriptors are computed from the InChI given in the ThermoML source's own compound records (not a new structure lookup)."
+  ]
+}

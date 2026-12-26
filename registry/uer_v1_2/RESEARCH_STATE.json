@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T21:18:04+08:00",
+  "generated_at": "2026-12-26T21:19:30+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1565,7 +1565,45 @@
             "resolved|L0b|ridge_a1": 0.8435,
             "shipped|L0a|ridge_a1": 0.9126
           },
-          "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively",
+          "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively. NOTE: the L0b numbers in this block used a MEDIAN-IMPUTED descriptor block (RDKit descriptors were unavailable for these solvents) and are superseded by G09, where the real block gives L0b ridge_a1 0.5772, elasticnet 0.6099, huber 0.6144, SVR C=10 0.3622 (the best external model overall)",
+          "new_core_hours": 0.0
+        },
+        "G09_external_l0b_full": {
+          "question": "does giving the external solvents a real RDKit descriptor block (instead of the median imputation used in G04) change the L0b external result?",
+          "solvents": {
+            "with_descriptors": 7,
+            "source": "InChI given in the ThermoML compound records -> RDKit (MolWt, TPSA, HBD, HBA, MolLogP)",
+            "dipole_product": "set to 0 (GFN2 electronic dipole not available; only 20.2% of the design06 training pairs have a nonzero dipole_product)"
+          },
+          "l0b_resolved_mae": {
+            "ridge_a1": {
+              "with_full_block": 0.5772,
+              "with_imputed_block_g04": 0.8435
+            },
+            "elasticnet_a0.03": {
+              "with_full_block": 0.6099,
+              "with_imputed_block_g04": 0.6397
+            },
+            "huber": {
+              "with_full_block": 0.6144,
+              "with_imputed_block_g04": 0.4634
+            },
+            "svr_C10": {
+              "with_full_block": 0.3622,
+              "with_imputed_block_g04": 0.406
+            }
+          },
+          "l0a_reference_mae": {
+            "ridge_a1": 0.9324,
+            "elasticnet_a0.03": 0.9037,
+            "huber": 0.6678,
+            "svr_C10": 0.4802
+          },
+          "baselines": {
+            "constant_training_mean": 0.7368,
+            "zero_deviation": 0.8063
+          },
+          "verdict": "with the real descriptor block the L0b models change model by model: ridge_a1 0.8435 -> 0.5772 (big improvement), svr_C10 0.406 -> 0.3622 (improvement; now the best model overall and better than L0a SVR 0.4802), elasticnet 0.6397 -> 0.6099 (slight improvement), huber 0.4634 -> 0.6144 (WORSE) -> the G04 L0b numbers were eps+V-only and must not be read as L0b's real performance; with descriptors the best external model is L0b SVR C=10 at MAE 0.3622 (bias +0.2641), still beating both baselines (0.7368 / 0.8063) but still over-predicting",
           "new_core_hours": 0.0
         },
         "G07_recalibration": {

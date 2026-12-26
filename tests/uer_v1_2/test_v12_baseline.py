@@ -1356,3 +1356,35 @@ def test_g07_g08_recalibration():
     assert "54. **再标定不是“幅度问题”的通用修复（G07+G08）**" in neg
     fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
     assert "## 32. G07 + G08：再标定能否修好“幅度”" in fb
+
+
+def test_g09_external_l0b_full_descriptors():
+    d = _j(OUT / "external/G09_EXTERNAL_L0B_FULL.json")
+    assert d["schema"] == "uer.v1_2.g09_external_l0b_full/1.0" and d["new_core_hours"] == 0.0 and d["n_pairs"] == 8
+    sd = {s["name"]: s for s in d["solvent_descriptors"]}
+    assert abs(sd["cyclohexanone"]["MW"] - 98.14) < 0.05 and abs(sd["cyclohexanone"]["TPSA"] - 17.07) < 0.05
+    assert sd["cyclohexanone"]["HBD"] == 0 and sd["cyclohexanone"]["HBA"] == 1
+    assert abs(sd["1,2-ethanediol"]["MW"] - 62.07) < 0.05 and sd["1,2-ethanediol"]["HBD"] == 2 and sd["1,2-ethanediol"]["HBA"] == 2
+    assert abs(sd["cyclohexane"]["MW"] - 84.16) < 0.05 and sd["cyclohexane"]["TPSA"] == 0 and sd["cyclohexane"]["LogP"] > 2
+    mr = d["models_resolved"]
+    assert abs(mr["L0b|ridge_a1"]["mae"] - 0.5772) < 5e-4 and abs(mr["L0b|elasticnet_a0.03"]["mae"] - 0.6099) < 5e-4
+    assert abs(mr["L0b|huber"]["mae"] - 0.6144) < 5e-4 and abs(mr["L0b|svr_C10"]["mae"] - 0.3622) < 5e-4
+    # full descriptors improve ridge and SVR, worsen huber relative to the imputed-block G04 run
+    g4 = d["g04_l0b_with_imputed_block"]
+    assert mr["L0b|ridge_a1"]["mae"] < g4["resolved|L0b|ridge_a1"] and mr["L0b|svr_C10"]["mae"] < g4["resolved|L0b|svr_C10"]
+    assert mr["L0b|huber"]["mae"] > g4["resolved|L0b|huber"]
+    # best external model with full descriptors is L0b SVR, better than L0a SVR
+    assert mr["L0b|svr_C10"]["mae"] < d["l0a_reference"]["L0a|svr_C10"]["mae"]
+    assert mr["L0b|svr_C10"]["mae"] < 0.7368 and mr["L0b|svr_C10"]["mae"] < 0.8063      # beats both baselines
+    assert mr["L0b|svr_C10"]["bias"] > 0                                                    # still over-predicts
+    rows = _csv(OUT / "external/G09_EXTERNAL_L0B_FULL.csv")
+    assert len(rows) == 8 and all("pred_resolved_L0b_svr_C10" in r for r in rows)
+    sd_rows = _csv(OUT / "external/G09_EXTERNAL_SOLVENT_DESCRIPTORS.csv")
+    assert len(sd_rows) == 7
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    u9 = st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["G09_external_l0b_full"]
+    assert u9["l0b_resolved_mae"]["svr_C10"]["with_full_block"] == 0.3622 and u9["new_core_hours"] == 0.0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "55. **补全外部溶剂的 RDKit 描述符块后 L0b 结果逐模型改变" in neg
+    fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
+    assert "## 33. G09：给外部溶剂补上真实 RDKit 描述符块后重跑 L0b" in fb
