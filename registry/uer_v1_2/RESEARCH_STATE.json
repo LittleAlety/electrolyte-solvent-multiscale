@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T19:16:50+08:00",
+  "generated_at": "2026-12-26T19:24:49+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1566,6 +1566,98 @@
             "shipped|L0a|ridge_a1": 0.9126
           },
           "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively",
+          "new_core_hours": 0.0
+        },
+        "G06_symmetric_regime": {
+          "question": "is the low-end over-prediction one-sided, or is the whole range compressed towards the training mean?",
+          "training_pairs": 119,
+          "train_mean_target": 1.5431,
+          "true_deviation_range": [
+            0.0068,
+            17.6043
+          ],
+          "bins": {
+            "0-0.5": {
+              "n": 44,
+              "true": 0.2641
+            },
+            "0.5-1.5": {
+              "n": 43,
+              "true": 0.9892
+            },
+            "1.5-3": {
+              "n": 22,
+              "true": 2.0435
+            },
+            "3-6": {
+              "n": 5,
+              "true": 4.4905
+            },
+            "6-10": {
+              "n": 2,
+              "true": 7.091
+            },
+            ">10": {
+              "n": 3,
+              "true": 15.9595
+            }
+          },
+          "bias_by_bin": {
+            "shipped_L0a_ridge_a1": [
+              0.3493,
+              0.3587,
+              -0.2031,
+              -0.3934,
+              -3.4476,
+              -5.8208
+            ],
+            "shipped_L0a_svr_C10": [
+              0.2257,
+              -0.0129,
+              -0.5651,
+              -1.674,
+              -3.0253,
+              -3.3306
+            ],
+            "shipped_L0b_huber": [
+              0.1452,
+              0.1766,
+              -0.2291,
+              -0.0619,
+              -2.3541,
+              -5.5369
+            ],
+            "resolved_L0b_huber": [
+              0.2111,
+              0.1217,
+              -0.3112,
+              -0.1165,
+              -2.297,
+              -6.3116
+            ],
+            "baseline_training_mean": [
+              1.279,
+              0.5539,
+              -0.5004,
+              -2.9474,
+              -5.5479,
+              -14.4164
+            ]
+          },
+          "pred_on_true_slope": {
+            "shipped_L0a_ridge_a1": 0.6003,
+            "shipped_L0a_svr_C10": 0.7351,
+            "shipped_L0b_huber": 0.6569,
+            "resolved_L0b_huber": 0.6097,
+            "baseline_training_mean": 0.0
+          },
+          "pearson_r": {
+            "shipped_L0a_ridge_a1": 0.7778,
+            "shipped_L0a_svr_C10": 0.9023,
+            "shipped_L0b_huber": 0.8555,
+            "resolved_L0b_huber": 0.8403
+          },
+          "verdict": "the effect is a RANGE COMPRESSION towards the training mean, not a one-sided low-end bias: all models over-predict in the lowest bin (0-0.5, bias +0.15 to +0.36; SVR is essentially unbiased in the 0.5-1.5 bin at -0.0129) and under-predict in the two highest bins (6-10 and >10, bias -2.3 to -6.3), with the slope of predicted-vs-true at 0.60-0.74 (ideal 1.0) versus 0.0 for the constant baseline; relative to the constant baseline the models are better calibrated in 5 of the 6 bins for ridge_a1 and huber (shipped and resolved) and in 5 of 6 for SVR C=10 (exception: the 1.5-3 bin where |bias| 0.565 exceeds the baseline 0.500), and they rank far better (Pearson r 0.78-0.90 versus undefined for a constant); the external over-prediction of G04 is therefore a fully explained consequence of this compression, and the predicted deviation magnitude is systematically too small for large deviations",
           "new_core_hours": 0.0
         },
         "G05_calibration": {

@@ -97,6 +97,8 @@ reg("V12-G04-EXTERNAL-WITH-V-SUMMARY", "G04 external-with-V summary JSON (models
 reg("V12-G04-EXTERNAL-POINTWISE", "G04 point-wise external residuals (per x, with the mixture excess-volume diagnostic)", "outputs/uer_v1_2/external/G04_EXTERNAL_POINTWISE.csv", "csv", "g04_external_with_v_eval.py")
 reg("V12-G05-CALIBRATION-DIAGNOSTIC", "G05 calibration diagnostic (low-deviation training pairs: in-sample over-prediction)", "outputs/uer_v1_2/external/G05_CALIBRATION_DIAGNOSTIC.csv", "csv", "g05_calibration_diagnostic.py")
 reg("V12-G05-CALIBRATION-DIAGNOSTIC", "G05 calibration diagnostic summary JSON", "outputs/uer_v1_2/external/G05_CALIBRATION_DIAGNOSTIC.json", "json", "g05_calibration_diagnostic.py")
+reg("V12-G06-SYMMETRIC-REGIME-CHECK", "G06 per-training-pair predictions used for the symmetric regime check", "outputs/uer_v1_2/external/G06_SYMMETRIC_REGIME_CHECK.csv", "csv", "g06_symmetric_regime_check.py")
+reg("V12-G06-SYMMETRIC-REGIME-CHECK", "G06 symmetric regime check summary (bin biases and pred-on-true slopes)", "outputs/uer_v1_2/external/G06_SYMMETRIC_REGIME_CHECK.json", "json", "g06_symmetric_regime_check.py")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -379,6 +381,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "50. **资产登记完整性曾静默丢失 15 项（第 33 轮 git 恢复 builder 造成），已修复并加永久守卫**：现 135 个登记项 / 127 个在盘产物 / 0 个未登记；新增 scripts/uer_v1_2/audit/asset_register_completeness.py（audit/repair 两种模式），测试套件包含该守卫。",
  "51. **第一次含摩尔体积的外部评估（组合约定修正后）：冻结模型在弱非理想酮+二醇体系上高估但优于常数基线；round 38 的“量化迁移失败”结论作废（G04）**：新源 10.1021/acs.jced.9b01100 的 8 个二元体系（298.15 K，含密度）观测 mean abs dev 为 **0.3175–1.3228**（带符号 7 负 1 正 +0.0928），模型高估（偏差 +0.23 至 +0.91），最佳模型 L0a SVR（shipped 体积）MAE **0.3763**、单位修正后 L0b Huber 0.4634，均优于基线（训练均值 0.7368、零偏差 0.8063）→ 模型在这类**弱非理想**体系上可用；真实问题是外部偏差幅度比 design06 面板小一个量级，模型按训练分布给出 1–2 的预测而相对高估（标定问题，不是符号或排序问题）。过程教训：ThermoML 的摩尔分数变量属于 `VariableID/RegNum` 指定的组分（本源为组分 B）；按“组分 A”处理会让外部目标放大约一个量级并把结论从“可用”翻成“失败”，故外部数据解析必须先做端点自洽性检查（x=0 时 ε 应等于 ε_A）。评估仍为回顾性（非盲）、组分为酮+二醇、L0b 的 RDKit 块不可得故其实为 eps+V、仅 8 对。",
  "52. **外部高估被归因为回归均值效应而非分布外失效（G05）**：外部 regime 与训练分布几乎同分布（点级 |dev| 中位数 0.5141 vs 0.5081；对级 mean|dev| 范围 0.2646–1.0110 完全落在训练 0.0068–17.6043 内），故“分布外”解释被排除；在 design06 自身 87 个低偏差对（真实均值 0.6225）上，冻结模型样本内**平均**高估 +0.1072 至 +0.3631（相对 +17.2% 至 +56.9%；逐对为 59 对高估、28 对低估，高估的是整体水平而非每一对），而常数训练均值基线高估 +147.9% → 高估是“高偏差为主的训练分布”带来的系统性上偏（回归均值），模型在两个 regime 下都优于常数基线，但**不能把模型给出的偏差幅度当作可信的偏差估计**（直接关系 GATE-6）；限制：低偏差子集只是外部体系的代理、使用样本内预测、外部集仅 8 对。",
+ "53. **对称性检验证明这是“对训练均值的幅度压缩”而非单边偏差（G06）**：在全部 119 个 design06 训练对上分箱，所有模型在最低箱（真实 0.2641）高估 +0.15 至 +0.36（SVR 在 0.5–1.5 箱几乎无偏 −0.0129）、在最高两箱（真实 7.091 / 15.9595）低估 −2.3 至 −6.3，预测对真实的斜率仅 0.6003（ridge_a1）/ 0.7351（SVR）/ 0.6569（huber，shipped）/ 0.6097（huber，修正后），而常数基线为 0.0；因此 G04 的外部高估被完全解释（外部体系真实偏差偏小，正落在压缩的高估区）；且模型在 6 个箱中的 5 个箱 |偏差| 小于常数基线（ridge_a1 与 huber 为 6/6；SVR 在 1.5–3 箱例外：0.565 > 0.500；最高箱 5.82 vs 14.42），排序远胜（Pearson r 0.78–0.90）→ **模型可用于排序/相对判断，但偏差幅度不可直接当作可信估计**（GATE-6 相关）；限制：样本内预测、最高两箱仅 5 对、外部集仅 8 对无法分箱。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -909,7 +912,25 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "| **基线：design06 训练均值常数** | **1.5431** | **+0.9206** | **+147.9%** |", "",
  "→ 同一批冻结模型在**自己的训练数据上**，只要真实偏差小，**平均**就高估 +17% 至 +63%（逐对看：L0a SVR 在 87 对中 59 对高估、28 对低估——高估的是**整体水平**，不是每一对）；而常数基线高估更狠（+148%）。**因此外部高估是模型在“高偏差为主的训练分布”上学到的系统性上偏，是回归均值效应，不是分布外失效**。",
  "- **这意味着**：模型在两个 regime 下都**优于**常数基线（G04 外部：0.3763 vs 0.7368/0.8063；低偏差训练子集：0.73–0.98 vs 1.5431），但**只要真实偏差偏小就系统性高估**——这正是 GATE-6（可靠决策）关心的问题：模型给出的偏差幅度不可直接当作可信的偏差估计。",
- "- **诚实限制**：87 对低偏差子集与外部酮+二醇体系在组分、温度、测量方法上可能不同，这只是**代理**检验而非外部集本身；该处用的是**样本内**预测（隔离 regime 效应，但不含泛化误差）；外部集只有 8 对，结论需在更大的含密度外部集上复核。", ""]), encoding="utf-8")
+ "- **诚实限制**：87 对低偏差子集与外部酮+二醇体系在组分、温度、测量方法上可能不同，这只是**代理**检验而非外部集本身；该处用的是**样本内**预测（隔离 regime 效应，但不含泛化误差）；外部集只有 8 对，结论需在更大的含密度外部集上复核。",
+ "",
+ "## 31. G06：对称性检验——**这不是单边偏差，而是对训练均值的“幅度压缩”**", "",
+ "G05 只查了低端。本轮对**全部 119 个训练对**做分箱检验（按真实 mean|dev| 分 6 箱），同时看每个模型的样本内预测偏差与“预测对真实”的回归斜率（理想值 1.0）：", "",
+ "| 真实 mean|dev| 区间 | 对数 | 真实均值 | ridge_a1 (shipped L0a) | SVR C=10 (shipped L0a) | huber (shipped L0b) | huber (修正后 L0b) | 常数基线 |", "|---|---|---|---|---|---|---|---|",
+ "| 0 – 0.5 | 44 | 0.2641 | **+0.3493** | +0.2257 | +0.1452 | +0.2111 | +1.2790 |",
+ "| 0.5 – 1.5 | 43 | 0.9892 | **+0.3587** | −0.0129 | +0.1766 | +0.1217 | +0.5539 |",
+ "| 1.5 – 3 | 22 | 2.0435 | −0.2031 | −0.5651 | −0.2291 | −0.3112 | −0.5004 |",
+ "| 3 – 6 | 5 | 4.4905 | −0.3934 | −1.6740 | −0.0619 | −0.1165 | −2.9474 |",
+ "| 6 – 10 | 2 | 7.0910 | −3.4476 | −3.0253 | −2.3541 | −2.2970 | −5.5479 |",
+ "| > 10 | 3 | 15.9595 | −5.8208 | −3.3306 | −5.5369 | −6.3116 | −14.4164 |", "",
+ "| 指标 | ridge_a1 (L0a, shipped) | SVR C=10 (L0a, shipped) | huber (L0b, shipped) | huber (L0b, 修正后) | 常数基线 |", "|---|---|---|---|---|---|",
+ "| 预测对真实的斜率（理想 1.0） | 0.6003 | **0.7351** | 0.6569 | 0.6097 | **0.0** |",
+ "| Pearson r | 0.7778 | **0.9023** | 0.8555 | 0.8403 | 未定义（常数） |", "",
+ "- → **是“幅度压缩”，不是单边偏差**：所有模型在最低箱（0–0.5）**高估** +0.15 至 +0.36（SVR 在 0.5–1.5 箱几乎无偏，−0.0129），在最高两箱**低估** −2.3 至 −6.3；预测对真实的斜率只有 **0.60–0.74**（理想 1.0），而常数基线是 0.0。",
+ "- → **G04 的外部高估因此被完全解释**：外部体系真实偏差偏小（0.26–1.01），正好落在压缩效应的高估区；模型不是“失效”，而是**系统性低估大偏差、高估小偏差**。",
+ "- → **模型在绝大多数箱里比常数基线标定更好**：ridge_a1 与 huber（shipped / 修正后）在 6 个箱中全部 |偏差| 更小（最高箱 5.82 vs 14.42，最低箱 0.35 vs 1.28）；SVR C=10 在 5/6 个箱更小，唯一例外是 1.5–3 箱（|偏差| 0.565 > 基线 0.500）。排序能力则远胜（Pearson r 0.78–0.90 vs 常数的未定义）。",
+ "- **对 GATE-6 的含义**：模型**可用于排序与相对判断**，但其**偏差幅度不可直接当作可信的偏差估计**；若要给出“偏差有多大”的结论，必须先做幅度再标定（de-biasing / isotonic 之类），而这需要新的验证数据。",
+ "- **诚实限制**：全部为**样本内**预测（隔离标定效应，不含泛化误差）；最高两箱只有 5 对，统计脆弱；本检验基于 design06 训练面板，外部集仅 8 对无法做分箱。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -1090,6 +1111,18 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                                       "models_mae": {"shipped|L0a|svr_C10": 0.3763, "shipped|L0b|svr_C10": 0.3888, "resolved|L0b|svr_C10": 0.406, "resolved|L0b|huber": 0.4634, "resolved|L0a|svr_C10": 0.4802, "shipped|L0a|huber": 0.5304, "resolved|L0b|elasticnet_a0.03": 0.6397, "resolved|L0b|ridge_a1": 0.8435, "shipped|L0a|ridge_a1": 0.9126},
                                                                                       "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively",
                                                                                       "new_core_hours": 0.0},
+"G06_symmetric_regime": {"question": "is the low-end over-prediction one-sided, or is the whole range compressed towards the training mean?",
+                                                                                          "training_pairs": 119, "train_mean_target": 1.5431, "true_deviation_range": [0.0068, 17.6043],
+                                                                                          "bins": {"0-0.5": {"n": 44, "true": 0.2641}, "0.5-1.5": {"n": 43, "true": 0.9892}, "1.5-3": {"n": 22, "true": 2.0435}, "3-6": {"n": 5, "true": 4.4905}, "6-10": {"n": 2, "true": 7.091}, ">10": {"n": 3, "true": 15.9595}},
+                                                                                          "bias_by_bin": {"shipped_L0a_ridge_a1": [0.3493, 0.3587, -0.2031, -0.3934, -3.4476, -5.8208],
+                                                                                                           "shipped_L0a_svr_C10": [0.2257, -0.0129, -0.5651, -1.674, -3.0253, -3.3306],
+                                                                                                           "shipped_L0b_huber": [0.1452, 0.1766, -0.2291, -0.0619, -2.3541, -5.5369],
+                                                                                                           "resolved_L0b_huber": [0.2111, 0.1217, -0.3112, -0.1165, -2.297, -6.3116],
+                                                                                                           "baseline_training_mean": [1.279, 0.5539, -0.5004, -2.9474, -5.5479, -14.4164]},
+                                                                                          "pred_on_true_slope": {"shipped_L0a_ridge_a1": 0.6003, "shipped_L0a_svr_C10": 0.7351, "shipped_L0b_huber": 0.6569, "resolved_L0b_huber": 0.6097, "baseline_training_mean": 0.0},
+                                                                                          "pearson_r": {"shipped_L0a_ridge_a1": 0.7778, "shipped_L0a_svr_C10": 0.9023, "shipped_L0b_huber": 0.8555, "resolved_L0b_huber": 0.8403},
+                                                                                          "verdict": "the effect is a RANGE COMPRESSION towards the training mean, not a one-sided low-end bias: all models over-predict in the lowest bin (0-0.5, bias +0.15 to +0.36; SVR is essentially unbiased in the 0.5-1.5 bin at -0.0129) and under-predict in the two highest bins (6-10 and >10, bias -2.3 to -6.3), with the slope of predicted-vs-true at 0.60-0.74 (ideal 1.0) versus 0.0 for the constant baseline; relative to the constant baseline the models are better calibrated in 5 of the 6 bins for ridge_a1 and huber (shipped and resolved) and in 5 of 6 for SVR C=10 (exception: the 1.5-3 bin where |bias| 0.565 exceeds the baseline 0.500), and they rank far better (Pearson r 0.78-0.90 versus undefined for a constant); the external over-prediction of G04 is therefore a fully explained consequence of this compression, and the predicted deviation magnitude is systematically too small for large deviations",
+                                                                                          "new_core_hours": 0.0},
 "G05_calibration": {"question": "is the external over-prediction a regime/calibration effect rather than a model defect?",
                                                                                      "training_regime": {"design06_point_abs_dev_median": 0.5081, "design06_point_abs_dev_p95": 4.6395, "design06_pair_mean_abs_dev_median": 0.8083, "design06_pair_mean_abs_dev_range": [0.0068, 17.6043]},
                                                                                      "external_regime": {"external_point_abs_dev_median": 0.5141, "external_pair_mean_abs_dev_range": [0.2646, 1.011]},

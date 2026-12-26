@@ -1,6 +1,6 @@
 # UER v1.2 — 07 DATA PROVENANCE（首批）
 
-生成时间：2026-12-26T19:16:50+08:00。
+生成时间：2026-12-26T19:24:49+08:00。
 
 - 资产/来源图：`outputs/uer_v1_2/audit/A04_LINEAGE_GRAPH.json`（314 资产节点、34 WP 节点、435 边；全部 314 个资产 canonical_path 在工作区存在）。
 - 冻结证据清单：`outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json`（242 个文件逐个 sha256，清单摘要 `71cbefcee0d78138…`）。

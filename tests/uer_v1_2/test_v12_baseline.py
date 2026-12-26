@@ -1283,3 +1283,43 @@ def test_g05_calibration_diagnostic():
     assert "52. **外部高估被归因为回归均值效应而非分布外失效（G05）**" in neg
     fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
     assert "## 30. G05：把“外部高估”归因清楚" in fb
+
+
+def test_g06_symmetric_regime_check():
+    d = _j(OUT / "external/G06_SYMMETRIC_REGIME_CHECK.json")
+    assert d["schema"] == "uer.v1_2.g06_symmetric_regime_check/1.0" and d["new_core_hours"] == 0.0
+    assert d["training_pairs"] == 119 and abs(d["train_mean_target"] - 1.5431) < 5e-4
+    assert d["true_deviation_range"] == [0.0068, 17.6043]
+    bins = d["bins"]
+    assert list(bins) == ["0-0.5", "0.5-1.5", "1.5-3", "3-6", "6-10", ">10"]
+    assert bins["0-0.5"]["n"] == 44 and bins["0.5-1.5"]["n"] == 43 and bins[">10"]["n"] == 3
+    bb = d["bias_by_bin"]
+    assert "baseline_training_mean" in bb and "shipped_L0a_svr_C10" in bb
+    # every model over-predicts in the two lowest bins and under-predicts in the two highest
+    for key in ("shipped_L0a_ridge_a1", "shipped_L0b_huber", "resolved_L0b_huber"):
+        v = bb[key]
+        assert v[0] > 0 and v[1] > 0, key
+        assert v[4] < 0 and v[5] < 0, key
+    # SVR C=10 is essentially unbiased in the 0.5-1.5 bin
+    assert abs(bb["shipped_L0a_svr_C10"][1]) < 0.02
+    # the constant baseline is worse in |bias| in every bin for ridge_a1 and huber; SVR matches it in 5 of 6
+    for key in ("shipped_L0a_ridge_a1", "shipped_L0b_huber", "resolved_L0b_huber"):
+        for i in range(6):
+            assert abs(bb[key][i]) < abs(bb["baseline_training_mean"][i]), (key, i)
+    n_svr_better = sum(1 for i in range(6) if abs(bb["shipped_L0a_svr_C10"][i]) < abs(bb["baseline_training_mean"][i]))
+    assert n_svr_better == 5 and abs(bb["shipped_L0a_svr_C10"][2]) > abs(bb["baseline_training_mean"][2])
+    sl = d["pred_on_true_slope"]
+    assert abs(sl["baseline_training_mean"]) < 1e-9
+    assert 0.5 < sl["shipped_L0a_ridge_a1"] < 0.8 and 0.6 < sl["shipped_L0a_svr_C10"] < 0.8 and 0.6 < sl["shipped_L0b_huber"] < 0.75
+    pr = d["pearson_r"]
+    assert all(pr[k] > 0.75 for k in ("shipped_L0a_ridge_a1", "shipped_L0a_svr_C10", "shipped_L0b_huber", "resolved_L0b_huber"))
+    assert "compression" in d["verdict"].lower()
+    rows = _csv(OUT / "external/G06_SYMMETRIC_REGIME_CHECK.csv")
+    assert len(rows) == 119
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    g6 = st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["G06_symmetric_regime"]
+    assert g6["training_pairs"] == 119 and g6["pred_on_true_slope"]["baseline_training_mean"] == 0.0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "53. **对称性检验证明这是“对训练均值的幅度压缩”而非单边偏差（G06）**" in neg
+    fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
+    assert "## 31. G06：对称性检验" in fb
