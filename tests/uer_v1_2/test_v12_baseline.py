@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 91
+    assert len(rows) >= 93
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -831,3 +831,22 @@ def test_e13_paired_model_differences():
     assert st["first_batch_results"]["E13_paired_differences"]["n_delta_mae_ci_excluding_zero"] == 2 and st["first_batch_results"]["E13_paired_differences"]["E13_status"] == "DONE"
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "36. **模型间配对差异大多不显著" in neg
+
+
+def test_final_report_and_novelty_assessment_drafts():
+    fr = (ROOT / "docs/uer_v1_2/14_FINAL_REPORT.md").read_text(encoding="utf-8")
+    assert "14 FINAL REPORT（草案，Round 24/120；非结题）" in fr and "NOT_ACCEPTED" in fr and "MPIST = NOT_IDENTIFIABLE" in fr
+    assert "DONE 22 / PARTIAL 11 / IN_PROGRESS 2 / NOT_STARTED 45" in fr and "DONE 17 / PARTIAL 7 / IN_PROGRESS 2" in fr
+    assert "0.0 core-h" in fr and "0/14" in fr and "12 条假说全部仍为 **PROPOSED**" in fr
+    assert "B004" in fr and "G02" in fr and "36 条" in fr
+    nv = (ROOT / "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md").read_text(encoding="utf-8")
+    assert "12 NOVELTY ASSESSMENT（草案，Round 24/120；临时判断）" in nv and "不是新的" in nv and "1/(12√3)" in nv
+    assert "N1" in nv and "N9" in nv and "NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE" in nv
+    conc = (ROOT / "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md").read_text(encoding="utf-8")
+    assert "Round 24 更新" in conc and "0/14 模型通过 GATE-4" in conc and "DONE 22 / PARTIAL 11 / IN_PROGRESS 2 / NOT_STARTED 45" in conc
+    assets = _csv(ROOT / "registry/uer_v1_2/ASSET_REGISTER.csv")
+    ids = {a["asset_id"] for a in assets}
+    assert {"V12-FINAL-REPORT-DRAFT", "V12-NOVELTY-ASSESSMENT-DRAFT"} <= ids
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["wp_counts"]["DONE"] == 22 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
+    assert all(h["status"] == "PROPOSED" for h in _csv(ROOT / "registry/uer_v1_2/HYPOTHESIS_STATUS.csv"))

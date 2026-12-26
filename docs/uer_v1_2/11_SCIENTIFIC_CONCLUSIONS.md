@@ -73,3 +73,12 @@
 - **G01→G02 准备**：NMA+DMA 外部集冻结（130 行；端点差 0.0；DOI 新但 DMA 组分已在 design06；RK K=2 A0 −128.19→−42.92、RMSE 均值 0.3521 vs 零偏差基线 14.8971；许可未清、非盲测、缺摩尔体积 → BLOCKER B004）。
 
 **Round 20 结论不变**：overall NOT_ACCEPTED；MPIST NOT_IDENTIFIABLE；多尺度独立增益 NOT_ESTABLISHED；GATE-0 PARTIAL，GATE-1..9 NOT_TESTED；12 条假说全 PROPOSED；v1.2 新增 0.0 core-h；v1.1 冻结证据 242 文件哈希未变。
+
+## 5. Round 24 更新（Round 20 之后 4 轮的增量，均为探索性）
+
+- **G02 回顾性 eps-only 外部评估**（round 21）：NMA+DMA 缺 V → 仅 eps-only Ridge(α=1)[eps_a, eps_b] 可应用（graph5 OOF R² 0.3392）；10 个温度上预测 13.3371→6.3153、观测 mean|dev| 24.5170→7.8951；MAE 5.5126、RMSE 6.2903、偏差 −5.5126、跨 T R² −0.432；零偏差基线 14.8971、训练均值基线 13.354、神谕常数 4.4666 → 简化模型只捕捉方向、全程低估、劣于神谕常数；非盲、非确认；L0a/L0b 未评估（B004）；G02 → PARTIAL。
+- **E13 失败率/覆盖率/成本 + 冻结 GATE-4 阈值的探索性判定**（round 22）：**0/14 模型通过 GATE-4**——C1 效应量 12/14；C2 保守合取 0/14（两套聚类 bootstrap 分歧：E13 绝对 ΔMAE CI 全含 0，本轮相对改善 CI 对 L0a huber 等不含 0）；C3 组分外推仅 L0a SVR；C4 单一组分移除仅 L0a huber、L0b huber、L0b SVR；逐对失败率 29.41–44.54%（最佳 L0b SVR 29.41%、胜率 70.59%）；覆盖率 |err|≤1.0 从 55.46% 到最高 78.99%（L0b ET）；成本 0.0 新 core-h。
+- **E13 配对差异**（round 23）：30 个比较仅 2 个 ΔMAE 的 95% CI 不含 0（L0a huber 优于 ridge +0.2147 [0.1162,0.3171]、优于 EN +0.2065 [0.1124,0.3055]），0/30 个 ΔRMSE 显著，L0b 无任何显著配对差异；huber 逐对胜率仅 30.25%/26.05%（靠尾部大误差对取胜）→ E13 → DONE。
+- **文档**：`14_FINAL_REPORT.md`（Round 24 草案）与 `12_NOVELTY_ASSESSMENT.md`（草案）。
+
+**Round 24 结论不变**：overall NOT_ACCEPTED；MPIST NOT_IDENTIFIABLE；多尺度独立增益 NOT_ESTABLISHED；GATE-0 PARTIAL，GATE-1..9 NOT_TESTED；12 条假说全 PROPOSED；v1.2 新增 0.0 core-h；v1.1 冻结证据 242 文件哈希未变；WP：DONE 22 / PARTIAL 11 / IN_PROGRESS 2 / NOT_STARTED 45（首批 DONE 17 / PARTIAL 7 / IN_PROGRESS 2）。

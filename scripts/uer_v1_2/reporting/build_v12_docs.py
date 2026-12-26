@@ -148,6 +148,8 @@ reg("V12-E13-FAILURE-COVERAGE-GATE4", "E13 failure rate/coverage/cost + explorat
 reg("V12-E13-FAILURE-COVERAGE-GATE4-JSON", "E13 GATE-4 evaluation summary JSON", "outputs/uer_v1_2/q4/E13_FAILURE_COVERAGE_GATE4.json", "json", "e13_failure_coverage_gate4.py")
 reg("V12-E13-PAIRED-MODEL-DIFFERENCES", "E13 paired model-vs-model differences (cluster bootstrap, 30 comparisons)", "outputs/uer_v1_2/q4/E13_PAIRED_MODEL_DIFFERENCES.csv", "csv", "e13_paired_model_differences.py")
 reg("V12-E13-PAIRED-MODEL-DIFFERENCES-JSON", "E13 paired differences summary JSON", "outputs/uer_v1_2/q4/E13_PAIRED_MODEL_DIFFERENCES.json", "json", "e13_paired_model_differences.py")
+reg("V12-FINAL-REPORT-DRAFT", "Final report draft (Round 24, not a closeout)", "docs/uer_v1_2/14_FINAL_REPORT.md", "md", "hand-written")
+reg("V12-NOVELTY-ASSESSMENT-DRAFT", "Novelty assessment draft (Round 24, provisional)", "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md", "md", "hand-written")
 reg("V12-E08-BLOCK-ABLATION", "E08 physics-information block ablation (add-one / leave-one-out)", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv", "csv", "e08_block_ablation.py")
 reg("V12-E08-BLOCK-ABLATION-JSON", "E08 block ablation summary JSON", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json", "json", "e08_block_ablation.py")
 reg("V12-E08-CONTROLS", "E08 dimension-matched noise and permutation controls", "outputs/uer_v1_2/q4/E08_CONTROLS.csv", "csv", "e08_block_ablation_controls.py")
