@@ -138,6 +138,7 @@ reg("V12-E13-WORST-FAMILY-JSON", "E13 worst-family summary JSON", "outputs/uer_v
 reg("V12-PREREGISTRATION-FREEZE", "A07 preregistration freeze record (sha256 of frozen configs)", "configs/uer_v1_2/PREREGISTRATION_FREEZE.json", "json", "a07_preregistration_freeze.py")
 reg("V12-E10-GROUPED-GENERALISATION", "E10 grouped generalisation (LOCO/LOFO/stratum-out/sensitivity)", "outputs/uer_v1_2/q4/E10_GROUPED_GENERALISATION.csv", "csv", "e10_grouped_generalisation.py")
 reg("V12-E10-GROUPED-GENERALISATION-JSON", "E10 grouped generalisation JSON", "outputs/uer_v1_2/q4/E10_GROUPED_GENERALISATION.json", "json", "e10_grouped_generalisation.py")
+reg("V12-F02-F03-FOLLOWUP", "F02/F03 follow-up: R(m) minimax, LP ranking extremes, F03 flag resolution", "outputs/uer_v1_2/q5/F02_F03_FOLLOWUP.json", "json", "f02_f03_followup.py")
 reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10", "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md", "md", "hand-written")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
@@ -276,6 +277,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "25. **E07 跟进：覆盖偏差得到确认；全 119 对上结构表示仍低于 L0b**：17 个缺失溶剂经 PubChem PUG REST 全部补全 SMILES（17/17，仅结构标识符）→ 73/73 溶剂、119/119 对。全 119 对上 L0b ridge α=1 R² 回到 0.4793（与 E03 一致），证实 86 对子集的 0.0023 是覆盖/样本构成效应。全 119 对 graph5：结构表示最佳 RDKit-desc ExtraTrees R² 0.1677 / MAE 1.2411，Morgan RF 0.0603，MACCS SVR 0.0195，Morgan SVR −0.0245，Tanimoto −0.0034；远低于 L0b 线性 0.46–0.49。LOSO：Morgan Ridge α=10 R² 0.5359、RDKit-desc ExtraTrees 0.5021 / MAE 1.0507，仍低于 L0b ElasticNet 0.6380 / MAE 0.9785。→ 结构-only 表示在该面板上未超过 L0b 物理描述符；其表现同样依赖拆分类型。",
  "26. **最差家族/最差层与“模型比均值基线更差”的家族（E13）**：graph5 OOF 下最差家族按 MAE 为 sulfone（n=2；L0b ElasticNet 3.8668、Huber 4.1373、SVR 8.1722、均值基线 8.7653），最差层为 water（n=3；MAE 3.76–5.41、R² −1.36 至 −3.71）；amide 主家族 5 对（dev_mean 1.04–1.64）上均值基线 OOF MAE 0.2032 优于所有拟合模型（L0b ElasticNet 1.6777、Ridge 1.5455、Huber 1.3026、SVR 0.3432）。→ 不存在全家族最优模型；模型的“平均改善”会掩盖某些家族上的失败。",
  "27. **LOCO 稳健但 LOFO/去 formamide/去最大残差分量暴露 L0b 线性模型的脆弱性（E10）**：留一图分量（34 折）L0b ridge R² 0.5030、EN 0.5080、huber 0.4917（优于 graph5 的 0.48–0.49）；但留一主家族（7 折）时 L0b ridge R² −6.4422、EN −5.5840、huber −1.5761（塌缩），留一层时 −8.63/−3.00/−4.62；去掉含 formamide 的 4 对后 L0b ridge 0.4793→0.1768、EN 0.4890→0.1795；去掉最大残差分量（8 对）后 L0b ridge 0.1631、EN 0.0718。L0a 模型与 SVR 退化较小（LOFO L0a SVR 0.5864）。→ L0b 线性模型的高 R² 依赖少数高偏差对与最大残差分量，不满足 GATE-4 的“去掉关键单一组分不得决定性反转”。",
+ "28. **F03 的 AMBIGUOUS flag 已解决——记录一致（更正上一条 flag 的解读）**：读 design08 decision_at 的命中规则后：包络 [6.269299, 10.653299] 跨过命中带 [7.365299, 9.557299]，F_low/F_high 是两个极端（未命中）见证，而中间可行 Lipschitz 函数（h(0.5)=z=7.428571，h(0.2)=7.428571，|h(0.2)−z|≤35×0.3）给出 F(0.2)=target=8.461299 的合法命中见证 → AMBIGUOUS 正确。同时 F02 独立复算：R(0.5)=1.202813060811328=L/(12√3)（差 3.9e−13，argmin m=0.5）；排序 demo 的记录 LP D_min 0.659484/D_max 7.906591 的见证满足全部约束、D 值精确重现，我们的可行网格采样落在 LP 区间内（1.499484/7.516734）。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -504,7 +506,12 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "→ **LOCO 稳健**：留出 34 个图分量中的任一个，L0b 线性模型仍保持 R² 0.49–0.51（甚至略优于 graph5），说明 graph5 的成绩不是某一个分量的功劳。",
  "→ **LOFO / 留层 / 去 formamide / 去最大残差分量则暴露脆弱性**：留出一整个主家族时，L0b ridge/EN/huber 的聚合 R² 变成 −6.44/−5.58/−1.58（预测塌缩）；留出一层时 −8.63/−3.00/−4.62；**去掉含 formamide 的 4 对后 L0b ridge R² 从 0.4793 掉到 0.1768、EN 从 0.4890 掉到 0.1795**（huber 0.3476）；去掉最大残差分量（8 对）后 L0b ridge 0.1631、EN 0.0718。",
  "→ 相对地，**L0a 模型与 SVR 退化更小**（LOFO：L0a SVR R² 0.5864；去 formamide 后 L0a ridge 0.3729 反而上升）。→ 扩展纯组分描述符（L0b）的线性模型的高 R² 很大程度上由少数含 formamide 的高偏差对与最大残差分量驱动，**不满足 GATE-4 的“去掉关键单一组分不出现决定性反转”**。",
- "- 尚未做：leave-pair-out、LODO/来源外推、温度插值/外推、新二元外推（纯液体面板）；去掉主导溶剂（尚未识别并按溶剂逐一检验）。", ""]), encoding="utf-8")
+ "- 尚未做：leave-pair-out、LODO/来源外推、温度插值/外推、新二元外推（纯液体面板）；去掉主导溶剂（尚未识别并按溶剂逐一检验）。", "",
+ "## 12. F02/F03 跟进：R(m) 最小值与 LP 排序极值的独立复算；F03 的 AMBIGUOUS flag 已解决（记录一致）", "",
+ "- **R(m) 独立复核**（L=25、δ=0，q(x)=x(1−x)）：R(0.5)=max_x 25·x(1−x)|x−0.5| = **1.202813060811328** = L/(12√3)（解析 1.2028130608117202，差 3.9e−13）；在 m∈[0.05,0.95] 91 点网格上 argmin m=0.5（0.49999999999999994），与 THEORY_CHECKS 记录值完全一致。→ R(m) 在精确中点、零噪声下以 m=0.5 为极小，符合经典 Lipschitz 插值几何。",
+ "- **LP 排序极值独立复核**（合成 demo 参数：ea=30、eb=5、Va=40、Vb=100、m=0.5、y=14、δ=0.8、L=35、xa=0.25、xb=0.6、target=15）：记录 LP 给出 D_min **0.659484**、D_max **7.906591**；我们独立重算 z=7.428571、r=1.714286；对可行 (h_a,h_b) 做 401×801 网格采样得到 D_min 1.499484、D_max 7.516734——**位于 LP 极值区间内部**（网格是可行集的子集，故其 min ≥ LP min、max ≤ LP max，方向一致）；直接代入记录的两个 LP 见证 h_min/h_max：D 值分别等于 0.659484 / 7.906591（与 LP 报告一致），Lipschitz 违反 ≤8.9e−16、测量带约束满足。→ demo 的 LP 极值可信、`B_STABLE_WIN`（D_min>0）与见证区间一致。",
+ "- **F03 flag 解决**：读 `scripts/design08/bounds.py` 的 `decision_at`：命中=包络整体在 [t−τ, t+τ] 内；未命中=包络整体在某一侧带外；其余为 AMBIGUOUS（要求同时存在可行 hit 与 miss 见证）。该行：包络 [6.269299, 10.653299]、命中带 [7.365299, 9.557299]，**包络跨过命中带**。F_low/F_high 只是两个极端的（未命中）见证；我们构造中间可行 Lipschitz 函数：取 h(0.5)=z=7.428571，令 h(0.2)=(t−F0(0.2))/q(0.2)=7.428571，满足 |h(0.2)−z|≤L·0.3（可行），此时 F(0.2)=8.461299=target → **存在合法 hit 见证**。→ **AMBIGUOUS 是一致的**；上一轮 flag 只是因为只检查了两个极值见证。该见证为合成数学示例（data_note 明言），不是实验声明。",
+ "- 仍未独立复核：非零 δ 的 R(m)、端点不确定性的保守传播、包络收缩与采集的完整逻辑；仅复核了中点几何、R(m) 与排序 LP 的 demo 实例。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -573,7 +580,11 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                  "remove_formamide_n115": {"L0b_ridge_r2": 0.1768, "L0b_elasticnet_r2": 0.1795, "L0b_huber_r2": 0.3476, "L0a_ridge_r2": 0.3729},
                                                  "drop_largest_residual_component_n111": {"L0b_ridge_r2": 0.1631, "L0b_elasticnet_r2": 0.0718, "L0b_huber_r2": 0.1763, "L0a_huber_r2": 0.2465},
                                                  "n_formamide_pairs": 4, "n_pairs": 119, "n_components": 34, "n_primary_families": 7,
-                                                 "verdict": "L0b extended linear models pass LOCO (R2 0.49-0.51) but collapse under LOFO/stratum-out and lose most R2 when formamide pairs or the largest-residual component are removed -> not robust to family/component extrapolation; L0a models and SVR degrade less; GATE-4 not passed"}}, 
+                                                 "verdict": "L0b extended linear models pass LOCO (R2 0.49-0.51) but collapse under LOFO/stratum-out and lose most R2 when formamide pairs or the largest-residual component are removed -> not robust to family/component extrapolation; L0a models and SVR degrade less; GATE-4 not passed"},
+                                 "F02_F03_followup": {"R_of_m_ours_L25": 1.202813060811328, "analytic_L_over_12sqrt3": 1.2028130608117202, "diff": 3.92e-13, "argmin_m": 0.49999999999999994,
+                                                      "ranking_recorded_D_min": 0.659484, "ranking_recorded_D_max": 7.906591, "ranking_our_grid_D_min": 1.499484, "ranking_our_grid_D_max": 7.516734,
+                                                      "stored_LP_witnesses_D": [0.659484, 7.906591], "stored_LP_witnesses_lipschitz_violation_max": 8.88e-16,
+                                                      "F03_flag_resolved": True, "F03_ambiguous_consistent": True, "F03_hit_witness_h_at_x0.2": 7.428571, "F03_hit_band": [7.365299, 9.557299], "F03_envelope": [6.269299, 10.653299]}}, 
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

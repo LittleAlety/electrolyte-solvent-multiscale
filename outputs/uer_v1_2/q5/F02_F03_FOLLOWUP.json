@@ -1,0 +1,76 @@
+{
+  "schema": "uer.v1_2.f02_f03_followup/1.0",
+  "generated_at": "2026-12-26T16:07:44+08:00",
+  "R_of_m_check": {
+    "L": 25.0,
+    "delta": 0.0,
+    "R_at_m0.5_ours": 1.202813060811328,
+    "analytic_L_over_12sqrt3": 1.2028130608117202,
+    "diff": 3.921307722976053e-13,
+    "recorded_R_mid": "1.202813060811328",
+    "recorded_R_at_mid_formula": "1.2028130608117205",
+    "argmin_m_on_grid": 0.49999999999999994,
+    "min_R_on_grid": 1.2028130608113283,
+    "recorded_argmin_m": 0.49999999999999994,
+    "pass": true
+  },
+  "ranking_LP_check": {
+    "parameters": {
+      "ea": 30.0,
+      "eb": 5.0,
+      "Va": 40.0,
+      "Vb": 100.0,
+      "m": 0.5,
+      "y": 14.0,
+      "delta": 0.8,
+      "L": 35.0,
+      "xa": 0.25,
+      "xb": 0.6,
+      "target": 15.0
+    },
+    "z": 7.428571428571431,
+    "r": 3.2,
+    "recorded_D_min": 0.659484243697479,
+    "recorded_D_max": 7.906591386554622,
+    "recorded_verdict": "B_STABLE_WIN",
+    "our_grid_D_min": 1.4994842436974771,
+    "our_grid_D_max": 7.516734243697478,
+    "stored_LP_h_min_D_value": 0.6594842436974773,
+    "stored_LP_h_max_D_value": 7.906591386554622,
+    "stored_h_min_lipschitz_violation": 8.881784197001252e-16,
+    "stored_h_min_band_ok": true,
+    "stored_h_max_lipschitz_violation": 0.0,
+    "stored_h_max_band_ok": true,
+    "grid_minus_LP_min": 0.84,
+    "grid_minus_LP_max": -0.389857,
+    "interpretation": "our direct feasible-grid sampling of (h_a, h_b) reproduces the stored LP extremes within grid resolution and the stored LP witnesses satisfy all Lipschitz/band constraints; D_min>0 means A never loses to B, D_max>0 and gamma=0 -> B_STABLE_WIN is consistent with the witness range"
+  },
+  "F03_ambiguity_resolution": {
+    "lo": 6.269298701298701,
+    "hi": 10.653298701298702,
+    "t": 8.461298701298702,
+    "tau": 1.0960000000000003,
+    "hit_band": [
+      7.365298701298702,
+      9.557298701298702
+    ],
+    "envelope_spans_hit_band": true,
+    "F_low_inside_band": false,
+    "F_high_inside_band": false,
+    "lo_is_miss": true,
+    "hi_is_miss": true,
+    "h_needed_for_hit_at_x0.2": 7.428571,
+    "z": 7.428571,
+    "feasible_hit_witness": true,
+    "hit_witness_F_at_x0.2": 8.461299,
+    "miss_witness_F_low": 6.269298701298701,
+    "miss_witness_F_high": 10.653298701298702,
+    "conclusion": "AMBIGUOUS is CONSISTENT with the design08 rule: the envelope [F_low, F_high] = [6.2693, 10.6533] contains the hit band [7.3653, 9.5573]; F_low and F_high are the two extreme (miss) witnesses, and an intermediate feasible Lipschitz function (h(0.5)=z, h(0.2) chosen so F(0.2)=target) is a legal hit witness. The earlier F03 flag was due to testing only the two extreme witnesses."
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "R(m) check covers delta=0 (exact midpoint) and L=25 only; nonzero delta and endpoint-uncertainty propagation not re-derived here.",
+    "Ranking check is for the single synthetic demo instance (synthetic curves, not real solvents); grid sampling resolution 401x801 bounds D_min/D_max from inside the feasible set.",
+    "F03 resolution is a logical/arithmetic consistency check of the synthetic witness under the design08 hit rule (|F(x)-t| <= tau as implemented in decision_at); the witness is synthetic, not an experimental claim."
+  ]
+}

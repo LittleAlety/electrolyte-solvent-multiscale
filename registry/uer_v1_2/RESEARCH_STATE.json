@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T16:03:37+08:00",
+  "generated_at": "2026-12-26T16:09:38+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -496,6 +496,32 @@
       "n_components": 34,
       "n_primary_families": 7,
       "verdict": "L0b extended linear models pass LOCO (R2 0.49-0.51) but collapse under LOFO/stratum-out and lose most R2 when formamide pairs or the largest-residual component are removed -> not robust to family/component extrapolation; L0a models and SVR degrade less; GATE-4 not passed"
+    },
+    "F02_F03_followup": {
+      "R_of_m_ours_L25": 1.202813060811328,
+      "analytic_L_over_12sqrt3": 1.2028130608117202,
+      "diff": 3.92e-13,
+      "argmin_m": 0.49999999999999994,
+      "ranking_recorded_D_min": 0.659484,
+      "ranking_recorded_D_max": 7.906591,
+      "ranking_our_grid_D_min": 1.499484,
+      "ranking_our_grid_D_max": 7.516734,
+      "stored_LP_witnesses_D": [
+        0.659484,
+        7.906591
+      ],
+      "stored_LP_witnesses_lipschitz_violation_max": 8.88e-16,
+      "F03_flag_resolved": true,
+      "F03_ambiguous_consistent": true,
+      "F03_hit_witness_h_at_x0.2": 7.428571,
+      "F03_hit_band": [
+        7.365299,
+        9.557299
+      ],
+      "F03_envelope": [
+        6.269299,
+        10.653299
+      ]
     }
   },
   "overall_scientific_status": {

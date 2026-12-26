@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 65
+    assert len(rows) >= 66
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -538,3 +538,27 @@ def test_e10_grouped_generalisation_loco_lofo_sensitivity():
     assert wp["V12-E10"]["status"] == "PARTIAL" and "LOCO (34 graph components)" in wp["V12-E10"]["note"]
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "27. **LOCO 稳健但 LOFO/去 formamide/去最大残差分量暴露 L0b 线性模型的脆弱性" in neg
+
+
+def test_f02_f03_followup_checks_and_flag_resolution():
+    d = _j(OUT / "q5/F02_F03_FOLLOWUP.json")
+    rm = d["R_of_m_check"]
+    assert rm["pass"] is True and abs(rm["R_at_m0.5_ours"] - 1.202813060811328) < 1e-12
+    assert abs(rm["analytic_L_over_12sqrt3"] - 25.0 / (12 * (3 ** 0.5))) < 1e-12 and rm["diff"] < 1e-11
+    assert abs(rm["argmin_m_on_grid"] - 0.5) < 1e-9 and abs(rm["recorded_argmin_m"] - 0.5) < 1e-9
+    rk = d["ranking_LP_check"]
+    assert rk["recorded_D_min"] == 0.659484243697479 and rk["recorded_D_max"] == 7.906591386554622 and rk["recorded_verdict"] == "B_STABLE_WIN"
+    assert rk["our_grid_D_min"] > rk["recorded_D_min"] and rk["our_grid_D_max"] < rk["recorded_D_max"]   # grid sampling is a subset of the feasible set
+    assert abs(rk["stored_LP_h_min_D_value"] - rk["recorded_D_min"]) < 1e-9 and abs(rk["stored_LP_h_max_D_value"] - rk["recorded_D_max"]) < 1e-9
+    assert rk["stored_h_min_lipschitz_violation"] < 1e-12 and rk["stored_h_max_lipschitz_violation"] < 1e-12 and rk["stored_h_min_band_ok"] is True and rk["stored_h_max_band_ok"] is True
+    f3 = d["F03_ambiguity_resolution"]
+    assert f3["envelope_spans_hit_band"] is True and f3["lo_is_miss"] is True and f3["hi_is_miss"] is True
+    assert f3["hit_band"] == [7.365298701298702, 9.557298701298702]
+    assert f3["feasible_hit_witness"] is True and abs(f3["h_needed_for_hit_at_x0.2"] - 7.428571) < 1e-6
+    assert f3["conclusion"].startswith("AMBIGUOUS is CONSISTENT")
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-F03"]["status"] == "DONE" and "FLAG RESOLVED" in wp["V12-F03"]["note"]
+    assert wp["V12-F02"]["status"] == "PARTIAL" and "FOLLOW-UP" in wp["V12-F02"]["note"]
+    assert d["new_core_hours"] == 0.0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "28. **F03 的 AMBIGUOUS flag 已解决" in neg
