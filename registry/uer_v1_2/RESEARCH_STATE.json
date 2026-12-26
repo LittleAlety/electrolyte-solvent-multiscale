@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T17:43:50+08:00",
+  "generated_at": "2026-12-26T17:49:36+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1131,7 +1131,43 @@
           ]
         }
       },
-      "reading": "[shipped, normalised]; the L0b> L0a R2 gap survives but its SIZE and the L0a/L0b ordering for Ridge and Huber depend on the unit scale -> part of the gap is a unit-scale artefact; frozen v1.1 artefacts and design06 outputs are NOT modified"
+      "reading": "[shipped, normalised]; CORRECTED IN ROUND 28 (see D02_volume_unit_audit_final): the earlier per-curve classifier was mis-specified; with the corrected per-paper classification the L0b-minus-L0a gap shrinks by 78% (Ridge), 53% (ElasticNet) and flips sign (Huber) -> MOST of the L0b-over-L0a advantage is a unit-scale artefact",
+      "superseded_by": "D02_volume_unit_final",
+      "D02_volume_unit_final": {
+        "a_side_units": {
+          "L/mol": 218,
+          "cm3/mol": 150
+        },
+        "b_side_units": {
+          "L/mol": 215,
+          "cm3/mol": 150,
+          "unknown": 3
+        },
+        "n_curves_mixed_scale_pair": 3,
+        "n_pairs_mixed_scale": 1,
+        "n_solvents_with_two_scales_across_papers": 19,
+        "n_solvents_total": 74,
+        "upstream_is_faithful": true,
+        "damage_mechanism": "feature columns V_a/V_b mix two populations 1000x apart; a single affine standardiser cannot undo a multiplicative 1000x difference; the scale flag is strongly associated with the target (mean|dev| 1.839 vs 0.860) and acts as an implicit paper/group indicator",
+        "L0b_minus_L0a_gap": {
+          "ridge_a1": {
+            "shipped": 0.1729,
+            "normalised": 0.0381,
+            "fraction_removed": 0.7796
+          },
+          "elasticnet_a0.03": {
+            "shipped": 0.1811,
+            "normalised": 0.0851,
+            "fraction_removed": 0.5301
+          },
+          "huber": {
+            "shipped": 0.1366,
+            "normalised": -0.0076,
+            "sign_flip": true
+          }
+        },
+        "correction_of_round_27": "the round-27 statement 'the L0b advantage survives normalisation' is REVERSED: the earlier numbers came from a mis-specified per-curve classifier"
+      }
     },
     "E14_learning_curves": {
       "n_rows": 50,

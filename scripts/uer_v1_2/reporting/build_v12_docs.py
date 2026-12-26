@@ -158,6 +158,8 @@ reg("V12-E02-CURVE-LEVEL-RULES", "E02 curve-level classical rules (11 rules x 36
 reg("V12-E02-CURVE-LEVEL-SUMMARY", "E02 curve-level rules summary JSON (rule aggregate, KF coverage, implied Kirkwood g, Box-Cox)", "outputs/uer_v1_2/q4/E02_CURVE_LEVEL_RULES.json", "json", "e02_curve_level_rules.py")
 reg("V12-D02-VOLUME-UNIT-AUDIT", "D02 molar-volume unit audit (per paper: L/mol vs cm3/mol) with pair-level effect", "outputs/uer_v1_2/q3/D02_VOLUME_UNIT_AUDIT.csv", "csv", "d02_volume_unit_audit.py")
 reg("V12-D02-VOLUME-UNIT-SENSITIVITY", "D02 unit audit summary + model sensitivity to normalised molar volumes", "outputs/uer_v1_2/q3/D02_VOLUME_UNIT_SENSITIVITY.json", "json", "d02_volume_unit_audit.py")
+reg("V12-D02-VOLUME-UNIT-AUDIT-FINAL", "D02 final molar-volume unit audit (per paper x component classification, pair-level damage, L0b-L0a gap)", "outputs/uer_v1_2/q3/D02_VOLUME_UNIT_AUDIT_FINAL.csv", "csv", "d02_volume_unit_audit_final.py")
+reg("V12-D02-VOLUME-UNIT-FINAL", "D02 final unit audit summary JSON (upstream facts, classification, gaps, sensitivity)", "outputs/uer_v1_2/q3/D02_VOLUME_UNIT_FINAL.json", "json", "d02_volume_unit_audit_final.py")
 reg("V12-NOVELTY-ASSESSMENT-DRAFT", "Novelty assessment draft (Round 24, provisional)", "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md", "md", "hand-written")
 reg("V12-E08-BLOCK-ABLATION", "E08 physics-information block ablation (add-one / leave-one-out)", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv", "csv", "e08_block_ablation.py")
 reg("V12-E08-BLOCK-ABLATION-JSON", "E08 block ablation summary JSON", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json", "json", "e08_block_ablation.py")
@@ -187,7 +189,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "V12-C02-FOUR-POINT-CYCLE,C02,outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.json,same-geometry four-point cycle", "V12-C01-STATE-TRANSITION-TABLE,C01,outputs/uer_v1_2/q2/STATE_TRANSITION_TABLE.csv,19 NDO-characterised state pairs (first version)"]) + "\n", encoding="utf-8")
 (REG / "COMPUTE_LEDGER.csv").write_text("date,job_id,kind,core_hours,new_in_v12,note\n2026-12-26,,zero_new_compute,0.0,true,all v1.2 outputs of this commit used existing evidence only\n", encoding="utf-8")
 (REG / "CORRIGENDA.csv").write_text("id,date,target,correction,reason\n", encoding="utf-8")
-(REG / "BLOCKERS.csv").write_text("id,date,blocker,affected_wps,status,workaround\nB001,2026-12-26,No new external dataset retrieved yet (G01 source search started),G01;G02;G03,OPEN,proceed with zero-compute WPs\nB002,2026-12-26,wB97X NDO missing for DME CN=2 and n=1,C05;C14,OPEN,requires new HPC compute (not authorized yet)\nB003,2026-12-26,No wet-lab experiment,G03,OPEN,mark NOT_TESTED\nB004,2026-12-26,NMA+DMA ThermoML file has no density -> pure-component molar volumes V_a/V_b missing for the frozen L0a/L0b pair models -> G02 retrospective evaluation of those models blocked,G02;G01,OPEN,source V from a separate density dataset or restrict to eps-only baseline (zero-deviation MAE 14.8971)\n", encoding="utf-8")
+(REG / "BLOCKERS.csv").write_text("id,date,blocker,affected_wps,status,workaround\nB001,2026-12-26,No new external dataset retrieved yet (G01 source search started),G01;G02;G03,OPEN,proceed with zero-compute WPs\nB002,2026-12-26,wB97X NDO missing for DME CN=2 and n=1,C05;C14,OPEN,requires new HPC compute (not authorized yet)\nB003,2026-12-26,No wet-lab experiment,G03,OPEN,mark NOT_TESTED\nB004,2026-12-26,NMA+DMA ThermoML file has no density -> pure-component molar volumes V_a/V_b missing for the frozen L0a/L0b pair models -> G02 retrospective evaluation of those models blocked,G02;G01,OPEN,source V from a separate density dataset or restrict to eps-only baseline (zero-deviation MAE 14.8971)\nB005,2026-12-26,Pure-component molar volumes V_a/V_b in design06 mix two scales (L/mol and cm3/mol) across papers (19 of 74 solvents carry both) -> the V columns act as an implicit paper indicator and account for 53-78% of the L0b-minus-L0a R2 gap,D02;E03;E13;E14,OPEN,recover the per-paper molar-volume units from the original sources and recompute before any confirmatory use of V; until then treat V-based conclusions as blocked\n", encoding="utf-8")
 
 # ---------------- docs ----------------
 (DOC / "00_MASTER_PLAN.md").write_text("\n".join([
@@ -326,6 +328,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "38. **E01 区间未校准、弃权规则未对照 GATE-6 验证（E01）**：名义 90% 区间（训练折内留一折残差的经验分位数）实测覆盖仅 0.8403–0.9160（L0b EN 0.8403、huber 0.8992）；适用域为逐特征 min/max 盒，L0a 0.8908 / L0b 0.7647（13 vs 28 对出域）；L0b 弃权后 RECOMMEND 仅 84–91/119；save/load 往返预测一致（6/6）；弃权规则用零偏差参照与训练折残差容差，未对照冻结 GATE-6 阈值（0.50 / 0.90 / 0.10）→ GATE-6 保持 NOT_TESTED，不能声称区间可作置信区间或弃权已校准。",
  "39. **design06 的摩尔体积在论文之间混用两种尺度，且它是 L0b 优势的一部分来源（D02/E02）**：150 个（论文×组分）记录中 45 个在 cm³/mol、105 个在 L/mol（37 个 DOI 中 13 个用 cm³/mol）；同一溶剂在不同论文中尺度不同；两类样本目标分布差异大（mean|dev| 1.839 vs 0.860）；把 V 归一化到 L/mol 后 Ridge α=1 L0a R² 0.3064→0.3865、L0b 0.4811→0.4281，Huber L0a 0.3211→0.3914、L0b 0.4585→0.3917 → L0b 优势仍在但其大小依赖单位尺度，且 Ridge/Huber 的 L0a/L0b 排序翻转。同一原因使 Kirkwood–Frohlich 偶极分支（84 条曲线 18.4505）比无偶极分支（271 条 0.9973）更差，隐解 Kirkwood g 中位数 2.7×10⁸ 非物理。→ 任何把 V 用于确认性结论前必须先恢复每篇论文的体积单位；本次审计不修改 v1.1 冻结产物与 design06 输出。",
  "40. **Box–Cox 目标变换的对对级拟合提升是探索性的（E02）**：λ=0.25 使 L0a 的 OOF R² 0.6079 / MAE 0.9025，λ=0.5 使 L0b 0.5636 / 0.8953（对照未变换 L0b ElasticNet 0.4890）——但 λ 为本轮探索性选取、无预注册、无 CI 检验，不能声称改进成立。Redlich–Kister 逐曲线内拟合的 eps RMSE 很低（K=3 为 0.0687）但相对线性参照的偏差反而大（1.6794），说明它吸收过剩量却不遵循线性参照约定，低 RMSE 不可读作更好的混合规则。",
+ "41. **更正：L0b 相对 L0a 的优势大部分是摩尔体积单位尺度的假象（D02 最终单位审计）**：按（论文×组分）正确分类后，L0b−L0a 的 R² 差距在单位归一化后由 0.1729→0.0381（Ridge，78% 被消除）、0.1811→0.0851（ElasticNet，53%）、0.1366→−0.0076（Huber，符号翻转）；V 列混着相差 1000 倍的两个总体，单一仿射标准化无法消除，尺度标志又与目标强相关（mean|dev| 1.839 vs 0.860）因而充当隐式论文指示变量；φ_ideal 几乎不受影响（只依赖比值，124 对中仅 1 对混合尺度）；上游溯源显示 design06 忠实复制了 design04/design05 的体积列 → 混用来自上游数据摄入。→ 上一轮“L0b 优势在归一化后仍存在”的表述被推翻；“扩展描述符带来增益”的解释力显著削弱；在从原始论文恢复每篇论文体积单位之前，任何基于 V 的确认性结论受阻（B005）。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -708,7 +711,19 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- **后果一（规则层）**：124 对中 **36 对（13 个 DOI）** 的体积在 cm³/mol 尺度、88 对在 L/mol 尺度；两类样本的目标分布差异很大（mean|dev|：L/mol 组均值 1.839 / 中位 1.036；cm³/mol 组均值 0.860 / 中位 0.448）→ **尺度标志是强协变量，不是噪声**。",
  "- **后果二（模型层）**：把 V 统一到 L/mol 后（同一 119 对、同一 graph5 折），R² 由 [原值 → 归一化]：Ridge α=1：L0a 0.3064→**0.3865**、L0b 0.4811→**0.4281**；ElasticNet：L0a 0.3079→0.3702、L0b 0.4927→0.4588；Huber：L0a 0.3211→0.3914、L0b 0.4585→0.3917。→ **L0b 的线性优势在归一化后仍存在，但其大小明显变化，且 Ridge 与 Huber 的 L0a/L0b 排序发生翻转** → L0b 相对 L0a 的部分差距来自单位尺度这一人为因素。",
  "- **诚实说明**：本审计**不修改任何 v1.1 冻结产物，也不重写 design06 输出**；按论文分类后各对内部是自洽的（归一化对 mean|dev| 的最大改变仅 7.1×10⁻¹⁵），不一致只存在于**论文之间**；因此建议在任何把 V 用于确认性结论之前，先从原始表格恢复每篇论文的体积单位。",
- "- 这也解释了 23.1 中 Kirkwood–Frohlich 偶极项的反常（数密度用到了错误尺度的 ρ/V）与隐解 g 的非物理值。", ""]), encoding="utf-8")
+ "- 这也解释了 23.1 中 Kirkwood–Frohlich 偶极项的反常（数密度用到了错误尺度的 ρ/V）与隐解 g 的非物理值。", "",
+ "### 23.3 D02 最终单位审计（**修正上一节的机制与结论**）", "",
+ "上游溯源：design06 逐行复制 design04（`V_m_a_cm3_mol`）与 design05（`V_m_a`）的体积列，密度取自 `data/density_v01.csv`（kg/m³，正确）→ **两尺度混用是上游数据摄入继承而来，不是 design06 引入**（design06 与上游逐行一致）。",
+ "修正后的分类（按（论文 × 组分））：a 侧 218 条曲线在 L/mol、150 条在 cm³/mol；b 侧 215/150/3 未知；**74 个溶剂中有 19 个在不同论文里带有两种尺度**。",
+ "- **φ_ideal 几乎不受影响**：φ_ideal 只依赖 V_a/V_b 的**比值**，同尺度对完全不受影响 → 124 对中只有 **1 对**是混合尺度（其 0.0309 的 dev 变化是 NaN 处理假象，不是真实的 φ 破坏）。",
+ "- **真正的损害在特征列本身**：V_a/V_b 这一列混着相差 1000 倍的两个总体，**单一仿射标准化无法消除乘性 1000 倍差异**，而尺度标志又与目标强相关（mean|dev| 1.839 vs 0.860）→ 它在 L0a/L0b 内部充当了一个**隐式的论文/分组指示变量**。",
+ "- **决定性的量是 L0b 减 L0a 的 R² 差距（单位归一化后）**：", "",
+ "| 模型 | 原值差距 | 归一化后差距 | 被消除的比例 |", "|---|---|---|---|",
+ "| Ridge α=1 | 0.1729 | **0.0381** | 78% |",
+ "| ElasticNet α=0.03 | 0.1811 | **0.0851** | 53% |",
+ "| Huber | 0.1366 | **−0.0076** | **符号翻转** |", "",
+ "- → **上一节（23.2）的表述在此更正**：上一轮说“L0b 优势在归一化后仍存在”，那是**按曲线**分类（分类规则写错）得到的数字；按（论文 × 组分）正确分类后，**L0b 相对 L0a 的优势大部分是单位尺度这一人为因素，而不是额外的物理信息**。这直接削弱了“扩展纯组分描述符带来增益”的解释力，也再次说明 E13 的脆弱性不是偶然。",
+ "- 仍未解决：需要从原始论文恢复每篇论文的真实体积单位，才能得到无争议的 L0a/L0b 对比；在恢复之前，任何基于 V 的确认性结论都应视为受阻（新增 BLOCKER B005）。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -844,7 +859,12 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                            "pairs_cm3_scale": 36, "pairs_l_scale": 88, "mean_dev_by_scale": {"L/mol": {"mean": 1.839, "median": 1.036}, "cm3/mol": {"mean": 0.86, "median": 0.448}},
                                                            "max_abs_delta_pair_mean_abs_dev": 7.105427357601002e-15,
                                                            "model_sensitivity": {"ridge_a1": {"L0a": [0.3064, 0.3865], "L0b": [0.4811, 0.4281]}, "elasticnet_a0.03": {"L0a": [0.3079, 0.3702], "L0b": [0.4927, 0.4588]}, "huber": {"L0a": [0.3211, 0.3914], "L0b": [0.4585, 0.3917]}},
-                                                           "reading": "[shipped, normalised]; the L0b> L0a R2 gap survives but its SIZE and the L0a/L0b ordering for Ridge and Huber depend on the unit scale -> part of the gap is a unit-scale artefact; frozen v1.1 artefacts and design06 outputs are NOT modified"},
+                                                           "reading": "[shipped, normalised]; CORRECTED IN ROUND 28 (see D02_volume_unit_audit_final): the earlier per-curve classifier was mis-specified; with the corrected per-paper classification the L0b-minus-L0a gap shrinks by 78% (Ridge), 53% (ElasticNet) and flips sign (Huber) -> MOST of the L0b-over-L0a advantage is a unit-scale artefact", "superseded_by": "D02_volume_unit_final",
+                                                         "D02_volume_unit_final": {"a_side_units": {"L/mol": 218, "cm3/mol": 150}, "b_side_units": {"L/mol": 215, "cm3/mol": 150, "unknown": 3},
+                                                                 "n_curves_mixed_scale_pair": 3, "n_pairs_mixed_scale": 1, "n_solvents_with_two_scales_across_papers": 19, "n_solvents_total": 74,
+                                                                 "upstream_is_faithful": True, "damage_mechanism": "feature columns V_a/V_b mix two populations 1000x apart; a single affine standardiser cannot undo a multiplicative 1000x difference; the scale flag is strongly associated with the target (mean|dev| 1.839 vs 0.860) and acts as an implicit paper/group indicator",
+                                                                 "L0b_minus_L0a_gap": {"ridge_a1": {"shipped": 0.1729, "normalised": 0.0381, "fraction_removed": 0.7796}, "elasticnet_a0.03": {"shipped": 0.1811, "normalised": 0.0851, "fraction_removed": 0.5301}, "huber": {"shipped": 0.1366, "normalised": -0.0076, "sign_flip": True}},
+                                                                 "correction_of_round_27": "the round-27 statement 'the L0b advantage survives normalisation' is REVERSED: the earlier numbers came from a mis-specified per-curve classifier"}},
                                  "E14_learning_curves": {"n_rows": 50, "fractions": [0.2, 0.4, 0.6, 0.8, 1.0], "n_seeds": 20, "approx_train_pairs_per_fold": [19, 38, 57, 76, 95],
                                                           "L0a_ridge_r2": [0.2993, 0.2661, 0.2732, 0.3132, 0.3064], "L0a_elasticnet_r2": [0.2796, 0.2598, 0.2705, 0.3122, 0.3079], "L0a_huber_r2": [0.1808, 0.2735, 0.2626, 0.3126, 0.3211], "L0a_huber_mae": [1.3106, 1.1528, 1.1364, 1.0867, 1.0559], "L0a_svr_r2": [-0.0156, 0.0636, 0.0749, 0.0969, 0.0919],
                                                           "L0b_ridge_r2": [0.135, 0.2854, 0.3689, 0.4557, 0.4793], "L0b_elasticnet_r2": [0.0919, 0.283, 0.3661, 0.4578, 0.489], "L0b_huber_r2": [-1.4272, 0.1683, 0.3798, 0.4584, 0.4577], "L0b_huber_r2_sd_at_0.2": 1.2452, "L0b_huber_mae": [2.3864, 1.2962, 1.1346, 1.053, 1.0828], "L0b_svr_r2": [0.0048, 0.0554, 0.0782, 0.0968, 0.0968],

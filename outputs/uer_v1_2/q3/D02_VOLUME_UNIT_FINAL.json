@@ -1,0 +1,207 @@
+{
+  "schema": "uer.v1_2.d02_volume_unit_final/1.0",
+  "generated_at": "2026-12-26T17:49:01+08:00",
+  "upstream_facts": {
+    "design06_copies_V_verbatim_from": [
+      "design04/common/dev_mixture.csv :: V_m_a_cm3_mol / V_m_b_cm3_mol",
+      "design04/common/test_mixture.csv :: V_m_a_cm3_mol / V_m_b_cm3_mol",
+      "design05/wp0504/external_curves.csv :: V_m_a / V_m_b"
+    ],
+    "density_source": "data/density_v01.csv :: density_kg_m3 (kg/m3, correct)",
+    "design06_pipeline_is_faithful": "verified: design06 V equals the upstream value row by row (ratio 1.0 on all shared pairs)",
+    "conclusion": "the unit mix is inherited from the upstream ingestion of the source tables, not introduced by design06"
+  },
+  "classification": {
+    "rule": "M = rho*V must fall in 10..400 g/mol: V in L/mol -> M = rho*V; V in cm3/mol -> M = rho*V/1000",
+    "a_side_units": {
+      "L/mol": 218,
+      "cm3/mol": 150
+    },
+    "b_side_units": {
+      "L/mol": 215,
+      "cm3/mol": 150,
+      "unknown": 3
+    },
+    "n_curves": 368,
+    "n_curves_mixed_scale_pair": 3,
+    "n_solvents_with_two_scales_across_papers": 19,
+    "solvents_with_two_scales": {
+      "HXJUTPCZVOIRIF-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "MTHSVFCYNBDYFN-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "UWHCKJMYHZGTIT-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "ZIBGPFATKBEMQZ-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "LFQSCWFLJHTTHZ-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "AMQJEAYHLZJPGS-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "BDERNNFJNOPAEC-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "LRHPLDYGYMQRHN-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "OKKJLVBELUTLKV-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "DKGAVHZHDRPRBM-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "YIWUKEYIRIRTPP-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "YEYKMVJDLWJFOA-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "XTHFKEDIFFGKHM-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "IMNFDUFMRHMDMM-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "RYHBNJHYFVUHQT-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "TVMXDCGIABBOFY-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "XLYOFNOQVPJJNP-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "KFZMGEQAYNKOFK-UHFFFAOYSA-N": [
+        "L/mol",
+        "cm3/mol"
+      ],
+      "PLDWAJLZAAHOGG-UHFFFAOYSA-N": [
+        "L/mol",
+        "unknown"
+      ]
+    }
+  },
+  "pair_level": {
+    "n_pairs": 124,
+    "n_pairs_mixed_scale": 1,
+    "mixed_pairs": [
+      {
+        "pair_key": "BDERNNFJNOPAEC-UHFFFAOYSA-N|PLDWAJLZAAHOGG-UHFFFAOYSA-N",
+        "n_points": 64,
+        "max_abs_dphi": 0.0,
+        "dev_shipped": 1.026908104640159,
+        "dev_norm": 1.0578237231805672,
+        "delta_dev": 0.030915618540408252
+      }
+    ],
+    "n_pairs_with_abs_delta_dev_gt_0.1": 0,
+    "n_pairs_with_abs_delta_dev_gt_1": 0,
+    "max_abs_delta_dev": 0.030915618540408252,
+    "mean_abs_delta_dev": 0.00024931950435815714,
+    "note": "phi_ideal depends only on the ratio V_a/V_b, so a pair whose two components share a scale is unaffected; only mixed-scale pairs are damaged. The single mixed-scale pair has one component with missing density (b-side 'unknown'), so its dev_norm is averaged over fewer points - the 0.0309 delta there is a NaN-handling artefact, not real phi damage.",
+    "why_the_models_still_change": "the damage is not in phi_ideal but in the FEATURE COLUMNS V_a/V_b themselves: the column mixes two populations 1000x apart (L/mol ~0.1 vs cm3/mol ~100). A single affine standardiser cannot undo a multiplicative 1000x difference between two sub-populations, and the scale flag is strongly associated with the target (mean|dev| 1.839 vs 0.860), so the mixed scale acts as an implicit paper/group indicator inside L0a/L0b."
+  },
+  "model_sensitivity": {
+    "ridge_a1|L0a_shipped": {
+      "r2": 0.3064,
+      "mae": 1.2707
+    },
+    "ridge_a1|L0a_normalised": {
+      "r2": 0.3865,
+      "mae": 1.2461
+    },
+    "ridge_a1|L0b_shipped": {
+      "r2": 0.4793,
+      "mae": 1.1707
+    },
+    "ridge_a1|L0b_normalised": {
+      "r2": 0.4246,
+      "mae": 1.1842
+    },
+    "elasticnet_a0.03|L0a_shipped": {
+      "r2": 0.3079,
+      "mae": 1.2624
+    },
+    "elasticnet_a0.03|L0a_normalised": {
+      "r2": 0.3702,
+      "mae": 1.233
+    },
+    "elasticnet_a0.03|L0b_shipped": {
+      "r2": 0.489,
+      "mae": 1.1597
+    },
+    "elasticnet_a0.03|L0b_normalised": {
+      "r2": 0.4553,
+      "mae": 1.1522
+    },
+    "huber|L0a_shipped": {
+      "r2": 0.3211,
+      "mae": 1.0559
+    },
+    "huber|L0a_normalised": {
+      "r2": 0.3914,
+      "mae": 1.0672
+    },
+    "huber|L0b_shipped": {
+      "r2": 0.4577,
+      "mae": 1.0828
+    },
+    "huber|L0b_normalised": {
+      "r2": 0.3838,
+      "mae": 1.1714
+    }
+  },
+  "L0b_minus_L0a_gap": {
+    "ridge_a1": {
+      "gap_shipped": 0.1729,
+      "gap_normalised": 0.0381,
+      "gap_reduction": 0.1348,
+      "fraction_of_gap_removed": 0.7796,
+      "sign_flip": false
+    },
+    "elasticnet_a0.03": {
+      "gap_shipped": 0.1811,
+      "gap_normalised": 0.0851,
+      "gap_reduction": 0.096,
+      "fraction_of_gap_removed": 0.5301,
+      "sign_flip": false
+    },
+    "huber": {
+      "gap_shipped": 0.1366,
+      "gap_normalised": -0.0076,
+      "gap_reduction": 0.1442,
+      "fraction_of_gap_removed": 1.0556,
+      "sign_flip": true
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "The classification is a detector (molar-mass plausibility), not a repair; it cannot fix a value that happens to be plausible under the wrong scale.",
+    "Volumes are taken as recorded; no independent source of the true molar volumes was consulted (that requires the original papers).",
+    "The model sensitivity is exploratory (the panel was used for development) and only changes the two V columns.",
+    "No frozen v1.1 artefact and no design06 output is modified by this audit."
+  ]
+}

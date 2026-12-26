@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 102
+    assert len(rows) >= 104
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -953,3 +953,33 @@ def test_e02_curve_level_rules_and_d02_volume_unit_audit():
     assert st["first_batch_results"]["D02_volume_unit_audit"]["n_cm3_per_mol"] == 45 and st["first_batch_results"]["E02_curve_level_rules"]["n_rows"] == 3931
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "39. **design06 的摩尔体积在论文之间混用两种尺度" in neg and "40. **Box–Cox 目标变换的对对级拟合提升是探索性的（E02）**" in neg
+
+
+def test_d02_volume_unit_final_audit_and_correction():
+    d = _j(OUT / "q3/D02_VOLUME_UNIT_FINAL.json")
+    assert d["schema"] == "uer.v1_2.d02_volume_unit_final/1.0" and d["new_core_hours"] == 0.0
+    assert d["upstream_facts"]["design06_pipeline_is_faithful"].startswith("verified")
+    cl = d["classification"]
+    assert cl["a_side_units"] == {"L/mol": 218, "cm3/mol": 150} and cl["b_side_units"] == {"L/mol": 215, "cm3/mol": 150, "unknown": 3}
+    assert cl["n_curves"] == 368 and cl["n_curves_mixed_scale_pair"] == 3 and cl["n_solvents_with_two_scales_across_papers"] == 19
+    pl = d["pair_level"]
+    assert pl["n_pairs"] == 124 and pl["n_pairs_mixed_scale"] == 1 and pl["n_pairs_with_abs_delta_dev_gt_0.1"] == 0
+    assert pl["max_abs_delta_dev"] < 0.05 and "ratio V_a/V_b" in pl["note"]
+    g = d["L0b_minus_L0a_gap"]
+    assert abs(g["ridge_a1"]["gap_shipped"] - 0.1729) < 5e-4 and abs(g["ridge_a1"]["gap_normalised"] - 0.0381) < 5e-4 and abs(g["ridge_a1"]["fraction_of_gap_removed"] - 0.7796) < 5e-4
+    assert abs(g["elasticnet_a0.03"]["gap_shipped"] - 0.1811) < 5e-4 and abs(g["elasticnet_a0.03"]["gap_normalised"] - 0.0851) < 5e-4
+    assert abs(g["huber"]["gap_shipped"] - 0.1366) < 5e-4 and abs(g["huber"]["gap_normalised"] + 0.0076) < 5e-4 and g["huber"]["sign_flip"] is True
+    ms = d["model_sensitivity"]
+    assert abs(ms["ridge_a1|L0a_shipped"]["r2"] - 0.3064) < 5e-4 and abs(ms["ridge_a1|L0a_normalised"]["r2"] - 0.3865) < 5e-4
+    assert abs(ms["ridge_a1|L0b_shipped"]["r2"] - 0.4793) < 5e-4 and abs(ms["ridge_a1|L0b_normalised"]["r2"] - 0.4246) < 5e-4
+    rows = _csv(OUT / "q3/D02_VOLUME_UNIT_AUDIT_FINAL.csv")
+    assert len(rows) == 124
+    blockers = _csv(ROOT / "registry/uer_v1_2/BLOCKERS.csv")
+    assert any(b["id"] == "B005" and "molar volumes" in b["blocker"] for b in blockers)
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert "FINAL UNIT AUDIT" in wp["V12-D02"]["note"] and "REVERSED here" in wp["V12-D02"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["superseded_by"] == "D02_volume_unit_final"
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["D02_volume_unit_final"]["L0b_minus_L0a_gap"]["huber"]["sign_flip"] is True
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "41. **更正：L0b 相对 L0a 的优势大部分是摩尔体积单位尺度的假象（D02 最终单位审计）**" in neg
