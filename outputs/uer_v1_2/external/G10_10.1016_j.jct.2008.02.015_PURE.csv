@@ -1,0 +1,31 @@
+reg,name,formula,inchikey,property,value,expanded_uncertainty,temperature_K,pressure_kPa,method,source
+1,"2,5,8,11-tetraoxadodecane",C8H18O4,YFNKIDBQEZZDLK-UHFFFAOYSA-N,Relative permittivity at zero frequency,7.884,0.158,288.15,101.325,,10.1016/j.jct.2008.02.015
+1,"2,5,8,11-tetraoxadodecane",C8H18O4,YFNKIDBQEZZDLK-UHFFFAOYSA-N,Relative permittivity at zero frequency,7.578,0.152,298.15,101.325,,10.1016/j.jct.2008.02.015
+1,"2,5,8,11-tetraoxadodecane",C8H18O4,YFNKIDBQEZZDLK-UHFFFAOYSA-N,Relative permittivity at zero frequency,7.328,0.147,308.15,101.325,,10.1016/j.jct.2008.02.015
+1,"2,5,8,11-tetraoxadodecane",C8H18O4,YFNKIDBQEZZDLK-UHFFFAOYSA-N,Relative permittivity at zero frequency,7.093,0.142,318.15,101.325,,10.1016/j.jct.2008.02.015
+1,"2,5,8,11-tetraoxadodecane",C8H18O4,YFNKIDBQEZZDLK-UHFFFAOYSA-N,Relative permittivity at zero frequency,6.896,0.138,328.15,101.325,,10.1016/j.jct.2008.02.015
+1,"2,5,8,11-tetraoxadodecane",C8H18O4,YFNKIDBQEZZDLK-UHFFFAOYSA-N,"Mass density, kg/m3",989.98,0.41,288.15,101.325,,10.1016/j.jct.2008.02.015
+1,"2,5,8,11-tetraoxadodecane",C8H18O4,YFNKIDBQEZZDLK-UHFFFAOYSA-N,"Mass density, kg/m3",980.49,0.42,298.15,101.325,,10.1016/j.jct.2008.02.015
+1,"2,5,8,11-tetraoxadodecane",C8H18O4,YFNKIDBQEZZDLK-UHFFFAOYSA-N,"Mass density, kg/m3",970.97,0.44,308.15,101.325,,10.1016/j.jct.2008.02.015
+1,"2,5,8,11-tetraoxadodecane",C8H18O4,YFNKIDBQEZZDLK-UHFFFAOYSA-N,"Mass density, kg/m3",961.6,0.46,318.15,101.325,,10.1016/j.jct.2008.02.015
+1,"2,5,8,11-tetraoxadodecane",C8H18O4,YFNKIDBQEZZDLK-UHFFFAOYSA-N,"Mass density, kg/m3",952.14,0.48,328.15,101.325,,10.1016/j.jct.2008.02.015
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,Relative permittivity at zero frequency,3.131,0.063,288.15,101.325,,10.1016/j.jct.2008.02.015
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,Relative permittivity at zero frequency,3.134,0.063,298.15,101.325,,10.1016/j.jct.2008.02.015
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,Relative permittivity at zero frequency,3.141,0.063,308.15,101.325,,10.1016/j.jct.2008.02.015
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,Relative permittivity at zero frequency,3.147,0.063,318.15,101.325,,10.1016/j.jct.2008.02.015
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,Relative permittivity at zero frequency,3.149,0.063,328.15,101.325,,10.1016/j.jct.2008.02.015
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,"Mass density, kg/m3",1076.43,0.6,288.15,101.325,,10.1016/j.jct.2008.02.015
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,"Mass density, kg/m3",1063.26,0.56,298.15,101.325,,10.1016/j.jct.2008.02.015
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,"Mass density, kg/m3",1050.01,0.53,308.15,101.325,,10.1016/j.jct.2008.02.015
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,"Mass density, kg/m3",1036.65,0.49,318.15,101.325,,10.1016/j.jct.2008.02.015
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,"Mass density, kg/m3",1022.44,0.45,328.15,101.325,,10.1016/j.jct.2008.02.015
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,Relative permittivity at zero frequency,2.841,0.057,288.15,101.325,,10.1016/j.jct.2008.02.015
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,Relative permittivity at zero frequency,2.834,0.057,298.15,101.325,,10.1016/j.jct.2008.02.015
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,Relative permittivity at zero frequency,2.836,0.057,308.15,101.325,,10.1016/j.jct.2008.02.015
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,Relative permittivity at zero frequency,2.837,0.057,318.15,101.325,,10.1016/j.jct.2008.02.015
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,Relative permittivity at zero frequency,2.839,0.057,328.15,101.325,,10.1016/j.jct.2008.02.015
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,"Mass density, kg/m3",980.4,0.28,288.15,101.325,,10.1016/j.jct.2008.02.015
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,"Mass density, kg/m3",969.23,0.31,298.15,101.325,,10.1016/j.jct.2008.02.015
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,"Mass density, kg/m3",957.96,0.34,308.15,101.325,,10.1016/j.jct.2008.02.015
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,"Mass density, kg/m3",947.66,0.36,318.15,101.325,,10.1016/j.jct.2008.02.015
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,"Mass density, kg/m3",935.16,0.39,328.15,101.325,,10.1016/j.jct.2008.02.015

@@ -1,0 +1,169 @@
+{
+  "schema": "uer.v1_2.g10_carbonate_sources/1.0",
+  "generated_at": "2026-12-26T21:20:51+08:00",
+  "sources": [
+    {
+      "doi": "10.1016/j.jct.2008.02.015",
+      "raw_bytes": 191585,
+      "raw_sha256": "55971938b0e372660b794c9c92971d80dcfce69ef5fb0589731401dd9e5837ac",
+      "title": "On permittivity and density of the systems {triglyme + (dimethyl or diethyl carbonate)} and formulation of De in terms of volume or mole fraction",
+      "compounds": [
+        {
+          "reg": 1,
+          "name": "2,5,8,11-tetraoxadodecane",
+          "formula": "C8H18O4",
+          "inchikey": "YFNKIDBQEZZDLK-UHFFFAOYSA-N"
+        },
+        {
+          "reg": 2,
+          "name": "dimethyl carbonate",
+          "formula": "C3H6O3",
+          "inchikey": "IEJIGPNLZYLLBP-UHFFFAOYSA-N"
+        },
+        {
+          "reg": 3,
+          "name": "diethyl carbonate",
+          "formula": "C5H10O3",
+          "inchikey": "OIFBSDVPJOWBCH-UHFFFAOYSA-N"
+        }
+      ],
+      "n_blocks": 10,
+      "n_mixture_rows": 220,
+      "n_pure_rows": 30,
+      "mixture_property_counts": {
+        "Relative permittivity at zero frequency": 110,
+        "Mass density, kg/m3": 110
+      },
+      "pure_property_counts": {
+        "Relative permittivity at zero frequency": 15,
+        "Mass density, kg/m3": 15
+      }
+    },
+    {
+      "doi": "10.1016/j.jct.2003.11.007",
+      "raw_bytes": 125621,
+      "raw_sha256": "a03f032701f4e4fdc8ef7b5858c20a5e019db0b978239d50bd90d9f0100944f1",
+      "title": "Permittivity and density of binary systems of {dimethyl or diethyl carbonate} + n-dodecane from T=(288.15 to 328.15) K",
+      "compounds": [
+        {
+          "reg": 1,
+          "name": "dimethyl carbonate",
+          "formula": "C3H6O3",
+          "inchikey": "IEJIGPNLZYLLBP-UHFFFAOYSA-N"
+        },
+        {
+          "reg": 2,
+          "name": "diethyl carbonate",
+          "formula": "C5H10O3",
+          "inchikey": "OIFBSDVPJOWBCH-UHFFFAOYSA-N"
+        },
+        {
+          "reg": 3,
+          "name": "dodecane",
+          "formula": "C12H26",
+          "inchikey": "SNRUBQQJIBEYMU-UHFFFAOYSA-N"
+        }
+      ],
+      "n_blocks": 5,
+      "n_mixture_rows": 145,
+      "n_pure_rows": 21,
+      "mixture_property_counts": {
+        "Mass density, kg/m3": 145
+      },
+      "pure_property_counts": {
+        "Mass density, kg/m3": 21
+      }
+    },
+    {
+      "doi": "10.1016/j.jct.2007.05.006",
+      "raw_bytes": 180677,
+      "raw_sha256": "b1924ea7fbb68f6305ca35e14d3184fc3274f284a150d055499e6b078cffcbea",
+      "title": "On permittivity and density of the systems (tetraglyme + dimethyl or diethyl carbonate) and the formulation of De in terms of volume or mole fraction",
+      "compounds": [
+        {
+          "reg": 1,
+          "name": "2,5,8,11,14-pentaoxapentadecane",
+          "formula": "C10H22O5",
+          "inchikey": "ZUHZGEOKBKGPSW-UHFFFAOYSA-N"
+        },
+        {
+          "reg": 2,
+          "name": "dimethyl carbonate",
+          "formula": "C3H6O3",
+          "inchikey": "IEJIGPNLZYLLBP-UHFFFAOYSA-N"
+        },
+        {
+          "reg": 3,
+          "name": "diethyl carbonate",
+          "formula": "C5H10O3",
+          "inchikey": "OIFBSDVPJOWBCH-UHFFFAOYSA-N"
+        }
+      ],
+      "n_blocks": 10,
+      "n_mixture_rows": 200,
+      "n_pure_rows": 30,
+      "mixture_property_counts": {
+        "Relative permittivity at various frequencies": 100,
+        "Mass density, kg/m3": 100
+      },
+      "pure_property_counts": {
+        "Mass density, kg/m3": 15,
+        "Relative permittivity at various frequencies": 15
+      }
+    }
+  ],
+  "new_core_hours": 0.0,
+  "pairs": [
+    {
+      "source": "10.1016/j.jct.2003.11.007",
+      "reg_a": "2",
+      "reg_b": "3",
+      "Mass density, kg/m3": "77",
+      "Relative permittivity at various frequencies": "0",
+      "Relative permittivity at zero frequency": "0"
+    },
+    {
+      "source": "10.1016/j.jct.2003.11.007",
+      "reg_a": "3",
+      "reg_b": "1",
+      "Mass density, kg/m3": "68",
+      "Relative permittivity at various frequencies": "0",
+      "Relative permittivity at zero frequency": "0"
+    },
+    {
+      "source": "10.1016/j.jct.2007.05.006",
+      "reg_a": "1",
+      "reg_b": "2",
+      "Mass density, kg/m3": "50",
+      "Relative permittivity at various frequencies": "50",
+      "Relative permittivity at zero frequency": "0"
+    },
+    {
+      "source": "10.1016/j.jct.2007.05.006",
+      "reg_a": "3",
+      "reg_b": "1",
+      "Mass density, kg/m3": "50",
+      "Relative permittivity at various frequencies": "50",
+      "Relative permittivity at zero frequency": "0"
+    },
+    {
+      "source": "10.1016/j.jct.2008.02.015",
+      "reg_a": "1",
+      "reg_b": "2",
+      "Mass density, kg/m3": "55",
+      "Relative permittivity at various frequencies": "0",
+      "Relative permittivity at zero frequency": "55"
+    },
+    {
+      "source": "10.1016/j.jct.2008.02.015",
+      "reg_a": "3",
+      "reg_b": "1",
+      "Mass density, kg/m3": "55",
+      "Relative permittivity at various frequencies": "0",
+      "Relative permittivity at zero frequency": "55"
+    }
+  ],
+  "n_sources": 3,
+  "n_mixture_rows_total": 565,
+  "n_pure_rows_total": 81
+}

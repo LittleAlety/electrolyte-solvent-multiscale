@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T21:19:30+08:00",
+  "generated_at": "2026-12-26T21:22:17+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1566,6 +1566,74 @@
             "shipped|L0a|ridge_a1": 0.9126
           },
           "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively. NOTE: the L0b numbers in this block used a MEDIAN-IMPUTED descriptor block (RDKit descriptors were unavailable for these solvents) and are superseded by G09, where the real block gives L0b ridge_a1 0.5772, elasticnet 0.6099, huber 0.6144, SVR C=10 0.3622 (the best external model overall)",
+          "new_core_hours": 0.0
+        },
+        "G10_carbonate_sources": {
+          "sources": {
+            "10.1016/j.jct.2008.02.015": {
+              "title": "triglyme + (dimethyl or diethyl carbonate)",
+              "raw_bytes": 191585,
+              "mixture_rows": 220,
+              "pure_rows": 30,
+              "USABLE_AS_EXTERNAL": false,
+              "why": "this DOI is ALREADY IN design06 (training data) -> using it as external would be leakage"
+            },
+            "10.1016/j.jct.2003.11.007": {
+              "title": "dimethyl or diethyl carbonate + n-dodecane",
+              "raw_bytes": 125621,
+              "mixture_rows": 145,
+              "pure_rows": 21,
+              "USABLE_AS_EXTERNAL": false,
+              "why": "density only (no permittivity) -> cannot be evaluated for the eps target"
+            },
+            "10.1016/j.jct.2007.05.006": {
+              "title": "tetraglyme + (dimethyl or diethyl carbonate)",
+              "raw_bytes": 180677,
+              "mixture_rows": 200,
+              "pure_rows": 30,
+              "USABLE_AS_EXTERNAL": true,
+              "why": "not in design06 and both pairs are new; carries permittivity + density across 5 temperatures; permittivity reported at 1 MHz (ThermoML Frequency constraint)"
+            }
+          },
+          "finding": "of the three newly retrieved carbonate/glyme sources only 10.1016/j.jct.2007.05.006 is a legitimate external test; the triglyme source is already part of the design06 training set and the dodecane source has no permittivity"
+        },
+        "G11_external_tetraglyme": {
+          "doi": "10.1016/j.jct.2007.05.006",
+          "pairs": [
+            "tetraglyme + dimethyl carbonate",
+            "tetraglyme + diethyl carbonate"
+          ],
+          "n_conditions": 10,
+          "temperatures_K": [
+            288.15,
+            298.15,
+            308.15,
+            318.15,
+            328.15
+          ],
+          "observed_mean_abs_dev_range": [
+            0.2737,
+            0.3657
+          ],
+          "observed_mean_signed_dev_range": [
+            -0.3657,
+            -0.2737
+          ],
+          "baselines": {
+            "zero_deviation_mae": 0.3295,
+            "training_mean_mae": 1.2136
+          },
+          "models_mae": {
+            "L0a|elasticnet_a0.03": 0.4196,
+            "L0a|huber": 0.4776,
+            "L0b|ridge_a1": 0.4877,
+            "L0a|ridge_a1": 0.4947,
+            "L0b|elasticnet_a0.03": 0.5484,
+            "L0b|huber": 0.618,
+            "L0a|svr_C10": 0.9381,
+            "L0b|svr_C10": 1.375
+          },
+          "verdict": "on this NEW carbonate/glyme external set the observed mean|dev| is only 0.27-0.37 (all signed deviations negative, i.e. eps below the volume-fraction reference), and NO frozen model beats the zero-deviation baseline (0.3295): the best model is L0a ElasticNet at 0.4196, and the L0b models are worse still (0.4877-1.3750) because they predict deviations of order 1 while the truth is ~0.3 -> the models over-predict in the low-deviation regime, exactly as the G06/G07 range-compression diagnosis predicts; 7 of the 8 models beat the training-mean baseline (1.2136), but L0b SVR C=10 (1.3750) is WORSE than that constant baseline; so most models still carry ranking information but their magnitudes are badly calibrated for these systems",
           "new_core_hours": 0.0
         },
         "G09_external_l0b_full": {

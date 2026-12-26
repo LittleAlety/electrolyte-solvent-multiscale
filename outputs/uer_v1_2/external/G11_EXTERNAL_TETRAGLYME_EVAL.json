@@ -1,0 +1,103 @@
+{
+  "schema": "uer.v1_2.g11_external_tetraglyme/1.0",
+  "generated_at": "2026-12-26T21:21:40+08:00",
+  "doi": "10.1016/j.jct.2007.05.006",
+  "title": "On permittivity and density of the systems (tetraglyme + dimethyl or diethyl carbonate)",
+  "evaluation_type": "RETROSPECTIVE (source first seen in round 48); pairs NOT in design06; all three components ARE in design06",
+  "new_pairs": [
+    "tetraglyme + dimethyl carbonate",
+    "tetraglyme + diethyl carbonate"
+  ],
+  "n_conditions": 10,
+  "temperatures_K": [
+    288.15,
+    298.15,
+    308.15,
+    318.15,
+    328.15
+  ],
+  "observed_mean_abs_dev_range": [
+    0.2737,
+    0.3657
+  ],
+  "observed_mean_signed_dev_range": [
+    -0.3657,
+    -0.2737
+  ],
+  "baselines": {
+    "zero_deviation": {
+      "mae": 0.3295,
+      "bias": -0.3295,
+      "rmse": 0.3307,
+      "n": 10
+    },
+    "training_mean": {
+      "mae": 1.2136,
+      "bias": 1.2136,
+      "rmse": 1.214,
+      "n": 10
+    }
+  },
+  "models": {
+    "L0a|ridge_a1": {
+      "mae": 0.4947,
+      "bias": 0.4947,
+      "rmse": 0.6422,
+      "n": 10
+    },
+    "L0a|elasticnet_a0.03": {
+      "mae": 0.4196,
+      "bias": 0.4086,
+      "rmse": 0.5633,
+      "n": 10
+    },
+    "L0a|huber": {
+      "mae": 0.4776,
+      "bias": 0.4776,
+      "rmse": 0.4803,
+      "n": 10
+    },
+    "L0a|svr_C10": {
+      "mae": 0.9381,
+      "bias": 0.9381,
+      "rmse": 0.9994,
+      "n": 10
+    },
+    "L0b|ridge_a1": {
+      "mae": 0.4877,
+      "bias": -0.2488,
+      "rmse": 0.5476,
+      "n": 10
+    },
+    "L0b|elasticnet_a0.03": {
+      "mae": 0.5484,
+      "bias": -0.5484,
+      "rmse": 0.6718,
+      "n": 10
+    },
+    "L0b|huber": {
+      "mae": 0.618,
+      "bias": 0.618,
+      "rmse": 0.6238,
+      "n": 10
+    },
+    "L0b|svr_C10": {
+      "mae": 1.375,
+      "bias": 1.375,
+      "rmse": 1.4203,
+      "n": 10
+    }
+  },
+  "other_sources_checked": {
+    "10.1016/j.jct.2008.02.015": "ALREADY IN design06 (training data) -> excluded, would be leakage",
+    "10.1016/j.jct.2003.11.007": "density only (no permittivity) -> cannot be evaluated for the eps target"
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "The permittivity in this source is reported at Frequency = 1 MHz (ThermoML constraint), not at zero frequency: for these low-loss liquids the 1 MHz value is close to but not identical to the static permittivity used in design06.",
+    "All three components occur in design06 (from other pairs), so this is a new PAIR test, not a new-component test.",
+    "9 points per (pair,T) grid; 2 pairs x 5 temperatures = 10 conditions.",
+    "The external V comes from this paper's own density at the same T (V = M/rho), so there is no unit ambiguity for the external side.",
+    "n=10 conditions: differences of a few hundredths are not statistically meaningful."
+  ]
+}

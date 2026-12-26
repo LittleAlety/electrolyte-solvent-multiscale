@@ -1388,3 +1388,34 @@ def test_g09_external_l0b_full_descriptors():
     assert "55. **补全外部溶剂的 RDKit 描述符块后 L0b 结果逐模型改变" in neg
     fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
     assert "## 33. G09：给外部溶剂补上真实 RDKit 描述符块后重跑 L0b" in fb
+
+
+def test_g10_g11_carbonate_sources_and_tetraglyme_external():
+    g10 = _j(OUT / "external/G10_CARBONATE_SOURCES_SUMMARY.json")
+    assert g10["schema"] == "uer.v1_2.g10_carbonate_sources/1.0" and g10["new_core_hours"] == 0.0 and g10["n_sources"] == 3
+    src = {s["doi"]: s for s in g10["sources"]}
+    assert src["10.1016/j.jct.2008.02.015"]["raw_bytes"] == 191585 and src["10.1016/j.jct.2008.02.015"]["n_mixture_rows"] == 220
+    assert src["10.1016/j.jct.2003.11.007"]["raw_bytes"] == 125621 and src["10.1016/j.jct.2003.11.007"]["n_mixture_rows"] == 145
+    assert src["10.1016/j.jct.2007.05.006"]["raw_bytes"] == 180677 and src["10.1016/j.jct.2007.05.006"]["n_mixture_rows"] == 200
+    assert src["10.1016/j.jct.2007.05.006"]["compounds"][0]["name"] == "2,5,8,11,14-pentaoxapentadecane"
+    st10 = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["G10_carbonate_sources"]
+    assert st10["sources"]["10.1016/j.jct.2008.02.015"]["USABLE_AS_EXTERNAL"] is False
+    assert st10["sources"]["10.1016/j.jct.2007.05.006"]["USABLE_AS_EXTERNAL"] is True
+    g11 = _j(OUT / "external/G11_EXTERNAL_TETRAGLYME_EVAL.json")
+    assert g11["schema"] == "uer.v1_2.g11_external_tetraglyme/1.0" and g11["doi"] == "10.1016/j.jct.2007.05.006" and g11["n_conditions"] == 10
+    assert g11["temperatures_K"] == [288.15, 298.15, 308.15, 318.15, 328.15]
+    assert g11["observed_mean_abs_dev_range"] == [0.2737, 0.3657]
+    assert g11["observed_mean_signed_dev_range"] == [-0.3657, -0.2737]      # all negative
+    assert abs(g11["baselines"]["zero_deviation"]["mae"] - 0.3295) < 5e-4 and abs(g11["baselines"]["training_mean"]["mae"] - 1.2136) < 5e-4
+    m = g11["models"]
+    assert abs(m["L0a|elasticnet_a0.03"]["mae"] - 0.4196) < 5e-4
+    assert all(v["mae"] > g11["baselines"]["zero_deviation"]["mae"] for v in m.values())     # NO model beats zero deviation
+    # 7 of 8 models beat the training-mean baseline; only L0b SVR C=10 is worse than the constant baseline
+    worse_than_const = [k for k, v in m.items() if v["mae"] >= g11["baselines"]["training_mean"]["mae"]]
+    assert worse_than_const == ["L0b|svr_C10"]
+    rows = _csv(OUT / "external/G11_EXTERNAL_TETRAGLYME_EVAL.csv")
+    assert len(rows) == 10 and all(float(r["observed_mean_signed_dev"]) < 0 for r in rows)
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "56. **三个新碳酸酯/甘醇醚源中只有一个可作外部检验" in neg
+    fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
+    assert "## 34. G10 + G11：三个新的碳酸酯/甘醇醚 ThermoML 源" in fb

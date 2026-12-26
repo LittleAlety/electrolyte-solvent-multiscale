@@ -106,6 +106,17 @@ reg("V12-G08-EXTERNAL-RECALIBRATED", "G08 external recalibration summary JSON", 
 reg("V12-G09-EXTERNAL-L0B-FULL", "G09 external L0b evaluation with the full RDKit descriptor block", "outputs/uer_v1_2/external/G09_EXTERNAL_L0B_FULL.csv", "csv", "g09_external_l0b_full_descriptors.py")
 reg("V12-G09-EXTERNAL-L0B-FULL", "G09 external L0b full-descriptor summary JSON", "outputs/uer_v1_2/external/G09_EXTERNAL_L0B_FULL.json", "json", "g09_external_l0b_full_descriptors.py")
 reg("V12-G09-EXTERNAL-SOLVENT-DESCRIPTORS", "G09 RDKit descriptors of the 7 external solvents (from the source InChI)", "outputs/uer_v1_2/external/G09_EXTERNAL_SOLVENT_DESCRIPTORS.csv", "csv", "g09_external_l0b_full_descriptors.py")
+reg("V12-G10-CARBONATE-SOURCES-SUMMARY", "G10 summary of three new ThermoML sources (carbonate/glyme; which is usable and which is already in design06)", "outputs/uer_v1_2/external/G10_CARBONATE_SOURCES_SUMMARY.json", "json", "g10_carbonate_sources.py")
+reg("V12-G10-CARBONATE-PURE-ALL", "G10 pure-component eps/density rows of the three new sources", "outputs/uer_v1_2/external/G10_CARBONATE_PURE_ALL.csv", "csv", "g10_carbonate_sources.py")
+reg("V12-G10-CARBONATE-MIXTURE-ALL", "G10 mixture rows of the three new sources", "outputs/uer_v1_2/external/G10_CARBONATE_MIXTURE_ALL.csv", "csv", "g10_carbonate_sources.py")
+reg("V12-G10-10.1016-J.JCT.2007.05.006-PURE", "G10 pure rows of the tetraglyme+carbonate source (usable external)", "outputs/uer_v1_2/external/G10_10.1016_j.jct.2007.05.006_PURE.csv", "csv", "g10_carbonate_sources.py")
+reg("V12-G10-10.1016-J.JCT.2007.05.006-MIXTURE", "G10 mixture rows of the tetraglyme+carbonate source (usable external)", "outputs/uer_v1_2/external/G10_10.1016_j.jct.2007.05.006_MIXTURE.csv", "csv", "g10_carbonate_sources.py")
+reg("V12-G10-10.1016-J.JCT.2008.02.015-MIXTURE", "G10 mixture rows of the triglyme source (already in design06 -> not external)", "outputs/uer_v1_2/external/G10_10.1016_j.jct.2008.02.015_MIXTURE.csv", "csv", "g10_carbonate_sources.py")
+reg("V12-G10-10.1016-J.JCT.2008.02.015-PURE", "G10 pure rows of the triglyme source (already in design06 -> not external)", "outputs/uer_v1_2/external/G10_10.1016_j.jct.2008.02.015_PURE.csv", "csv", "g10_carbonate_sources.py")
+reg("V12-G10-10.1016-J.JCT.2003.11.007-MIXTURE", "G10 mixture rows of the density-only carbonate+dodecane source", "outputs/uer_v1_2/external/G10_10.1016_j.jct.2003.11.007_MIXTURE.csv", "csv", "g10_carbonate_sources.py")
+reg("V12-G10-10.1016-J.JCT.2003.11.007-PURE", "G10 pure rows of the density-only carbonate+dodecane source", "outputs/uer_v1_2/external/G10_10.1016_j.jct.2003.11.007_PURE.csv", "csv", "g10_carbonate_sources.py")
+reg("V12-G11-EXTERNAL-TETRAGLYME-EVAL", "G11 external evaluation on tetraglyme + DMC/DEC (10 pair-temperature conditions)", "outputs/uer_v1_2/external/G11_EXTERNAL_TETRAGLYME_EVAL.csv", "csv", "g11_external_tetraglyme.py")
+reg("V12-G11-EXTERNAL-TETRAGLYME-EVAL", "G11 external tetraglyme evaluation summary JSON", "outputs/uer_v1_2/external/G11_EXTERNAL_TETRAGLYME_EVAL.json", "json", "g11_external_tetraglyme.py")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -391,6 +402,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "53. **对称性检验证明这是“对训练均值的幅度压缩”而非单边偏差（G06）**：在全部 119 个 design06 训练对上分箱，所有模型在最低箱（真实 0.2641）高估 +0.15 至 +0.36（SVR 在 0.5–1.5 箱几乎无偏 −0.0129）、在最高两箱（真实 7.091 / 15.9595）低估 −2.3 至 −6.3，预测对真实的斜率仅 0.6003（ridge_a1）/ 0.7351（SVR）/ 0.6569（huber，shipped）/ 0.6097（huber，修正后），而常数基线为 0.0；因此 G04 的外部高估被完全解释（外部体系真实偏差偏小，正落在压缩的高估区）；且模型在 6 个箱中的 5 个箱 |偏差| 小于常数基线（ridge_a1 与 huber 为 6/6；SVR 在 1.5–3 箱例外：0.565 > 0.500；最高箱 5.82 vs 14.42），排序远胜（Pearson r 0.78–0.90）→ **模型可用于排序/相对判断，但偏差幅度不可直接当作可信估计**（GATE-6 相关）；限制：样本内预测、最高两箱仅 5 对、外部集仅 8 对无法分箱。",
  "54. **再标定不是“幅度问题”的通用修复（G07+G08）**：分组交叉验证下外折的“预测对真实”斜率约为 1.0（huber L0b 1.0107、ridge_a1 L0a 0.9831、修正后 huber 0.9668），说明 G06 样本内测到的 0.60–0.74 **有一部分是样本内假象**；但低端高估在外折依然存在（最低两箱 +0.17 至 +0.40），高端低估更糟（huber >10 箱 −8.2）；保序再标定降低线性模型的外折 MAE（huber 1.0828→0.9948、ridge_a1 1.2707→1.1069），但对 SVR 无效（1.1261→1.1456）；线性再标定对谁都无效（SVR 1.1261→1.1738）。外部集上：线性再标定对**每个**模型都变差（L0a SVR 0.3763→0.8039），保序再标定帮到线性模型（修正后 huber 0.4634→0.3245、ridge_a1 0.9126→0.4924）但**让最好的模型变差**（L0a SVR 0.3763→0.4003）；外部仅 8 对，差异不具统计意义 → 结论：模型可用于排序，但其偏差幅度在两个 regime 下都需额外验证才可引用（GATE-6 仍未通过）。",
  "55. **补全外部溶剂的 RDKit 描述符块后 L0b 结果逐模型改变，G04 的 L0b 数字（eps+V + 中位数插补）作废（G09）**：7 个外部溶剂的 MW/TPSA/HBD/HBA/LogP 全部由源 InChI 经 RDKit 算出，dipole_product 置 0（训练对中仅 20.2% 非零）。L0b（单位修正后体积，8 对）MAE：ridge_a1 0.8435→0.5772、elasticnet 0.6397→0.6099、huber 0.4634→**0.6144（变差）**、SVR C=10 0.4060→**0.3622（最佳，优于 L0a SVR 0.4802）**；基线为训练均值 0.7368、零偏差 0.8063 → 补全描述符后最佳外部模型是 L0b SVR C=10（MAE 0.3622、偏差 +0.2641），仍优于基线但仍高估；外部仅 8 对、stratum 全 0、dipole 置 0，差异不具统计意义。",
+ "56. **三个新碳酸酯/甘醇醚源中只有一个可作外部检验；它给出的结论比 G04 更不利——零偏差基线（0.3295）胜过所有冻结模型（G10+G11）**：10.1016/j.jct.2008.02.015（三甘醇二甲醚+DMC/DEC）**已在 design06 训练集内**，用作外部即泄漏；10.1016/j.jct.2003.11.007（DMC/DEC+十二烷）只有密度、无介电常数；只有 10.1016/j.jct.2007.05.006（四甘醇二甲醚+DMC/DEC，ε 在 **1 MHz** 下测得）可作外部。G11（2 新体系 × 5 温度 = 10 条件）：观测 mean|dev| 0.2737–0.3657（全部带符号为负），最佳模型 L0a ElasticNet MAE 0.4196、L0a Huber 0.4776、L0b ridge 0.4877、L0a ridge 0.4947、L0b ElasticNet 0.5484、L0b Huber 0.6180、L0a SVR 0.9381、L0b SVR 1.3750 → **没有一个胜过零偏差基线 0.3295**；8 个模型中 7 个优于训练均值基线 1.2136，但 L0b SVR C=10（1.3750）比常数基线更差 → 多数模型有排序信息但幅度严重失准（与 G06/G07 的回归均值诊断一致）。限制：1 MHz 而非零频、组分已在 design06（新对非新组分）、n=10、回顾性。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -976,7 +988,43 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "| svr_C10 | **0.3622（最佳）** | 0.4060 | 0.4802 |", "",
  "- 基线：训练均值常数 0.7368、零偏差 0.8063。",
  "- → **补全描述符块后 L0b 的结果逐模型变化**：ridge_a1 0.8435→0.5772（大幅改善）、SVR 0.4060→0.3622（改善，**成为整体最佳，且优于 L0a SVR 0.4802**）、elasticnet 0.6397→0.6099（略好）、huber 0.4634→0.6144（**变差**）。→ G04 的 L0b 数字**不得再被当作 L0b 的真实表现**；补全后最佳外部模型为 **L0b SVR C=10，MAE 0.3622、偏差 +0.2641**，仍优于两个基线（0.7368 / 0.8063）但仍高估。",
- "- **限制**：dipole_product 置 0（GFN2 电子偶极对这批溶剂不可得；design06 训练对中仅 20.2% 有非零 dipole_product，故与多数模式一致）；stratum 哑变量全 0 并由中位数插补；只跑了单位修正后（L/mol）体积（外部源只有一套内部一致的摩尔体积，不存在“shipped-scale”对应物）；外部仅 8 对，几百分之几的差异不具统计意义；描述符来自 ThermoML 自带的 InChI，不是新的结构查询。", ""]), encoding="utf-8")
+ "- **限制**：dipole_product 置 0（GFN2 电子偶极对这批溶剂不可得；design06 训练对中仅 20.2% 有非零 dipole_product，故与多数模式一致）；stratum 哑变量全 0 并由中位数插补；只跑了单位修正后（L/mol）体积（外部源只有一套内部一致的摩尔体积，不存在“shipped-scale”对应物）；外部仅 8 对，几百分之几的差异不具统计意义；描述符来自 ThermoML 自带的 InChI，不是新的结构查询。",
+ "",
+ "## 34. G10 + G11：三个新的碳酸酯/甘醇醚 ThermoML 源——只有一个可用作外部检验，而它给出的是**“零偏差基线胜过所有模型”**", "",
+ "本轮从 NIST ThermoML 抓到并解析了三个含 **碳酸酯/甘醇醚**（真实电解液溶剂）的源：", "",
+ "| DOI | 体系 | 原始 XML | 混合物行 | 可作外部？ |", "|---|---|---|---|---|",
+ "| 10.1016/j.jct.2008.02.015 | 三甘醇二甲醚 + DMC/DEC | 191585 B | 220 | **否**——该 DOI **已在 design06 中**（训练数据），用作外部即泄漏 |",
+ "| 10.1016/j.jct.2003.11.007 | DMC/DEC + 正十二烷 | 125621 B | 145 | **否**——只有密度、无介电常数 |",
+ "| 10.1016/j.jct.2007.05.006 | 四甘醇二甲醚 + DMC/DEC | 180677 B | 200 | **是**（新 DOI、两个新体系、含 ε 与密度、5 个温度） |", "",
+ "→ 第一个及时被识破：若把 10.1016/j.jct.2008.02.015 当外部集会使结论虚高（它就在训练面板里）。",
+ "→ 可用的 10.1016/j.jct.2007.05.006 的介电常数是在 **Frequency = 1 MHz** 下测的（ThermoML 约束），不是零频——需在结论中标注。", "",
+ "**G11 外部评估（2 个新体系 × 5 个温度 = 10 个条件，每条件 10 个混合点；V 由该论文自身密度按 M/ρ 算出）**：", "",
+ "| 体系 | T (K) | 观测 mean abs dev | 带符号 dev |", "|---|---|---|---|",
+ "| tetraglyme + DMC | 288.15 | 0.3657 | −0.3657 |",
+ "| tetraglyme + DMC | 298.15 | 0.3365 | −0.3365 |",
+ "| tetraglyme + DMC | 308.15 | 0.3221 | −0.3221 |",
+ "| tetraglyme + DMC | 318.15 | 0.2975 | −0.2975 |",
+ "| tetraglyme + DMC | 328.15 | 0.2737 | −0.2737 |",
+ "| tetraglyme + DEC | 288.15 | 0.3626 | −0.3626 |",
+ "| tetraglyme + DEC | 298.15 | 0.3594 | −0.3594 |",
+ "| tetraglyme + DEC | 308.15 | 0.3458 | −0.3458 |",
+ "| tetraglyme + DEC | 318.15 | 0.3260 | −0.3260 |",
+ "| tetraglyme + DEC | 328.15 | 0.3054 | −0.3054 |", "",
+ "| 模型（10 条件） | MAE | 偏差 |", "|---|---|---|",
+ "| L0a ElasticNet（最佳） | **0.4196** | +0.4086 |",
+ "| L0a Huber | 0.4776 | +0.4776 |",
+ "| L0b ridge_a1 | 0.4877 | −0.2488 |",
+ "| L0a ridge_a1 | 0.4947 | +0.4947 |",
+ "| L0b ElasticNet | 0.5484 | −0.5484 |",
+ "| L0b Huber | 0.6180 | +0.6180 |",
+ "| L0a SVR C=10 | 0.9381 | +0.9381 |",
+ "| L0b SVR C=10 | 1.3750 | +1.3750 |",
+ "| **基线：零偏差** | **0.3295** | 0 |",
+ "| 基线：训练均值 | 1.2136 | — |", "",
+ "- → **没有任何冻结模型胜过“零偏差”基线（0.3295）**：观测 mean|dev| 只有 0.27–0.37（全部带符号为负，即 ε 低于体积分数线性参照），而模型预测的是 0.5–1.4 → **在高偏差为主的训练分布下学到的幅度对这类低偏差体系过大**，正是 G06/G07 诊断的“范围压缩/回归均值”在外的体现。",
+ "- → 8 个模型中有 7 个优于训练均值基线（1.2136），但 **L0b SVR C=10（1.3750）反而比常数基线更差** → 多数模型仍携带**排序信息**，但其**幅度**对这类体系严重失准。",
+ "- → 这是比 G04（酮+二醇）更贴近真实电解液化学的外部检验，且结论更不利：在**碳酸酯/甘醇醚**体系上模型输给了最简单的零偏差预测。",
+ "- **限制**：该源的 ε 在 1 MHz 下测得（非零频）；三个组分在 design06 中已出现（来自其他对），故这是**新体系**检验而非新组分检验；每条件 9–10 点；外部 V 用该论文自身密度、无单位歧义；n=10 个条件，几百分之几的差异不具统计意义；仍为回顾性（本轮才首次见到该源）。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -1157,6 +1205,16 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                                       "models_mae": {"shipped|L0a|svr_C10": 0.3763, "shipped|L0b|svr_C10": 0.3888, "resolved|L0b|svr_C10": 0.406, "resolved|L0b|huber": 0.4634, "resolved|L0a|svr_C10": 0.4802, "shipped|L0a|huber": 0.5304, "resolved|L0b|elasticnet_a0.03": 0.6397, "resolved|L0b|ridge_a1": 0.8435, "shipped|L0a|ridge_a1": 0.9126},
                                                                                       "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively. NOTE: the L0b numbers in this block used a MEDIAN-IMPUTED descriptor block (RDKit descriptors were unavailable for these solvents) and are superseded by G09, where the real block gives L0b ridge_a1 0.5772, elasticnet 0.6099, huber 0.6144, SVR C=10 0.3622 (the best external model overall)",
                                                                                       "new_core_hours": 0.0},
+"G10_carbonate_sources": {"sources": {"10.1016/j.jct.2008.02.015": {"title": "triglyme + (dimethyl or diethyl carbonate)", "raw_bytes": 191585, "mixture_rows": 220, "pure_rows": 30, "USABLE_AS_EXTERNAL": False, "why": "this DOI is ALREADY IN design06 (training data) -> using it as external would be leakage"},
+                                                                                             "10.1016/j.jct.2003.11.007": {"title": "dimethyl or diethyl carbonate + n-dodecane", "raw_bytes": 125621, "mixture_rows": 145, "pure_rows": 21, "USABLE_AS_EXTERNAL": False, "why": "density only (no permittivity) -> cannot be evaluated for the eps target"},
+                                                                                             "10.1016/j.jct.2007.05.006": {"title": "tetraglyme + (dimethyl or diethyl carbonate)", "raw_bytes": 180677, "mixture_rows": 200, "pure_rows": 30, "USABLE_AS_EXTERNAL": True, "why": "not in design06 and both pairs are new; carries permittivity + density across 5 temperatures; permittivity reported at 1 MHz (ThermoML Frequency constraint)"}},
+                                                                                             "finding": "of the three newly retrieved carbonate/glyme sources only 10.1016/j.jct.2007.05.006 is a legitimate external test; the triglyme source is already part of the design06 training set and the dodecane source has no permittivity"},
+                                                         "G11_external_tetraglyme": {"doi": "10.1016/j.jct.2007.05.006", "pairs": ["tetraglyme + dimethyl carbonate", "tetraglyme + diethyl carbonate"], "n_conditions": 10, "temperatures_K": [288.15, 298.15, 308.15, 318.15, 328.15],
+                                                                                              "observed_mean_abs_dev_range": [0.2737, 0.3657], "observed_mean_signed_dev_range": [-0.3657, -0.2737],
+                                                                                              "baselines": {"zero_deviation_mae": 0.3295, "training_mean_mae": 1.2136},
+                                                                                              "models_mae": {"L0a|elasticnet_a0.03": 0.4196, "L0a|huber": 0.4776, "L0b|ridge_a1": 0.4877, "L0a|ridge_a1": 0.4947, "L0b|elasticnet_a0.03": 0.5484, "L0b|huber": 0.618, "L0a|svr_C10": 0.9381, "L0b|svr_C10": 1.375},
+                                                                                              "verdict": "on this NEW carbonate/glyme external set the observed mean|dev| is only 0.27-0.37 (all signed deviations negative, i.e. eps below the volume-fraction reference), and NO frozen model beats the zero-deviation baseline (0.3295): the best model is L0a ElasticNet at 0.4196, and the L0b models are worse still (0.4877-1.3750) because they predict deviations of order 1 while the truth is ~0.3 -> the models over-predict in the low-deviation regime, exactly as the G06/G07 range-compression diagnosis predicts; 7 of the 8 models beat the training-mean baseline (1.2136), but L0b SVR C=10 (1.3750) is WORSE than that constant baseline; so most models still carry ranking information but their magnitudes are badly calibrated for these systems",
+                                                                                              "new_core_hours": 0.0},
 "G09_external_l0b_full": {"question": "does giving the external solvents a real RDKit descriptor block (instead of the median imputation used in G04) change the L0b external result?",
                                                                                      "solvents": {"with_descriptors": 7, "source": "InChI given in the ThermoML compound records -> RDKit (MolWt, TPSA, HBD, HBA, MolLogP)", "dipole_product": "set to 0 (GFN2 electronic dipole not available; only 20.2% of the design06 training pairs have a nonzero dipole_product)"},
                                                                                      "l0b_resolved_mae": {"ridge_a1": {"with_full_block": 0.5772, "with_imputed_block_g04": 0.8435}, "elasticnet_a0.03": {"with_full_block": 0.6099, "with_imputed_block_g04": 0.6397}, "huber": {"with_full_block": 0.6144, "with_imputed_block_g04": 0.4634}, "svr_C10": {"with_full_block": 0.3622, "with_imputed_block_g04": 0.406}},

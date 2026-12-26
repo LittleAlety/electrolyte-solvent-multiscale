@@ -1,0 +1,221 @@
+block,reg_a,reg_b,x_reg,x,property,value,expanded_uncertainty,temperature_K,pressure_kPa,method,source
+7,1,2,1,0.0589,Relative permittivity at zero frequency,3.513,0.07,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.1007,Relative permittivity at zero frequency,3.768,0.075,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.1988,Relative permittivity at zero frequency,4.343,0.087,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.3,Relative permittivity at zero frequency,4.885,0.098,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.3983,Relative permittivity at zero frequency,5.376,0.108,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.501,Relative permittivity at zero frequency,5.863,0.117,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.5998,Relative permittivity at zero frequency,6.31,0.126,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.7048,Relative permittivity at zero frequency,6.759,0.135,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.8037,Relative permittivity at zero frequency,7.159,0.143,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.9036,Relative permittivity at zero frequency,7.547,0.151,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.9519,Relative permittivity at zero frequency,7.728,0.155,288.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.0543,Relative permittivity at zero frequency,3.463,0.069,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.1027,Relative permittivity at zero frequency,3.736,0.075,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.2066,Relative permittivity at zero frequency,4.313,0.086,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.3003,Relative permittivity at zero frequency,4.789,0.096,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.4013,Relative permittivity at zero frequency,5.262,0.105,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.5025,Relative permittivity at zero frequency,5.711,0.114,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.6023,Relative permittivity at zero frequency,6.129,0.123,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.7035,Relative permittivity at zero frequency,6.534,0.131,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.8025,Relative permittivity at zero frequency,6.902,0.138,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.9015,Relative permittivity at zero frequency,7.258,0.145,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.9509,Relative permittivity at zero frequency,7.423,0.148,298.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.0549,Relative permittivity at zero frequency,3.451,0.069,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.1042,Relative permittivity at zero frequency,3.721,0.074,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.2049,Relative permittivity at zero frequency,4.245,0.085,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.3039,Relative permittivity at zero frequency,4.723,0.094,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.4138,Relative permittivity at zero frequency,5.209,0.104,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.5144,Relative permittivity at zero frequency,5.626,0.113,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.6093,Relative permittivity at zero frequency,5.998,0.12,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.7147,Relative permittivity at zero frequency,6.396,0.128,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.8034,Relative permittivity at zero frequency,6.7,0.134,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.8959,Relative permittivity at zero frequency,7.009,0.14,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.9563,Relative permittivity at zero frequency,7.202,0.144,308.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.051,Relative permittivity at zero frequency,3.421,0.068,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.1064,Relative permittivity at zero frequency,3.71,0.074,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.2052,Relative permittivity at zero frequency,4.196,0.084,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.3089,Relative permittivity at zero frequency,4.662,0.093,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.4031,Relative permittivity at zero frequency,5.058,0.101,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.5054,Relative permittivity at zero frequency,5.46,0.109,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.6142,Relative permittivity at zero frequency,5.863,0.117,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.7022,Relative permittivity at zero frequency,6.173,0.123,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.8031,Relative permittivity at zero frequency,6.502,0.13,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.9022,Relative permittivity at zero frequency,6.819,0.136,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.9499,Relative permittivity at zero frequency,6.959,0.139,318.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.0497,Relative permittivity at zero frequency,3.406,0.068,328.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.1007,Relative permittivity at zero frequency,3.665,0.073,328.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.1996,Relative permittivity at zero frequency,4.123,0.082,328.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.3021,Relative permittivity at zero frequency,4.562,0.091,328.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.4018,Relative permittivity at zero frequency,4.96,0.099,328.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.5033,Relative permittivity at zero frequency,5.342,0.107,328.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.6034,Relative permittivity at zero frequency,5.696,0.114,328.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.6993,Relative permittivity at zero frequency,6.014,0.12,328.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.8024,Relative permittivity at zero frequency,6.329,0.127,328.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.9006,Relative permittivity at zero frequency,6.616,0.132,328.15,101.0,,10.1016/j.jct.2008.02.015
+7,1,2,1,0.9506,Relative permittivity at zero frequency,6.759,0.135,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.0592,"Mass density, kg/m3",1066.28,0.57,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.1058,"Mass density, kg/m3",1059.14,0.55,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.2146,"Mass density, kg/m3",1044.77,0.51,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.3139,"Mass density, kg/m3",1033.93,0.48,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.402,"Mass density, kg/m3",1025.69,0.46,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.5043,"Mass density, kg/m3",1017.42,0.43,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.6057,"Mass density, kg/m3",1010.34,0.41,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.7013,"Mass density, kg/m3",1004.49,0.4,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.8005,"Mass density, kg/m3",999.11,0.39,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.9013,"Mass density, kg/m3",994.25,0.4,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.9382,"Mass density, kg/m3",992.6,0.4,288.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.0559,"Mass density, kg/m3",1054.1,0.53,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.1035,"Mass density, kg/m3",1047.1,0.51,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.2157,"Mass density, kg/m3",1032.93,0.48,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.3138,"Mass density, kg/m3",1022.68,0.45,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.4011,"Mass density, kg/m3",1014.87,0.43,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.5037,"Mass density, kg/m3",1006.91,0.4,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.6057,"Mass density, kg/m3",1000.06,0.39,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.7003,"Mass density, kg/m3",994.48,0.4,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.7994,"Mass density, kg/m3",989.31,0.41,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.9014,"Mass density, kg/m3",984.59,0.41,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.9391,"Mass density, kg/m3",982.98,0.42,298.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.0588,"Mass density, kg/m3",1040.89,0.5,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.1054,"Mass density, kg/m3",1034.38,0.48,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.214,"Mass density, kg/m3",1021.33,0.44,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.3135,"Mass density, kg/m3",1011.39,0.42,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.4012,"Mass density, kg/m3",1003.89,0.4,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.5047,"Mass density, kg/m3",996.22,0.39,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.6049,"Mass density, kg/m3",989.78,0.4,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.7013,"Mass density, kg/m3",984.34,0.41,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.8001,"Mass density, kg/m3",979.41,0.42,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.9018,"Mass density, kg/m3",974.89,0.43,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.939,"Mass density, kg/m3",973.36,0.44,308.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.0556,"Mass density, kg/m3",1028.5,0.46,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.1051,"Mass density, kg/m3",1021.92,0.44,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.2054,"Mass density, kg/m3",1010.41,0.41,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.3056,"Mass density, kg/m3",1000.78,0.39,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.4045,"Mass density, kg/m3",992.7,0.4,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.5038,"Mass density, kg/m3",985.72,0.41,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.6052,"Mass density, kg/m3",979.51,0.42,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.7099,"Mass density, kg/m3",973.93,0.44,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.8007,"Mass density, kg/m3",969.63,0.44,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.8969,"Mass density, kg/m3",965.56,0.45,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.951,"Mass density, kg/m3",963.43,0.46,318.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.05,"Mass density, kg/m3",1015.61,0.43,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.0999,"Mass density, kg/m3",1009.38,0.41,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.2,"Mass density, kg/m3",998.55,0.39,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.3022,"Mass density, kg/m3",989.26,0.41,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.4009,"Mass density, kg/m3",981.64,0.42,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.4991,"Mass density, kg/m3",975.11,0.43,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.6031,"Mass density, kg/m3",969.11,0.45,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.7095,"Mass density, kg/m3",963.78,0.46,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.8001,"Mass density, kg/m3",959.74,0.46,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.8981,"Mass density, kg/m3",955.83,0.47,328.15,101.0,,10.1016/j.jct.2008.02.015
+8,1,2,1,0.949,"Mass density, kg/m3",953.95,0.47,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.0522,Relative permittivity at zero frequency,3.113,0.062,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.0995,Relative permittivity at zero frequency,3.358,0.067,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.1988,Relative permittivity at zero frequency,3.881,0.078,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.2983,Relative permittivity at zero frequency,4.406,0.088,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.3955,Relative permittivity at zero frequency,4.91,0.098,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.4985,Relative permittivity at zero frequency,5.431,0.109,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.6055,Relative permittivity at zero frequency,5.961,0.119,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.6989,Relative permittivity at zero frequency,6.415,0.128,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.7962,Relative permittivity at zero frequency,6.886,0.138,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.9006,Relative permittivity at zero frequency,7.392,0.148,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.9502,Relative permittivity at zero frequency,7.637,0.153,288.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.0513,Relative permittivity at zero frequency,3.085,0.062,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.0995,Relative permittivity at zero frequency,3.321,0.066,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.1996,Relative permittivity at zero frequency,3.817,0.076,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.3002,Relative permittivity at zero frequency,4.316,0.086,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.3992,Relative permittivity at zero frequency,4.798,0.096,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.4968,Relative permittivity at zero frequency,5.262,0.105,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.6001,Relative permittivity at zero frequency,5.744,0.115,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.6979,Relative permittivity at zero frequency,6.191,0.124,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.7992,Relative permittivity at zero frequency,6.651,0.133,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.9015,Relative permittivity at zero frequency,7.12,0.142,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.9506,Relative permittivity at zero frequency,7.347,0.147,298.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.052,Relative permittivity at zero frequency,3.076,0.062,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.1001,Relative permittivity at zero frequency,3.299,0.066,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.1998,Relative permittivity at zero frequency,3.768,0.075,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.2994,Relative permittivity at zero frequency,4.236,0.085,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.3996,Relative permittivity at zero frequency,4.697,0.094,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.5002,Relative permittivity at zero frequency,5.15,0.103,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.6021,Relative permittivity at zero frequency,5.601,0.112,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.696,Relative permittivity at zero frequency,6.007,0.12,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.7979,Relative permittivity at zero frequency,6.445,0.129,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.9014,Relative permittivity at zero frequency,6.893,0.138,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.9499,Relative permittivity at zero frequency,7.106,0.142,308.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.0505,Relative permittivity at zero frequency,3.056,0.061,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.1004,Relative permittivity at zero frequency,3.276,0.066,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.2,Relative permittivity at zero frequency,3.722,0.074,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.304,Relative permittivity at zero frequency,4.184,0.084,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.4024,Relative permittivity at zero frequency,4.613,0.092,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.5022,Relative permittivity at zero frequency,5.039,0.101,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.5958,Relative permittivity at zero frequency,5.43,0.109,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.6991,Relative permittivity at zero frequency,5.854,0.117,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.7982,Relative permittivity at zero frequency,6.257,0.125,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.9031,Relative permittivity at zero frequency,6.687,0.134,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.9504,Relative permittivity at zero frequency,6.885,0.138,318.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.0495,Relative permittivity at zero frequency,3.044,0.061,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.1009,Relative permittivity at zero frequency,3.26,0.065,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.2002,Relative permittivity at zero frequency,3.683,0.074,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.3002,Relative permittivity at zero frequency,4.109,0.082,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.3976,Relative permittivity at zero frequency,4.514,0.09,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.5015,Relative permittivity at zero frequency,4.937,0.099,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.6077,Relative permittivity at zero frequency,5.358,0.107,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.6955,Relative permittivity at zero frequency,5.7,0.114,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.7991,Relative permittivity at zero frequency,6.101,0.122,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.9001,Relative permittivity at zero frequency,6.498,0.13,328.15,101.0,,10.1016/j.jct.2008.02.015
+9,3,1,1,0.9495,Relative permittivity at zero frequency,6.695,0.134,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.0532,"Mass density, kg/m3",981.36,0.28,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.1026,"Mass density, kg/m3",982.16,0.29,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.2009,"Mass density, kg/m3",983.59,0.29,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.3035,"Mass density, kg/m3",984.87,0.3,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.398,"Mass density, kg/m3",985.89,0.31,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.4999,"Mass density, kg/m3",986.87,0.33,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.5981,"Mass density, kg/m3",987.69,0.34,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.6981,"Mass density, kg/m3",988.41,0.35,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.7998,"Mass density, kg/m3",989.05,0.37,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.8993,"Mass density, kg/m3",989.61,0.39,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.9503,"Mass density, kg/m3",989.84,0.39,288.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.0533,"Mass density, kg/m3",970.33,0.31,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.1024,"Mass density, kg/m3",971.27,0.31,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.2008,"Mass density, kg/m3",972.92,0.32,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.3035,"Mass density, kg/m3",974.42,0.33,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.398,"Mass density, kg/m3",975.62,0.34,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.5009,"Mass density, kg/m3",976.76,0.35,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.5971,"Mass density, kg/m3",977.69,0.36,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.6988,"Mass density, kg/m3",978.58,0.37,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.7998,"Mass density, kg/m3",979.35,0.39,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.8993,"Mass density, kg/m3",980.0,0.4,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.9503,"Mass density, kg/m3",980.29,0.41,298.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.0532,"Mass density, kg/m3",959.22,0.33,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.1026,"Mass density, kg/m3",960.29,0.33,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.2008,"Mass density, kg/m3",962.19,0.34,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.3035,"Mass density, kg/m3",963.91,0.35,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.3979,"Mass density, kg/m3",965.29,0.36,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.5004,"Mass density, kg/m3",966.61,0.37,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.5978,"Mass density, kg/m3",967.7,0.38,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.6985,"Mass density, kg/m3",968.72,0.39,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.7999,"Mass density, kg/m3",969.61,0.41,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.8993,"Mass density, kg/m3",970.39,0.42,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.9503,"Mass density, kg/m3",970.73,0.43,308.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.052,"Mass density, kg/m3",948.98,0.36,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.1004,"Mass density, kg/m3",950.09,0.36,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.202,"Mass density, kg/m3",952.18,0.36,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.3007,"Mass density, kg/m3",953.92,0.37,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.3987,"Mass density, kg/m3",955.45,0.38,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.4934,"Mass density, kg/m3",956.73,0.39,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.5943,"Mass density, kg/m3",957.95,0.4,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.6944,"Mass density, kg/m3",959.02,0.41,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.8003,"Mass density, kg/m3",960.02,0.43,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.895,"Mass density, kg/m3",960.82,0.44,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.9502,"Mass density, kg/m3",961.23,0.45,318.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.052,"Mass density, kg/m3",936.73,0.38,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.1004,"Mass density, kg/m3",938.07,0.38,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.202,"Mass density, kg/m3",940.55,0.39,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.3005,"Mass density, kg/m3",942.66,0.4,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.3995,"Mass density, kg/m3",944.49,0.4,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.4963,"Mass density, kg/m3",946.06,0.41,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.598,"Mass density, kg/m3",947.54,0.42,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.7004,"Mass density, kg/m3",948.86,0.43,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.8015,"Mass density, kg/m3",950.06,0.45,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.899,"Mass density, kg/m3",951.09,0.46,328.15,101.0,,10.1016/j.jct.2008.02.015
+10,3,1,1,0.951,"Mass density, kg/m3",951.58,0.47,328.15,101.0,,10.1016/j.jct.2008.02.015

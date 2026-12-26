@@ -1,0 +1,31 @@
+reg,name,formula,inchikey,property,value,expanded_uncertainty,temperature_K,pressure_kPa,method,source
+1,"2,5,8,11,14-pentaoxapentadecane",C10H22O5,ZUHZGEOKBKGPSW-UHFFFAOYSA-N,"Mass density, kg/m3",1015.86,1.1,288.15,101.325,,10.1016/j.jct.2007.05.006
+1,"2,5,8,11,14-pentaoxapentadecane",C10H22O5,ZUHZGEOKBKGPSW-UHFFFAOYSA-N,"Mass density, kg/m3",1007.16,1.01,298.15,101.325,,10.1016/j.jct.2007.05.006
+1,"2,5,8,11,14-pentaoxapentadecane",C10H22O5,ZUHZGEOKBKGPSW-UHFFFAOYSA-N,"Mass density, kg/m3",997.43,0.97,308.15,101.325,,10.1016/j.jct.2007.05.006
+1,"2,5,8,11,14-pentaoxapentadecane",C10H22O5,ZUHZGEOKBKGPSW-UHFFFAOYSA-N,"Mass density, kg/m3",987.93,1.05,318.15,101.325,,10.1016/j.jct.2007.05.006
+1,"2,5,8,11,14-pentaoxapentadecane",C10H22O5,ZUHZGEOKBKGPSW-UHFFFAOYSA-N,"Mass density, kg/m3",979.31,1.13,328.15,101.325,,10.1016/j.jct.2007.05.006
+1,"2,5,8,11,14-pentaoxapentadecane",C10H22O5,ZUHZGEOKBKGPSW-UHFFFAOYSA-N,Relative permittivity at various frequencies,8.03,0.16,288.15,101.3,,10.1016/j.jct.2007.05.006
+1,"2,5,8,11,14-pentaoxapentadecane",C10H22O5,ZUHZGEOKBKGPSW-UHFFFAOYSA-N,Relative permittivity at various frequencies,7.79,0.16,298.15,101.3,,10.1016/j.jct.2007.05.006
+1,"2,5,8,11,14-pentaoxapentadecane",C10H22O5,ZUHZGEOKBKGPSW-UHFFFAOYSA-N,Relative permittivity at various frequencies,7.55,0.15,308.15,101.3,,10.1016/j.jct.2007.05.006
+1,"2,5,8,11,14-pentaoxapentadecane",C10H22O5,ZUHZGEOKBKGPSW-UHFFFAOYSA-N,Relative permittivity at various frequencies,7.31,0.15,318.15,101.3,,10.1016/j.jct.2007.05.006
+1,"2,5,8,11,14-pentaoxapentadecane",C10H22O5,ZUHZGEOKBKGPSW-UHFFFAOYSA-N,Relative permittivity at various frequencies,7.07,0.14,328.15,101.3,,10.1016/j.jct.2007.05.006
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,"Mass density, kg/m3",1076.43,1.7,288.15,101.325,,10.1016/j.jct.2007.05.006
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,"Mass density, kg/m3",1063.26,1.57,298.15,101.325,,10.1016/j.jct.2007.05.006
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,"Mass density, kg/m3",1050.01,1.44,308.15,101.325,,10.1016/j.jct.2007.05.006
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,"Mass density, kg/m3",1036.65,1.31,318.15,101.325,,10.1016/j.jct.2007.05.006
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,"Mass density, kg/m3",1022.92,1.17,328.15,101.325,,10.1016/j.jct.2007.05.006
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,Relative permittivity at various frequencies,3.13,0.06,288.15,101.3,,10.1016/j.jct.2007.05.006
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,Relative permittivity at various frequencies,3.13,0.06,298.15,101.3,,10.1016/j.jct.2007.05.006
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,Relative permittivity at various frequencies,3.14,0.06,308.15,101.3,,10.1016/j.jct.2007.05.006
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,Relative permittivity at various frequencies,3.15,0.06,318.15,101.3,,10.1016/j.jct.2007.05.006
+2,dimethyl carbonate,C3H6O3,IEJIGPNLZYLLBP-UHFFFAOYSA-N,Relative permittivity at various frequencies,3.15,0.06,328.15,101.3,,10.1016/j.jct.2007.05.006
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,"Mass density, kg/m3",980.29,0.98,288.15,101.325,,10.1016/j.jct.2007.05.006
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,"Mass density, kg/m3",969.07,1.09,298.15,101.325,,10.1016/j.jct.2007.05.006
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,"Mass density, kg/m3",957.98,1.19,308.15,101.325,,10.1016/j.jct.2007.05.006
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,"Mass density, kg/m3",947.67,1.29,318.15,101.325,,10.1016/j.jct.2007.05.006
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,"Mass density, kg/m3",935.12,1.41,328.15,101.325,,10.1016/j.jct.2007.05.006
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,Relative permittivity at various frequencies,2.84,0.06,288.15,101.3,,10.1016/j.jct.2007.05.006
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,Relative permittivity at various frequencies,2.84,0.06,298.15,101.3,,10.1016/j.jct.2007.05.006
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,Relative permittivity at various frequencies,2.84,0.06,308.15,101.3,,10.1016/j.jct.2007.05.006
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,Relative permittivity at various frequencies,2.84,0.06,318.15,101.3,,10.1016/j.jct.2007.05.006
+3,diethyl carbonate,C5H10O3,OIFBSDVPJOWBCH-UHFFFAOYSA-N,Relative permittivity at various frequencies,2.84,0.06,328.15,101.3,,10.1016/j.jct.2007.05.006
