@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 47
+    assert len(rows) >= 51
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -382,3 +382,31 @@ def test_e04_e06_model_families_and_e13_cluster_bootstrap():
     assert s["n_pairs"] == 119 and s["n_components"] == 34 and s["new_core_hours"] == 0.0
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "19. **模型族排序随拆分反转" in neg and "20. **34 个簇的样本量不足" in neg
+
+
+def test_e13_nested_grouped_cv_and_fold_redraw_variance():
+    n = _csv(OUT / "q4/E13_NESTED_CV.csv")
+    assert len(n) == 8
+    g = {(r["feature_set"], r["model"]): r for r in n}
+    assert g[("L0a_endpoints", "huber")]["r2"] == "0.3212" and g[("L0a_endpoints", "huber")]["mae"] == "1.0548"
+    assert g[("L0b_pure_component_extended", "huber")]["r2"] == "0.4775" and g[("L0b_pure_component_extended", "huber")]["mae"] == "1.0651"
+    assert g[("L0b_pure_component_extended", "ridge")]["r2"] == "0.2951" and g[("L0b_pure_component_extended", "ridge")]["mae"] == "1.0975"
+    assert g[("L0b_pure_component_extended", "elasticnet")]["r2"] == "0.3184" and g[("L0b_pure_component_extended", "svr")]["r2"] == "0.0662"
+    assert g[("L0a_endpoints", "ridge")]["r2"] == "0.2886" and g[("L0a_endpoints", "svr")]["r2"] == "0.0514"
+    # inner MAE selection picks stronger regularisation for L0b ridge and erases the a-priori ~0.48 advantage
+    assert "10.0" in g[("L0b_pure_component_extended", "ridge")]["selected_hp_per_outer_fold"] and float(g[("L0b_pure_component_extended", "ridge")]["r2"]) < 0.4
+    rd = _csv(OUT / "q4/E13_FOLD_REDRAW_VARIANCE.csv")
+    assert len(rd) == 20 * 2 * 5
+    agg = {(r["feature_set"], r["model"]): r for r in _csv(OUT / "q4/E13_FOLD_REDRAW_SUMMARY.csv")}
+    assert len(agg) == 10
+    assert agg[("L0a_endpoints", "ridge_a1")]["r2_mean"] == "0.3009" and agg[("L0a_endpoints", "ridge_a1")]["r2_sd"] == "0.1023"
+    assert agg[("L0b_pure_component_extended", "elasticnet_a0.03")]["r2_mean"] == "0.4724" and agg[("L0b_pure_component_extended", "elasticnet_a0.03")]["r2_sd"] == "0.0695"
+    assert agg[("L0a_endpoints", "huber")]["mae_mean"] == "1.0802" and agg[("L0a_endpoints", "huber")]["mae_sd"] == "0.0359"
+    assert agg[("L0b_pure_component_extended", "svr_C10")]["r2_mean"] == "0.0998"
+    s = _j(OUT / "q4/E13_NESTED_REDRAW_SUMMARY.json")
+    assert s["n_redraws"] == 20 and s["n_components"] == 34 and s["n_pairs"] == 119 and s["new_core_hours"] == 0.0
+    for fs in ("L0a_endpoints", "L0b_pure_component_extended"):
+        assert s["ranking_stability_across_redraws"][fs]["frac_redraws_svr_gt_ridge"] == 0.0
+        assert s["ranking_stability_across_redraws"][fs]["frac_redraws_elasticnet_gt_mean"] == 1.0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "21. **内层按 MAE 选超参" in neg and "22. **拆分类型比随机分折更重要" in neg

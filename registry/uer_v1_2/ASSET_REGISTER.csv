@@ -5,7 +5,7 @@ V12-BASELINE-AUDIT,A01 baseline audit md,docs/uer_v1_2/01_BASELINE_AUDIT.md,md,a
 V12-BASELINE-DELTA-AUDIT,A01 baseline delta audit md,docs/uer_v1_2/audits/BASELINE_DELTA_AUDIT.md,md,a01_baseline_freeze.py,eb9ede7d487af62964c0ae2167a302eee7126bb4febd8f617ac3b308369f0b69,0.0,produced
 V12-RECOVERY-ACCEPTANCE,A02 RECOVERY acceptance RCI01-18,registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv,csv,a02_a03_acceptance_traceability.py,fdf208d0357a14da20816477823fbc7cdd7615db53c1e78b34a7d1161dd5f48a,0.0,produced
 V12-QUESTION-TRACEABILITY,A03 20-question traceability,docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv,csv,a02_a03_acceptance_traceability.py,212064a3bde0edd01146fca150ccc4b141d501340ad75d637f49260beb05fb16,0.0,produced
-V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,dfba0839da867ae23b9a4998ad601a6cf2c2f22aff66325822078fec4e3481d4,0.0,produced
+V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,b43771dc54af6a8a12f2d81fc0de5343328e5fc39977392d046d0909e46200ab,0.0,produced
 V12-WP-DEPENDENCIES,A07 153-edge dependency DAG,registry/uer_v1_2/WP_DEPENDENCIES.csv,csv,build_wp_register.py,b0aa633171f0204684cfc2a2ca92577c102114c690c95d60a0295bce0757c6a9,0.0,produced
 V12-HYPOTHESIS-STATUS,A07 12 hypotheses,registry/uer_v1_2/HYPOTHESIS_STATUS.csv,csv,build_wp_register.py,7ddb9a86b0fc69017aa2ed84dada455afccfd2a3d3c6c6e949ba8f901eee9258,0.0,produced
 V12-GATE-STATUS,A07 gate status,registry/uer_v1_2/GATE_STATUS.csv,csv,build_wp_register.py,944bca5b3e54bdf064feb944a740fb6bafca914a5ad26442fedae0c0a301353b,0.0,produced
@@ -47,3 +47,7 @@ V12-G01-THERMOML-ANALYSIS,G01 ThermoML analysis summary JSON,outputs/uer_v1_2/ex
 V12-E04-E07-MODEL-FAMILIES,E04-E06 kernel/tree/small-sample model families,outputs/uer_v1_2/q4/E04_E07_MODEL_FAMILIES.csv,csv,e04_e07_e13_model_families.py,b06cf59daf72b52a929670e38b779d085730f4d3d16b35e02e2fa564805e884e,0.0,produced
 V12-E13-CLUSTER-BOOTSTRAP-CI,"E13 cluster bootstrap CIs (36 components, B=2000)",outputs/uer_v1_2/q4/E13_CLUSTER_BOOTSTRAP_CI.csv,csv,e04_e07_e13_model_families.py,9d804f081d7e2e239c518a2c0b07893430b870794f644d3e44f3e1067bb29798,0.0,produced
 V12-E04-E07-E13-SUMMARY,E04-E07/E13 summary JSON,outputs/uer_v1_2/q4/E04_E07_E13_SUMMARY.json,json,e04_e07_e13_model_families.py,8b43685eae8893ae729df0deea7cfdf90ee2cac4e3799a3ed02ce75d50c6202e,0.0,produced
+V12-E13-NESTED-CV,E13 nested grouped CV (inner MAE selection),outputs/uer_v1_2/q4/E13_NESTED_CV.csv,csv,e13_nested_cv_fold_variance.py,4aa8a210d11d42aded878673e9308bd8fcf4ed4385a742191a94ea5966cee074,0.0,produced
+V12-E13-FOLD-REDRAW-VARIANCE,E13 fold-redraw variance (20 grouped 5-fold redraws),outputs/uer_v1_2/q4/E13_FOLD_REDRAW_VARIANCE.csv,csv,e13_nested_cv_fold_variance.py,ec95deab0134ea441442fc8318081f36990a98cce6f77265ab37fb349917374b,0.0,produced
+V12-E13-FOLD-REDRAW-SUMMARY,E13 fold-redraw summary,outputs/uer_v1_2/q4/E13_FOLD_REDRAW_SUMMARY.csv,csv,e13_nested_cv_fold_variance.py,cabafbc72b1ba6bccfb7baa3602aa1ceed79c0d33ff6c101d46472ab1e440571,0.0,produced
+V12-E13-NESTED-REDRAW-SUMMARY,E13 nested CV + redraw summary JSON,outputs/uer_v1_2/q4/E13_NESTED_REDRAW_SUMMARY.json,json,e13_nested_cv_fold_variance.py,e6320e64edf55cfd91fd75e7a719615c154950cf531dd8f6eb5714f3f1968dfe,0.0,produced

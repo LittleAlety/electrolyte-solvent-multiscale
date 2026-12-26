@@ -1,0 +1,11 @@
+feature_set,model,r2_mean,r2_sd,r2_min,r2_max,mae_mean,mae_sd,mae_min,mae_max
+L0a_endpoints,elasticnet_a0.03,0.2972,0.1015,0.1146,0.5432,1.2462,0.05,1.1231,1.3312
+L0a_endpoints,huber,0.2959,0.0743,0.1759,0.4611,1.0802,0.0359,1.0283,1.138
+L0a_endpoints,mean_baseline,-0.0389,0.0173,-0.0719,-0.0069,1.3851,0.0288,1.338,1.4317
+L0a_endpoints,ridge_a1,0.3009,0.1023,0.1201,0.5534,1.2528,0.0519,1.127,1.3345
+L0a_endpoints,svr_C10,0.1107,0.0241,0.0631,0.1505,1.1575,0.0552,1.0814,1.2993
+L0b_pure_component_extended,elasticnet_a0.03,0.4724,0.0695,0.3152,0.5682,1.1339,0.0382,1.0732,1.2169
+L0b_pure_component_extended,huber,0.4359,0.0652,0.3394,0.5995,1.0826,0.0567,1.0038,1.2002
+L0b_pure_component_extended,mean_baseline,-0.0389,0.0173,-0.0719,-0.0069,1.3851,0.0288,1.338,1.4317
+L0b_pure_component_extended,ridge_a1,0.4632,0.0671,0.3323,0.5669,1.1657,0.0575,1.1053,1.2687
+L0b_pure_component_extended,svr_C10,0.0998,0.0255,0.0428,0.1426,1.1183,0.0591,1.0383,1.2427

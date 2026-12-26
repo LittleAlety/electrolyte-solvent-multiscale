@@ -122,6 +122,10 @@ reg("V12-G01-THERMOML-ANALYSIS", "G01 ThermoML analysis summary JSON", "outputs/
 reg("V12-E04-E07-MODEL-FAMILIES", "E04-E06 kernel/tree/small-sample model families", "outputs/uer_v1_2/q4/E04_E07_MODEL_FAMILIES.csv", "csv", "e04_e07_e13_model_families.py")
 reg("V12-E13-CLUSTER-BOOTSTRAP-CI", "E13 cluster bootstrap CIs (36 components, B=2000)", "outputs/uer_v1_2/q4/E13_CLUSTER_BOOTSTRAP_CI.csv", "csv", "e04_e07_e13_model_families.py")
 reg("V12-E04-E07-E13-SUMMARY", "E04-E07/E13 summary JSON", "outputs/uer_v1_2/q4/E04_E07_E13_SUMMARY.json", "json", "e04_e07_e13_model_families.py")
+reg("V12-E13-NESTED-CV", "E13 nested grouped CV (inner MAE selection)", "outputs/uer_v1_2/q4/E13_NESTED_CV.csv", "csv", "e13_nested_cv_fold_variance.py")
+reg("V12-E13-FOLD-REDRAW-VARIANCE", "E13 fold-redraw variance (20 grouped 5-fold redraws)", "outputs/uer_v1_2/q4/E13_FOLD_REDRAW_VARIANCE.csv", "csv", "e13_nested_cv_fold_variance.py")
+reg("V12-E13-FOLD-REDRAW-SUMMARY", "E13 fold-redraw summary", "outputs/uer_v1_2/q4/E13_FOLD_REDRAW_SUMMARY.csv", "csv", "e13_nested_cv_fold_variance.py")
+reg("V12-E13-NESTED-REDRAW-SUMMARY", "E13 nested CV + redraw summary JSON", "outputs/uer_v1_2/q4/E13_NESTED_REDRAW_SUMMARY.json", "json", "e13_nested_cv_fold_variance.py")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
  "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
@@ -252,6 +256,8 @@ reg("V12-E04-E07-E13-SUMMARY", "E04-E07/E13 summary JSON", "outputs/uer_v1_2/q4/
  "18. **G01 更新：已抓取并解析 2 个 NIST ThermoML 文件；新体系是强氢键酰胺，不是典型电解液溶剂**：10.1021/je9002515（NMA + DMA，2009）是相对 design06 的新 DOI，含静态相对介电常数 130 行（10 个纯端点/纯组分温度点 + 110 混合物点）+ 电导率 130 行，T=303.15–393.15 K；按同一 T 的纯端点算摩尔分数线性偏差：90 个内点全部为负，均值 −14.8971、范围 −33.2302 至 −3.447。→ 可作为强非理想性外部压力测试，但 NMA/DMA 是酰胺强氢键体系，不能直接外推到碳酸酯/醚电解液溶剂。10.1016/j.jct.2011.07.021 的 DOI 已在 design06 中（非独立），但我们的解析与 design06 的 eps_meas 逐点比对 48/48 与 54/54 完全一致（最大差 0.0）→ 解析口径通过交叉校验。尚未做许可/复用条款核查，未冻结为正式分析数据集；其余 8 个候选仍未验证；密度/黏度/过量焓/折射率未检索。",
  "19. **模型族排序随拆分反转（E04–E06，零新增算力）**：graph5 折下线性/稀疏模型（L0b R² 0.46–0.49）明显优于核方法、树模型、样条模型（R² ≤ 0.16；SVR 0.097、GP −0.104、ExtraTrees −0.016、XGBoost 0.091、样条 0.053、poly2 0.413）；但 LOSO 下核方法/GP 最好（SVR/L0a R² 0.6981、GP/L0a 0.6751、XGBoost 0.5594），线性 L0a 只有 0.5129。→ 不能凭 graph5 的 R² 宣布某类模型或某层信息无效（H1209 的直接证据）。",
  "20. **34 个簇的样本量不足以确认任何相对均值基线的 MAE 改善（E13）**：聚类 bootstrap（119 个有目标的对 → 34 个图分量，B=2000）下，ridge/elasticnet/huber 在 L0a/L0b 的 ΔMAE vs 均值基线的 95% CI 全部包含 0（如 huber/L0a −0.3092 [−1.0397, 0.4101]）；R² 的 CI 除 huber/L0a（0.3211 [0.0868, 0.4168]）外也都跨 0（如 elasticnet/L0b 0.4890 [−0.4032, 0.6690]）。点估计的改善真实存在，但统计上不能与抽样波动区分。",
+ "21. **内层按 MAE 选超参会抹掉 L0b 线性模型的 R²≈0.48 优势（E13 嵌套分组 CV）**：外层 graph5、内层按图分量分组 4 折以 MAE 选超参：L0b ridge 选中 α=10–100 → R² 0.2951、MAE 1.0975；elasticnet 选中 α=0.1–0.3 → R² 0.3184、MAE 1.1889；先验固定 α=1 / 0.03 时的 0.4793 / 0.4890 不再出现。只有 huber 保持 L0b R² 0.4775 / MAE 1.0651（L0a 0.3212 / 1.0548）。→ “L0b 线性可达 R²≈0.49”必须限定为先验固定超参；嵌套调参后最佳是 huber，且 ridge/elasticnet 的 L0b 优势消失。",
+ "22. **拆分类型比随机分折更重要（E13 折重抽）**：20 次按 34 个图分量分组的随机 5 折重抽中，elasticnet > mean_baseline 20/20 次，SVR > ridge 0/20 次（L0a 与 L0b 均是）；线性 R² 的 SD 约 0.07–0.10（L0a ridge 0.3009±0.1023，L0b elasticnet 0.4724±0.0695）。→ graph5 下线性>核的排序稳定，不是运气；上一轮 LOSO 下 SVR/GP 反超是“留一溶剂 vs 图分量分组”的拆分类型效应。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -395,7 +401,31 @@ reg("V12-E04-E07-E13-SUMMARY", "E04-E07/E13 summary JSON", "outputs/uer_v1_2/q4/
  "| elasticnet_a0.03（L0b） | 0.4890 [−0.4032, 0.6690] | 1.1597 [0.7642, 1.6338] | −0.2055 [−0.8593, 0.4567] |",
  "| huber（L0b） | 0.4577 [−0.7202, 0.6718] | 1.0828 [0.7148, 1.5007] | −0.2823 [−0.9579, 0.3949] |",
  "| mean_baseline（L0a） | −0.0277 [−0.3677, −0.0163] | 1.3651 [0.9039, 1.9335] | 0 |", "",
- "→ **诚实结论**：在 34 个图分量的聚类 bootstrap 下（119 个有目标的对覆盖 34 个图分量；124 对全panel为 36 个），除 huber/L0a 的 R² 之外，所有模型的 R² CI 都跨 0；**所有模型相对均值基线的 ΔMAE 的 95% CI 都包含 0**（例如 huber/L0a 点估计 −0.31，但 CI [−1.04, 0.41]）。即：点估计上线性模型比均值基线好，但以图分量为聚类单位时，**没有证据把这种改善与抽样波动区分开**。这不是说模型无效，而是说 36 个簇的样本量不足以支持确认性推断（与 A06 的功效结论一致）。", ""]), encoding="utf-8")
+ "→ **诚实结论**：在 34 个图分量的聚类 bootstrap 下（119 个有目标的对覆盖 34 个图分量；124 对全panel为 36 个），除 huber/L0a 的 R² 之外，所有模型的 R² CI 都跨 0；**所有模型相对均值基线的 ΔMAE 的 95% CI 都包含 0**（例如 huber/L0a 点估计 −0.31，但 CI [−1.04, 0.41]）。即：点估计上线性模型比均值基线好，但以图分量为聚类单位时，**没有证据把这种改善与抽样波动区分开**。这不是说模型无效，而是说 34 个簇的样本量不足以支持确认性推断（与 A06 的功效结论一致）。", "",
+ "## 8. E13 扩展：嵌套分组 CV（内层选超参）与折重抽方差——回答“CI 宽是簇少还是模型/拆分不稳”", "",
+ "### 8.1 嵌套分组 CV（外层 = 预注册 graph5 折；内层 = 训练折内按图分量分组 4 折，按内层 MAE 选超参）", "",
+ "| 特征集 | 模型 | 外层 R² | 外层 MAE | 外层 RMSE | 各外折选中的超参 |", "|---|---|---|---|---|---|",
+ "| L0a | ridge | 0.2886 | 1.1452 | 2.2368 | [100, 10, 100, 10, 100] |",
+ "| L0a | elasticnet | 0.2936 | 1.1549 | 2.2288 | [0.3, 0.3, 0.3, 0.1, 0.3] |",
+ "| L0a | huber | **0.3212** | **1.0548** | 2.1850 | [0.1, 0.1, 0.1, 0.1, 0.1] |",
+ "| L0a | svr | 0.0514 | 1.1163 | 2.5829 | [1, 1, 1, 1, 10] |",
+ "| L0b | ridge | **0.2951** | 1.0975 | 2.2266 | [10, 10, 100, 10, 10] |",
+ "| L0b | elasticnet | 0.3184 | 1.1889 | 2.1894 | [0.3, 0.1, 0.3, 0.1, 0.03] |",
+ "| L0b | huber | **0.4775** | **1.0651** | 1.9169 | [0.001, 0.1, 0.1, 0.1, 0.1] |",
+ "| L0b | svr | 0.0662 | 1.0278 | 2.5626 | [1, 1, 1, 1, 1] |", "",
+ "→ **内层按 MAE 选超参会选更强的正则化（ridge α=10–100、elasticnet α=0.1–0.3），从而抹掉先验固定超参时 L0b ridge/elasticnet 的 R²≈0.48 优势**（嵌套后 ridge 0.2951、elasticnet 0.3184）。只有 huber 在 L0b 保持 R² 0.4775 / MAE 1.0651。→ 上一轮“线性模型用 L0b 可达 R²≈0.49”的表述必须限定为**先验固定超参**；按嵌套 MAE 选择，最佳是 huber（L0a 0.3212/1.0548，L0b 0.4775/1.0651），ridge/elasticnet 的 L0b 优势消失。",
+ "### 8.2 折重抽方差（20 次随机按 34 个图分量分组 5 折；超参先验固定）", "",
+ "| 特征集 | 模型 | R² 均值 ± SD [min, max] | MAE 均值 ± SD [min, max] |", "|---|---|---|---|",
+ "| — | mean_baseline | −0.0389 ± 0.0173 [−0.0719, −0.0069] | 1.3851 ± 0.0288 [1.3380, 1.4317] |",
+ "| L0a | ridge_a1 | 0.3009 ± 0.1023 [0.1201, 0.5534] | 1.2528 ± 0.0519 |",
+ "| L0a | elasticnet_a0.03 | 0.2972 ± 0.1015 [0.1146, 0.5432] | 1.2462 ± 0.0500 |",
+ "| L0a | huber | 0.2959 ± 0.0743 [0.1759, 0.4611] | 1.0802 ± 0.0359 [1.0283, 1.1380] |",
+ "| L0a | svr_C10 | 0.1107 ± 0.0241 [0.0631, 0.1505] | 1.1575 ± 0.0552 |",
+ "| L0b | ridge_a1 | 0.4632 ± 0.0671 [0.3323, 0.5669] | 1.1657 ± 0.0575 |",
+ "| L0b | elasticnet_a0.03 | 0.4724 ± 0.0695 [0.3152, 0.5682] | 1.1339 ± 0.0382 |",
+ "| L0b | huber | 0.4359 ± 0.0652 [0.3394, 0.5995] | 1.0826 ± 0.0567 |",
+ "| L0b | svr_C10 | 0.0998 ± 0.0255 [0.0428, 0.1426] | 1.1183 ± 0.0591 |", "",
+ "→ **在 20 次按图分量分组的重抽中**：elasticnet > mean_baseline 出现 **20/20** 次（L0a 与 L0b 均是）；SVR > ridge 出现 **0/20** 次（L0a 与 L0b 均是）。→ 在“按图分量分组”的拆分族内，线性模型优于 SVR、优于均值基线的**排序是稳定的**，graph5 的结果不是一次幸运抽签；R² 的 SD 约 0.07–0.10（L0a/L0b 线性），说明 34 个簇下点估计本身有 ~±0.1 的拆分波动。→ 上一轮 LOSO 下 SVR/GP 反超的现象是**拆分类型（留一溶剂 vs 图分量分组）的效应，而不是随机分折的运气**。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -438,7 +468,12 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                  "E13": {"method": "cluster bootstrap over 34 graph components of the 119-pair target panel (124-pair panel has 36), B=2000, seed 20261226, OOF predictions fixed",
                                          "r2_ci": {"ridge_a1_L0a": [-0.4681, 0.4599], "elasticnet_a0.03_L0b": [-0.4032, 0.669], "huber_L0a": [0.0868, 0.4168]},
                                          "delta_mae_vs_mean_ci": {"ridge_a1_L0a": [-0.885, 0.6529], "elasticnet_a0.03_L0b": [-0.8593, 0.4567], "huber_L0a": [-1.0397, 0.4101]},
-                                         "all_delta_mae_ci_include_zero": True}},
+                                         "all_delta_mae_ci_include_zero": True},
+                                 "E13_nested_redraw": {"nested_outer_graph5": {"L0a_huber_r2": 0.3212, "L0a_huber_mae": 1.0548, "L0a_ridge_r2": 0.2886, "L0a_elasticnet_r2": 0.2936, "L0a_svr_r2": 0.0514,
+                                                                               "L0b_huber_r2": 0.4775, "L0b_huber_mae": 1.0651, "L0b_ridge_r2": 0.2951, "L0b_elasticnet_r2": 0.3184, "L0b_svr_r2": 0.0662},
+                                                        "inner_MAE_selection_erases_apriori_L0b_ridge_elasticnet_advantage": True,
+                                                        "fold_redraw_20": {"L0a_ridge_r2_mean_sd": [0.3009, 0.1023], "L0a_huber_r2_mean_sd": [0.2959, 0.0743], "L0a_huber_mae_mean_sd": [1.0802, 0.0359], "L0b_elasticnet_r2_mean_sd": [0.4724, 0.0695], "L0b_huber_r2_mean_sd": [0.4359, 0.0652], "L0b_svr_r2_mean_sd": [0.0998, 0.0255]},
+                                                        "ranking_stability": {"elasticnet_gt_mean_baseline": "20/20", "svr_gt_ridge": "0/20"}, "split_type_dominates_redraw_luck": True}},
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

@@ -1,0 +1,208 @@
+{
+  "schema": "uer.v1_2.e13_nested_redraw/1.0",
+  "generated_at": "2026-12-26T13:38:25+08:00",
+  "seed": 20261226,
+  "n_pairs": 119,
+  "n_components": 34,
+  "n_redraws": 20,
+  "nested_cv_outer": {
+    "L0a_endpoints|ridge": {
+      "r2": 0.2886,
+      "mae": 1.1452,
+      "rmse": 2.2368,
+      "selected_hp": "[100.0, 10.0, 100.0, 10.0, 100.0]"
+    },
+    "L0a_endpoints|elasticnet": {
+      "r2": 0.2936,
+      "mae": 1.1549,
+      "rmse": 2.2288,
+      "selected_hp": "[0.3, 0.3, 0.3, 0.1, 0.3]"
+    },
+    "L0a_endpoints|huber": {
+      "r2": 0.3212,
+      "mae": 1.0548,
+      "rmse": 2.185,
+      "selected_hp": "[0.1, 0.1, 0.1, 0.1, 0.1]"
+    },
+    "L0a_endpoints|svr": {
+      "r2": 0.0514,
+      "mae": 1.1163,
+      "rmse": 2.5829,
+      "selected_hp": "[1.0, 1.0, 1.0, 1.0, 10.0]"
+    },
+    "L0b_pure_component_extended|ridge": {
+      "r2": 0.2951,
+      "mae": 1.0975,
+      "rmse": 2.2266,
+      "selected_hp": "[10.0, 10.0, 100.0, 10.0, 10.0]"
+    },
+    "L0b_pure_component_extended|elasticnet": {
+      "r2": 0.3184,
+      "mae": 1.1889,
+      "rmse": 2.1894,
+      "selected_hp": "[0.3, 0.1, 0.3, 0.1, 0.03]"
+    },
+    "L0b_pure_component_extended|huber": {
+      "r2": 0.4775,
+      "mae": 1.0651,
+      "rmse": 1.9169,
+      "selected_hp": "[0.001, 0.1, 0.1, 0.1, 0.1]"
+    },
+    "L0b_pure_component_extended|svr": {
+      "r2": 0.0662,
+      "mae": 1.0278,
+      "rmse": 2.5626,
+      "selected_hp": "[1.0, 1.0, 1.0, 1.0, 1.0]"
+    }
+  },
+  "fold_redraw_summary": [
+    {
+      "feature_set": "L0a_endpoints",
+      "model": "elasticnet_a0.03",
+      "r2_mean": 0.2972,
+      "r2_sd": 0.1015,
+      "r2_min": 0.1146,
+      "r2_max": 0.5432,
+      "mae_mean": 1.2462,
+      "mae_sd": 0.05,
+      "mae_min": 1.1231,
+      "mae_max": 1.3312
+    },
+    {
+      "feature_set": "L0a_endpoints",
+      "model": "huber",
+      "r2_mean": 0.2959,
+      "r2_sd": 0.0743,
+      "r2_min": 0.1759,
+      "r2_max": 0.4611,
+      "mae_mean": 1.0802,
+      "mae_sd": 0.0359,
+      "mae_min": 1.0283,
+      "mae_max": 1.138
+    },
+    {
+      "feature_set": "L0a_endpoints",
+      "model": "mean_baseline",
+      "r2_mean": -0.0389,
+      "r2_sd": 0.0173,
+      "r2_min": -0.0719,
+      "r2_max": -0.0069,
+      "mae_mean": 1.3851,
+      "mae_sd": 0.0288,
+      "mae_min": 1.338,
+      "mae_max": 1.4317
+    },
+    {
+      "feature_set": "L0a_endpoints",
+      "model": "ridge_a1",
+      "r2_mean": 0.3009,
+      "r2_sd": 0.1023,
+      "r2_min": 0.1201,
+      "r2_max": 0.5534,
+      "mae_mean": 1.2528,
+      "mae_sd": 0.0519,
+      "mae_min": 1.127,
+      "mae_max": 1.3345
+    },
+    {
+      "feature_set": "L0a_endpoints",
+      "model": "svr_C10",
+      "r2_mean": 0.1107,
+      "r2_sd": 0.0241,
+      "r2_min": 0.0631,
+      "r2_max": 0.1505,
+      "mae_mean": 1.1575,
+      "mae_sd": 0.0552,
+      "mae_min": 1.0814,
+      "mae_max": 1.2993
+    },
+    {
+      "feature_set": "L0b_pure_component_extended",
+      "model": "elasticnet_a0.03",
+      "r2_mean": 0.4724,
+      "r2_sd": 0.0695,
+      "r2_min": 0.3152,
+      "r2_max": 0.5682,
+      "mae_mean": 1.1339,
+      "mae_sd": 0.0382,
+      "mae_min": 1.0732,
+      "mae_max": 1.2169
+    },
+    {
+      "feature_set": "L0b_pure_component_extended",
+      "model": "huber",
+      "r2_mean": 0.4359,
+      "r2_sd": 0.0652,
+      "r2_min": 0.3394,
+      "r2_max": 0.5995,
+      "mae_mean": 1.0826,
+      "mae_sd": 0.0567,
+      "mae_min": 1.0038,
+      "mae_max": 1.2002
+    },
+    {
+      "feature_set": "L0b_pure_component_extended",
+      "model": "mean_baseline",
+      "r2_mean": -0.0389,
+      "r2_sd": 0.0173,
+      "r2_min": -0.0719,
+      "r2_max": -0.0069,
+      "mae_mean": 1.3851,
+      "mae_sd": 0.0288,
+      "mae_min": 1.338,
+      "mae_max": 1.4317
+    },
+    {
+      "feature_set": "L0b_pure_component_extended",
+      "model": "ridge_a1",
+      "r2_mean": 0.4632,
+      "r2_sd": 0.0671,
+      "r2_min": 0.3323,
+      "r2_max": 0.5669,
+      "mae_mean": 1.1657,
+      "mae_sd": 0.0575,
+      "mae_min": 1.1053,
+      "mae_max": 1.2687
+    },
+    {
+      "feature_set": "L0b_pure_component_extended",
+      "model": "svr_C10",
+      "r2_mean": 0.0998,
+      "r2_sd": 0.0255,
+      "r2_min": 0.0428,
+      "r2_max": 0.1426,
+      "mae_mean": 1.1183,
+      "mae_sd": 0.0591,
+      "mae_min": 1.0383,
+      "mae_max": 1.2427
+    }
+  ],
+  "ranking_stability_across_redraws": {
+    "L0a_endpoints": {
+      "frac_redraws_svr_gt_ridge": 0.0,
+      "frac_redraws_elasticnet_gt_mean": 1.0,
+      "frac_redraws_svr_gt_elasticnet": 0.0,
+      "mean_r2_ridge": 0.3009,
+      "mean_r2_svr": 0.1107,
+      "mean_r2_elasticnet": 0.2972,
+      "mean_r2_mean_baseline": -0.0389
+    },
+    "L0b_pure_component_extended": {
+      "frac_redraws_svr_gt_ridge": 0.0,
+      "frac_redraws_elasticnet_gt_mean": 1.0,
+      "frac_redraws_svr_gt_elasticnet": 0.0,
+      "mean_r2_ridge": 0.4632,
+      "mean_r2_svr": 0.0998,
+      "mean_r2_elasticnet": 0.4724,
+      "mean_r2_mean_baseline": -0.0389
+    }
+  },
+  "reading": "Nested inner selection answers whether the a-priori hyperparameters were lucky; fold-redraw variance answers whether the graph5 result is one lucky draw of the component partition.",
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Redraws reshuffle the 34 components into 5 groups; they do not add new data and do not make the test sets independent of the full dataset.",
+    "Inner selection uses MAE; outer metrics also report R2/RMSE. Grids are small and fixed a priori.",
+    "Huber alpha grid includes the sklearn default 0.0001; E03's 'huber' used default alpha.",
+    "OOF predictions are not shared across redraws, so fold-redraw variance includes both partition and model-refit variability."
+  ]
+}

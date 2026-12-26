@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T13:37:15+08:00",
+  "generated_at": "2026-12-26T13:38:50+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -325,6 +325,52 @@
         ]
       },
       "all_delta_mae_ci_include_zero": true
+    },
+    "E13_nested_redraw": {
+      "nested_outer_graph5": {
+        "L0a_huber_r2": 0.3212,
+        "L0a_huber_mae": 1.0548,
+        "L0a_ridge_r2": 0.2886,
+        "L0a_elasticnet_r2": 0.2936,
+        "L0a_svr_r2": 0.0514,
+        "L0b_huber_r2": 0.4775,
+        "L0b_huber_mae": 1.0651,
+        "L0b_ridge_r2": 0.2951,
+        "L0b_elasticnet_r2": 0.3184,
+        "L0b_svr_r2": 0.0662
+      },
+      "inner_MAE_selection_erases_apriori_L0b_ridge_elasticnet_advantage": true,
+      "fold_redraw_20": {
+        "L0a_ridge_r2_mean_sd": [
+          0.3009,
+          0.1023
+        ],
+        "L0a_huber_r2_mean_sd": [
+          0.2959,
+          0.0743
+        ],
+        "L0a_huber_mae_mean_sd": [
+          1.0802,
+          0.0359
+        ],
+        "L0b_elasticnet_r2_mean_sd": [
+          0.4724,
+          0.0695
+        ],
+        "L0b_huber_r2_mean_sd": [
+          0.4359,
+          0.0652
+        ],
+        "L0b_svr_r2_mean_sd": [
+          0.0998,
+          0.0255
+        ]
+      },
+      "ranking_stability": {
+        "elasticnet_gt_mean_baseline": "20/20",
+        "svr_gt_ridge": "0/20"
+      },
+      "split_type_dominates_redraw_luck": true
     }
   },
   "overall_scientific_status": {

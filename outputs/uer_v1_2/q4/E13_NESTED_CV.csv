@@ -1,0 +1,9 @@
+r2,mae,rmse,feature_set,model,selected_hp_per_outer_fold,selection_metric,split
+0.2886,1.1452,2.2368,L0a_endpoints,ridge,"[100.0, 10.0, 100.0, 10.0, 100.0]",inner grouped-CV MAE,graph5_outer_nested
+0.2936,1.1549,2.2288,L0a_endpoints,elasticnet,"[0.3, 0.3, 0.3, 0.1, 0.3]",inner grouped-CV MAE,graph5_outer_nested
+0.3212,1.0548,2.185,L0a_endpoints,huber,"[0.1, 0.1, 0.1, 0.1, 0.1]",inner grouped-CV MAE,graph5_outer_nested
+0.0514,1.1163,2.5829,L0a_endpoints,svr,"[1.0, 1.0, 1.0, 1.0, 10.0]",inner grouped-CV MAE,graph5_outer_nested
+0.2951,1.0975,2.2266,L0b_pure_component_extended,ridge,"[10.0, 10.0, 100.0, 10.0, 10.0]",inner grouped-CV MAE,graph5_outer_nested
+0.3184,1.1889,2.1894,L0b_pure_component_extended,elasticnet,"[0.3, 0.1, 0.3, 0.1, 0.03]",inner grouped-CV MAE,graph5_outer_nested
+0.4775,1.0651,1.9169,L0b_pure_component_extended,huber,"[0.001, 0.1, 0.1, 0.1, 0.1]",inner grouped-CV MAE,graph5_outer_nested
+0.0662,1.0278,2.5626,L0b_pure_component_extended,svr,"[1.0, 1.0, 1.0, 1.0, 1.0]",inner grouped-CV MAE,graph5_outer_nested
