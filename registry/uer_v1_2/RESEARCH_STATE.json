@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T16:27:54+08:00",
+  "generated_at": "2026-12-26T16:29:58+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -742,12 +742,101 @@
         }
       },
       "not_done": [
-        "LEARNING_CURVES",
         "E09/E11/E12 parts",
         "L1/L2/L3/L4 block ablation",
         "cost estimates for L2/L3 and electronic coverage fill"
       ],
       "verdict": "Q4 product bundle assembled from existing zero-compute outputs; all actual accuracy points cost 0 new core-h; no cost-accuracy frontier beyond zero-cost L0 models exists (L1+ accuracy unknown)"
+    },
+    "E14_learning_curves": {
+      "n_rows": 50,
+      "fractions": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "n_seeds": 20,
+      "approx_train_pairs_per_fold": [
+        19,
+        38,
+        57,
+        76,
+        95
+      ],
+      "L0a_ridge_r2": [
+        0.2993,
+        0.2661,
+        0.2732,
+        0.3132,
+        0.3064
+      ],
+      "L0a_elasticnet_r2": [
+        0.2796,
+        0.2598,
+        0.2705,
+        0.3122,
+        0.3079
+      ],
+      "L0a_huber_r2": [
+        0.1808,
+        0.2735,
+        0.2626,
+        0.3126,
+        0.3211
+      ],
+      "L0a_huber_mae": [
+        1.3106,
+        1.1528,
+        1.1364,
+        1.0867,
+        1.0559
+      ],
+      "L0a_svr_r2": [
+        -0.0156,
+        0.0636,
+        0.0749,
+        0.0969,
+        0.0919
+      ],
+      "L0b_ridge_r2": [
+        0.135,
+        0.2854,
+        0.3689,
+        0.4557,
+        0.4793
+      ],
+      "L0b_elasticnet_r2": [
+        0.0919,
+        0.283,
+        0.3661,
+        0.4578,
+        0.489
+      ],
+      "L0b_huber_r2": [
+        -1.4272,
+        0.1683,
+        0.3798,
+        0.4584,
+        0.4577
+      ],
+      "L0b_huber_r2_sd_at_0.2": 1.2452,
+      "L0b_huber_mae": [
+        2.3864,
+        1.2962,
+        1.1346,
+        1.053,
+        1.0828
+      ],
+      "L0b_svr_r2": [
+        0.0048,
+        0.0554,
+        0.0782,
+        0.0968,
+        0.0968
+      ],
+      "verdict": "L0a saturates early (~19-38 training pairs already near asymptote); L0b extended-feature advantage is data-hungry and only appears from ~57 training pairs; at ~19 pairs L0a ridge/huber/EN beat L0b ridge/huber/EN (L0b huber collapses to R2 -1.4272+/-1.2452); SVR flat and weak under graph5 at all sizes"
     }
   },
   "overall_scientific_status": {

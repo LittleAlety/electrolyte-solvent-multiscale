@@ -5,7 +5,7 @@ V12-BASELINE-AUDIT,A01 baseline audit md,docs/uer_v1_2/01_BASELINE_AUDIT.md,md,a
 V12-BASELINE-DELTA-AUDIT,A01 baseline delta audit md,docs/uer_v1_2/audits/BASELINE_DELTA_AUDIT.md,md,a01_baseline_freeze.py,eb9ede7d487af62964c0ae2167a302eee7126bb4febd8f617ac3b308369f0b69,0.0,produced
 V12-RECOVERY-ACCEPTANCE,A02 RECOVERY acceptance RCI01-18,registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv,csv,a02_a03_acceptance_traceability.py,fdf208d0357a14da20816477823fbc7cdd7615db53c1e78b34a7d1161dd5f48a,0.0,produced
 V12-QUESTION-TRACEABILITY,A03 20-question traceability,docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv,csv,a02_a03_acceptance_traceability.py,212064a3bde0edd01146fca150ccc4b141d501340ad75d637f49260beb05fb16,0.0,produced
-V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,9e341ebec385bdee8c500c2d3a86c91f55e010d84f3b5ef1d914affcdb439244,0.0,produced
+V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,4eecca69f48adacd76cedd8d357aee3814874469c7a15a054819ff4e6a85b647,0.0,produced
 V12-WP-DEPENDENCIES,A07 153-edge dependency DAG,registry/uer_v1_2/WP_DEPENDENCIES.csv,csv,build_wp_register.py,b0aa633171f0204684cfc2a2ca92577c102114c690c95d60a0295bce0757c6a9,0.0,produced
 V12-HYPOTHESIS-STATUS,A07 12 hypotheses,registry/uer_v1_2/HYPOTHESIS_STATUS.csv,csv,build_wp_register.py,7ddb9a86b0fc69017aa2ed84dada455afccfd2a3d3c6c6e949ba8f901eee9258,0.0,produced
 V12-GATE-STATUS,A07 gate status,registry/uer_v1_2/GATE_STATUS.csv,csv,build_wp_register.py,944bca5b3e54bdf064feb944a740fb6bafca914a5ad26442fedae0c0a301353b,0.0,produced
@@ -79,4 +79,6 @@ V12-E14-MODEL-INFORMATION-INTERACTION,E14 model class x information level x spli
 V12-E14-GROUPED-GENERALIZATION,"E14 grouped generalization consolidated (E10, 60 rows)",outputs/uer_v1_2/q4/E14_GROUPED_GENERALIZATION.csv,csv,e14_q4_products.py,3e8a50d7cde114139fb641db817642455aae801695f5df755afd276947b58601,0.0,produced
 V12-E14-COST-ACCURACY-FRONTIER,E14 cost-accuracy frontier (all actual points 0 new core-h; D03 planning ceilings marked),outputs/uer_v1_2/q4/E14_COST_ACCURACY_FRONTIER.csv,csv,e14_q4_products.py,92cecf2c5acc749f7e7abc64f0ffc530451914920cfd6349c5f373302e58e800,0.0,produced
 V12-E14-SUMMARY,E14 Q4 product bundle summary JSON,outputs/uer_v1_2/q4/E14_SUMMARY.json,json,e14_q4_products.py,63003458f3c050f802962f0d54cfa6ca3ce2399dcaba5ff41d7f427aae7adb10,0.0,produced
+V12-E14-LEARNING-CURVES,"E14 learning curves (train-fraction subsampling, 20 seeds)",outputs/uer_v1_2/q4/E14_LEARNING_CURVES.csv,csv,e14_learning_curves.py,2661ab487c4f7607429ae1fc762b3eec947db56a3a663f18bfedea4995186a9f,0.0,produced
+V12-E14-LEARNING-CURVES-JSON,E14 learning curves summary JSON,outputs/uer_v1_2/q4/E14_LEARNING_CURVES.json,json,e14_learning_curves.py,96e0db84e27f26011d6f3e0b9f72027702f3a9aac5eab32846f8346c23894bd8,0.0,produced
 V12-SCIENTIFIC-CONCLUSIONS-INTERIM,"Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10",docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md,md,hand-written,0e2e2e3a39f81460d245ee3798970c6ca9f7c3d96b44715d49071abbca7171c5,0.0,produced

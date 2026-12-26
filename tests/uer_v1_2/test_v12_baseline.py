@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 81
+    assert len(rows) >= 83
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -690,3 +690,35 @@ def test_e14_q4_products_bundle():
     assert wp["V12-E14"]["status"] == "PARTIAL" and "E14_MODEL_REGISTRY.csv" in wp["V12-E14"]["note"]
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "32. **成本—精度前沿目前只有零成本点" in neg
+
+
+def test_e14_learning_curves():
+    rows = _csv(OUT / "q4/E14_LEARNING_CURVES.csv")
+    assert len(rows) == 50
+    g = {(r["feature_set"], r["model"], r["train_fraction"]): r for r in rows}
+    assert all(g[(fs, m, "0.2")]["n_seeds"] == "20" for fs in ("L0a_endpoints", "L0b_pure_component_extended") for m in ("mean_baseline", "ridge_a1", "elasticnet_a0.03", "huber", "svr_C10"))
+    assert all(g[(fs, m, "1.0")]["n_seeds"] == "1" and g[(fs, m, "1.0")]["r2_sd"] == "0.0" for fs in ("L0a_endpoints", "L0b_pure_component_extended") for m in ("mean_baseline", "ridge_a1", "elasticnet_a0.03", "huber", "svr_C10"))
+    # L0a saturates early
+    assert g[("L0a_endpoints", "ridge_a1", "0.2")]["r2_mean"] == "0.2993" and g[("L0a_endpoints", "ridge_a1", "0.2")]["r2_sd"] == "0.2135"
+    assert g[("L0a_endpoints", "ridge_a1", "1.0")]["r2_mean"] == "0.3064" and g[("L0a_endpoints", "huber", "0.2")]["mae_mean"] == "1.3106" and g[("L0a_endpoints", "huber", "1.0")]["mae_mean"] == "1.0559"
+    assert g[("L0a_endpoints", "svr_C10", "0.2")]["r2_mean"] == "-0.0156" and g[("L0a_endpoints", "svr_C10", "1.0")]["r2_mean"] == "0.0919"
+    # L0b is data-hungry
+    assert [g[("L0b_pure_component_extended", "ridge_a1", f)]["r2_mean"] for f in ("0.2", "0.4", "0.6", "0.8", "1.0")] == ["0.135", "0.2854", "0.3689", "0.4557", "0.4793"]
+    assert [g[("L0b_pure_component_extended", "elasticnet_a0.03", f)]["r2_mean"] for f in ("0.2", "0.4", "0.6", "0.8", "1.0")] == ["0.0919", "0.283", "0.3661", "0.4578", "0.489"]
+    h = g[("L0b_pure_component_extended", "huber", "0.2")]
+    assert h["r2_mean"] == "-1.4272" and h["r2_sd"] == "1.2452" and h["mae_mean"] == "2.3864" and h["mae_sd"] == "0.539"
+    assert g[("L0b_pure_component_extended", "huber", "0.4")]["r2_mean"] == "0.1683" and g[("L0b_pure_component_extended", "huber", "0.8")]["mae_mean"] == "1.053"
+    assert g[("L0b_pure_component_extended", "svr_C10", "0.2")]["r2_mean"] == "0.0048" and g[("L0b_pure_component_extended", "svr_C10", "1.0")]["r2_mean"] == "0.0968"
+    assert g[("L0a_endpoints", "mean_baseline", "0.2")]["r2_mean"] == "-0.0669" and g[("L0a_endpoints", "mean_baseline", "1.0")]["r2_mean"] == "-0.0277"
+    # at 20% training, simpler L0a beats L0b
+    assert float(g[("L0a_endpoints", "ridge_a1", "0.2")]["r2_mean"]) > float(g[("L0b_pure_component_extended", "ridge_a1", "0.2")]["r2_mean"])
+    assert float(g[("L0a_endpoints", "huber", "0.2")]["r2_mean"]) > float(g[("L0b_pure_component_extended", "huber", "0.2")]["r2_mean"])
+    s = _j(OUT / "q4/E14_LEARNING_CURVES.json")
+    assert s["train_fractions"] == [0.2, 0.4, 0.6, 0.8, 1.0] and s["n_seeds"] == 20 and s["n_pairs"] == 119 and s["new_core_hours"] == 0.0
+    assert s["curves"]["L0b_pure_component_extended|huber"]["0.2"]["r2_mean"] == -1.4272
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["E14_learning_curves"]["L0b_huber_r2"][0] == -1.4272
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-E14"]["status"] == "PARTIAL" and "LEARNING CURVES DONE" in wp["V12-E14"]["note"]
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "33. **L0b 扩展特征的优势依赖训练样本量" in neg

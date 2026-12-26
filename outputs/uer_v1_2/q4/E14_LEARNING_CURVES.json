@@ -1,0 +1,344 @@
+{
+  "schema": "uer.v1_2.e14_learning_curves/1.0",
+  "generated_at": "2026-12-26T16:29:30+08:00",
+  "seed": 20261226,
+  "n_pairs": 119,
+  "n_components": null,
+  "train_fractions": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "n_seeds": 20,
+  "note": "training subsampling is uniform over pairs within the 4 training folds (not grouped by component); the full-data point (fraction 1.0) is deterministic and equals the E14 OOF metrics",
+  "curves": {
+    "L0a_endpoints|mean_baseline": {
+      "0.2": {
+        "r2_mean": -0.0669,
+        "r2_sd": 0.0714,
+        "mae_mean": 1.4312,
+        "mae_sd": 0.1693
+      },
+      "0.4": {
+        "r2_mean": -0.0376,
+        "r2_sd": 0.0238,
+        "mae_mean": 1.3944,
+        "mae_sd": 0.0951
+      },
+      "0.6": {
+        "r2_mean": -0.0395,
+        "r2_sd": 0.0212,
+        "mae_mean": 1.3981,
+        "mae_sd": 0.0519
+      },
+      "0.8": {
+        "r2_mean": -0.0307,
+        "r2_sd": 0.0104,
+        "mae_mean": 1.3709,
+        "mae_sd": 0.038
+      },
+      "1.0": {
+        "r2_mean": -0.0277,
+        "r2_sd": 0.0,
+        "mae_mean": 1.3651,
+        "mae_sd": 0.0
+      }
+    },
+    "L0a_endpoints|ridge_a1": {
+      "0.2": {
+        "r2_mean": 0.2993,
+        "r2_sd": 0.2135,
+        "mae_mean": 1.2558,
+        "mae_sd": 0.1454
+      },
+      "0.4": {
+        "r2_mean": 0.2661,
+        "r2_sd": 0.1427,
+        "mae_mean": 1.2826,
+        "mae_sd": 0.1042
+      },
+      "0.6": {
+        "r2_mean": 0.2732,
+        "r2_sd": 0.0891,
+        "mae_mean": 1.2796,
+        "mae_sd": 0.0695
+      },
+      "0.8": {
+        "r2_mean": 0.3132,
+        "r2_sd": 0.0533,
+        "mae_mean": 1.2695,
+        "mae_sd": 0.0421
+      },
+      "1.0": {
+        "r2_mean": 0.3064,
+        "r2_sd": 0.0,
+        "mae_mean": 1.2707,
+        "mae_sd": 0.0
+      }
+    },
+    "L0a_endpoints|elasticnet_a0.03": {
+      "0.2": {
+        "r2_mean": 0.2796,
+        "r2_sd": 0.2234,
+        "mae_mean": 1.2786,
+        "mae_sd": 0.1617
+      },
+      "0.4": {
+        "r2_mean": 0.2598,
+        "r2_sd": 0.1454,
+        "mae_mean": 1.2826,
+        "mae_sd": 0.1046
+      },
+      "0.6": {
+        "r2_mean": 0.2705,
+        "r2_sd": 0.0916,
+        "mae_mean": 1.2733,
+        "mae_sd": 0.0701
+      },
+      "0.8": {
+        "r2_mean": 0.3122,
+        "r2_sd": 0.0535,
+        "mae_mean": 1.2619,
+        "mae_sd": 0.0425
+      },
+      "1.0": {
+        "r2_mean": 0.3079,
+        "r2_sd": 0.0,
+        "mae_mean": 1.2624,
+        "mae_sd": 0.0
+      }
+    },
+    "L0a_endpoints|huber": {
+      "0.2": {
+        "r2_mean": 0.1808,
+        "r2_sd": 0.2657,
+        "mae_mean": 1.3106,
+        "mae_sd": 0.1585
+      },
+      "0.4": {
+        "r2_mean": 0.2735,
+        "r2_sd": 0.1193,
+        "mae_mean": 1.1528,
+        "mae_sd": 0.0567
+      },
+      "0.6": {
+        "r2_mean": 0.2626,
+        "r2_sd": 0.0822,
+        "mae_mean": 1.1364,
+        "mae_sd": 0.052
+      },
+      "0.8": {
+        "r2_mean": 0.3126,
+        "r2_sd": 0.0401,
+        "mae_mean": 1.0867,
+        "mae_sd": 0.0387
+      },
+      "1.0": {
+        "r2_mean": 0.3211,
+        "r2_sd": 0.0,
+        "mae_mean": 1.0559,
+        "mae_sd": 0.0
+      }
+    },
+    "L0a_endpoints|svr_C10": {
+      "0.2": {
+        "r2_mean": -0.0156,
+        "r2_sd": 0.0782,
+        "mae_mean": 1.3038,
+        "mae_sd": 0.1047
+      },
+      "0.4": {
+        "r2_mean": 0.0636,
+        "r2_sd": 0.0468,
+        "mae_mean": 1.1916,
+        "mae_sd": 0.0603
+      },
+      "0.6": {
+        "r2_mean": 0.0749,
+        "r2_sd": 0.0278,
+        "mae_mean": 1.1864,
+        "mae_sd": 0.0526
+      },
+      "0.8": {
+        "r2_mean": 0.0969,
+        "r2_sd": 0.0297,
+        "mae_mean": 1.1399,
+        "mae_sd": 0.0403
+      },
+      "1.0": {
+        "r2_mean": 0.0919,
+        "r2_sd": 0.0,
+        "mae_mean": 1.1261,
+        "mae_sd": 0.0
+      }
+    },
+    "L0b_pure_component_extended|mean_baseline": {
+      "0.2": {
+        "r2_mean": -0.0669,
+        "r2_sd": 0.0714,
+        "mae_mean": 1.4312,
+        "mae_sd": 0.1693
+      },
+      "0.4": {
+        "r2_mean": -0.0376,
+        "r2_sd": 0.0238,
+        "mae_mean": 1.3944,
+        "mae_sd": 0.0951
+      },
+      "0.6": {
+        "r2_mean": -0.0395,
+        "r2_sd": 0.0212,
+        "mae_mean": 1.3981,
+        "mae_sd": 0.0519
+      },
+      "0.8": {
+        "r2_mean": -0.0307,
+        "r2_sd": 0.0104,
+        "mae_mean": 1.3709,
+        "mae_sd": 0.038
+      },
+      "1.0": {
+        "r2_mean": -0.0277,
+        "r2_sd": 0.0,
+        "mae_mean": 1.3651,
+        "mae_sd": 0.0
+      }
+    },
+    "L0b_pure_component_extended|ridge_a1": {
+      "0.2": {
+        "r2_mean": 0.135,
+        "r2_sd": 0.2507,
+        "mae_mean": 1.4403,
+        "mae_sd": 0.1955
+      },
+      "0.4": {
+        "r2_mean": 0.2854,
+        "r2_sd": 0.1247,
+        "mae_mean": 1.3037,
+        "mae_sd": 0.1239
+      },
+      "0.6": {
+        "r2_mean": 0.3689,
+        "r2_sd": 0.0976,
+        "mae_mean": 1.2194,
+        "mae_sd": 0.059
+      },
+      "0.8": {
+        "r2_mean": 0.4557,
+        "r2_sd": 0.0771,
+        "mae_mean": 1.177,
+        "mae_sd": 0.0488
+      },
+      "1.0": {
+        "r2_mean": 0.4793,
+        "r2_sd": 0.0,
+        "mae_mean": 1.1707,
+        "mae_sd": 0.0
+      }
+    },
+    "L0b_pure_component_extended|elasticnet_a0.03": {
+      "0.2": {
+        "r2_mean": 0.0919,
+        "r2_sd": 0.2506,
+        "mae_mean": 1.4693,
+        "mae_sd": 0.2375
+      },
+      "0.4": {
+        "r2_mean": 0.283,
+        "r2_sd": 0.1264,
+        "mae_mean": 1.2953,
+        "mae_sd": 0.1186
+      },
+      "0.6": {
+        "r2_mean": 0.3661,
+        "r2_sd": 0.1099,
+        "mae_mean": 1.2077,
+        "mae_sd": 0.0627
+      },
+      "0.8": {
+        "r2_mean": 0.4578,
+        "r2_sd": 0.0774,
+        "mae_mean": 1.1669,
+        "mae_sd": 0.0419
+      },
+      "1.0": {
+        "r2_mean": 0.489,
+        "r2_sd": 0.0,
+        "mae_mean": 1.1597,
+        "mae_sd": 0.0
+      }
+    },
+    "L0b_pure_component_extended|huber": {
+      "0.2": {
+        "r2_mean": -1.4272,
+        "r2_sd": 1.2452,
+        "mae_mean": 2.3864,
+        "mae_sd": 0.539
+      },
+      "0.4": {
+        "r2_mean": 0.1683,
+        "r2_sd": 0.497,
+        "mae_mean": 1.2962,
+        "mae_sd": 0.2158
+      },
+      "0.6": {
+        "r2_mean": 0.3798,
+        "r2_sd": 0.0871,
+        "mae_mean": 1.1346,
+        "mae_sd": 0.0542
+      },
+      "0.8": {
+        "r2_mean": 0.4584,
+        "r2_sd": 0.0774,
+        "mae_mean": 1.053,
+        "mae_sd": 0.0595
+      },
+      "1.0": {
+        "r2_mean": 0.4577,
+        "r2_sd": 0.0,
+        "mae_mean": 1.0828,
+        "mae_sd": 0.0
+      }
+    },
+    "L0b_pure_component_extended|svr_C10": {
+      "0.2": {
+        "r2_mean": 0.0048,
+        "r2_sd": 0.0531,
+        "mae_mean": 1.2584,
+        "mae_sd": 0.0942
+      },
+      "0.4": {
+        "r2_mean": 0.0554,
+        "r2_sd": 0.031,
+        "mae_mean": 1.1745,
+        "mae_sd": 0.0676
+      },
+      "0.6": {
+        "r2_mean": 0.0782,
+        "r2_sd": 0.0281,
+        "mae_mean": 1.1467,
+        "mae_sd": 0.0409
+      },
+      "0.8": {
+        "r2_mean": 0.0968,
+        "r2_sd": 0.0144,
+        "mae_mean": 1.0936,
+        "mae_sd": 0.0207
+      },
+      "1.0": {
+        "r2_mean": 0.0968,
+        "r2_sd": 0.0,
+        "mae_mean": 1.0747,
+        "mae_sd": 0.0
+      }
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Learning curves are for the L0 feature sets only; no curves for structure representations or electronic blocks.",
+    "Subsampling is random at pair level within training folds (can split a component's pairs across train), so the curve mixes 'more pairs' with 'more components'.",
+    "20 seeds per fraction (fraction 1.0 deterministic); small training sizes (<30 pairs) show large seed variance; R2 of pooled OOF predictions."
+  ]
+}

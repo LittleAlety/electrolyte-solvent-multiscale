@@ -154,6 +154,8 @@ reg("V12-E14-MODEL-INFORMATION-INTERACTION", "E14 model class x information leve
 reg("V12-E14-GROUPED-GENERALIZATION", "E14 grouped generalization consolidated (E10, 60 rows)", "outputs/uer_v1_2/q4/E14_GROUPED_GENERALIZATION.csv", "csv", "e14_q4_products.py")
 reg("V12-E14-COST-ACCURACY-FRONTIER", "E14 cost-accuracy frontier (all actual points 0 new core-h; D03 planning ceilings marked)", "outputs/uer_v1_2/q4/E14_COST_ACCURACY_FRONTIER.csv", "csv", "e14_q4_products.py")
 reg("V12-E14-SUMMARY", "E14 Q4 product bundle summary JSON", "outputs/uer_v1_2/q4/E14_SUMMARY.json", "json", "e14_q4_products.py")
+reg("V12-E14-LEARNING-CURVES", "E14 learning curves (train-fraction subsampling, 20 seeds)", "outputs/uer_v1_2/q4/E14_LEARNING_CURVES.csv", "csv", "e14_learning_curves.py")
+reg("V12-E14-LEARNING-CURVES-JSON", "E14 learning curves summary JSON", "outputs/uer_v1_2/q4/E14_LEARNING_CURVES.json", "json", "e14_learning_curves.py")
 reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10", "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md", "md", "hand-written")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
@@ -297,6 +299,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "30. **单点电子描述符在 graph5 下没有带来增益，全块拼接反而崩塌（E08）**：Ridge eps 基准 R² 0.3392；+经典描述符 0.4726、+stratum 0.4398、+氢键对 0.4127、+ORCA 单点 0.3276、+GFN2 0.2707（变差）、+摩尔体积 0.3064（变差）；全部 7 块（51 维）R² 0.0517、Huber −0.6745。GFN2 特征值缺失 41.1%（110/119 对有缺失）、ORCA 49.6%（92/119），中位数插补 + 高维小样本导致过拟合。L0b 去掉 stratum 后 0.4793→0.3473。→ 在本设计下电子单点块无增益；不能推广为“电子结构无用”（无构象/L1/L2/L3/L4 块，无维度匹配对照）。",
  "31. **E08 跟进：电子块与同维噪声/置换不可区分；缺失模式本身与 stratum 一样有信息；完整案例仅 9（GFN2）/27（ORCA）对（E08）**：20 次同维噪声/行置换对照下，经典描述符（0.4726 vs 置换 p95 0.3300）、氢键对（0.4127 vs 0.3611）、stratum（0.4398 vs 0.3835）真实高于置换 p95；GFN2（0.2707 vs p95 0.3121）、ORCA（0.3276 vs 0.3412）未超过置换 p95；eps+16 个 GFN2 缺失标志 R² 0.4412 与 eps+stratum 相当 → 缺失模式极有信息，插补结果受覆盖混杂。完整案例：gfn2 全 16 列仅 9/119 对（+gfn2 使 R² 0.2801→−1.4022）、ORCA 全 6 列 27/119（0.0669→−0.0724）；子块 gfn2 偶极/ORCA 偶极/ORCA gap 在 27 对上为正（0.2153/0.2207/0.2313），极化率/前线轨道/D_orb_IP/env_amp 为负。→ 电子描述符的真实价值在当前覆盖下无法干净检验；需要补齐覆盖或完整覆盖的外部数据。",
  "32. **成本—精度前沿目前只有零成本点；D03 情景成本不是报价且精度未知（E14）**：所有实际精度点的新增 core-h 均为 0.0；+21 个 L1 对情景 31.5/63/126 core-h 仅为规划上限（未授权、非报价），且其可达精度未知；L2/L3 与补齐 GFN2/ORCA 覆盖未估价。→ 不能声称“多花算力可换多少精度”，也不能把情景成本当作预算请求的报价。另：OOF 重算与 E02/E04 逐位一致；模型排名随拆分类型反转（SVR_rbf_C10 graph5 0.0968 → LOSO 0.6981；gp_rbf_white 0.0122 → 0.6751）。",
+ "33. **L0b 扩展特征的优势依赖训练样本量；约 19 个训练对时 L0b huber 崩塌（E14/E12 学习曲线）**：graph5 折内子采样（~19/38/57/76/95 训练对）：L0a ridge R² 0.2993→0.3064（早饱和），L0b ridge 0.1350→0.2854→0.3689→0.4557→0.4793，L0b EN 0.0919→0.4890；L0b huber 在 ~19 对时 R² −1.4272±1.2452、MAE 2.3864±0.5390，到 ~38 对才回到 0.1683；20% 训练量下 L0a ridge/huber/EN 均优于对应 L0b 模型。SVR 在 graph5 下各规模均弱（R² ≤0.097）。→ 小样本下简单 L0a 更稳；L0b 优势需 ~57+ 训练对。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -575,7 +578,24 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- **一致性校验**：OOF 重算的 graph5 指标与 E02/E04 逐位一致：L0a ridge 0.3064/1.2707、EN 0.3079/1.2624、huber 0.3211/1.0559、SVR 0.0919/1.1261、RF 0.0146/1.1705、ET 0.0218/1.1639；L0b ridge 0.4793/1.1707、EN 0.4890/1.1597、huber 0.4577/1.0828、SVR 0.0968/1.0747、RF −0.0781/1.3378、ET −0.0180/1.1256。",
  "- **模型×信息交互（排名反转）**：SVR_rbf_C10 的 R² 从 graph5 的 0.0968 升到 LOSO 的 0.6981；gp_rbf_white 0.0122→0.6751；xgboost 0.0905→0.5594；而 elasticnet 0.4890→0.6380、ridge_a1 0.4793→0.6313、ols 0.4597→0.6092。→ 同一模型类的“信息价值”取决于拆分类型：在 graph5 下线性/稀疏最好，在 LOSO 下核方法最好。",
  "- **成本—精度前沿（诚实版）**：**所有实际精度点的成本都是 0.0 新 core-h**（全部由已有数据/已算结果得出）；D03 的 +21 个 L1 对情景（31.5 / 63 / 126 core-h，按 1.5/3/6 core-h 每对）只是**规划上限、不是报价、未授权**，且**精度未知**（不能画出一个“花钱换精度”的已测点）；L2/L3 与补齐 GFN2/ORCA 覆盖**未估价**。→ 目前不存在经过测量的成本—精度权衡曲线，只有零成本 L0 模型之间的精度排序。",
- "- **尚未完成**：LEARNING_CURVES（训练集大小曲线）、E09/E11/E12 相关部分、L1/L2/L3/L4 分块消融（119 对无这些块）；E14 仍 PARTIAL。", ""]), encoding="utf-8")
+ "- **尚未完成**：E09/E11/E12 相关部分、L1/L2/L3/L4 分块消融（119 对无这些块）；E14 仍 PARTIAL。", "",
+ "## 17. E14/E12 学习曲线：L0a 早饱和、L0b 的扩展特征优势“吃数据”；小样本下简单模型更好", "",
+ "在预注册 graph5 折内对训练对做随机子采样（比例 0.2/0.4/0.6/0.8/1.0，约 19/38/57/76/95 个训练对；每比例 20 个种子，1.0 为确定性全量），合并 OOF 预测计算 R²（均值）与 MAE：", "",
+ "| 特征集/模型 | 0.2（~19 对） | 0.4（~38） | 0.6（~57） | 0.8（~76） | 1.0（95） |", "|---|---|---|---|---|---|",
+ "| L0a ridge_a1 R² | **0.2993** | 0.2661 | 0.2732 | 0.3132 | 0.3064 |",
+ "| L0a elasticnet R² | 0.2796 | 0.2598 | 0.2705 | 0.3122 | 0.3079 |",
+ "| L0a huber R²（MAE） | 0.1808（1.3106） | 0.2735（1.1528） | 0.2626（1.1364） | 0.3126（1.0867） | 0.3211（1.0559） |",
+ "| L0a svr_C10 R² | −0.0156 | 0.0636 | 0.0749 | 0.0969 | 0.0919 |",
+ "| L0b ridge_a1 R² | **0.1350** | 0.2854 | 0.3689 | 0.4557 | 0.4793 |",
+ "| L0b elasticnet R² | 0.0919 | 0.2830 | 0.3661 | 0.4578 | 0.4890 |",
+ "| L0b huber R²（MAE） | **−1.4272**（2.3864） | 0.1683（1.2962） | 0.3798（1.1346） | 0.4584（1.0530） | 0.4577（1.0828） |",
+ "| L0b svr_C10 R² | 0.0048 | 0.0554 | 0.0782 | 0.0968 | 0.0968 |",
+ "| mean_baseline R² | −0.0669 | −0.0376 | −0.0395 | −0.0307 | −0.0277 |", "",
+ "- → **L0a 早饱和**：约 19–38 个训练对时 L0a ridge 已在 R²≈0.27–0.30（全量 0.3064），huber 的 MAE 从 1.31 渐进到 1.06；继续加同质数据收益很小。",
+ "- → **L0b 吃数据**：R² 随训练量近单调上升（ridge 0.135→0.479、EN 0.092→0.489），要到约 57 个训练对（0.6）才接近 0.37；**在约 19 个训练对时 L0b huber 崩塌（R² −1.4272 ± 1.2452、MAE 2.3864 ± 0.5390）**，L0b ridge/EN 也只有 0.135/0.092。",
+ "- → **小样本时简单模型更好**：20% 训练量下 L0a ridge（0.2993）> L0b ridge（0.1350）、L0a huber（0.1808）> L0b huber（−1.4272）、L0a EN（0.2796）> L0b EN（0.0919）。→ L0b 扩展特征的优势是**样本量依赖**的（需要 ~57+ 训练对）；这与 E10 的 LOFO 塌缩一致：特征多而数据少时外推脆弱。",
+ "- **SVR 在 graph5 下对所有训练规模都弱且平**（R² ≤0.097），再次说明其 LOSO 优势是拆分类型效应。",
+ "- 局限：仅 L0 特征集；子采样在训练折内按对随机（未按图分量整组抽样），曲线混合了“更多对”与“更多分量”；比例 1.0 为确定性单点，其余 20 个种子；合并 OOF 的 R² 对小训练量下方差大（如 0.2 时 L0a ridge R² SD 0.2135、L0b huber SD 1.2452）；未做外推预测（只做插值式学习曲线）。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -672,7 +692,11 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                  "E14_q4_products": {"n_model_registry_rows": 137, "n_oof_rows": 1666, "n_block_ablation_rows": 57, "n_model_information_rows": 70, "n_grouped_rows": 60, "n_cost_rows": 12,
                                                      "oof_recomputed_reproduces_E02_E04": True, "actual_cost_points_new_core_hours": 0.0,
                                                      "rank_reversal": {"svr_rbf_C10": {"graph5": 0.0968, "loso": 0.6981}, "gp_rbf_white": {"graph5": 0.0122, "loso": 0.6751}, "xgboost": {"graph5": 0.0905, "loso": 0.5594}, "elasticnet_a0.03": {"graph5": 0.489, "loso": 0.638}, "ridge_a1": {"graph5": 0.4793, "loso": 0.6313}, "ols": {"graph5": 0.4597, "loso": 0.6092}},
-                                                     "not_done": ["LEARNING_CURVES", "E09/E11/E12 parts", "L1/L2/L3/L4 block ablation", "cost estimates for L2/L3 and electronic coverage fill"], "verdict": "Q4 product bundle assembled from existing zero-compute outputs; all actual accuracy points cost 0 new core-h; no cost-accuracy frontier beyond zero-cost L0 models exists (L1+ accuracy unknown)"}}, 
+                                                     "not_done": ["E09/E11/E12 parts", "L1/L2/L3/L4 block ablation", "cost estimates for L2/L3 and electronic coverage fill"], "verdict": "Q4 product bundle assembled from existing zero-compute outputs; all actual accuracy points cost 0 new core-h; no cost-accuracy frontier beyond zero-cost L0 models exists (L1+ accuracy unknown)"},
+                                 "E14_learning_curves": {"n_rows": 50, "fractions": [0.2, 0.4, 0.6, 0.8, 1.0], "n_seeds": 20, "approx_train_pairs_per_fold": [19, 38, 57, 76, 95],
+                                                          "L0a_ridge_r2": [0.2993, 0.2661, 0.2732, 0.3132, 0.3064], "L0a_elasticnet_r2": [0.2796, 0.2598, 0.2705, 0.3122, 0.3079], "L0a_huber_r2": [0.1808, 0.2735, 0.2626, 0.3126, 0.3211], "L0a_huber_mae": [1.3106, 1.1528, 1.1364, 1.0867, 1.0559], "L0a_svr_r2": [-0.0156, 0.0636, 0.0749, 0.0969, 0.0919],
+                                                          "L0b_ridge_r2": [0.135, 0.2854, 0.3689, 0.4557, 0.4793], "L0b_elasticnet_r2": [0.0919, 0.283, 0.3661, 0.4578, 0.489], "L0b_huber_r2": [-1.4272, 0.1683, 0.3798, 0.4584, 0.4577], "L0b_huber_r2_sd_at_0.2": 1.2452, "L0b_huber_mae": [2.3864, 1.2962, 1.1346, 1.053, 1.0828], "L0b_svr_r2": [0.0048, 0.0554, 0.0782, 0.0968, 0.0968],
+                                                          "verdict": "L0a saturates early (~19-38 training pairs already near asymptote); L0b extended-feature advantage is data-hungry and only appears from ~57 training pairs; at ~19 pairs L0a ridge/huber/EN beat L0b ridge/huber/EN (L0b huber collapses to R2 -1.4272+/-1.2452); SVR flat and weak under graph5 at all sizes"}}, 
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)
