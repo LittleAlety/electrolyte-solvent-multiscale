@@ -5,7 +5,7 @@ V12-BASELINE-AUDIT,A01 baseline audit md,docs/uer_v1_2/01_BASELINE_AUDIT.md,md,a
 V12-BASELINE-DELTA-AUDIT,A01 baseline delta audit md,docs/uer_v1_2/audits/BASELINE_DELTA_AUDIT.md,md,a01_baseline_freeze.py,eb9ede7d487af62964c0ae2167a302eee7126bb4febd8f617ac3b308369f0b69,0.0,produced
 V12-RECOVERY-ACCEPTANCE,A02 RECOVERY acceptance RCI01-18,registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv,csv,a02_a03_acceptance_traceability.py,fdf208d0357a14da20816477823fbc7cdd7615db53c1e78b34a7d1161dd5f48a,0.0,produced
 V12-QUESTION-TRACEABILITY,A03 20-question traceability,docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv,csv,a02_a03_acceptance_traceability.py,212064a3bde0edd01146fca150ccc4b141d501340ad75d637f49260beb05fb16,0.0,produced
-V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,3df3def3bdf3ac1c66e626e9b4c7e22a1ef82bf3242babb45eae52e46f938b5c,0.0,produced
+V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,47e196d35c7b2fb5a53241d581b7063714470659cf7f3acdf23a815eed45966e,0.0,produced
 V12-WP-DEPENDENCIES,A07 153-edge dependency DAG,registry/uer_v1_2/WP_DEPENDENCIES.csv,csv,build_wp_register.py,b0aa633171f0204684cfc2a2ca92577c102114c690c95d60a0295bce0757c6a9,0.0,produced
 V12-HYPOTHESIS-STATUS,A07 12 hypotheses,registry/uer_v1_2/HYPOTHESIS_STATUS.csv,csv,build_wp_register.py,7ddb9a86b0fc69017aa2ed84dada455afccfd2a3d3c6c6e949ba8f901eee9258,0.0,produced
 V12-GATE-STATUS,A07 gate status,registry/uer_v1_2/GATE_STATUS.csv,csv,build_wp_register.py,944bca5b3e54bdf064feb944a740fb6bafca914a5ad26442fedae0c0a301353b,0.0,produced

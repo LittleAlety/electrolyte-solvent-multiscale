@@ -1153,3 +1153,25 @@ def test_unit_artefact_consolidated_table():
     assert st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["rows_with_sign_flip"] == 5
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "47. **单位假象的合并台账" in neg
+
+
+def test_d02_unit_verification_against_upstream():
+    d = _j(OUT / "q3/D02_VOLUME_UNITS_VERIFIED.json")
+    assert d["schema"] == "uer.v1_2.d02_volume_units_verified/1.0" and d["new_core_hours"] == 0.0
+    assert d["records_total"] == 171 and d["records_with_upstream_mw"] == 114 and d["records_with_rdkit_mw"] == 171
+    assert d["agreement"] == {"agree": 110, "DISAGREE": 4, "unknown": 57} and d["n_disagree"] == 4
+    assert d["median_rel_err_chosen_rdkit"] < 1e-3 and d["median_rel_err_chosen_upstream"] > 0.05
+    al = d["upstream_mw_alignment_check"]
+    assert al["n_rows_checked"] == 2788 and al["n_direct"] == 1524 and al["n_swapped"] == 1264 and al["n_ambiguous"] == 0
+    assert al["median_direct_err"] == 0.0 and al["median_swap_err"] > 0.04
+    assert "swapped" in d["upstream_mw_alignment_note"]
+    rows = _csv(OUT / "q3/D02_VOLUME_UNITS_VERIFIED.csv")
+    assert len(rows) == 171
+    dis = [r for r in rows if r["agree_upstream_vs_rdkit"] == "DISAGREE"]
+    assert len(dis) == 4 and all(r["unit_by_upstream_mw"] == "cm3/mol" and r["unit_by_rdkit"] == "L/mol" for r in dis)
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert "UNIT VERIFICATION AGAINST UPSTREAM" in wp["V12-D02"]["note"] and "B005 therefore stays OPEN" in wp["V12-D02"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["D02_unit_verification"]["upstream_mw_alignment"]["swapped"] == 1264
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "48. **仓库内不存在可用的逐组分独立参照：B005 只能靠原始文献收口（D02 验证）**" in neg

@@ -1,0 +1,91 @@
+{
+  "schema": "uer.v1_2.d02_volume_units_verified/1.0",
+  "generated_at": "2026-12-26T18:18:50+08:00",
+  "references": {
+    "R1_upstream": "mw1/mw2 molecular weights recorded in design04/common/{test,dev}_mixture.csv (the weights the upstream pipeline itself used)",
+    "R2_structure": "RDKit MolWt from the SMILES per InChIKey (outputs/uer_v1_2/q3/REFERENCE_MOLAR_MASS.json)",
+    "note": "the unit decision itself uses rho*V, so R1/R2 are independent cross-checks of that decision"
+  },
+  "records_total": 171,
+  "records_with_upstream_mw": 114,
+  "records_with_rdkit_mw": 171,
+  "agreement": {
+    "agree": 110,
+    "DISAGREE": 4,
+    "unknown": 57
+  },
+  "n_comparable": 114,
+  "n_disagree": 4,
+  "median_rel_err_chosen_upstream": 0.07416,
+  "median_rel_err_chosen_rdkit": 0.000289,
+  "p95_rel_err_chosen_upstream": 0.884977,
+  "disagreements": [
+    {
+      "doi": "10.1016/j.fluid.2018.04.007",
+      "ik": "BMVXCPBXGZKUPN-UHFFFAOYSA-N",
+      "side": "a",
+      "unit_by_upstream_mw": "cm3/mol",
+      "unit_by_rdkit": "L/mol",
+      "mw_upstream": 32.042,
+      "M_ref_rdkit": 101.193,
+      "V": 0.1323770652643146
+    },
+    {
+      "doi": "10.1016/j.fluid.2018.04.007",
+      "ik": "BMVXCPBXGZKUPN-UHFFFAOYSA-N",
+      "side": "b",
+      "unit_by_upstream_mw": "cm3/mol",
+      "unit_by_rdkit": "L/mol",
+      "mw_upstream": 32.042,
+      "M_ref_rdkit": 101.193,
+      "V": 0.1323770652643146
+    },
+    {
+      "doi": "10.1016/j.jct.2006.09.015",
+      "ik": "UWHCKJMYHZGTIT-UHFFFAOYSA-N",
+      "side": "a",
+      "unit_by_upstream_mw": "cm3/mol",
+      "unit_by_rdkit": "L/mol",
+      "mw_upstream": 76.095,
+      "M_ref_rdkit": 194.227,
+      "V": 0.1731078431372549
+    },
+    {
+      "doi": "10.1016/j.jct.2016.07.002",
+      "ik": "YEYKMVJDLWJFOA-UHFFFAOYSA-N",
+      "side": "b",
+      "unit_by_upstream_mw": "cm3/mol",
+      "unit_by_rdkit": "L/mol",
+      "mw_upstream": 18.015,
+      "M_ref_rdkit": 104.149,
+      "V": 0.1137061124582264
+    }
+  ],
+  "upstream_mw_alignment_check": {
+    "n_rows_checked": 2788,
+    "n_direct": 1524,
+    "n_swapped": 1264,
+    "n_ambiguous": 0,
+    "median_direct_err": 0.0,
+    "median_swap_err": 0.0453,
+    "doi_examples_swapped": [
+      "10.1007/s10765-011-1086-8",
+      "10.1016/j.fluid.2007.09.009",
+      "10.1016/j.fluid.2010.02.038",
+      "10.1016/j.fluid.2018.04.007",
+      "10.1016/j.jct.2006.09.015",
+      "10.1016/j.jct.2010.03.011",
+      "10.1016/j.jct.2013.07.003",
+      "10.1016/j.jct.2014.09.015",
+      "10.1016/j.jct.2015.03.001",
+      "10.1016/j.jct.2015.05.006"
+    ]
+  },
+  "upstream_mw_alignment_note": "the upstream mw1/mw2 columns are NOT always aligned with ik_a/ik_b; where they are swapped, the upstream molar mass refers to the OTHER component, which explains the 4 unit-decision disagreements and the larger median residual error of the upstream-based check. The structure-derived (InChIKey-keyed) reference has no such ordering ambiguity and is the one used for the corrected re-runs.",
+  "new_core_hours": 0.0,
+  "limitations": [
+    "The upstream mw column and the RDKit structure-derived mass are both 'molecular weight' references; they are independent of each other but neither is the original paper's stated molar volume, so this verifies the DECISION, not the source data.",
+    "Some (doi, component) records have no upstream mw (the upstream tables do not cover every design06 curve); those are marked unknown and excluded from the agreement count.",
+    "Residual relative error (median ~1e-2 or below) comes from measured densities at a nearby temperature vs the reference mass; a residual of a few percent is expected even with the correct scale."
+  ]
+}

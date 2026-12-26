@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T18:16:26+08:00",
+  "generated_at": "2026-12-26T18:20:06+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1515,6 +1515,26 @@
           "eps-only base 0.3392",
           "no model's relative MAE improvement passes a bootstrap CI in either variant"
         ],
+        "D02_unit_verification": {
+          "n_records": 171,
+          "n_with_upstream_mw": 114,
+          "agreement_with_structure_reference": {
+            "agree": 110,
+            "DISAGREE": 4,
+            "unknown": 57
+          },
+          "median_rel_err_chosen_upstream": 0.07416,
+          "median_rel_err_chosen_structure": 0.000289,
+          "upstream_mw_alignment": {
+            "rows_checked": 2788,
+            "direct": 1524,
+            "swapped": 1264,
+            "ambiguous": 0,
+            "median_direct_err": 0.0,
+            "median_swap_err": 0.0453
+          },
+          "conclusion": "the upstream mw1/mw2 columns are swapped relative to ik_a/ik_b in 45% of rows and therefore cannot serve as a per-component reference; the InChIKey-keyed structure-derived mass (median relative error 2.9e-4) is the only ordering-safe reference and is the basis of the corrected re-runs; B005 stays OPEN because the ORIGINAL PAPER's stated molar volume still has to be checked, which the repository cannot supply"
+        },
         "open_blocker": "B005"
       },
       "D02_volume_unit_final": {

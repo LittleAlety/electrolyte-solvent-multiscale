@@ -351,6 +351,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "45. **E10 的分组泛化结论在单位修正后朝相反方向改变（E10 单位修正重跑）**：48 个（模型×协议×变体）组合中 5 处符号翻转、2 处由正变非正；**L0a 的 LOFO 失败部分源于单位假象**（ridge −0.0128→+0.1065、EN −0.0026→+0.1100、huber −0.0166→+0.0071 转为正），而 **L0b 的 LOFO 崩溃是真实的且更严重**（ridge −1.7113→−2.0586、huber −1.1978→−2.0965），且 **L0b 的“去 formamide”优势跌破 10% 门槛**（ridge 0.0996→0.0282、EN 0.1062→0.0549、huber 0.1710→0.0304）→ C4（单一组分移除不得反转）对 L0b 在单位修正后依然失败；两组鲁棒性叙述都必须重写。",
  "46. **E08 的不含 V 的块结论存活，但摩尔体积块由“无增益”翻为“有增益”（E08 单位修正重跑）**：eps 基准两变体同为 0.3392；add-one：经典描述符 0.4726→0.4726、氢键/组成对 0.4127→0.4127、stratum 0.4398→0.4398，三者在两个变体下都高于各自 20 次置换的 95% 分位（0.3300/0.3819、0.3611/0.3646、0.3631/0.3643）；删除经典描述符的伤害最大（0.2613→0.4650）；而**摩尔体积块 0.3064→0.3865，由低于置换 p95（0.3633）变为高于 p95（0.3411）与置换最大值** → 单位正确后 V 本身携带真实信息；同时“L0b 相对 L0a 的优势主要来自单位假象”仍成立（V 在扩展块里只有两列）。",
  "47. **单位假象的合并台账：95 行数值配对中 75 行变化、5 行符号翻转；核心负面结论单位无关，但特征集/模型/鲁棒性/C4 结论必须重述（UNIT_ARTEFACT_CONSOLIDATED）**：L0b−L0a 差距 Ridge 0.1729→0.0381、EN 0.1811→0.0851、Huber 0.1366→−0.0076（翻转）；L0b Huber 嵌套 0.4798→0.4010、L0a Huber 0.3212→0.3920（成为最佳嵌套模型）；L0b LOFO ridge −1.7113→−2.0586；L0b 去 formamide 0.0996→0.0282（跌破 10%）；GATE-4 的 C4 由通过变不通过。单位无关者：经典描述符 0.4726、氢键/组成对 0.4127、stratum 0.4398、eps-only 0.3392，且任何变体下都没有模型的相对 MAE 改善通过 bootstrap CI → 核心负面结论成立。B005 仍 OPEN，修正数字应视为候选而非定稿。",
+ "48. **仓库内不存在可用的逐组分独立参照：B005 只能靠原始文献收口（D02 验证）**：design04 源表的 mw1/mw2 在 2788 行中有 1264 行（45%）与 ik_a/ik_b **互换**（直接误差中位 0.0，互换 0.0453），故上游 mw 不能充当逐组分参照；用其做单位检验在 114 条可比记录中有 4 条与结构参照不一致（残差中位 0.0742 vs 0.000289，p95 0.885）；InChIKey 键控的结构推导摩尔质量是唯一无顺序歧义的参照（2.9e−4），各修正重算据此；真正核对原始论文写明的摩尔体积属外部工作 → B005 仍 OPEN，修正数字仍为候选。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -817,7 +818,12 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "| GATE-4 的 C4（L0b ridge） | 通过 | **不通过** |", "",
  "- **单位无关（结论不变）**：经典描述符 0.4726、氢键/组成对 0.4127、stratum 0.4398、eps-only 基准 0.3392；**任何变体下都没有模型的相对 MAE 改善通过 bootstrap CI** → 核心负面结论是单位无关的。",
  "- **单位相关（必须重述）**：特征集优劣排序（L0b vs L0a）、模型优劣（huber 在 L0a 还是 L0b）、鲁棒性四连击（LOFO/去 formamide）、CI 排除集合、GATE-4 的 C4。",
- "- **未闭合**：B005——修正后的体积基于结构推导的摩尔质量，尚未与原始论文逐篇核对；在核对完成前，这些“修正后”数字应视为**候选**而非定稿。", ""]), encoding="utf-8")
+ "- **未闭合**：B005——修正后的体积基于结构推导的摩尔质量，尚未与原始论文逐篇核对；在核对完成前，这些“修正后”数字应视为**候选**而非定稿。", "",
+ "### 28.1 B005 进展：仓库内找不到可用的逐组分独立参照", "",
+ "design04 源表带有 `mw1/mw2` 分子量，本可作为单位判定的独立交叉检验，但**对齐检验发现它们并不总是与 `ik_a/ik_b` 对应**：在 2788 行里，1524 行直接对应、**1264 行（45%）与另一个组分互换**（直接误差中位数 0.0，互换情形 0.0453）。因此：",
+ "- 以上游 mw 做的单位检验在 114 条可比记录里有 **4 条与结构参照不一致**，其残差也大得多（中位 0.0742 vs 0.000289，p95 0.885）——分歧源自上游 mw 的**顺序错位**，不是体积单位判定的错误；",
+ "- **InChIKey 键控的结构推导摩尔质量是唯一不受顺序影响的参照**（中位相对误差 2.9×10⁻⁴），也是各修正重算的依据；",
+ "- **B005 仍 OPEN**：真正能收口的是**原始论文里写明的摩尔体积**，而仓库本身提供不了——这一核对必须回到文献（属于外部工作，未做）。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -986,6 +992,10 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                           "L0b_huber_nested": [0.4798, 0.401], "L0a_huber_nested": [0.3212, 0.392], "L0b_LOFO_ridge": [-1.7113, -2.0586], "L0b_remove_formamide_ridge": [0.0996, 0.0282],
                                                                           "molar_volume_block_vs_perm_p95": [False, True]},
                                                              "unit_invariant": ["classical descriptors 0.4726", "hbond-pair descriptors 0.4127", "stratum 0.4398", "eps-only base 0.3392", "no model's relative MAE improvement passes a bootstrap CI in either variant"],
+                                                             "D02_unit_verification": {"n_records": 171, "n_with_upstream_mw": 114, "agreement_with_structure_reference": {"agree": 110, "DISAGREE": 4, "unknown": 57},
+                                                                                     "median_rel_err_chosen_upstream": 0.07416, "median_rel_err_chosen_structure": 0.000289,
+                                                                                     "upstream_mw_alignment": {"rows_checked": 2788, "direct": 1524, "swapped": 1264, "ambiguous": 0, "median_direct_err": 0.0, "median_swap_err": 0.0453},
+                                                                                     "conclusion": "the upstream mw1/mw2 columns are swapped relative to ik_a/ik_b in 45% of rows and therefore cannot serve as a per-component reference; the InChIKey-keyed structure-derived mass (median relative error 2.9e-4) is the only ordering-safe reference and is the basis of the corrected re-runs; B005 stays OPEN because the ORIGINAL PAPER's stated molar volume still has to be checked, which the repository cannot supply"},
                                                              "open_blocker": "B005"},
                                  "D02_volume_unit_final": {"a_side_units": {"L/mol": 218, "cm3/mol": 150}, "b_side_units": {"L/mol": 215, "cm3/mol": 150, "unknown": 3},
                                                                  "n_curves_mixed_scale_pair": 3, "n_pairs_mixed_scale": 1, "n_solvents_with_two_scales_across_papers": 19, "n_solvents_total": 74,
