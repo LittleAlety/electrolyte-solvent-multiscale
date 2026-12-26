@@ -839,10 +839,10 @@ def test_e13_paired_model_differences():
 
 def test_final_report_and_novelty_assessment_drafts():
     fr = (ROOT / "docs/uer_v1_2/14_FINAL_REPORT.md").read_text(encoding="utf-8")
-    assert "14 FINAL REPORT（草案，Round 24/120；非结题）" in fr and "NOT_ACCEPTED" in fr and "MPIST = NOT_IDENTIFIABLE" in fr
+    assert "14 FINAL REPORT（草案，Round 49/120；非结题）" in fr and "NOT_ACCEPTED" in fr and "MPIST = NOT_IDENTIFIABLE" in fr
     assert "DONE 25 / PARTIAL 10 / IN_PROGRESS 0 / NOT_STARTED 45" in fr and "DONE 20 / PARTIAL 6 / IN_PROGRESS 0" in fr
     assert "0.0 core-h" in fr and "0/14" in fr and "12 条假说全部仍为 **PROPOSED**" in fr
-    assert "B004" in fr and "G02" in fr and "38 条" in fr
+    assert "B004" in fr and "G02" in fr and "56 条" in fr
     nv = (ROOT / "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md").read_text(encoding="utf-8")
     assert "12 NOVELTY ASSESSMENT（草案，Round 24/120；临时判断）" in nv and "不是新的" in nv and "1/(12√3)" in nv
     assert "N1" in nv and "N9" in nv and "NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE" in nv
@@ -1419,3 +1419,22 @@ def test_g10_g11_carbonate_sources_and_tetraglyme_external():
     assert "56. **三个新碳酸酯/甘醇醚源中只有一个可作外部检验" in neg
     fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
     assert "## 34. G10 + G11：三个新的碳酸酯/甘醇醚 ThermoML 源" in fb
+
+
+def test_final_report_external_evaluation_annex():
+    fr = (ROOT / "docs/uer_v1_2/14_FINAL_REPORT.md").read_text(encoding="utf-8")
+    assert fr.count("## 附录 V（外部数据评估，Round 37–48）") == 1
+    assert "G04–G11" in fr and "零偏差基线" in fr and "0.3295" in fr
+    assert "8. **外部评估（G04–G11，回顾性）**" in fr
+    assert "Round 49/120" in fr and "54 passed" in fr and "56 条" in fr and "163 项" in fr
+    assert "GATE-6 仍未通过" in fr
+    nr = (ROOT / "docs/uer_v1_2/15_NEXT_RESEARCH.md").read_text(encoding="utf-8")
+    assert "G01–G11" in nr and "B005 收口" in nr
+    # idempotency: rerunning the final-report annotator must not duplicate the annex
+    import subprocess
+    PY = r"E:/Claude Code/electrolyte-solvent-workspace/99_local/environments/unified/Scripts/python.exe"
+    subprocess.run([PY, "-X", "utf8", str(ROOT / "scripts/uer_v1_2/reporting/apply_g_external_to_final_report.py")], check=True, capture_output=True)
+    fr2 = (ROOT / "docs/uer_v1_2/14_FINAL_REPORT.md").read_text(encoding="utf-8")
+    assert fr2.count("## 附录 V（外部数据评估，Round 37–48）") == 1
+    assert fr2.count("8. **外部评估（G04–G11，回顾性）**") == 1
+    assert fr2.count("7. 外部 NMA+DMA 数据已冻结并刻画") == 1

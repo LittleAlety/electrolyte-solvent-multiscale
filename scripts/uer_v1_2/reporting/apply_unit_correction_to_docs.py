@@ -42,9 +42,15 @@ ANNEX = f"""
 **未闭合**：B005 —— 仓库内没有可用的逐组分独立参照（design04 源表的 `mw1/mw2` 在 2788 行中有 1264 行（45%）与 `ik_a/ik_b` **互换**，不能充当参照），真正核对**原始论文写明的摩尔体积**属外部工作。**因此所有“单位修正后”数字是候选而非定稿。**
 """
 def clean(text: str) -> str:
-    # remove a previously inserted annex and the inline markers
-    i = text.find("\n---\n\n## 附录 U（单位尺度更正，Round 29–35）")
-    if i >= 0: text = text[:i] + "\n"
+    # remove ONLY this script's own annex (from its heading up to the next annex/end of file), never truncate later annexes
+    marker = "\n---\n\n## 附录 U（单位尺度更正，Round 29–35）"
+    i = text.find(marker)
+    if i >= 0:
+        nxt = text.find("\n---\n\n## 附录 ", i + len(marker))
+        if nxt >= 0:
+            text = text[:i] + text[nxt:]
+        else:
+            text = text[:i] + "\n"
     text = text.replace(" 〔单位修正：见附录 U〕", "")
     text = re.sub(r"\s*〔单位修正：见附录 U〕", "", text)
     return text
