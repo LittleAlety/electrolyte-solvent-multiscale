@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 104
+    assert len(rows) >= 107
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -983,3 +983,28 @@ def test_d02_volume_unit_final_audit_and_correction():
     assert st["first_batch_results"]["D02_volume_unit_audit"]["D02_volume_unit_final"]["L0b_minus_L0a_gap"]["huber"]["sign_flip"] is True
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "41. **更正：L0b 相对 L0a 的优势大部分是摩尔体积单位尺度的假象（D02 最终单位审计）**" in neg
+
+
+def test_d02_volume_units_resolved_with_structural_reference():
+    d = _j(OUT / "q3/D02_VOLUME_UNITS_RESOLVED.json")
+    assert d["schema"] == "uer.v1_2.d02_volume_units_resolved/1.0" and d["new_core_hours"] == 0.0
+    assert d["reference"]["source"].startswith("RDKit MolWt") and d["reference"]["n_solvents_with_reference_MW"] == 377
+    cl = d["classification"]
+    assert cl["n_records"] == 171 and cl["unit_counts"] == {"L/mol": 121, "cm3/mol": 50}
+    assert cl["n_with_reference"] == 171 and cl["n_ambiguous_rel_err_gt_0.05"] == 0 and cl["n_rel_err_gt_0.2"] == 0
+    assert cl["median_rel_err_chosen_branch"] < 1e-3
+    g = d["L0b_minus_L0a_gap"]
+    assert abs(g["ridge_a1"]["gap_shipped"] - 0.1729) < 5e-4 and abs(g["ridge_a1"]["gap_resolved"] - 0.0381) < 5e-4 and abs(g["ridge_a1"]["fraction_of_gap_removed"] - 0.7796) < 5e-4
+    assert abs(g["elasticnet_a0.03"]["gap_resolved"] - 0.0851) < 5e-4 and g["huber"]["sign_flip"] is True
+    ms = d["model_sensitivity"]
+    assert abs(ms["ridge_a1|L0b_resolved"]["r2"] - 0.4246) < 5e-4 and abs(ms["huber|L0a_resolved"]["r2"] - 0.3914) < 5e-4 and abs(ms["elasticnet_a0.03|L0b_resolved"]["r2"] - 0.4553) < 5e-4
+    rows = _csv(OUT / "q3/D02_VOLUME_UNITS_RESOLVED.csv")
+    assert len(rows) == 171 and all(r["M_reference_MW"] for r in rows)
+    ref = _j(OUT / "q3/REFERENCE_MOLAR_MASS.json")
+    assert len(ref) == 377 and all(v > 10 for v in ref.values())
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert "UNITS RESOLVED WITH AN INDEPENDENT REFERENCE" in wp["V12-D02"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["D02_volume_units_resolved"]["n_ambiguous_rel_err_gt_0.05"] == 0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "42. **单位判定已用独立参照（结构推导摩尔质量）确定并复现同一结论（D02）**" in neg

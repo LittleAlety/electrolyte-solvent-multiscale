@@ -1,0 +1,102 @@
+{
+  "schema": "uer.v1_2.d02_volume_units_resolved/1.0",
+  "generated_at": "2026-12-26T17:53:07+08:00",
+  "reference": {
+    "source": "RDKit MolWt on the SMILES of each InChIKey (repo identity master + E07 PubChem cache)",
+    "n_solvents_with_reference_MW": 377,
+    "file": "outputs/uer_v1_2/q3/REFERENCE_MOLAR_MASS.json",
+    "note": "MW is known to ~0.1%, so the L/mol vs cm3/mol decision is sharp (relative error of the chosen branch is tiny)"
+  },
+  "classification": {
+    "n_records": 171,
+    "unit_counts": {
+      "L/mol": 121,
+      "cm3/mol": 50
+    },
+    "n_with_reference": 171,
+    "n_ambiguous_rel_err_gt_0.05": 0,
+    "median_rel_err_chosen_branch": 7e-05,
+    "p95_rel_err_chosen_branch": 0.00294,
+    "n_rel_err_gt_0.2": 0
+  },
+  "model_sensitivity": {
+    "ridge_a1|L0a_shipped": {
+      "r2": 0.3064,
+      "mae": 1.2707
+    },
+    "ridge_a1|L0a_resolved": {
+      "r2": 0.3865,
+      "mae": 1.2461
+    },
+    "ridge_a1|L0b_shipped": {
+      "r2": 0.4793,
+      "mae": 1.1707
+    },
+    "ridge_a1|L0b_resolved": {
+      "r2": 0.4246,
+      "mae": 1.1842
+    },
+    "elasticnet_a0.03|L0a_shipped": {
+      "r2": 0.3079,
+      "mae": 1.2624
+    },
+    "elasticnet_a0.03|L0a_resolved": {
+      "r2": 0.3702,
+      "mae": 1.233
+    },
+    "elasticnet_a0.03|L0b_shipped": {
+      "r2": 0.489,
+      "mae": 1.1597
+    },
+    "elasticnet_a0.03|L0b_resolved": {
+      "r2": 0.4553,
+      "mae": 1.1522
+    },
+    "huber|L0a_shipped": {
+      "r2": 0.3211,
+      "mae": 1.0559
+    },
+    "huber|L0a_resolved": {
+      "r2": 0.3914,
+      "mae": 1.0672
+    },
+    "huber|L0b_shipped": {
+      "r2": 0.4577,
+      "mae": 1.0828
+    },
+    "huber|L0b_resolved": {
+      "r2": 0.3838,
+      "mae": 1.1714
+    }
+  },
+  "L0b_minus_L0a_gap": {
+    "ridge_a1": {
+      "gap_shipped": 0.1729,
+      "gap_resolved": 0.0381,
+      "gap_reduction": 0.1348,
+      "fraction_of_gap_removed": 0.7796,
+      "sign_flip": false
+    },
+    "elasticnet_a0.03": {
+      "gap_shipped": 0.1811,
+      "gap_resolved": 0.0851,
+      "gap_reduction": 0.096,
+      "fraction_of_gap_removed": 0.5301,
+      "sign_flip": false
+    },
+    "huber": {
+      "gap_shipped": 0.1366,
+      "gap_resolved": -0.0076,
+      "gap_reduction": 0.1442,
+      "fraction_of_gap_removed": 1.0556,
+      "sign_flip": true
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "The reference molar mass comes from the molecular structure (SMILES), while the recorded density is a measured value at a nearby temperature; both enter the implied molar mass, so a residual relative error of order 1-10% is expected even with the correct scale.",
+    "Curves whose two components were classified with different scales keep a mixed-scale pair; their phi_ideal is then wrong by construction and they are flagged in D02_VOLUME_UNITS_RESOLVED.csv (side column and factor).",
+    "The model comparison remains exploratory (the panel was used for development) and only the two V columns change.",
+    "No frozen v1.1 artefact and no design06 output is modified; the resolved V columns are written to a separate table for downstream use."
+  ]
+}

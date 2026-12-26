@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T17:49:36+08:00",
+  "generated_at": "2026-12-26T17:54:20+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1133,6 +1133,69 @@
       },
       "reading": "[shipped, normalised]; CORRECTED IN ROUND 28 (see D02_volume_unit_audit_final): the earlier per-curve classifier was mis-specified; with the corrected per-paper classification the L0b-minus-L0a gap shrinks by 78% (Ridge), 53% (ElasticNet) and flips sign (Huber) -> MOST of the L0b-over-L0a advantage is a unit-scale artefact",
       "superseded_by": "D02_volume_unit_final",
+      "D02_volume_units_resolved": {
+        "reference": "RDKit MolWt per InChIKey (structure-derived)",
+        "n_records": 171,
+        "all_with_reference": true,
+        "unit_counts": {
+          "L/mol": 121,
+          "cm3/mol": 50
+        },
+        "n_ambiguous_rel_err_gt_0.05": 0,
+        "median_rel_err_chosen_branch": 7e-05,
+        "n_rel_err_gt_0.2": 0,
+        "reproduces_round_28": true,
+        "L0b_minus_L0a_gap": {
+          "ridge_a1": {
+            "shipped": 0.1729,
+            "resolved": 0.0381,
+            "fraction_removed": 0.7796
+          },
+          "elasticnet_a0.03": {
+            "shipped": 0.1811,
+            "resolved": 0.0851,
+            "fraction_removed": 0.5301
+          },
+          "huber": {
+            "shipped": 0.1366,
+            "resolved": -0.0076,
+            "sign_flip": true
+          }
+        },
+        "model_sensitivity": {
+          "ridge_a1": {
+            "L0a": [
+              0.3064,
+              0.3865
+            ],
+            "L0b": [
+              0.4793,
+              0.4246
+            ]
+          },
+          "elasticnet_a0.03": {
+            "L0a": [
+              0.3079,
+              0.3702
+            ],
+            "L0b": [
+              0.489,
+              0.4553
+            ]
+          },
+          "huber": {
+            "L0a": [
+              0.3211,
+              0.3914
+            ],
+            "L0b": [
+              0.4577,
+              0.3838
+            ]
+          }
+        },
+        "verdict": "the unit assignment is now CERTAIN (0/171 ambiguous, median relative error 7e-05) and independently REPRODUCES the round-28 gap analysis -> CONFIRMED: 53-78% of the L0b-over-L0a advantage (Huber flips sign) is a molar-volume unit-scale artefact inherited from upstream data ingestion"
+      },
       "D02_volume_unit_final": {
         "a_side_units": {
           "L/mol": 218,
@@ -1166,7 +1229,70 @@
             "sign_flip": true
           }
         },
-        "correction_of_round_27": "the round-27 statement 'the L0b advantage survives normalisation' is REVERSED: the earlier numbers came from a mis-specified per-curve classifier"
+        "correction_of_round_27": "the round-27 statement 'the L0b advantage survives normalisation' is REVERSED: the earlier numbers came from a mis-specified per-curve classifier",
+        "D02_volume_units_resolved": {
+          "reference": "RDKit MolWt per InChIKey (structure-derived)",
+          "n_records": 171,
+          "all_with_reference": true,
+          "unit_counts": {
+            "L/mol": 121,
+            "cm3/mol": 50
+          },
+          "n_ambiguous_rel_err_gt_0.05": 0,
+          "median_rel_err_chosen_branch": 7e-05,
+          "n_rel_err_gt_0.2": 0,
+          "reproduces_round_28": true,
+          "L0b_minus_L0a_gap": {
+            "ridge_a1": {
+              "shipped": 0.1729,
+              "resolved": 0.0381,
+              "fraction_removed": 0.7796
+            },
+            "elasticnet_a0.03": {
+              "shipped": 0.1811,
+              "resolved": 0.0851,
+              "fraction_removed": 0.5301
+            },
+            "huber": {
+              "shipped": 0.1366,
+              "resolved": -0.0076,
+              "sign_flip": true
+            }
+          },
+          "model_sensitivity": {
+            "ridge_a1": {
+              "L0a": [
+                0.3064,
+                0.3865
+              ],
+              "L0b": [
+                0.4793,
+                0.4246
+              ]
+            },
+            "elasticnet_a0.03": {
+              "L0a": [
+                0.3079,
+                0.3702
+              ],
+              "L0b": [
+                0.489,
+                0.4553
+              ]
+            },
+            "huber": {
+              "L0a": [
+                0.3211,
+                0.3914
+              ],
+              "L0b": [
+                0.4577,
+                0.3838
+              ]
+            }
+          },
+          "verdict": "the unit assignment is now CERTAIN (0/171 ambiguous, median relative error 7e-05) and independently REPRODUCES the round-28 gap analysis -> CONFIRMED: 53-78% of the L0b-over-L0a advantage (Huber flips sign) is a molar-volume unit-scale artefact inherited from upstream data ingestion"
+        }
       }
     },
     "E14_learning_curves": {
