@@ -128,6 +128,9 @@ reg("V12-E13-FOLD-REDRAW-SUMMARY", "E13 fold-redraw summary", "outputs/uer_v1_2/
 reg("V12-E13-NESTED-REDRAW-SUMMARY", "E13 nested CV + redraw summary JSON", "outputs/uer_v1_2/q4/E13_NESTED_REDRAW_SUMMARY.json", "json", "e13_nested_cv_fold_variance.py")
 reg("V12-E07-RDKIT-REPRESENTATIONS", "E07 RDKit/MACCS/Morgan pair representations on 86-pair subset", "outputs/uer_v1_2/q4/E07_RDKit_REPRESENTATIONS.csv", "csv", "e07_rdkit_representations.py")
 reg("V12-E07-SUMMARY", "E07 summary JSON", "outputs/uer_v1_2/q4/E07_SUMMARY.json", "json", "e07_rdkit_representations.py")
+reg("V12-E07-FULL119-REPRESENTATIONS", "E07 full-119 RDKit/MACCS/Morgan representations (17 SMILES from PubChem)", "outputs/uer_v1_2/q4/E07_FULL119_REPRESENTATIONS.csv", "csv", "e07_full119_rdkit.py")
+reg("V12-E07-FULL119-SUMMARY", "E07 full-119 summary JSON (coverage-bias test)", "outputs/uer_v1_2/q4/E07_FULL119_SUMMARY.json", "json", "e07_full119_rdkit.py")
+reg("V12-E07-PUBCHEM-SMILES", "E07 PubChem InChIKey->SMILES lookup (17 solvents)", "outputs/uer_v1_2/q4/E07_PUBCHEM_SMILES.csv", "csv", "e07_full119_rdkit.py")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
  "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
@@ -262,6 +265,7 @@ reg("V12-E07-SUMMARY", "E07 summary JSON", "outputs/uer_v1_2/q4/E07_SUMMARY.json
  "22. **拆分类型比随机分折更重要（E13 折重抽）**：20 次按 34 个图分量分组的随机 5 折重抽中，elasticnet > mean_baseline 20/20 次，SVR > ridge 0/20 次（L0a 与 L0b 均是）；线性 R² 的 SD 约 0.07–0.10（L0a ridge 0.3009±0.1023，L0b elasticnet 0.4724±0.0695）。→ graph5 下线性>核的排序稳定，不是运气；上一轮 LOSO 下 SVR/GP 反超是“留一溶剂 vs 图分量分组”的拆分类型效应。",
  "23. **结构表示模型在 86 对子集上没有超过 L0b 参照（E07）**：graph5 折下最佳为 MACCS+RandomForest R² 0.1125 / MAE 0.9389、Morgan+SVR R² 0.0656 / MAE 0.9069；RDKit 描述符 SVR −0.0307、Morgan Tanimoto −0.0087；同一 86 对上的 L0b 参照 ridge α=10 R² 0.0514、SVR 0.0426。LOSO 下 L0b ExtraTrees 0.4259 仍最佳（MACCS ExtraTrees 0.3095、Morgan ridge 0.1861）。→ 纯结构表示（无物理信息）在该子集上不提供明显增益。",
  "24. **有 SMILES 的 86 对子集比全 119 对难得多（E07 覆盖偏差）**：L0b ridge α=1 全 119 对 R² 0.4793，但在 86 对子集上仅 0.0023（α=10 时 0.0514）；缺 SMILES 的 33 对（17 个溶剂）承载了 L0b 可预测性的绝大部分。→ 只在有结构标识的子集上评估表示学习会引入覆盖偏差，必须用共同分母（同一 86 对上的 L0b 参照）比较。",
+ "25. **E07 跟进：覆盖偏差得到确认；全 119 对上结构表示仍低于 L0b**：17 个缺失溶剂经 PubChem PUG REST 全部补全 SMILES（17/17，仅结构标识符）→ 73/73 溶剂、119/119 对。全 119 对上 L0b ridge α=1 R² 回到 0.4793（与 E03 一致），证实 86 对子集的 0.0023 是覆盖/样本构成效应。全 119 对 graph5：结构表示最佳 RDKit-desc ExtraTrees R² 0.1677 / MAE 1.2411，Morgan RF 0.0603，MACCS SVR 0.0195，Morgan SVR −0.0245，Tanimoto −0.0034；远低于 L0b 线性 0.46–0.49。LOSO：Morgan Ridge α=10 R² 0.5359、RDKit-desc ExtraTrees 0.5021 / MAE 1.0507，仍低于 L0b ElasticNet 0.6380 / MAE 0.9785。→ 结构-only 表示在该面板上未超过 L0b 物理描述符；其表现同样依赖拆分类型。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -443,7 +447,36 @@ reg("V12-E07-SUMMARY", "E07 summary JSON", "outputs/uer_v1_2/q4/E07_SUMMARY.json
  "| L0b 参照（**全 119 对**，E03） | ridge α=1 | 0.4793 | 1.1707 |", "",
  "- **覆盖偏差（重要）**：同一个 L0b ridge α=1 在全 119 对上 R² 0.4793，在 86 对（有 SMILES 的）子集上只有 **0.0023**（α=10 时 0.0514）。→ 缺少 SMILES 的 33 对（涉及 17 个溶剂）贡献了 L0b 可预测性的绝大部分；**只在有结构标识的子集上评估表示学习，会得到一个明显更难的样本，不能与全 119 对的 L0b 数字直接比较**。",
  "- LOSO（86 对子集）：L0b ExtraTrees R² 0.4259 / MAE 0.7025 最佳；MACCS ExtraTrees 0.3095；L0b ElasticNet 0.2640；Morgan ridge α=10 0.1861；RDKit 描述符 ExtraTrees 0.0356。→ 即使在 LOSO 下，纯结构表示也没有超过同一子集上的 L0b 描述符参照。",
- "- 尚未做：预训练分子表示、小 MLP、GNN；未做 3D 构象描述符；未对 17 个缺失溶剂补结构（需外部结构查询）；未做嵌套调参。", ""]), encoding="utf-8")
+ "- 尚未做：预训练分子表示、小 MLP、GNN；未做 3D 构象描述符；未对 17 个缺失溶剂补结构（需外部结构查询）；未做嵌套调参。", "",
+ "## 10. E07 跟进：补全 17 个缺失溶剂结构 → 全 119 对重跑；覆盖偏差假设得到确认", "",
+ "- **补全**：对 17 个缺失 InChIKey 用 PubChem PUG REST（InChIKey → SMILES，仅结构标识符，非实验数据）查询，**17/17 成功**（CID 已记录；缓存 `08_evidence/uer_v1_2/external/raw/pubchem_smiles_lookup.json`，表 `outputs/uer_v1_2/q4/E07_PUBCHEM_SMILES.csv`）。→ 73/73 个溶剂、**119/119 对**全部有结构。",
+ "- **覆盖偏差检验（结果）**：同一 L0b ridge α=1 在全 119 对上 R² 回到 **0.4793**（与 E03 完全一致），而上一轮在 86 对子集上只有 0.0023。→ 上一轮的下降是**样本构成/覆盖效应**：缺 SMILES 的 33 对承载了 L0b 可预测性的绝大部分。",
+ "### 10.1 全 119 对、graph5 折（与 E03 同分母）", "",
+ "| 表示 | 最佳模型 | R² | MAE |", "|---|---|---|---|",
+ "| RDKit 描述符 mean+diff (78) | ExtraTrees | **0.1677** | 1.2411 |",
+ "| RDKit 描述符 mean+diff (78) | SVR C=10 | 0.0550 | 1.2361 |",
+ "| Morgan count 半径2 (1024) | RandomForest | 0.0603 | 1.3090 |",
+ "| Morgan count 半径2 (1024) | SVR C=10 | −0.0245 | 1.3142 |",
+ "| MACCS 均值 (167) | SVR C=10 | 0.0195 | 1.3011 |",
+ "| MACCS 均值 (167) | RandomForest | −0.0740 | 1.3544 |",
+ "| Morgan Tanimoto (1) | Ridge α=10 | −0.0034 | 1.3741 |",
+ "| **L0b 参照（全 119 对）** | ElasticNet α=0.03 | **0.4890** | 1.1597 |",
+ "| L0b 参照（全 119 对） | Ridge α=1 | 0.4793 | 1.1707 |",
+ "| L0b 参照（全 119 对） | Ridge α=10 | 0.4607 | 1.1042 |",
+ "| L0b 参照（全 119 对） | SVR C=10 | 0.0968 | 1.0747 |", "",
+ "### 10.2 全 119 对、LOSO（73 个溶剂）", "",
+ "| 表示 | 最佳模型 | R² | MAE |", "|---|---|---|---|",
+ "| RDKit 描述符 mean+diff | ExtraTrees | 0.5021 | **1.0507** |",
+ "| RDKit 描述符 mean+diff | SVR C=10 | 0.2287 | 1.0860 |",
+ "| Morgan count 半径2 | Ridge α=10 | **0.5359** | 1.1630 |",
+ "| Morgan count 半径2 | ElasticNet α=0.03 | 0.5159 | 1.1654 |",
+ "| Morgan count 半径2 | SVR C=10 | 0.5070 | 1.0886 |",
+ "| MACCS 均值 | SVR C=10 | 0.2270 | 1.1484 |",
+ "| Morgan Tanimoto | Ridge α=10 | 0.0108 | 1.3683 |",
+ "| **L0b 参照** | ElasticNet α=0.03 | **0.6380** | 0.9785 |",
+ "| L0b 参照 | Ridge α=10 | 0.6266 | 0.9581 |",
+ "| L0b 参照 | SVR C=10 | 0.5427 | 0.8705 |", "",
+ "→ **结论（全 119 对、共同分母）**：graph5 折下纯结构表示最佳 R² 仅 0.1677（RDKit-desc ExtraTrees，MAE 1.2411），明显低于 L0b 线性模型的 0.46–0.49（MAE 1.10–1.17）；LOSO 下结构表示明显变好（Morgan Ridge α=10 R² 0.5359；RDKit-desc ExtraTrees R² 0.5021、MAE 1.0507），但仍低于 L0b 的 R² 0.6380 / MAE 0.9785。→ **在 119 对面板上，结构-only 表示没有超过 L0b 物理描述符**，而且其表现同样高度依赖拆分类型。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -496,7 +529,14 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                          "graph5_best": {"representation": "maccs_mean", "model": "random_forest", "r2": 0.1125, "mae": 0.9389},
                                          "graph5_morgan_svr": {"r2": 0.0656, "mae": 0.9069}, "graph5_rdkit_desc_svr_r2": -0.0307,
                                          "L0b_reference_same86_graph5": {"ridge_a10_r2": 0.0514, "ridge_a1_r2": 0.0023, "svr_r2": 0.0426}, "L0b_full119_graph5_ridge_a1_r2": 0.4793,
-                                         "coverage_bias": "the 33 pairs without SMILES carry most of L0b predictability", "loso_best_same86": {"L0b_extra_trees_r2": 0.4259, "maccs_extra_trees_r2": 0.3095, "morgan_ridge_a10_r2": 0.1861}}},
+                                         "coverage_bias": "the 33 pairs without SMILES carry most of L0b predictability", "loso_best_same86": {"L0b_extra_trees_r2": 0.4259, "maccs_extra_trees_r2": 0.3095, "morgan_ridge_a10_r2": 0.1861}},
+                                 "E07_full119": {"solvents_with_smiles": 73, "solvents_total": 73, "from_repo": 56, "from_pubchem": 17, "pairs": 119, "pairs_total": 119,
+                                                 "L0b_ridge_a1_full119_r2": 0.4793, "L0b_ridge_a1_subset86_r2": 0.0023, "coverage_bias_confirmed": True,
+                                                 "graph5_best_structure": {"representation": "rdkit_desc_mean_diff", "model": "extra_trees", "r2": 0.1677, "mae": 1.2411},
+                                                 "graph5_morgan_rf_r2": 0.0603, "graph5_maccs_svr_r2": 0.0195, "graph5_morgan_svr_r2": -0.0245,
+                                                 "loso_best_structure": {"representation": "morgan2_1024_mean", "model": "ridge_a10", "r2": 0.5359, "mae": 1.163},
+                                                 "loso_rdkit_desc_extra_trees": {"r2": 0.5021, "mae": 1.0507}, "loso_L0b_elasticnet": {"r2": 0.638, "mae": 0.9785},
+                                                 "structure_only_beats_L0b": False}}, 
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

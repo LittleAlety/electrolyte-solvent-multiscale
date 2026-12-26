@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 53
+    assert len(rows) >= 56
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -433,3 +433,31 @@ def test_e07_rdkit_representations_and_coverage_bias():
     assert s["graph5"]["L0b_reference_same86|ridge_a1"]["r2"] == 0.0023 and s["graph5"]["maccs_mean|random_forest"]["r2"] == 0.1125
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "23. **结构表示模型在 86 对子集上没有超过 L0b 参照" in neg and "24. **有 SMILES 的 86 对子集比全 119 对难得多" in neg
+
+
+def test_e07_full119_coverage_bias_resolution():
+    rows = _csv(OUT / "q4/E07_FULL119_REPRESENTATIONS.csv")
+    assert len(rows) == 45 and len([r for r in rows if r["split"] == "graph5_full119"]) == 27 and len([r for r in rows if r["split"] == "loso_full119"]) == 18
+    g = {(r["representation"], r["model"], r["split"]): r for r in rows}
+    assert g[("rdkit_desc_mean_diff", "extra_trees", "graph5_full119")]["r2"] == "0.1677" and g[("rdkit_desc_mean_diff", "extra_trees", "graph5_full119")]["mae"] == "1.2411"
+    assert g[("morgan2_1024_mean", "random_forest", "graph5_full119")]["r2"] == "0.0603"
+    assert g[("maccs_mean", "svr_C10", "graph5_full119")]["r2"] == "0.0195" and g[("morgan2_1024_mean", "svr_C10", "graph5_full119")]["r2"] == "-0.0245"
+    assert g[("morgan_tanimoto", "ridge_a10", "graph5_full119")]["r2"] == "-0.0034"
+    # L0b reference on the complete 119-pair panel reproduces E03 exactly
+    assert g[("L0b_reference_sameN", "ridge_a1", "graph5_full119")]["r2"] == "0.4793" and g[("L0b_reference_sameN", "ridge_a1", "graph5_full119")]["mae"] == "1.1707"
+    assert g[("L0b_reference_sameN", "elasticnet_a0.03", "graph5_full119")]["r2"] == "0.489"
+    assert g[("L0b_reference_sameN", "ridge_a10", "graph5_full119")]["r2"] == "0.4607" and g[("L0b_reference_sameN", "svr_C10", "graph5_full119")]["r2"] == "0.0968"
+    assert g[("morgan2_1024_mean", "ridge_a10", "loso_full119")]["r2"] == "0.5359" and g[("morgan2_1024_mean", "ridge_a10", "loso_full119")]["mae"] == "1.163"
+    assert g[("rdkit_desc_mean_diff", "extra_trees", "loso_full119")]["r2"] == "0.5021" and g[("rdkit_desc_mean_diff", "extra_trees", "loso_full119")]["mae"] == "1.0507"
+    assert g[("L0b_reference_sameN", "elasticnet_a0.03", "loso_full119")]["r2"] == "0.638" and g[("L0b_reference_sameN", "elasticnet_a0.03", "loso_full119")]["mae"] == "0.9785"
+    s = _j(OUT / "q4/E07_FULL119_SUMMARY.json")
+    assert s["solvents_with_smiles"] == 73 and s["solvents_total"] == 73 and s["n_from_repo_identity_master"] == 56 and s["n_from_pubchem"] == 17
+    assert s["n_pairs"] == 119 and s["n_pairs_total"] == 119 and s["new_core_hours"] == 0.0
+    assert s["coverage_bias_test"]["L0b_ridge_a1_full119_r2"] == 0.4793 and s["coverage_bias_test"]["L0b_ridge_a1_subset86_r2_from_previous_round"] == 0.0023
+    # the 17 PubChem lookups are cached in the workspace v1.2 evidence area and all have a SMILES
+    cache = _j(WS / "08_evidence/uer_v1_2/external/raw/pubchem_smiles_lookup.json")
+    assert len(cache) == 17 and all(v.get("smiles") and v.get("cid") for v in cache.values())
+    pc = _csv(OUT / "q4/E07_PUBCHEM_SMILES.csv")
+    assert len(pc) == 17 and all(r["smiles"] for r in pc)
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "25. **E07 跟进：覆盖偏差得到确认" in neg

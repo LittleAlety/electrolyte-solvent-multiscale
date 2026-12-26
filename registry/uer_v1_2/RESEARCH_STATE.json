@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T13:41:45+08:00",
+  "generated_at": "2026-12-26T13:48:26+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -401,6 +401,41 @@
         "maccs_extra_trees_r2": 0.3095,
         "morgan_ridge_a10_r2": 0.1861
       }
+    },
+    "E07_full119": {
+      "solvents_with_smiles": 73,
+      "solvents_total": 73,
+      "from_repo": 56,
+      "from_pubchem": 17,
+      "pairs": 119,
+      "pairs_total": 119,
+      "L0b_ridge_a1_full119_r2": 0.4793,
+      "L0b_ridge_a1_subset86_r2": 0.0023,
+      "coverage_bias_confirmed": true,
+      "graph5_best_structure": {
+        "representation": "rdkit_desc_mean_diff",
+        "model": "extra_trees",
+        "r2": 0.1677,
+        "mae": 1.2411
+      },
+      "graph5_morgan_rf_r2": 0.0603,
+      "graph5_maccs_svr_r2": 0.0195,
+      "graph5_morgan_svr_r2": -0.0245,
+      "loso_best_structure": {
+        "representation": "morgan2_1024_mean",
+        "model": "ridge_a10",
+        "r2": 0.5359,
+        "mae": 1.163
+      },
+      "loso_rdkit_desc_extra_trees": {
+        "r2": 0.5021,
+        "mae": 1.0507
+      },
+      "loso_L0b_elasticnet": {
+        "r2": 0.638,
+        "mae": 0.9785
+      },
+      "structure_only_beats_L0b": false
     }
   },
   "overall_scientific_status": {

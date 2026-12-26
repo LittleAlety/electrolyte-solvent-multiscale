@@ -5,7 +5,7 @@ V12-BASELINE-AUDIT,A01 baseline audit md,docs/uer_v1_2/01_BASELINE_AUDIT.md,md,a
 V12-BASELINE-DELTA-AUDIT,A01 baseline delta audit md,docs/uer_v1_2/audits/BASELINE_DELTA_AUDIT.md,md,a01_baseline_freeze.py,eb9ede7d487af62964c0ae2167a302eee7126bb4febd8f617ac3b308369f0b69,0.0,produced
 V12-RECOVERY-ACCEPTANCE,A02 RECOVERY acceptance RCI01-18,registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv,csv,a02_a03_acceptance_traceability.py,fdf208d0357a14da20816477823fbc7cdd7615db53c1e78b34a7d1161dd5f48a,0.0,produced
 V12-QUESTION-TRACEABILITY,A03 20-question traceability,docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv,csv,a02_a03_acceptance_traceability.py,212064a3bde0edd01146fca150ccc4b141d501340ad75d637f49260beb05fb16,0.0,produced
-V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,51bf8219594d4eb8e9e15c9daa41df977c14fc9f64f96961cec760ce670611f3,0.0,produced
+V12-WP-REGISTER,A07 80-WP register,registry/uer_v1_2/WP_REGISTER.csv,csv,build_wp_register.py,aec24293112a3fbb2824e040e3061a678912c47c732022b4581f7601b3ff4e7f,0.0,produced
 V12-WP-DEPENDENCIES,A07 153-edge dependency DAG,registry/uer_v1_2/WP_DEPENDENCIES.csv,csv,build_wp_register.py,b0aa633171f0204684cfc2a2ca92577c102114c690c95d60a0295bce0757c6a9,0.0,produced
 V12-HYPOTHESIS-STATUS,A07 12 hypotheses,registry/uer_v1_2/HYPOTHESIS_STATUS.csv,csv,build_wp_register.py,7ddb9a86b0fc69017aa2ed84dada455afccfd2a3d3c6c6e949ba8f901eee9258,0.0,produced
 V12-GATE-STATUS,A07 gate status,registry/uer_v1_2/GATE_STATUS.csv,csv,build_wp_register.py,944bca5b3e54bdf064feb944a740fb6bafca914a5ad26442fedae0c0a301353b,0.0,produced
@@ -53,3 +53,6 @@ V12-E13-FOLD-REDRAW-SUMMARY,E13 fold-redraw summary,outputs/uer_v1_2/q4/E13_FOLD
 V12-E13-NESTED-REDRAW-SUMMARY,E13 nested CV + redraw summary JSON,outputs/uer_v1_2/q4/E13_NESTED_REDRAW_SUMMARY.json,json,e13_nested_cv_fold_variance.py,e6320e64edf55cfd91fd75e7a719615c154950cf531dd8f6eb5714f3f1968dfe,0.0,produced
 V12-E07-RDKIT-REPRESENTATIONS,E07 RDKit/MACCS/Morgan pair representations on 86-pair subset,outputs/uer_v1_2/q4/E07_RDKit_REPRESENTATIONS.csv,csv,e07_rdkit_representations.py,d3280ef22153c8420e341f65accc823cec45b751dfbd16026ca14e10b022d6ae,0.0,produced
 V12-E07-SUMMARY,E07 summary JSON,outputs/uer_v1_2/q4/E07_SUMMARY.json,json,e07_rdkit_representations.py,3b497ddb70e7ec5b146f16f513ae7d42fc486a667edded3f757aa8d37e6dafff,0.0,produced
+V12-E07-FULL119-REPRESENTATIONS,E07 full-119 RDKit/MACCS/Morgan representations (17 SMILES from PubChem),outputs/uer_v1_2/q4/E07_FULL119_REPRESENTATIONS.csv,csv,e07_full119_rdkit.py,5902aa8d16636cbaa04b4149cf2feccd8b698c41d96d6039a8942db949275bcb,0.0,produced
+V12-E07-FULL119-SUMMARY,E07 full-119 summary JSON (coverage-bias test),outputs/uer_v1_2/q4/E07_FULL119_SUMMARY.json,json,e07_full119_rdkit.py,bd91f2e733fb5cf928e9375ef5c68643c61b011ab5cad8f9124395aa861c4456,0.0,produced
+V12-E07-PUBCHEM-SMILES,E07 PubChem InChIKey->SMILES lookup (17 solvents),outputs/uer_v1_2/q4/E07_PUBCHEM_SMILES.csv,csv,e07_full119_rdkit.py,5dbfb80d46c32780421ac9c1cf8c9485725c8bee2d2258e5bce0f3245206b8f5,0.0,produced

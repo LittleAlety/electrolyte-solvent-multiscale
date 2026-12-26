@@ -1,0 +1,234 @@
+{
+  "schema": "uer.v1_2.e07_full119/1.0",
+  "generated_at": "2026-12-26T13:48:00+08:00",
+  "seed": 20261226,
+  "solvents_with_smiles": 73,
+  "solvents_total": 73,
+  "n_from_repo_identity_master": 56,
+  "n_from_pubchem": 17,
+  "n_pairs": 119,
+  "n_pairs_total": 119,
+  "pubchem_cache": "E:/Claude Code/electrolyte-solvent-workspace/08_evidence/uer_v1_2/external/raw/pubchem_smiles_lookup.json",
+  "graph5": {
+    "rdkit_desc_mean_diff|ridge_a1": {
+      "r2": -0.3895,
+      "mae": 2.028,
+      "rmse": 3.1261
+    },
+    "rdkit_desc_mean_diff|ridge_a10": {
+      "r2": -0.0455,
+      "mae": 1.4974,
+      "rmse": 2.7116
+    },
+    "rdkit_desc_mean_diff|elasticnet_a0.03": {
+      "r2": -0.1849,
+      "mae": 1.6999,
+      "rmse": 2.8867
+    },
+    "rdkit_desc_mean_diff|svr_C10": {
+      "r2": 0.055,
+      "mae": 1.2361,
+      "rmse": 2.578
+    },
+    "rdkit_desc_mean_diff|random_forest": {
+      "r2": -0.269,
+      "mae": 1.5067,
+      "rmse": 2.9874
+    },
+    "rdkit_desc_mean_diff|extra_trees": {
+      "r2": 0.1677,
+      "mae": 1.2411,
+      "rmse": 2.4194
+    },
+    "maccs_mean|ridge_a1": {
+      "r2": -0.9866,
+      "mae": 2.2706,
+      "rmse": 3.7378
+    },
+    "maccs_mean|ridge_a10": {
+      "r2": -0.4801,
+      "mae": 1.8919,
+      "rmse": 3.2264
+    },
+    "maccs_mean|elasticnet_a0.03": {
+      "r2": -0.824,
+      "mae": 2.0306,
+      "rmse": 3.5816
+    },
+    "maccs_mean|svr_C10": {
+      "r2": 0.0195,
+      "mae": 1.3011,
+      "rmse": 2.626
+    },
+    "maccs_mean|random_forest": {
+      "r2": -0.074,
+      "mae": 1.3544,
+      "rmse": 2.7484
+    },
+    "maccs_mean|extra_trees": {
+      "r2": -0.1692,
+      "mae": 1.3243,
+      "rmse": 2.8676
+    },
+    "morgan2_1024_mean|ridge_a1": {
+      "r2": -0.3782,
+      "mae": 1.8655,
+      "rmse": 3.1133
+    },
+    "morgan2_1024_mean|ridge_a10": {
+      "r2": -0.289,
+      "mae": 1.7196,
+      "rmse": 3.0108
+    },
+    "morgan2_1024_mean|elasticnet_a0.03": {
+      "r2": -0.3983,
+      "mae": 1.7644,
+      "rmse": 3.136
+    },
+    "morgan2_1024_mean|svr_C10": {
+      "r2": -0.0245,
+      "mae": 1.3142,
+      "rmse": 2.6842
+    },
+    "morgan2_1024_mean|random_forest": {
+      "r2": 0.0603,
+      "mae": 1.309,
+      "rmse": 2.5708
+    },
+    "morgan2_1024_mean|extra_trees": {
+      "r2": -0.376,
+      "mae": 1.5906,
+      "rmse": 3.1108
+    },
+    "morgan_tanimoto|ridge_a1": {
+      "r2": -0.0067,
+      "mae": 1.3894,
+      "rmse": 2.6608
+    },
+    "morgan_tanimoto|ridge_a10": {
+      "r2": -0.0034,
+      "mae": 1.3741,
+      "rmse": 2.6565
+    },
+    "morgan_tanimoto|elasticnet_a0.03": {
+      "r2": -0.0059,
+      "mae": 1.3848,
+      "rmse": 2.6598
+    },
+    "L0b_reference_sameN|ridge_a1": {
+      "r2": 0.4793,
+      "mae": 1.1707,
+      "rmse": 1.9137
+    },
+    "L0b_reference_sameN|ridge_a10": {
+      "r2": 0.4607,
+      "mae": 1.1042,
+      "rmse": 1.9475
+    },
+    "L0b_reference_sameN|elasticnet_a0.03": {
+      "r2": 0.489,
+      "mae": 1.1597,
+      "rmse": 1.8957
+    },
+    "L0b_reference_sameN|svr_C10": {
+      "r2": 0.0968,
+      "mae": 1.0747,
+      "rmse": 2.5203
+    },
+    "L0b_reference_sameN|random_forest": {
+      "r2": -0.0781,
+      "mae": 1.3378,
+      "rmse": 2.7535
+    },
+    "L0b_reference_sameN|extra_trees": {
+      "r2": -0.018,
+      "mae": 1.1256,
+      "rmse": 2.6757
+    }
+  },
+  "loso": {
+    "rdkit_desc_mean_diff|ridge_a10": {
+      "r2": 0.0022,
+      "mae": 1.6016
+    },
+    "rdkit_desc_mean_diff|elasticnet_a0.03": {
+      "r2": -0.1161,
+      "mae": 1.755
+    },
+    "rdkit_desc_mean_diff|svr_C10": {
+      "r2": 0.2287,
+      "mae": 1.086
+    },
+    "rdkit_desc_mean_diff|extra_trees": {
+      "r2": 0.5021,
+      "mae": 1.0507
+    },
+    "maccs_mean|ridge_a10": {
+      "r2": 0.1387,
+      "mae": 1.5315
+    },
+    "maccs_mean|elasticnet_a0.03": {
+      "r2": -0.3125,
+      "mae": 1.6875
+    },
+    "maccs_mean|svr_C10": {
+      "r2": 0.227,
+      "mae": 1.1484
+    },
+    "maccs_mean|extra_trees": {
+      "r2": -0.5067,
+      "mae": 1.5716
+    },
+    "morgan2_1024_mean|ridge_a10": {
+      "r2": 0.5359,
+      "mae": 1.163
+    },
+    "morgan2_1024_mean|elasticnet_a0.03": {
+      "r2": 0.5159,
+      "mae": 1.1654
+    },
+    "morgan2_1024_mean|svr_C10": {
+      "r2": 0.507,
+      "mae": 1.0886
+    },
+    "morgan2_1024_mean|extra_trees": {
+      "r2": 0.239,
+      "mae": 1.1917
+    },
+    "morgan_tanimoto|ridge_a10": {
+      "r2": 0.0108,
+      "mae": 1.3683
+    },
+    "morgan_tanimoto|elasticnet_a0.03": {
+      "r2": 0.0102,
+      "mae": 1.3732
+    },
+    "L0b_reference_sameN|ridge_a10": {
+      "r2": 0.6266,
+      "mae": 0.9581
+    },
+    "L0b_reference_sameN|elasticnet_a0.03": {
+      "r2": 0.638,
+      "mae": 0.9785
+    },
+    "L0b_reference_sameN|svr_C10": {
+      "r2": 0.5427,
+      "mae": 0.8705
+    },
+    "L0b_reference_sameN|extra_trees": {
+      "r2": 0.4056,
+      "mae": 0.8743
+    }
+  },
+  "coverage_bias_test": {
+    "L0b_ridge_a1_full119_r2": 0.4793,
+    "L0b_ridge_a1_subset86_r2_from_previous_round": 0.0023,
+    "note": "if L0b on the now-complete 119 pairs returns to ~0.48, the previous 86-pair drop was a coverage effect of the missing solvents"
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "17 SMILES come from PubChem PUG REST (InChIKey lookup, structure identifiers only); PubChem entries may represent a neutral tautomer/connectivity, not a specific experimental sample.",
+    "Descriptors/Morgan/MACCS computed from those SMILES; same fixed a-priori hyperparameters as E07 first version.",
+    "No 3D descriptors, no pretrained embeddings, no nested tuning."
+  ]
+}
