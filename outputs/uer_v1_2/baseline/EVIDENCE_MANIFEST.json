@@ -1,0 +1,1218 @@
+{
+  "generated_at": "2026-12-26T13:06:58+08:00",
+  "root": "E:/Claude Code/electrolyte-solvent-workspace/08_evidence/07_分子间相互作用",
+  "n_files": 242,
+  "manifest_sha256": "71cbefcee0d78138f0a5afd94bb964a439d3016ee10be7894f0d51d17f128550",
+  "files": [
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM03_CN2_RELAXED_DENSITY.json",
+      "size": 4864,
+      "sha256": "3baf83137860b650fd843b98311e5c25a2a2ab9e2c3874b22b604766ad1d5902"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM03_TIGHT_NUMFREQ_ADJUDICATION.json",
+      "size": 4573,
+      "sha256": "d5f21dc8357b2db11cd3ec0da404b562dd4346e662ad419c8be075c813092399"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM08_HIGH_LEVEL_EA_QC.json",
+      "size": 3781,
+      "sha256": "04ad931f8739ef35f9b472d638c12b35c5217ab6e9389715aa6afce03e3cd198"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM08_METHOD_BASIS_MATRIX.json",
+      "size": 2848,
+      "sha256": "af9ea1b504007b7a198e09bb9290ca0073441052be8d6db6aee43059590e6e76"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM08_STAGE3_WB97X_RADICAL_OPT.json",
+      "size": 9825,
+      "sha256": "3ea7d341899d5809c05ca93cd7123262c35acde9a54c12250e65dacbe3ae4201"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM09_DME3_CAMPAIGN.json",
+      "size": 19368,
+      "sha256": "9d1172d52cc55989abe65f7fba93fabf677e8cffda325dc7512a8cbdd960fc90"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM09_RADICAL_OPT_RESULTS.json",
+      "size": 8678,
+      "sha256": "cfb0ab5c1e349292e28be8b7ada809d7cd4fd9ca9357ea947ea0672b21878188"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM10_EC2_CAMPAIGN.json",
+      "size": 20562,
+      "sha256": "9c97d4397adb00329bf5bec62ecd7a1950ad0d3ce3ccad9260395f317dd1f06c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM10_RADICAL_OPT_RESULTS.json",
+      "size": 5620,
+      "sha256": "5872efa88839b3ae66bdfe092886b673f448a626ebf5d08b89f9c5336c736648"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM10_RELAXED_DENSITY.json",
+      "size": 3514,
+      "sha256": "6e06ad8b80540523047da2c4cbc7c9ad3aed69c0683c0c4cf64181119eebaa30"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM12_CN3_WB97X_RADICAL_OPT.json",
+      "size": 3440,
+      "sha256": "99e7f2b8c855be6d30b1b02e452621d1e63b26638ae9fc150fe840b27daa2cb7"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM12_CN3_WB97X_RESULTS.json",
+      "size": 6596,
+      "sha256": "1c0bd8739224e32f5af5a841d8b1861134ba11c915527ac39feed08a820af764"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM15_PURE_MD_CONVERGENCE.json",
+      "size": 16778,
+      "sha256": "caafcb9c920973b2ee170bcae55281acbecec90d502834f67f968a02761c984c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM16_FORCEFIELD_ERROR_DECOMPOSITION.json",
+      "size": 12219,
+      "sha256": "d58ec2a8ca9921f727e1b632d5ab53994a41d2e7dd41321fb683d2dd4a4a001a"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM17_MIXTURE_FLUCTUATION.json",
+      "size": 7100,
+      "sha256": "c3cf848d38db1379ae0b265070c91befff6b63cb95987f95477be8b4410353f1"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM18_MIXTURE_COMPOSITION_DEPENDENCE.json",
+      "size": 6073,
+      "sha256": "af440fdbd1aec48fa46b2f93eec090da74ecb71d1169e91d9cdac49aa82d424a"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM21_L0_BENCHMARK.json",
+      "size": 7838,
+      "sha256": "4589c91f6a1d5fdf325d1ec1c3e3cc8c4307bbf905c857f93cb9afddce1d81c2"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM22_L1_PAIR_FEATURES.json",
+      "size": 1966,
+      "sha256": "cdbeda6b64f03dfa930a1eadc2fcc12582e1bbd2ea2b342994d432474bc60290"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM23_25_INFO_VALUE_STATUS.json",
+      "size": 12145,
+      "sha256": "e60046dc83c7ca480dba86ef14eef3a51608db4e7335ad6349ec3050c4c1dde8"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM26_STATE_DECISION_TABLE.json",
+      "size": 8453,
+      "sha256": "df1e5663f9fab666cc7eeb0e932b54f36f74dc98644c1067412cbc90700017b1"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM27_COST_RISK_PARETO.json",
+      "size": 34619,
+      "sha256": "178503f03bec656961cc179e525b362d2401f1cbb3706956f613f27676df54dd"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM30_GEOMETRY_PROVENANCE.json",
+      "size": 13566,
+      "sha256": "22abdc31aa14b578391630d9672fdac1bdc8f6a22dab4df27938125398c0c08d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM30_INDEPENDENT_AUDIT.json",
+      "size": 33480,
+      "sha256": "83f6c2f976ad590887da32c617fff31f532ca56b2fd7f651a8e069ef30eb3705"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM30_POPULATION_AUDIT.json",
+      "size": 9094,
+      "sha256": "faf7b5429e1cf877e2d153ea2b112bc410baba2bf83113baf8b20789ce06b849"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM_ELECTRON_NUMBER_CONSERVATION.json",
+      "size": 2241,
+      "sha256": "cd69f6ad21c8179b5cd5a9d68485719f61a52aae5868def1f4fc47f0dcc4fd9d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM_LOCALIZATION_THRESHOLD_SENSITIVITY.json",
+      "size": 4052,
+      "sha256": "1d90a8f5b649fa3094b5419a28ca8c7ac26a5c8d5a6ce7bde1b1dfca16c25844"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM_N1_VERTICAL_REDO.json",
+      "size": 3808,
+      "sha256": "65bdb16a6889c1338b5825cb8211b52b6be30e65276cb7a04e7b0c7f8ad4b524"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM_PARTITION_ROBUSTNESS.json",
+      "size": 1946,
+      "sha256": "d0f1626d496b573a8d9e96f8152f1acea25863ba618e57e69a1d583a5cd435e5"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM_RELAXED_RADICAL_DENSITIES.json",
+      "size": 2829,
+      "sha256": "97eb5ed0f3a00a3af7767f038b9840f41b7a43a54e15578abf17de0827bcbb71"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/CFM_SPIN_DENSITY_CONVERGENCE.json",
+      "size": 714,
+      "sha256": "e23a9fd47ff09b89909e163c283e2af9642f9d5cdd7120668f5e0e7063987c0b"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_EXPERIMENTAL_VALIDATION.csv",
+      "size": 4797,
+      "sha256": "0ee375078ee7953a4acdd735c46353b7fa0bb4136c85dc6338ce9fd3476a2c0b"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/forcefield/ffbonded_TraPPE.itp",
+      "size": 6738,
+      "sha256": "bb9de872a7a9764e5963f18b8c8d11b009a78f332c733f653cce08e4b20a38b7"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/forcefield/ffnonbonded_TraPPE.itp",
+      "size": 1409,
+      "sha256": "e51b08c4379a456659cc84cd432c4f25f06e0678e05caa2bcdf0d0324178f6a3"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/forcefield/forcefield.itp",
+      "size": 312,
+      "sha256": "62c0e574afd729d05c4d81712b5172b772d43161ad32f24ea3279b006df2f27f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/itp/DEC_TraPPE.itp",
+      "size": 1347,
+      "sha256": "bbb777048bf9b41c85dc91f74b98ce9ed4a9415f184d81acf0aa5f664e12217d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/itp/DMC_TraPPE.itp",
+      "size": 1062,
+      "sha256": "9a2cebb4aafc659e8f796e19996b081bae060d2a413152998df83997f3a9acbe"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/itp/DME_default_TraPPE.itp",
+      "size": 996,
+      "sha256": "22e3df915663fcbdfc4c735b860413c061fc11d7ed0e003329f735e0dbccb94c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/itp/DME_TraPPE.itp",
+      "size": 986,
+      "sha256": "25d515bbe0bab12be639a90f8b58a935bb8a1ea03a1920e10f4dd3c67eb5f94b"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/itp/EC_TraPPE.itp",
+      "size": 1163,
+      "sha256": "8265e54a22a5936dfff7e12cd7ee3dd0b9fa506b5b97f0844e4d6cbf003234b1"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/itp/Li.itp",
+      "size": 149,
+      "sha256": "747b1b8d20c0ef93800ee59888c933b11dc06dbaa171159c3fae0045605940d0"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/itp/Li_85pc_q.itp",
+      "size": 149,
+      "sha256": "844c46bcfb35ecda6192a65f16dabab867a7a02ca59ef50b3711cf060b7aca25"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/itp/PC_TraPPE.itp",
+      "size": 1404,
+      "sha256": "9daf1519f7d2ee6ed1a1a7750aada58082c5b0330a757d7f126e9f1103fb2b07"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/itp/PF6.itp",
+      "size": 1030,
+      "sha256": "513fc27bd7ab5a5dabee9b1c8e229e0ba434423cc23115de49c874da772dd3e7"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/itp/PF6_85pc_q.itp",
+      "size": 1044,
+      "sha256": "c8cd3caaff72ad2ffea0eaa945758566d17e47dc1b13f48c5f24c471294f75a1"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/MANIFEST.json",
+      "size": 4846,
+      "sha256": "0ce817a4aa001c01c0fce6dca7c7de3f4e864ae2e63d2c376b2c479481685366"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/mdp/mdp_NPT_data.mdp",
+      "size": 924,
+      "sha256": "34f10c73b129bb7425a2c99e4045ce255a34ec5449013a2efc93a5c1ff14b3ae"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/mdp/mdp_NPT_eq.mdp",
+      "size": 977,
+      "sha256": "17a5fd4ed13d127bea3ccd1dcad7b1039768fcce3f1f31d9749895ea6ed81592"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/pdb/DEC_UA.pdb",
+      "size": 1587,
+      "sha256": "af837847b1ba2a8637be77573decea9fb99e09a74fa4c75e3b4b6add73e717f0"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/pdb/DMC_cis-trans_UA.pdb",
+      "size": 1046,
+      "sha256": "fb198b68cd6c4dd54d8bd74e07fd24f0c8ccf0478c77ec79b7e735f19b9cd60d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/pdb/DMC_UA.pdb",
+      "size": 1046,
+      "sha256": "9c599a701c0dd2bbfc7f34c43ae67156e86c121305e2b83c5afe0e776d443f4b"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/pdb/DME_UA.pdb",
+      "size": 1046,
+      "sha256": "dd83304f87a870a38c5b29c9c3a201ee1992351363cc00d8903218996c2c749a"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/pdb/EC_UA.pdb",
+      "size": 1046,
+      "sha256": "c1ab6e3512c72bf567e683660e30c0bf5a6380e5d57ab24db0862832c69cbf4b"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/pdb/Li.pdb",
+      "size": 215,
+      "sha256": "92abe340cd80e22bdd4b4a5c5bd5571bfd108d37fc3b47be5fda5a9b9c038a0d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/pdb/PC_UA.pdb",
+      "size": 1198,
+      "sha256": "5f7a4bf325b4a09f4c969603db22c3437b7218d56d96b7d1567541c8e7f09b73"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/pdb/PF6.pdb",
+      "size": 1269,
+      "sha256": "55aaca420c1fc7db167d4086687e476050a20284889dab10ae120f9de569c036"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FORCE_FIELD_BONDED_PARAMETERS.csv",
+      "size": 8618,
+      "sha256": "e9650a4a061b9b95e347b7031bcc29d1a0bb2d0af1dff9295738780d26736b53"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FORCE_FIELD_PROVENANCE.json",
+      "size": 12000,
+      "sha256": "9e7a0a8c7af4e451bca3d7acb14a12a069c4e0b65dd23fce77b84eb643b5ec63"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FORCE_FIELD_REGISTRY.csv",
+      "size": 16690,
+      "sha256": "931f1bb69d0f029c5d98760ed73b0aac0f3dd4aef2ca5df4ff7d00a72263e732"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/EVIDENCE_REGISTER_v1.1.csv",
+      "size": 10105,
+      "sha256": "7d0f19de0514ad7c4e9e521f67d5987d6c5c44caf41783d569673e3f81d1b45e"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI03_DRHO_ESTIMABILITY_AUDIT.json",
+      "size": 20087,
+      "sha256": "4b92d7db8af4ff2e213513ad4e426d53f263ecb492a344b9239dafe9c5286c9f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI04_DESIGN06_PANEL_RECOVERY.json",
+      "size": 9619,
+      "sha256": "307a2804c963c057b316d698b3b7650e89875386ee5275a8c110663e9c7da207"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI05_BR02_RECOVERY.json",
+      "size": 6187,
+      "sha256": "31c8f36317f619c4868eaf5659f242e6e8df44255520bce10ce82eb211b20138"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI06_RCI11_N9_L1_RECOVERY.json",
+      "size": 9566,
+      "sha256": "58ff7c21ccd6ec2187d34491fc13d330fd7c11737e8b009708665b87224c38e4"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI07_PANEL_SEPARATION.json",
+      "size": 3354,
+      "sha256": "520dac063edb3b1bb77cb24d472d250264e1c5d6648cab1ea936b537601f1a73"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI08_ORIGINAL_20_QUESTIONS_RECOVERED.json",
+      "size": 10957,
+      "sha256": "d4d9cab1edccfb21866b8181b7283ce71f5ef67b1bae8e5b907f23e47dcf1d70"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI09_SOURCE_GROUPING_AUDIT.json",
+      "size": 7520,
+      "sha256": "78989934baefdffc3e9f8ca2f03b127503ae7f16e69cffe748639f95e94ba2e6"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI10_MIXTURE_L0_BASELINE.json",
+      "size": 43697,
+      "sha256": "9c5f02ea1af8d5dfdb296ef52d6d09d3dd38f658059e0da1dfd8b52d9f653b09"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI12_COVERAGE_MATRIX.json",
+      "size": 6218,
+      "sha256": "922b9d82f0a6f585e9e87453e9bc263c1fc45180851862620a89313227e05f45"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_CATION_FOLLOWUP.json",
+      "size": 5585,
+      "sha256": "d61525b9066a8d6ce86cad4f69868796d1fdd42566bdc2f947e7de21d764c875"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_CATION_FOLLOWUP2.json",
+      "size": 5970,
+      "sha256": "981ec0a70acf82676461b540d7e7022924e61f3127ed45acba69ef10ce271111"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_CATION_OPT4_ATTEMPT.json",
+      "size": 3892,
+      "sha256": "832b7a635d248173b9252e759a75f3981830978d9874f1b3a3bb7e97db776513"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_CATION_STATIONARY_EA.json",
+      "size": 5132,
+      "sha256": "48fb48b47cec8082021b2b70d0a74d7b1a05a79bbfd1840b5b4417fc8a6738ae"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_TRANS_VERTICAL_RELAXED.json",
+      "size": 7352,
+      "sha256": "09016611b2fd57b043382233b80f2f5901639dcee7c282cfb39ddff39e026e28"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_WB97X_MINIMUM.json",
+      "size": 5437,
+      "sha256": "83c8927e2aed4035b7ad655b7d945e2d646ea6aa9e6797924eaaa5a515b6fac9"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_HIGHER_LEVEL.json",
+      "size": 13682,
+      "sha256": "3a7b44112af7d7f5534f4922b59ee306267af2fdc59cc48129990385a73ea841"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_LIGAND_STAB.json",
+      "size": 12574,
+      "sha256": "d65d2066f24125da691d58d024835a81b3cd7e0bdbca1bb4c080410b6646fd48"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_WB97X_CATION_FOLLOWUP.json",
+      "size": 4702,
+      "sha256": "3d129ee1d9c01b0daa40b426fec1ffba2d81dad61b3b6658fd6976af85f6355c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_WB97X_DENSITY.json",
+      "size": 3641,
+      "sha256": "db7057d7dbfb6b9dbd6cbe5fa14afd8ec7ca4d9c381c0168be19b29c6d7a4d78"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI13_EC2_WB97X_EA.json",
+      "size": 16649,
+      "sha256": "d1fa7a02c98639367513a86544cc635c9d561b8d4c07116cbeb67f55a3a9f978"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI14_CN3_CATION_FREQ.json",
+      "size": 6526,
+      "sha256": "aa6659faf913cb5e645904812f529d45135800b35e5e94d7a84c7b503b6049b0"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI14_DME_CN3_CN4_THERMO.json",
+      "size": 5016,
+      "sha256": "1a8ed7dc8777f0b68d7c781475f59b3b1113d14969d0cb7675ad7d4c196bdf67"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI15_HIRSHFELD_PARTITION.json",
+      "size": 5901,
+      "sha256": "14d233187471c5f9460bb652ba4c8f7a4db76360c17018aa2bbadaeb633597f1"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI15_NDO_ANALYSIS.json",
+      "size": 21727,
+      "sha256": "f5efbb82005ecb9412d12b9e40ae703dde8b2a9e428f740fd6bd1bce78189f98"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI15_NDO_DME_CN3_WB97X.json",
+      "size": 27786,
+      "sha256": "49694ea9d003e3db63bbfe5dc79b8b9c707041a27400cfe31511b86260c94422"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI15_NDO_DME_EXTRA.json",
+      "size": 36175,
+      "sha256": "3cf8df4653469197a0099113220f1e8a229bc57fc0afc6cd6e298f7c781bb64f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI15_NDO_DME_VERTICAL.json",
+      "size": 26106,
+      "sha256": "1d94c6cf1ab7a7d0404a363a966a9a1968dd3a00eb8c19206c493ff8dad209c2"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI15_NDO_DME_WB97X.json",
+      "size": 27914,
+      "sha256": "ab044ba90f14228efd2ab4123d5d17575ba7ab5a0d05cf62a3e5b537b35b4cd1"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI15_NDO_EC2.json",
+      "size": 26019,
+      "sha256": "3c769ca2f8a904e77ed0d0f0d97ca29dde8ba1eb1d16ae5b517bb3e82025da3f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI15_NDO_EC2_VERTICAL.json",
+      "size": 25690,
+      "sha256": "622f149f250f2e7a493bf88fdf5c2ec3027fcbfaf9c9bd518120e7062cbe7603"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI15_NDO_EC2_WB97X.json",
+      "size": 26627,
+      "sha256": "8b71e3767160f9f1cda219c32386106c6c82142be52f2e1f874ac64b8c2d2458"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI15_NDO_EC2_WB97X_VERTICAL.json",
+      "size": 26589,
+      "sha256": "98c926f41e952a5c677169254b7ad5a571e3bf38e1ee6a953b19bf0cf5a7d2cc"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_FF_NUMERICAL_VERIFICATION.json",
+      "size": 8318,
+      "sha256": "13adfa132f72a67848f80c223033d54fd982d073594e000f2044e37989f9df7f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_LI_SALT_FF_AUDIT.json",
+      "size": 15542,
+      "sha256": "0471fe061696e2efe70cbc52657c658112bb2e3b0ecd0fbd3c6f5c7e608773a1"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_SALT_MD_PILOT.json",
+      "size": 4430,
+      "sha256": "25e416612c7e6573fb76fc4e732b003146b6cb290a90f9107bb92d68729bf471"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRANSPORT_SYNTHESIS.json",
+      "size": 5468,
+      "sha256": "9048ed5b5283b97ed0d6a31bd8599a3b6ef124bebc10ceff6dde810aef51a564"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_BLOCKD.json",
+      "size": 5070,
+      "sha256": "be96ecdc6fafd656018b3a4121faa9a815e5450994f026f835e9f2b517f27363"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_CN_TIME.json",
+      "size": 3780,
+      "sha256": "386fbc09cd382f88dafa3d35106d61430e9275ff75b9ab4878f22ac2743e94dc"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_DEC_PURE.json",
+      "size": 4609,
+      "sha256": "f7f6774ebf3b99d48b87b1215fab023082a134c437b763b2ff0d1b7b192836ce"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_DME_PURE.json",
+      "size": 4871,
+      "sha256": "688b8552f32a777442a4b577348de39a25e013a8959c8e958eeef8d9dbdb6174"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_DME_SEED2.json",
+      "size": 4638,
+      "sha256": "cca636a85c340e3f0daf69cfc194b45218e730822043ad8d758b045f707f2c90"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_EC_PURE.json",
+      "size": 5180,
+      "sha256": "dec2901e6e3f26928864353c23134425d4beb8b619a7ea6cf977f54f89682c25"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_ECDMC.json",
+      "size": 8639,
+      "sha256": "08e6e02a5835e506bc5fc336fcd0e1a88277067a65db10e950c646109395b083"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_ECDMC85.json",
+      "size": 7108,
+      "sha256": "75592f687f26c82b65d82cdc242c8bfd1ee56e300e408310e4b89381c4752c3f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_ECDMC85_SEED2.json",
+      "size": 7062,
+      "sha256": "c47d29bc00777a3bdca365c6a91a9dcb82e13818c73503033a5ebdf2da5622d4"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_ECDMC85_SEED3.json",
+      "size": 7446,
+      "sha256": "17f9572bfaa6cec4cf1cbb477d9d7156c07cab703b5bbf8a14815ead754958b4"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_ECDMC_EXT24.json",
+      "size": 7441,
+      "sha256": "d208d30730e2835b9ca084c9f4e758b49853895351ef5fd3ceeddb3693358ed7"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_NPT4NS.json",
+      "size": 6924,
+      "sha256": "b85f7073473d763bb3e88673742658d397d8686513e51a16e47840bba1200e69"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_PAPER_PROTOCOL.json",
+      "size": 9040,
+      "sha256": "f9e7c296bcbcca4ffeeea185df2356276ca0886977d47be0a4fa2c51523439b8"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_PC_PURE.json",
+      "size": 4417,
+      "sha256": "2cca3c93e45e10348ad0f299ebb323463124a1b3462da36d9feebbff36fc6e24"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_PURE_SEED2.json",
+      "size": 7938,
+      "sha256": "b19cf11285a200ff222820ab224112e5601193071270604d43c54a3c3b063a2f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_SALT85.json",
+      "size": 7066,
+      "sha256": "58fdb34a9b1ed923163c5f86842270da6500241d1fa15147260c37393c5c0f56"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_SALT85_SEED2.json",
+      "size": 6699,
+      "sha256": "fb954400ee337a56a029cf4a8dd2917538d6b2a854d39a26dd67f4c65b19a11b"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_SALT85_SEED3.json",
+      "size": 7511,
+      "sha256": "684e0a2d48882b1410b86b6ebf1928ff4ac08aa7ffc05a4912d84d2de5072386"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_SALT_PILOT.json",
+      "size": 7221,
+      "sha256": "23a744b190080c7d6c18101225d615aa722d09e325139e83e09b2bc05e69263d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_SMOKE_TEST.json",
+      "size": 12105,
+      "sha256": "8279f2691ccc8b4059d4d88e5f1413a498bca51b3b34e1dbc0e9b8df21f42e6f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_TRANSPORT.json",
+      "size": 5787,
+      "sha256": "e6d007c65a935ff1eb638418473104afead7b2f930b06032306c84db8282c852"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_TRANSPORT_LONG.json",
+      "size": 8072,
+      "sha256": "3777c4332aa1424b786b5eb458dd55b7204ba00b8452a83dad3b8e935e8a5438"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI17_MD_MULTISEED.json",
+      "size": 7318,
+      "sha256": "078707a2c3f0463cec3d20fe645145365c7edba4e864a25dd7a214f32f90979f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI18_FINAL_VERIFICATION.json",
+      "size": 18975,
+      "sha256": "8f908e364fafcd84aae38ec80fe19fb5a1498b06c79160e336b9ccc814c0d216"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/RCI18_RECOVERY_INTEGRATION_AUDIT.json",
+      "size": 78744,
+      "sha256": "e4efbcf86fa68b8e71c515f896e322608c21bfc7bb32a966ab27f1ad0cd43c54"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR02_FROZEN_L0_MODELS.json",
+      "size": 2115,
+      "sha256": "bad8b71f16ae71dc17f98e577b22f4c47f8197244ae1d82337ed054c0e1b531b"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR02_L0_RETROSPECTIVE.json",
+      "size": 720,
+      "sha256": "a7f55784d55aed539fab4c082d7b7b5152bde123405566cc226f7e949f12fd60"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR02_PROPANOL_FORMAMIDE.json",
+      "size": 1498,
+      "sha256": "c032d932b30bb30c6aea641130403a23f7fbfa2ca67485abe45f2a44f96e427d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR02_PROPANOL_FORMAMIDE_DERIVED.csv",
+      "size": 1283,
+      "sha256": "1b58456bd2b8991fb18474d5a68bf0ce9b3f30a05d8fec770eff32af0fdcfa03"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR02_PROPANOL_FORMAMIDE_EPS.csv",
+      "size": 1720,
+      "sha256": "32a1af220a6c8d53f977520578f5f2821e1a790efda7b4ccf6f5aeb99878e4d2"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR02_QC_AUDIT.json",
+      "size": 1405,
+      "sha256": "8cc5df2d1dbdc84b101541a32dc4f129629cc86f611ea45db9c3de6004ba417b"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR13_LOSO.json",
+      "size": 6505,
+      "sha256": "96e1bf88cda3c537a5905fa61bb0488facf96a19d0d2653499c179086df7fc70"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR13_LOSO_POINTLEVEL.json",
+      "size": 13034,
+      "sha256": "0f02fd37581ab9c4fb013eb64c3d33fe2863cf0b8f8e1b27b8dd545213236f69"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR19_DMSO_CANCELLATION.json",
+      "size": 1883,
+      "sha256": "9d46dc4ea14e414a47aa36590507b68ed755e006c045bff7800990fb669d9eaa"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR20_FINITE_SIZE.json",
+      "size": 939,
+      "sha256": "467a0d895dbb6f36280ef8ba3b35db66696751a874a4183a5f10bef60b7fad84"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR21_DMSO_SEEDS.json",
+      "size": 1900,
+      "sha256": "3196803a51dff5bc95a2ac84367f7c71e494f4f80a8f61217e97732959f3c81b"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR22_EA_DME_EC_R2SC.json",
+      "size": 3070,
+      "sha256": "536c8173e0b5647ff94266134c9418fa6e9b5c5a8d6ca52eea660215203c0b03"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR22_EA_HIGHLEVEL.json",
+      "size": 5765,
+      "sha256": "808886f128d904638d686a16bc12dd8098e33965e5d314843fed5cebd0a790fd"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_BR23_IONIZATION_SITE.json",
+      "size": 5063,
+      "sha256": "7b30daa12943b30a28dfa16b74d11467562c3ae7519fda4a380557e3a2b82f1a"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C07_DEC_HIGH_LEVEL.json",
+      "size": 1402,
+      "sha256": "d4cd214562b7d9ab68573dc973c9becf27c36717662839b5430a07491bb4283e"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C07_EA_JOB_STATUS.csv",
+      "size": 496,
+      "sha256": "6d49ddcbfcf3facc7a2436511ced9adeb8230a38395cb5c496cb47b56109b518"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C07_ELECTRON_AFFINITY.json",
+      "size": 6011,
+      "sha256": "7398b89ea6168d86dab480ff83e09fa1ab36f1cda0d5e1917c1b7b3a32fccfd9"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_C10_SYNERGY.json",
+      "size": 7017,
+      "sha256": "3939144bab4d791fe61f7a05068f88cfd1ebea9bce6643d2bd310f779875241c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_E3_VS_NONIDEALITY.json",
+      "size": 1281,
+      "sha256": "4c85ff31f2541e14fee8c4d8696b0b90a757bed0b3a8ba70049300f2e1fc2e1e"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_FREQUENCY_VERIFICATION.csv",
+      "size": 1129,
+      "sha256": "11b1fd63f33917883d0dffe808d4e6137255ea24503988ccea98f853481da5d2"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_FREQUENCY_VERIFICATION.json",
+      "size": 5627,
+      "sha256": "58f0bae22514e06c66a3d51ea1ade0e8cc481a1aa664c6511209d9ba29d313ec"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_INTERACTION_ENERGIES.csv",
+      "size": 1377,
+      "sha256": "45e2ed6648179fe84a3d3a4cec02af938f84ada4b7fa5bd1af14352a78bcc5f0"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_INTERACTION_ENERGIES.json",
+      "size": 790,
+      "sha256": "6c8a740a85c8c5575e3f04dfbf83ee6be4736029caa4efcb40ec04a66a410ae6"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_L2_FULL_ANALYSIS.json",
+      "size": 1494,
+      "sha256": "e73057e650bf1d4377a09336e2adef817444a6220841e6e87fa2459a07f5d470"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_ORCA_JOB_STATUS.csv",
+      "size": 3696,
+      "sha256": "045dcbb1fa5e8a366e6fa2a350aef1a10a741f5bb967a1a207575f7e7d10ab89"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_SCIENTIFIC_NOTE.md",
+      "size": 2820,
+      "sha256": "41af2c072d915bf9ea0ef79a3997651a31ac11e4932178fc19a123ee14eb1bb6"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_THREE_BODY_E3.csv",
+      "size": 5174,
+      "sha256": "70bb1a989ee755e8fbfd6593bd6b697090d981dc8f82a65be9c81545805b851a"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_THREE_BODY_E3.json",
+      "size": 11672,
+      "sha256": "75c36ff857fd9b0ae47639f1666e506d0a3b8bf10e095f46d8f88d7e1dbdbeaf"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C09_TRIMER_DIPOLE_NONADDITIVITY.json",
+      "size": 1772,
+      "sha256": "7cc96be3adaf69b3576649e650883d58312eb8683cd3eefd80e88b2617bea486"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C10_PERMUTATION_TEST.json",
+      "size": 1030,
+      "sha256": "63d21e7473476d2032ca89eb3c61ef8c535d3fc4365879f24f86a2eeedb7ecab"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_C10_SYNERGY_VS_NONIDEALITY.csv",
+      "size": 1105,
+      "sha256": "cb76bf4133614ed96ad1e5275e51324f81ac3b2dda111850a3dd933b3b900b34"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_D03_BIAS_DECOMPOSITION.json",
+      "size": 1913,
+      "sha256": "9748bfdb47ee0629a0d9126b6987bc7d2ce8d47e2287eb8f3074c67edd9c1bec"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_D03_DIELECTRIC_SEED_SUMMARY.json",
+      "size": 531,
+      "sha256": "5a1156123ffeb3bc300b4cd4d9b5dd4a6b7ab7cd91bb58d14081350663c40811"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_D04_600PS_LEDGER.json",
+      "size": 1307,
+      "sha256": "56561634acf4f4ca37153b77852382305a3e06c857fe5bd565e157f421eafc05"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_D04_ACETONITRILE_LENGTH_CONVERGENCE.json",
+      "size": 476,
+      "sha256": "590647a131f2caf7c46649ad320b58213f8d77359e72b75cae3947186519a76e"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_D04_DMF_LENGTH_CONVERGENCE.json",
+      "size": 564,
+      "sha256": "c7824108f40942e1064fd82e239795dead98720a89764d69b9977805033dcbee"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_D04_DMSO_LENGTH_CONVERGENCE.json",
+      "size": 593,
+      "sha256": "7c7c32b09783d837008b00162486394c34b6c033fd86b5cea8eb3e1c5814ca71"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_D04_EG_LENGTH_CONVERGENCE.json",
+      "size": 571,
+      "sha256": "1f7d364df7310dfa9042772960f6c77c8296540b3cf183783b9e11c482aae494"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_D04_ETHANOL_LENGTH_CONVERGENCE.json",
+      "size": 580,
+      "sha256": "2a99df47fd772e87d5cafd0f0cf08523ac52b0f40231bf47eaac1838f29717f8"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_D04_FORMAMIDE_LENGTH_CONVERGENCE.json",
+      "size": 624,
+      "sha256": "cf9be47a093d347a1c84ad0ff9361691e2cea4c49c51e552cb479f3d9b021964"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_D04_METHANOL_LENGTH_CONVERGENCE.json",
+      "size": 595,
+      "sha256": "040490284c2ed2ca5797351b12cc34f2a1a3f961b21c99c306bc0dc5ee685d65"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_E01_INDEPENDENT_SOURCE_CANDIDATES.md",
+      "size": 3937,
+      "sha256": "a1cb622db4e6a571e6751fd7ed66b93d3497aed5f68ef33b944331db7640e82d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_E05_L0_CEILING.json",
+      "size": 1435,
+      "sha256": "ddf7f2e930446d3869634297e0d6b410a23dbe9c190336c25a571df18aa9a674"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_E3_ALPHA_CONSISTENCY_AUDIT.json",
+      "size": 1523,
+      "sha256": "0bd46d7e1f2053b62c54c5796c2801970fcdaadbd6522bc411c6ad6828b01303"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA19_DME_BIDENTATE.json",
+      "size": 4539,
+      "sha256": "fce5411702958d9a64df5952152f28ba3043b919720e3c7f2b3615cd76c46b8c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA20_DME_BINDING_CYCLE.json",
+      "size": 3784,
+      "sha256": "3ed29dc7b0732519f3f999f3d58a61d1509fd4c3cfc09c1a7c07bc3bc4460029"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA20_LI_DME2.json",
+      "size": 10964,
+      "sha256": "00274671370caf9e2e0782d78e267be792600ebd9d82a4c432821159c4acac01"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA20_LI_DME2_CONTROLS.json",
+      "size": 16661,
+      "sha256": "f526deca5200d24e2e9976bb27817f58c83f3e90a628d80e4225e9a467035eed"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA20_WB97X_SENSITIVITY.json",
+      "size": 6332,
+      "sha256": "9258a4348d3e9c344281876365562b9b64795ee524cf6a94a459ee5c897e16a4"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_ATTACHMENT_DENSITY.json",
+      "size": 20204,
+      "sha256": "03ea91105c866fd9a7752e81c96de5d81c1421c77da90baa7ce36d8f586fbddb"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_AUDIT.json",
+      "size": 23893,
+      "sha256": "47844fc3a42967a18ceaa45161132847880161374c82c807df6b5ad0bfee0f62"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_BARE_REFERENCE_FREEZE.json",
+      "size": 922,
+      "sha256": "54e79f621caab35ca9aec31de881efecf05f01c451f4af029d01ab3577843732"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_BASIS_SENSITIVITY.json",
+      "size": 2268,
+      "sha256": "211eddf2861a4730170acc2e49d616f7549e4e104e1ab7fb58ebbd2dc181fd09"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_DEFINITION_AUDIT.json",
+      "size": 17431,
+      "sha256": "3c653c0cbb8e146e894bb706337c40715502bd130b042dad0e763c1660babbff"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_DME_NUMFREQ.json",
+      "size": 4502,
+      "sha256": "15ca783086979ebca73c48f8bd90fd8ead93d514c5a41ac616b2b4444f3c75ff"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_GAS_HL.json",
+      "size": 7021,
+      "sha256": "8daadbf781acd3a6f56fdfe51a5de4c0a21d6c8f4e167a71fd6edad287b19816"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_GAS_R0.json",
+      "size": 8298,
+      "sha256": "3f3b470ac5a240fe3a5212065bff7858b047601d8ed197729d09c247de4065ca"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_METHOD_SENSITIVITY.json",
+      "size": 13451,
+      "sha256": "15798088ba71278a6d316dfe9ba5a24088bc8ba986370d9d8f36f3ddbd55a5a7"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_MULTIGUESS.json",
+      "size": 21941,
+      "sha256": "32fcdeac5d2a1dd5c36116855ea83054e09bd96aed0f7ad3964b073d576577a8"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_ORBITAL_CHARACTER.json",
+      "size": 43090,
+      "sha256": "d921f10a1450d89f50f970d8aca46dcd697533eaf4a8d46aa3d19b6c96d12b98"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_R2_ANIONOPT.json",
+      "size": 8307,
+      "sha256": "92c6f8d8fd1d38c4dd9661ce59cf85497683172ea39e72c3f0ad69ae0a4ffb06"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_R2_MICRO.json",
+      "size": 20162,
+      "sha256": "105c65386fb40ee7d4aa9b808234ba3ab4db4e6d4e27a63cffd462aaa5f9e7d4"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_R3_GAS_BINDING.json",
+      "size": 3467,
+      "sha256": "3f902ffbcf1f8bf8101b4785c0a7a001f20b702d80785b5a6d5bb19d3ab65c7f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_R3_LI.json",
+      "size": 25882,
+      "sha256": "6d3f44cc02a2abf645ac9c2fcb0b47bb060358d4cab4c47beb5045ca6b35a270"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_R3_LI_ACCEPTANCE.json",
+      "size": 24445,
+      "sha256": "e0094f5d9c15583599a5dcfe1ceb9e61d06636f78056c52ee12f6ab35a6f2786"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_R3_LI_RADOPT.json",
+      "size": 11737,
+      "sha256": "2028648d3b1c3572a4729715d2425283ad115bddffb8721f8f7adc644dfcac0c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_RANKING_COMPRESSION.json",
+      "size": 3285,
+      "sha256": "35758699541a966094d745b5deb84fbd62d0028c3b222b8caa6a6846aedc80b4"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_STAB.json",
+      "size": 3757,
+      "sha256": "f923a80ffaca33b7cd5e94e7f376364463dbc16673b9284580bc7fc20be84c1c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EA_UNIFIED_R2SCAN3C.json",
+      "size": 1837,
+      "sha256": "8e5ee2438dd21aaf21ade75726f499813a17f82d784993247f6c336752f887ff"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EXP01_05_L0_BASELINE.json",
+      "size": 3531,
+      "sha256": "480492c12f430d91aa0a5130d4299a425c92bb907b8f1b397dda9d4c8b5c9f5e"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EXP07_PANEL24_DISCOVERY.csv",
+      "size": 3190,
+      "sha256": "c699e4e1f2737361bdcb503d78ca414926e24f106ce1bb0e9309675f6218bbab"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EXP07_PANEL24_DISCOVERY.json",
+      "size": 10714,
+      "sha256": "97129b4d8c6303f3a3fe9d69e2315725582f7aa8dd404f75b7aecc5066b21962"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json",
+      "size": 126339,
+      "sha256": "758544a06456717500979962f7ff434a4971e261a5bfc969860f65b6a6d8fe16"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_H01_BOOTSTRAP.json",
+      "size": 408,
+      "sha256": "47a17fbda35bac8e3e3a1e20cf2251ba0dadafd211282994fb2b8b6f4edd11e6"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_H01_EXCHANGEABILITY_AUDIT.json",
+      "size": 2253,
+      "sha256": "61697e24d93f7f25e4640565de5cfd52cfc8cd6e304a184bfd3bcb4d3ea7b834"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_H01_INFO_GAIN.json",
+      "size": 912,
+      "sha256": "87137706cc9fb1bb5dd828b6533ac5fbde50558c267213c0ce23fb35f039ff6e"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_H01_INFO_GAIN_PILOT.json",
+      "size": 643,
+      "sha256": "fbc2c7ab9d3540d637919606ea9c58e1df344bad65a17acde2b47e237fc05a3c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_H01_INFO_GAIN_SENSITIVITY.json",
+      "size": 1013,
+      "sha256": "1eed13ca86c86ef18190467b85742c0b6092a50dd7b28b793d2fccd2615c839e"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_H01_JACKKNIFE.json",
+      "size": 1046,
+      "sha256": "0e23b8e86155a1a0469eb9f7a09d9df6bfbae8f5670daaa5377bf32faf872aa7"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_L3_GK600_CROSS_SOLVENT.json",
+      "size": 2887,
+      "sha256": "28d5bf21f13f6c38871deb3f9b9152c10822ff4c0d9502f615faef934c94546a"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_L3_GK_CROSS_SOLVENT.json",
+      "size": 2314,
+      "sha256": "4cb01deb20e8fdf6a6ef782c3d55ce891f73de6ce241e0cfd7a1a9786c39fc5a"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_L3_GK_LEDGER.json",
+      "size": 2104,
+      "sha256": "6e806c02b811de3c9402cb81528ab1f0788c736c301f2a2ae233a9c0cc479aba"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_L3_GK_RUN_VARIANCE.json",
+      "size": 1011,
+      "sha256": "1c4d655458a917a8189c9589b15f7530ae0332dfff95cfe36ad0a6cf5134e8f5"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_P1_DIMERS_FREQ.json",
+      "size": 1600,
+      "sha256": "2982489e3c0b67dfbf6822edd68d313fbe44711444f5e0b6ca736287bf4a6d45"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_P1_L1_NEWPAIR.json",
+      "size": 649,
+      "sha256": "3e63f82cee8a77e99bcbc3ae7665b6d7da9cb1563bddd648fcc46b3f1358da03"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_P1_TRIMER_E3.json",
+      "size": 1621,
+      "sha256": "bc47544db82b33e65732de289af2d7a7b6a80019df5f8de0a1f4d60ffced3603"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S01_S02_MONOMER_RESPONSE.json",
+      "size": 2959,
+      "sha256": "a5a5bf535ea94ec4a5436248bef6342c0a887829168e4ec6e80e38036137b1fc"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S03_CHELPG.json",
+      "size": 2506,
+      "sha256": "00f13babe2a7094dd5ff7efef8a78a04efc1e0500066c3499d3d65247641c538"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S04_QUADRUPOLE_MONOMERS.json",
+      "size": 2141,
+      "sha256": "100b0e2c70b3c1ddfe322e96c3b0fbb92271374bc81489fdd83a42feea89abb4"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S05_CONFORMER_RESPONSE.json",
+      "size": 701,
+      "sha256": "6f8ff35cc377c52e2f7687c5357e556758d02a3a75ee994e049254ce4bd3fdf3"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S06_BARRIER_VS_GK.json",
+      "size": 905,
+      "sha256": "5750b681f0c9a72b2e96ce1399b053bcebcf1cdffea9ab6089b705c9235e82c3"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S06_SCAN_BARRIER_SUMMARY.json",
+      "size": 1065,
+      "sha256": "274fb53b059fc9328b83e5a08cea6e094bab59133a47aea994bd25aeee2240ce"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S06_SCAN_dmso__water.json",
+      "size": 2327,
+      "sha256": "24e8cd70734280ebfcd9140ea1e6c595c4e32683a30f92f30172fd23cb23f129"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S06_SCAN_ethanol__formamide.json",
+      "size": 2330,
+      "sha256": "c883545a56d23e06246bb8f999b33c5e75d74112754c06f226977133a9264b46"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S06_SCAN_ethylene_glycol__formamide.json",
+      "size": 2344,
+      "sha256": "d62fe66d7b4075dba4bd16a987eaeabe53499ef5cc240d3033776633f72dc324"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S06_SCAN_formamide__formamide.json",
+      "size": 2339,
+      "sha256": "61fa120f717ce01b6ded736dfaa2e31d22026f206ee317c97c29e8dbd78d006f"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S09_EDA_TWIST180.json",
+      "size": 1846,
+      "sha256": "e8af9aa97b7797cdf98cbc3d818b15e5bb7f4b3acc9f5d00530e1eff512c2e40"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S10_EDA_DIMERS.json",
+      "size": 4437,
+      "sha256": "35d468cba329887f14bd72ad36bba370487d9d1d780e7f477cee3de4ca9ae98d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S10_EDA_VS_BARRIER.json",
+      "size": 1956,
+      "sha256": "b7906d927f92144cb1b528ef480039251465878480ce1bb2585d03583d773b57"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S10_EDA_VS_DEV.json",
+      "size": 1922,
+      "sha256": "0a9517a61cf98c1724639f178eb0ba63f8ad3a1a8b8a3cf2227f0ae1b8da6780"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S10_EDA_VS_SYNERGY.json",
+      "size": 3931,
+      "sha256": "98a630f130369427c075d2aef6bfc1c95c40e66b70df51dc7c3d29f3e2696cdf"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S10_EDA_WATER_DIMER.json",
+      "size": 453,
+      "sha256": "d109e5f8f686137aa6c607fd963dda6cfc34097c5dcc881bb19685b73fa2f49d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S11_BOLTZMANN_1D.json",
+      "size": 530,
+      "sha256": "9b930b303ccf7926bde6741996c9f0ce8a524258d95811fb1853f785b9fb865c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S12_S16_ANALYSIS.json",
+      "size": 4787,
+      "sha256": "c5f858a68ae2f8acaa09b733365e1a3d0f258593175e6d718adf6abc13cb486c"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S12_THREE_BODY_POLARIZABILITY.json",
+      "size": 11494,
+      "sha256": "6d3ea68b778b319c89a1ed46e04a3a240e9aad873ad33772a255d2cde925cc2d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S13_CONFORMER_PILOT.json",
+      "size": 1921,
+      "sha256": "2c70fc4597c7b25ac36495013d4f277e08322a857eb8a8643cf8c007cf200c64"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S14_FOUR_BODY_PILOT.json",
+      "size": 755,
+      "sha256": "603f0c183706ee7f1f69236018f991966b0f4c9a18f8f8a63e5e25629e127b9b"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S14_S15_TRUNCATION.json",
+      "size": 685,
+      "sha256": "2d6c1537374716e1222ead1167bfd060e110dcbd9394f607e4a51ad798ea8d38"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S16_ENERGY_VS_RESPONSE.json",
+      "size": 511,
+      "sha256": "d45dfae1fc09326e63a4cce71f7e43d2d084d01722d17be5c109cac85998506a"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S17_S20_LEDGER.json",
+      "size": 1887,
+      "sha256": "9fb9d5c7ffd6e64229ad2fac64b54f4a7a00f6f4b3a0d96793a7ce50a964ee57"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S21_TAU_VS_COLL.json",
+      "size": 564,
+      "sha256": "0fa7bd58b84dc16253abe18356c33be7bd8786c965392ecce327d4fcc61bea05"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S22_SHAPE_SIZE.json",
+      "size": 651,
+      "sha256": "9b1f25f85640df961c5442c990acd15607aa03bc2418448b769aedfe1e5ded60"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S26_VOLUME_VS_DIELECTRIC.json",
+      "size": 1943,
+      "sha256": "303ea03f285a766adfdec766e5fbf0ed50cc27046eb6462b5ad73c2a31213062"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S27_DIELECTRIC_VS_VISCOSITY.json",
+      "size": 319,
+      "sha256": "984adc547edd3d9f18c3323f5eb850d951387d6b1e9ebd255d06f75c5eb9e6a7"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S27_DIELECTRIC_VS_VISCOSITY_PAIRS.csv",
+      "size": 2114,
+      "sha256": "bb6541ada32985df578e1c549ab40fcaf2b6e24e3c89ebe66a3a810d06a06ec4"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S29_IONIZATION_PILOT.json",
+      "size": 940,
+      "sha256": "9126112b994fc5dead7495fcd7f94740b0b0dcc0e918486584a9acc40935dbb5"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S32_STABILITY_RANKING.json",
+      "size": 6313,
+      "sha256": "52dc1d8cef8372a26ede4e05fbc5f69059169a69a867f0f80c69c5e3ebadae6e"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S34_FEATURE_CORRELATION.json",
+      "size": 757,
+      "sha256": "02c6ba24501a7b1d17173647bda1194174c2643b99f8311e1a5422669284a5fb"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S35_LOCAL_SUFFICIENCY.json",
+      "size": 2544,
+      "sha256": "6950bab3870698d25069da4ff89587af98d6b8c29cd5c683a3ea4eac35620b7d"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S36_COST_RISK_PARETO.json",
+      "size": 1031,
+      "sha256": "85c59d210b4b9b577f4569603e8ae9d846928e833bb86905f2b1b99af82771e5"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_S38_COUNTEREXAMPLE_LIBRARY.json",
+      "size": 2720,
+      "sha256": "012019a0e72ee0f75121af06f61a34588139e6d3b08ca673284a40c82310bdd6"
+    },
+    {
+      "path": "08_evidence/07_分子间相互作用/U11_STATUS_SNAPSHOT.json",
+      "size": 21669,
+      "sha256": "86650b73cb5e503699d1ffaab4ac573f56e74fd798a6f0539a1975f27549c279"
+    }
+  ]
+}

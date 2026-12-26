@@ -1,0 +1,65 @@
+# UER v1.2 hypothesis register (machine-readable mirror of registry/uer_v1_2/HYPOTHESIS_STATUS.csv)
+# status PROPOSED = candidate; thresholds frozen only in A07 commit. Do not edit after freezing without a CORRIGENDA entry.
+version: 1
+frozen: false
+hypotheses:
+  H1201:
+    short_name: Single-molecule surrogate sufficiency
+    status: PROPOSED
+    work_packages: [B02,B03,B04,B08]
+    primary_test: "Spearman/Kendall/top-k/worst-case regret + MAE against higher-level reference; per property and family"
+  H1202:
+    short_name: Differential-response failure
+    status: PROPOSED
+    work_packages: [B04,B07,C13]
+    primary_test: "Error of predicted vs reference response (EA vertical/adibatic, solvation shifts) vs static correlation; design-time predictors"
+  H1203:
+    short_name: Configurational dependence of reduced-electron localisation
+    status: PROPOSED
+    work_packages: [C03,C04,C10]
+    primary_test: "Li Loewdin weight of dominant attachment NDO and real-space VorLi spin; relaxed states; EC2 trans vs cis, DME CN=4..1"
+  H1204:
+    short_name: Relaxation-induced electron redistribution
+    status: PROPOSED
+    work_packages: [C02,C08,C09,C06]
+    primary_test: "Four-point cycle (EA_vert, EA_ad, lambda0, lambda+), along-path Li weight/spin, root tracking, basis comparison"
+  H1205:
+    short_name: Applicability domain of single-molecule information
+    status: PROPOSED
+    work_packages: [B07,D08,E10]
+    primary_test: "Held-out-family / leave-one-solvent-out error vs design-time descriptors; abstention risk-coverage"
+  H1206:
+    short_name: Independent gain of two-body exchange energy
+    status: PROPOSED
+    work_packages: [D07,D08,E08,E10]
+    primary_test: "Paired out-of-fold error difference (L0 vs L0+L1) with grouped CV; nested increments; permutation/noise controls"
+  H1207:
+    short_name: Many-body information necessity
+    status: PROPOSED
+    work_packages: [D09,D10,D16]
+    primary_test: "Many-body expansion truncation error vs tolerance; independent gain beyond L0+L1"
+  H1208:
+    short_name: Collective correlation and dielectric response
+    status: PROPOSED
+    work_packages: [D12,D13,D14]
+    primary_test: "Var(M) self/cross decomposition closure; g_K; block/seed variance components"
+  H1209:
+    short_name: Model dependence of information gain
+    status: PROPOSED
+    work_packages: [E08,E09,E11]
+    primary_test: "Block ablation across model families; same-denominator panels; interaction terms"
+  H1210:
+    short_name: Physics information vs a few measurements under cost
+    status: PROPOSED
+    work_packages: [F04,F05,F08]
+    primary_test: "Risk reduction per core-h vs per measurement; cost-decision frontier (scenario analysis for prices)"
+  H1211:
+    short_name: Ex-ante identifiable information boundary
+    status: PROPOSED
+    work_packages: [F06,F07]
+    primary_test: "Risk-coverage curves: release rate, post-release hit rate, false-release rate, worst family"
+  H1212:
+    short_name: Unified sufficiency theory
+    status: PROPOSED
+    work_packages: [G04,G06,G07]
+    primary_test: "Cross-task transfer of dimensionless boundary quantities on frozen independent tests"

@@ -1,0 +1,263 @@
+# -*- coding: utf-8 -*-
+"""Generate the v1.2 master docs/configs/registries from the computed outputs (no new computation)."""
+from __future__ import annotations
+import csv, io, json, sys
+from pathlib import Path
+sys.stdout.reconfigure(encoding="utf-8")
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts/uer_v1_2"))
+from common import run_guard as rg
+WS = rg.WS
+DOC = ROOT / "docs/uer_v1_2"; CFG = ROOT / "configs/uer_v1_2"; REG = ROOT / "registry/uer_v1_2"
+for d in (DOC, CFG, REG): d.mkdir(parents=True, exist_ok=True)
+freeze = json.loads((ROOT / "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json").read_text(encoding="utf-8"))
+c02 = json.loads((ROOT / "outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.json").read_text(encoding="utf-8"))
+a06 = json.loads((ROOT / "outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.json").read_text(encoding="utf-8"))
+a05 = json.loads((ROOT / "outputs/uer_v1_2/audit/A05_LEAKAGE_AUDIT.json").read_text(encoding="utf-8"))
+_P = {(int(r["n"]), float(r["population_delta_R2"])): r for r in csv.DictReader(open(ROOT / "outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.csv", encoding="utf-8"))}
+def P(n, dr, key):
+    return float(_P[(n, dr)][key])
+wp = list(csv.DictReader(open(REG / "WP_REGISTER.csv", encoding="utf-8")))
+hyp = list(csv.DictReader(open(REG / "HYPOTHESIS_STATUS.csv", encoding="utf-8")))
+gates = list(csv.DictReader(open(REG / "GATE_STATUS.csv", encoding="utf-8")))
+NOW = rg.now_iso()
+S = {r["state"]: r for r in c02["states"]}
+
+# ---------------- configs ----------------
+(CFG / "endpoints.yaml").write_text("\n".join([
+ "# UER v1.2 endpoints (frozen 2026-12-26, before any confirmatory analysis)",
+ "version: 1", "primary_nonideality_endpoints:",
+ "  molar_linear_deviation: {formula: 'eps_meas - (phi_molar*eps_a + (1-phi_molar)*eps_b)', role: primary_historical}",
+ "  volume_fraction_linear_deviation: {formula: 'eps_meas - (phi_vol*eps_a + (1-phi_vol)*eps_b)', role: secondary}",
+ "  lichtenecker_deviation: {role: secondary}", "  looyenga_deviation: {role: secondary}",
+ "  relative_deviation: {role: secondary}", "  signed_mean_bias: {role: reported_only_never_sole_primary}",
+ "  mean_absolute_deviation: {role: primary_positive_control}", "  max_absolute_deviation: {role: secondary}",
+ "  integral_bias: {role: secondary}", "  rk_coefficients: {role: secondary}", "  curve_asymmetry: {role: secondary}",
+ "pair_level_target: 'mean(|dev|) over the pair points (dev_mean)'", "note: 'signed mean must never hide sign cancellation'"]), encoding="utf-8")
+(CFG / "splits.yaml").write_text("\n".join([
+ "# UER v1.2 split protocol (frozen)", "version: 1",
+ "historical_reproduction: {design06_main_folds: 5, grouping: 'pair-DOI graph components (RCI04)'}",
+ "diagnostic_only: [random_kfold, loo]", "confirmatory_grouped: [leave_one_solvent_out, leave_one_family_out, leave_one_document_out, leave_one_component_out, leave_pair_out]",
+ "extrapolation: [new_binary_component, temperature_interpolation, temperature_extrapolation, source_extrapolation]",
+ "rules: ['all preprocessing/scaling/imputation/model selection inside the training fold', 'same DOI never in train and test', 'shared-solvent leakage must be reported for every fold scheme', 'n=9 L1 pairs remain EXPLORATORY']"]), encoding="utf-8")
+(CFG / "qc.yaml").write_text("\n".join([
+ "# UER v1.2 QC rules", "version: 1",
+ "scf: {require_terminated_normally: true, report_imaginary_modes: true, scf_convergence_is_not_state_legality: true}",
+ "four_point_cycle: {closure_tolerance_eV: 1.0e-6}", "ndo: {trace_dD: 1.0, sum_occupation_tolerance: 0.02}",
+ "spin: {integral_target: 1.0, tolerance: 0.01}", "drho: {same_geometry_required: true, integral_target: 1.0, tolerance: 0.01}",
+ "md: {single_seed_block_se_is_not_population_uncertainty: true, report_between_seed_variance: true}",
+ "frozen_evidence: {overwrite_forbidden: true, v12_outputs_only: ['08_evidence/uer_v1_2', '07_runs/uer_v1_2', 'outputs/uer_v1_2', 'registry/uer_v1_2']}"]), encoding="utf-8")
+(CFG / "compute_budget.yaml").write_text("\n".join([
+ "# UER v1.2 compute budget: planning ceilings only, NOT a granted authorization", "version: 1", "new_core_hours_used_so_far: 0.0",
+ "batch1: {max_new_core_hours: 50, status: open_for_zero_compute_first}", "batch2: {cumulative_max_new_core_hours: 200, requires: 'batch1 proved information value'}",
+ "batch3: {cumulative_max_new_core_hours: 500, requires: 'explicit resource authorization; planning ceiling only'}",
+ "stop_rule: 'two consecutive batches of the same compute class without changing a key verdict or uncertainty => stop and reassess'",
+ "priority: {P0: 'reuse existing evidence / recovery', P1: 'L1 common sample expansion; DME/EC mechanism counterexamples; independent data and ML', P2: 'L2 many-body; MD convergence', P3: 'large high-level campaigns'}"]), encoding="utf-8")
+(CFG / "acquisition.yaml").write_text("\n".join([
+ "# UER v1.2 acquisition / decision config (skeleton; thresholds frozen with F04-F12)", "version: 1",
+ "actions: [RECOMMEND, REQUEST_CALCULATION, REQUEST_EXPERIMENT, ABSTAIN, UNRESOLVED]",
+ "gate6_default_candidates: {release_rate_min: 0.50, post_release_hit_rate_min: 0.90, false_release_upper_bound_95_one_sided_max: 0.10}",
+ "gate4_main_effect: {relative_MAE_or_RMSE_improvement_min: 0.10, ci95_excludes_zero: true, independent_source_or_component_extrapolation: true, single_component_removal_reversal_forbidden: true}",
+ "note: 'these are candidate thresholds for preregistration; none has been tested yet'"]), encoding="utf-8")
+(CFG / "model_registry.yaml").write_text("\n".join([
+ "# UER v1.2 model registry (planned classes; E01-E07)", "version: 1",
+ "classical_baselines: [molar_linear, volume_linear, lichtenecker, looyenga, clausius_mossotti, kirkwood_frohlich, craft_eps, rk1, rk2, rk3]",
+ "linear_sparse: [ols, ridge, elasticnet, pls, huber, bayesian_ridge, ard]", "kernel: [kernel_ridge, svr, gp, heteroscedastic_gp]",
+ "trees: [random_forest, extra_trees, gradient_boosting, hist_gradient_boosting, xgboost_if_available, lightgbm_if_available, catboost_if_available]",
+ "small_sample_physics: [gam, spline, low_order_interactions, hierarchical_bayes, mixed_effects, residual_learning, multi_task]",
+ "representations: [morgan, rdkit_descriptors, traceable_pretrained_embedding, pair_representation, small_mlp, gnn_if_data_allow]",
+ "status: 'planned; no model has been fitted in v1.2 yet'"]), encoding="utf-8")
+
+# ---------------- registries ----------------
+buf = io.StringIO(); w = csv.writer(buf, lineterminator="\n")
+w.writerow(["asset_id", "title", "path", "kind", "generated_by", "sha256", "new_core_hours", "status"])
+def reg(aid, title, rel, kind, gen, hours=0.0, status="produced"):
+    p = ROOT / rel
+    w.writerow([aid, title, rel, kind, gen, rg.sha256_file(p) if p.exists() else "", hours, status])
+reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
+reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
+reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
+reg("V12-BASELINE-DELTA-AUDIT", "A01 baseline delta audit md", "docs/uer_v1_2/audits/BASELINE_DELTA_AUDIT.md", "md", "a01_baseline_freeze.py")
+reg("V12-RECOVERY-ACCEPTANCE", "A02 RECOVERY acceptance RCI01-18", "registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv", "csv", "a02_a03_acceptance_traceability.py")
+reg("V12-QUESTION-TRACEABILITY", "A03 20-question traceability", "docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv", "csv", "a02_a03_acceptance_traceability.py")
+reg("V12-WP-REGISTER", "A07 80-WP register", "registry/uer_v1_2/WP_REGISTER.csv", "csv", "build_wp_register.py")
+reg("V12-WP-DEPENDENCIES", "A07 153-edge dependency DAG", "registry/uer_v1_2/WP_DEPENDENCIES.csv", "csv", "build_wp_register.py")
+reg("V12-HYPOTHESIS-STATUS", "A07 12 hypotheses", "registry/uer_v1_2/HYPOTHESIS_STATUS.csv", "csv", "build_wp_register.py")
+reg("V12-GATE-STATUS", "A07 gate status", "registry/uer_v1_2/GATE_STATUS.csv", "csv", "build_wp_register.py")
+reg("V12-LINEAGE-GRAPH", "A04 lineage graph", "outputs/uer_v1_2/audit/A04_LINEAGE_GRAPH.json", "json", "a04_a05_lineage_leakage.py")
+reg("V12-LEAKAGE-AUDIT", "A05 leakage audit", "outputs/uer_v1_2/audit/A05_LEAKAGE_AUDIT.json", "json", "a04_a05_lineage_leakage.py")
+reg("V12-LEAKAGE-AUDIT-CSV", "A05 leakage audit csv", "outputs/uer_v1_2/audit/A05_LEAKAGE_AUDIT.csv", "csv", "a04_a05_lineage_leakage.py")
+reg("V12-A06-POWER", "A06 power simulation", "outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.json", "json", "a06_power_simulation.py")
+reg("V12-A06-POWER-CSV", "A06 power simulation csv", "outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.csv", "csv", "a06_power_simulation.py")
+reg("V12-C02-FOUR-POINT-CYCLE", "C02 four-point cycle", "outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.json", "json", "c02_four_point_cycle.py")
+reg("V12-C02-FOUR-POINT-CYCLE-CSV", "C02 four-point cycle csv", "outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.csv", "csv", "c02_four_point_cycle.py")
+reg("V12-RUN-GUARD", "A08 run guard", "scripts/uer_v1_2/common/run_guard.py", "code", "hand-written")
+reg("V12-C01-STATE-TRANSITION-TABLE", "C01 state transition table (first version, 19 state pairs)", "outputs/uer_v1_2/q2/STATE_TRANSITION_TABLE.csv", "csv", "c01_state_table.py")
+(REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
+(REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
+ "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
+ "V12-RECOVERY-ACCEPTANCE,A02,registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv,RCI01-18 independent acceptance",
+ "V12-QUESTION-TRACEABILITY,A03,docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv,verbatim 20 questions mapping",
+ "V12-LINEAGE-GRAPH,A04,outputs/uer_v1_2/audit/A04_LINEAGE_GRAPH.json,asset and WP provenance graph",
+ "V12-LEAKAGE-AUDIT,A05,outputs/uer_v1_2/audit/A05_LEAKAGE_AUDIT.json,label leakage audit",
+ "V12-A06-POWER,A06,outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.json,power and design effect",
+ "V12-C02-FOUR-POINT-CYCLE,C02,outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.json,same-geometry four-point cycle", "V12-C01-STATE-TRANSITION-TABLE,C01,outputs/uer_v1_2/q2/STATE_TRANSITION_TABLE.csv,19 NDO-characterised state pairs (first version)"]) + "\n", encoding="utf-8")
+(REG / "COMPUTE_LEDGER.csv").write_text("date,job_id,kind,core_hours,new_in_v12,note\n2026-12-26,,zero_new_compute,0.0,true,all v1.2 outputs of this commit used existing evidence only\n", encoding="utf-8")
+(REG / "CORRIGENDA.csv").write_text("id,date,target,correction,reason\n", encoding="utf-8")
+(REG / "BLOCKERS.csv").write_text("id,date,blocker,affected_wps,status,workaround\nB001,2026-12-26,No new external dataset retrieved yet (G01 source search started),G01;G02;G03,OPEN,proceed with zero-compute WPs\nB002,2026-12-26,wB97X NDO missing for DME CN=2 and n=1,C05;C14,OPEN,requires new HPC compute (not authorized yet)\nB003,2026-12-26,No wet-lab experiment,G03,OPEN,mark NOT_TESTED\n", encoding="utf-8")
+
+# ---------------- docs ----------------
+(DOC / "00_MASTER_PLAN.md").write_text("\n".join([
+ "# UER v1.2 — BOUNDARY：00 MASTER PLAN", "",
+ f"生成时间：{NOW}；分支 `research/uer-v1.2-boundary`；worktree `05_code/uer-v1.2-boundary`；基于 `research/uer-v1.0` @ `{freeze['v11']['head_short']}`。", "",
+ "## 1. 最高级科学问题（Q1–Q5）", "",
+ "- **Q1**：孤立分子的电子结构信息在什么条件下足以支持分子性质估计、排序与筛选？",
+ "- **Q2**：改变溶剂环境、配位状态、构象和电子态时，哪些孤立分子规律仍然成立？哪些失效？失效的物理起源是什么？",
+ "- **Q3**：单分子信息在什么条件下足以描述宏观液相性质？何时必须增加二体、多体和集体关联信息？",
+ "- **Q4**：物理信息进入机器学习模型之后，是否提供独立、稳定、可迁移、具有成本价值的信息增益？这种增益的条件能否预先判断？",
+ "- **Q5**：为了获得满足指定可靠性的材料设计决定，至少需要多少计算和实验信息？何时应当推荐、补算、补测或拒绝推荐？", "",
+ "原始 20 个问题逐字保留在 `docs/CFM_ORIGINAL_20_QUESTIONS.md`（RCI08 恢复），映射见 `docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv`。", "",
+ "## 2. 两个独立维度", "",
+ "- 物理信息层级：L0 单分子 / L1 二体 / L2 三体及以上局域多体 / L3 液相集体结构与动力学 / L4 实验约束（沿用历史定义，不静默修改 L0a/L0b/L0c）。",
+ "- 证据等级：E0 恒等式或构造 / E1 单体系计算 / E2 多体系内部复现 / E3 严格分组外推 / E4 冻结后独立外部验证 / E5 前瞻实验验证。**计算层级更高不等于证据更强。**",
+ "- 七种论断严格区分：A 相关性 / B 可预测性 / C 条件性增益 / D 可迁移性 / E 任务充分性 / F 决策可靠性 / G 机制辨识性 / H 因果解释；不得由前一项自动推出后一项。", "",
+ "## 3. 任务与风险定义", "",
+ "- 任务 T = {chemical_domain, observable, state_definition, temperature, composition, reference, tolerance, decision_rule, risk_limit, cost_budget}；信息集合 I。",
+ "- 预测风险 R_T(I) = E[L(Y, f_I(X_I))]；新增信息价值 ΔR_T(I→J) = R_T(I) − R_T(J)。",
+ "- 信息充分性：在明确适用域与统计假设下，任务风险的有效上界不超过预注册容差，且覆盖率达到最低要求。",
+ "- 成本约束下的最小充分集合 I*_T = argmin C(I) s.t. UCB[R_T(I)] ≤ τ_T，Coverage(I) ≥ κ_T；**不假设唯一，也不假设最优层级随层数单调增加**。",
+ "- 有限模型的预测误差不等于物理信息的不可约误差；Ridge R²=0.532 只是特定模型与拆分的结果，不能宣称 L0 的理论上限是 53%。", "",
+ "## 4. 80 个工作包（依赖图无环，153 条硬依赖边）", "",
+ "| 组 | 范围 | WP 数 | 科学问题 |", "|---|---|---|---|",
+ "| A | A01–A08 | 8 | 基础审计与统计设计（INFRA） |", "| B | B01–B08 | 8 | Q1 单分子信息边界 |",
+ "| C | C01–C14 | 14 | Q2 环境、还原与电子态机制 |", "| D | D01–D16 | 16 | Q3 二体、多体与液相物性 |",
+ "| E | E01–E14 | 14 | Q4 机器学习与信息增益 |", "| F | F01–F12 | 12 | Q5 决策与最小信息 |", "| G | G01–G08 | 8 | 整合、外部验证与论文 |", "",
+ "寄存器：`registry/uer_v1_2/WP_REGISTER.csv`、`WP_DEPENDENCIES.csv`（Kahn 拓扑排序验证 80/80 无环）。", "",
+ "## 5. 冻结的 12 个核心假说", "",
+ "H1201–H1212 见 `docs/uer_v1_2/03_HYPOTHESIS_REGISTER.md` 与 `registry/uer_v1_2/HYPOTHESIS_STATUS.csv`；当前全部为 **PROPOSED**（预注册阈值在 A07 冻结，冻结后不得按结果修改主判据）。", "",
+ "## 6. 阶段验收门 GATE-0..GATE-9", "",
+ "见 `registry/uer_v1_2/GATE_STATUS.csv`；当前 GATE-0 = PARTIAL，其余 NOT_TESTED。严禁把不可估兑换为 PASS。", "",
+ "## 7. 资源原则", "",
+ "- v1.2 迄今新增 core-h = **0**；50 / 200 / 500 core-h 是规划上限，不是授权。", "- 连续两批同类计算未改变关键判定或不确定性 → 停止扩展并重新评估价值。", "- 不把整个阶段变成无限 EA 扩展；C 组设停止规则。", ""]), encoding="utf-8")
+
+(DOC / "03_HYPOTHESIS_REGISTER.md").write_text("\n".join([
+ "# UER v1.2 — 03 HYPOTHESIS REGISTER（12 条候选假说）", "", f"生成时间：{NOW}；来源 `registry/uer_v1_2/HYPOTHESIS_STATUS.csv`。", "",
+ "| ID | 假说 | 状态 | 相关 WP | 主检验 |", "|---|---|---|---|---|"] + [f"| {h['hypothesis_id']} | {h['short_name']} | {h['status']} | {h['work_packages']} | {h['primary_test']} |" for h in hyp] + ["",
+ "说明：状态 `PROPOSED` = 候选假说，尚未检验；`SUPPORTED` / `CONDITIONALLY_SUPPORTED` / `NOT_SUPPORTED` / `NOT_IDENTIFIABLE` 只在预注册主检验完成后填写。允许 H1212 被否定。", ""]), encoding="utf-8")
+
+# preregistration (A07) — draft frozen 2026-12-26 with power-informed MDE
+(DOC / "04_PREREGISTRATION.md").write_text("\n".join([
+ "# UER v1.2 — 04 PREREGISTRATION（A07 预注册草案，冻结于首个确认性分析之前）", "", f"生成时间：{NOW}；冻结对象：主检验、主终点、主模型、拆分、效应方向、最小有意义效应、停止条件、多重检验。", "",
+ "## 1. 全局规则", "",
+ "1. 本文件与 `configs/uer_v1_2/*.yaml`、`registry/uer_v1_2/HYPOTHESIS_STATUS.csv` 一起冻结；冻结后的任何修改必须走 `registry/uer_v1_2/CORRIGENDA.csv` 并注明是否在揭盲前。",
+ "2. 历史 n=9 L1 结果（ΔR² +0.4852）为 **EXPLORATORY**，不得作为确认性证据；v1.2 的确认性检验只能在新增/独立数据或严格分组协议上做。",
+ "3. 多重检验：12 条假说主检验用 Holm–Bonferroni（FWER 0.05）；探索性候选用 Benjamini–Hochberg FDR 0.10 并明确标注未校正。",
+ "4. 统计推断与数据结构相容：DOI/溶剂/家族簇存在时用簇 bootstrap 或置换；小簇数（<10）不得用普通行 bootstrap 伪造窄区间。",
+ "5. 任何不可估（NOT_ESTIMABLE / NOT_IDENTIFIABLE / BLOCKED_INPUT）都不得兑换为 PASS。", "",
+ "## 2. 主检验（逐假说）", "",
+ "| 假说 | 主终点 | 主模型/规则 | 主拆分 | 效应方向 | 最小有意义效应 | 失败判据 |", "|---|---|---|---|---|---|---|",
+ "| H1201 | 性质/家族分层的 Spearman、top-k、MAE | 预注册的单一可解释代理（GFN2/B3LYP 对 r2SCAN-3c 参照） | 留一家族（LOFO）与随机拆分分别报告 | 廉价方法排序充分但绝对误差不足 | 排序充分：Spearman ≥0.8 且 top-k overlap ≥0.8；绝对充分：MAE ≤ 任务容差 | 若 LOFO 下排序也失效，则 H1201 的“排序充分”被否定 |",
+ "| H1202 | 响应误差 vs 静态相关；响应残差的可预测性 | 响应 = EA_vert/EA_ad/溶剂化位移；预测器 = 响应信噪比、残差方差、协方差 | 留一家族/来源 | 静态相关高但响应可迁移性差 | 响应预测 R² 比静态低 ≥0.2，且设计时量可预测失败（AUC ≥0.7） | 若响应与静态同样可迁移，则否定 |",
+ "| H1203 | 主导附着 NDO 的 Li Löwdin 权重 + 实空间 VorLi | 预先指定的“中心”判据：Li Löwdin ≥0.75 且为最大单一原子 = Li 中心；<0.25 = 配体中心；其间 = MIXED | 每态一个构象，跨方法（r2SCAN / wB97X）与跨构象 | 同组成不同构象可有不同电子中心 | Li 权重差 ≥0.5（如 EC2 trans 0.9465 vs relaxed 0.0459） | 若同组成各构象中心一致，则否定 |",
+ "| H1204 | 四点循环 EA_vert, EA_ad, λ0, λ+；沿路径 Li 权重与自旋 | 四点恒等式 + 弛豫方向比较（DME vs EC2） | 态内（同组成）比较，不做跨态统计推断 | DME 弛豫使 Li 定域增强；EC2-trans 弛豫使 Li 定域崩塌 | 方向相反且幅度 ≥0.1（Li Löwdin 权重） | 若仅见连续变化或可由单一 SCF 根/basis 伪影解释，则降级 |",
+ "| H1205 | 分组外推误差 vs 设计时可见描述符 | 分位数回归 / 风险控制选择性预测 | LOSO、LOFO、LODO | 弱非理想体系 L0 条件充分；强关联失败可预警 | 预警 AUC ≥0.7 且放行后风险下降 | 若设计时信息无预警力，则否定 |",
+ "| H1206 | 配对 OOF 误差差 ΔMAE/ΔRMSE（L0 vs L0+L1） | 预注册主模型（Ridge 或内层选择规则） | 共同样本、LOSO/LOFO/LODO、remove-formamide/water/dominant-solvent | L1 交换能提供独立增益 | 相对 MAE 或 RMSE 改善 ≥10%，95% 区间排除 0，独立来源或组分外推成立，且去掉任一关键单一组分不出现决定性反转（GATE-4） | 若改善 <10% 或去掉 formamide 反转或区间含 0 → 不支持/不可辨识 |",
+ "| H1207 | 多体截断误差 vs 容差；L2 增量 | 严格多体展开，冻结片段几何 | 小规模体系集合 | 仅当二体误差 > 容差且 L2 跨体系独立增益时 L2 有价值 | 二体误差 > 任务容差且 L2 改善 ≥10% | 若 L2 增益不独立于 L0+L1，则否定必要性 |",
+ "| H1208 | Var(M) self/cross 分解闭合；g_K；种子间方差 | 多独立种子、块长度敏感性 | 每体系多种子 | 取向关联解释部分 L0/L1 失败；区分采样/力场/机制 | 分解闭合误差 <1e-6；种子间方差可量化 | 若单种子块 SE 主导或分解不闭合，则不可辨识 |",
+ "| H1209 | 分块消融在模型族间的增益一致性 | Ridge/ElasticNet/RF/ExtraTrees/GP 等 | 同分母面板、嵌套 CV | 同一信息块增益跨模型不稳定 | 跨模型增益符号一致率与幅度范围 | 若增益仅在一个模型出现，则 H1209 支持而“稳定增益”被否定 |",
+ "| H1210 | 每 core-h 风险下降 vs 每实验点风险下降 | 风险差 / 成本；实验价格用情景分析 | 同任务同风险同覆盖 | 一个高质量混合物测量点可优于提高单分子层级 | 情景临界价格比 | 若无真实价格，仅报告临界比，不声称成本节省 |",
+ "| H1211 | 风险–覆盖率曲线：放行率、放行后命中率、错误放行率 | 预注册风险模型（conformal / 分位数） | 全部任务，含弃权 | 设计时信息可识别部分应补算/补测/弃权任务 | GATE-6 候选：放行率 ≥50%、放行后命中率 ≥90%、错误放行单侧 95% 上界 ≤10% | 零放行不得记为零风险成功 |",
+ "| H1212 | 跨任务无量纲边界量（误差/容差、增益/成本、损失/预算）的迁移 | 统一框架 + 冻结独立检验 | 留一任务/留一体系 | 可迁移的定量判据存在 | 预注册的独立检验通过 | 允许被否定；若失败给出边界与反例 |", "",
+ "## 3. 统计功效约束（来自 A06 模拟，冻结最小有意义效应）", "",
+ "| n | 零假设 95% 临界 ΔR²_LOO | 功效@ΔR²=0.10 | 功效@0.30 | 功效@0.50 |", "|---|---|---|---|---|",
+ f"| 9（历史 L1 面板） | +{P(9,0.0,'null_95pct_critical'):.4f} | {P(9,0.10,'power_alpha_0.05_one_sided'):.3f} | {P(9,0.30,'power_alpha_0.05_one_sided'):.3f} | {P(9,0.50,'power_alpha_0.05_one_sided'):.3f} |",
+ f"| 20 | +{P(20,0.0,'null_95pct_critical'):.4f} | {P(20,0.10,'power_alpha_0.05_one_sided'):.3f} | {P(20,0.30,'power_alpha_0.05_one_sided'):.3f} | {P(20,0.50,'power_alpha_0.05_one_sided'):.3f} |",
+ f"| 30（D03 下限） | +{P(30,0.0,'null_95pct_critical'):.4f} | {P(30,0.10,'power_alpha_0.05_one_sided'):.3f} | {P(30,0.30,'power_alpha_0.05_one_sided'):.3f} | {P(30,0.50,'power_alpha_0.05_one_sided'):.3f} |",
+ f"| 50（D03 上限） | +{P(50,0.0,'null_95pct_critical'):.4f} | {P(50,0.10,'power_alpha_0.05_one_sided'):.3f} | {P(50,0.30,'power_alpha_0.05_one_sided'):.3f} | {P(50,0.50,'power_alpha_0.05_one_sided'):.3f} |", "",
+ "- 结论：n=9 的面板对 GATE-4 级别（ΔR²≈0.10–0.30）的功效只有 0.12–0.26，**不能**用于确认性检验；D03 的 30–50 对目标是继续 L1 确认的最低合理规模。",
+ "- design06 面板 119 对分属 36 个 DOI 图连通分量（平均簇 3.3）；ICC 0.05/0.1/0.2/0.3 时有效样本 n_eff ≈ 106.7/96.7/81.4/70.3。", "",
+ "## 4. 停止条件", "",
+ "- 某计算类连续两批未改变关键判定或不确定性 → 停止扩展。", "- C 组：单条优化路线连续失败 ≥2 次不得无限重复；无频率验证极小只能作为几何约束对照。", "- 零新增算力即可回答的 WP 不得申请 HPC。", ""]), encoding="utf-8")
+
+(DOC / "05_STATISTICAL_ANALYSIS_PLAN.md").write_text("\n".join([
+ "# UER v1.2 — 05 STATISTICAL ANALYSIS PLAN", "", f"生成时间：{NOW}。", "",
+ "## 1. 模型比较原则", "", "- 主分析固定一个可解释模型（Ridge 或预注册的内层选择规则）；所有预处理、插补、模型选择、特征选择与校准都在训练折内完成。",
+ "- 报告：MAE、RMSE、R²、Spearman、Kendall、配对差、簇置信区间、最差家族表现、失败率、覆盖率、成本。",
+ "- 同一信息块在不同模型族（线性/稀疏/核/树/小样本物理模型）中的增益必须分别报告；禁止只跑一个 Ridge 就宣布某层物理信息无效。", "",
+ "## 2. 拆分与泄漏", "", "- 随机拆分只作诊断；LOO 只作历史复现；确认性结论用 LOSO/LOFO/LODO/leave-pair-out/leave-component-out 或独立来源。",
+ "- A05 已确认：design06 的 5 个 DOI 图分量折之间有 37 个溶剂跨折出现（共享溶剂泄漏未被折定义排除）；119 对只有约 81–97 个有效独立样本。因此 RCI10/RCI11 只能 EXPLORATORY。", "",
+ "## 3. 功效（A06）", "",
+ f"见 `outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.csv`；n=9 的功效 {P(9,0.10,'power_alpha_0.05_one_sided'):.3f}–{P(9,0.50,'power_alpha_0.05_one_sided'):.3f}（ΔR² 0.10–0.50），n=30 为 {P(30,0.10,'power_alpha_0.05_one_sided'):.3f}–{P(30,0.50,'power_alpha_0.05_one_sided'):.3f}，n=50 为 {P(50,0.10,'power_alpha_0.05_one_sided'):.3f}–{P(50,0.50,'power_alpha_0.05_one_sided'):.3f}。", "",
+ "## 4. 多重检验", "", "- 12 条主假说：Holm–Bonferroni FWER 0.05；探索性：BH FDR 0.10 并标注未校正。", ""]), encoding="utf-8")
+
+(DOC / "06_RESOURCE_BUDGET.md").write_text("\n".join([
+ "# UER v1.2 — 06 RESOURCE BUDGET", "", f"生成时间：{NOW}。", "",
+ "## 1. 现状", "", f"- v1.1 累计台账：{freeze['cost_baseline']['total_core_hours']:.2f} core-h / {freeze['cost_baseline']['jobs']} 条作业；HPC 队列 `{freeze['cost_baseline']['hpc_queue']}`。",
+ "- **v1.2 迄今新增 core-h = 0.0**（全部为首批零新增量化分析）。", "",
+ "## 2. 规划上限（不是已获批授权）", "", "| 批次 | 累计新增上限 | 说明 |", "|---|---|---|",
+ "| 第一批 | ≤50 core-h | 基准、二体采样成本、少量关键电子态对照、算法验证 |", "| 第二批 | ≤200 core-h | 仅对第一批证明具有信息价值的路线扩展 |",
+ "| 第三批 | ≤500 core-h | 规划上限；仅在明确资源授权支持时使用 |", "",
+ "## 3. 优先级与停止规则", "", "- P0 已有证据重算与恢复 → P1 L1 共同样本扩展、DME/EC 机制关键反例、独立数据与 ML → P2 L2 多体、MD 收敛 → P3 大规模高层级。",
+ "- 每批前给出：预计 core-h、墙钟、可区分的竞争假说、已有数据能否替代、失败风险、停止标准、结果对决策的影响。",
+ "- 连续两批同类计算未改变关键判定或不确定性 → 停止扩展并重新评估价值。", ""]), encoding="utf-8")
+
+(DOC / "09_NEGATIVE_RESULTS.md").write_text("\n".join([
+ "# UER v1.2 — 09 NEGATIVE RESULTS / LIMITATIONS（滚动记录）", "", f"生成时间：{NOW}。", "",
+ "1. **DME n=2 CN=4 垂直附着在 wB97X 层级略为不束缚**：wB97X 阳离子几何上中性自由基单点比阳离子高 +0.0408 eV（EA_vert = −0.0408 eV）。正的表观绝热 EA（+0.6015 eV 电子能）几乎全部来自中性重组能 λ0 = +0.6423 eV。有限基组正 EA 不能单独认证物理束缚（→ C06）。",
+ "2. **cis 阳离子没有频率验证极小**：三个驻点虚频 −8.95/−31.81/−10.51 cm⁻¹ 均 H 主导，能量差 ≤2.2e−6 Eh；TightOpt+DefGrid3 尝试 61 步未收敛（取消）。cis 的 EA/λ 数值只能标注为“平坦鞍区驻点值”。",
+ "3. **弛豫方向不可推广**：DME CN=4（r2SCAN +0.1655；wB97X +0.3402）与 CN=3（r2SCAN +0.0645；wB97X +0.0393）弛豫使 Li 定域增强；EC2-trans 弛豫使 Li 定域崩塌（r2SCAN 0.8342→0.0366；wB97X 0.9465→0.0459）；EC2-cis 保持 Li 中心（0.9044→0.9444；0.9517→0.9711）。不存在单一“弛豫使电子更集中 Li”的普适规律。",
+ f"4. **n=9 L1 面板的功效不足且对单组分敏感**：A06 模拟 n=9 对 ΔR²=0.10 的功效仅 {P(9,0.10,'power_alpha_0.05_one_sided'):.3f}；去掉 formamide 后 LOO ΔR² 反转至约 −0.192。n=9 结果保持 EXPLORATORY，不能作为确认性证据。",
+ "5. **design06 的折未排除共享溶剂泄漏**：37 个溶剂跨多个图分量折出现；119 对的有效独立样本在 ICC 0.1–0.2 时仅约 81–97。",
+ "6. **RCI17 五种子 100 ps DMSO 介电常数 NOT_CONVERGED**（ε = 32.284 ± 8.9011）；单种子块 SE 不能当作总体不确定度。",
+ "7. **RCI16 85% 电荷纯 DMC 三 seed 输运离散大**：D(Li) 2.50e−10 ± 1.32e−10（53%），σ_NE 16.44 ± 3.69 mS/cm（22.5%），t+ 0.512 ± 0.194；两 seed 时的“稳定”是巧合。Nernst–Einstein 估算 ≠ 真实含离子相关电导。",
+ ""]), encoding="utf-8")
+
+(DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
+ "# UER v1.2 — 07 DATA PROVENANCE（首批）", "", f"生成时间：{NOW}。", "",
+ "- 资产/来源图：`outputs/uer_v1_2/audit/A04_LINEAGE_GRAPH.json`（314 资产节点、34 WP 节点、435 边；全部 314 个资产 canonical_path 在工作区存在）。",
+ "- 冻结证据清单：`outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json`（242 个文件逐个 sha256，清单摘要 `" + freeze["counts_at_freeze"]["evidence_manifest_sha256"][:16] + "…`）。",
+ "- 关键数据源：design06 混合物面板（124 对 / 37 DOI / 36 图分量）；BR02 独立数据集（33 ε 点 / 11 V^E 点）；n=9 L1 表；v1.1 量子化学与 MD 证据 JSON。",
+ "- 泄漏审计：`outputs/uer_v1_2/audit/A05_LEAKAGE_AUDIT.json`（14 项；10 PASS、2 RISK、1 OPEN、1 NOT_APPLICABLE）。",
+ "- 外部数据检索（G01）：IN PROGRESS —— 尚未检索/冻结任何新的外部数据集；下一轮执行。", ""]), encoding="utf-8")
+
+(DOC / "08_METHODS.md").write_text("\n".join([
+ "# UER v1.2 — 08 METHODS（首批）", "", f"生成时间：{NOW}。", "",
+ "## 1. 四点能量循环（C02）", "", "EA_vert = E+(Rc) − E0(Rc)；EA_ad = E+(Rc) − E0(Rr)；λ0 = E0(Rc) − E0(Rr)；λ+ = E+(Rr) − E+(Rc)；闭合恒等式 EA_ad = EA_vert + λ0 = (E+(Rr) − E0(Rr)) − λ+。",
+ "所有能量取自 v1.1 已入账的 wB97X-D4/def2-TZVP/SMD 单点（RCI15 NDO 扩展 5–8 的 AO 密度单点作业），零新增算力；转换常数 27.211386245988 eV/Eh。", "",
+ "## 2. 功效模拟（A06）", "", "L0 = 2 个预测子；z 与 x1 相关 0.3；y = 0.5x1 − 0.3x2 + γz + N(0,1)；OLS；统计量 ΔR²_LOO = R²_LOO(L0+z) − R²_LOO(L0)；每个设置 1500 次重复；零假设 95% 分位为临界值；种子 2026122601。设计效应 n_eff = n / (1 + (m−1)ρ)，m = 119/36。", "",
+ "## 3. 运行防护（A08）", "", "`scripts/uer_v1_2/common/run_guard.py`：run_id、sha256、原子写、默认拒绝覆盖、拒绝写入冻结 v1.1 证据目录、环境清单。", ""]), encoding="utf-8")
+
+(DOC / "13_REPRODUCIBILITY.md").write_text("\n".join([
+ "# UER v1.2 — 13 REPRODUCIBILITY", "", f"生成时间：{NOW}。", "",
+ "```bash", "PY='E:/Claude Code/electrolyte-solvent-workspace/99_local/environments/unified/Scripts/python.exe'", "cd 'E:/Claude Code/electrolyte-solvent-workspace/05_code/uer-v1.2-boundary'",
+ "$PY -X utf8 scripts/uer_v1_2/audit/build_wp_register.py", "$PY -X utf8 scripts/uer_v1_2/audit/a01_baseline_freeze.py", "$PY -X utf8 scripts/uer_v1_2/audit/a02_a03_acceptance_traceability.py",
+ "$PY -X utf8 scripts/uer_v1_2/audit/a04_a05_lineage_leakage.py", "$PY -X utf8 scripts/uer_v1_2/statistics/a06_power_simulation.py", "$PY -X utf8 scripts/uer_v1_2/quantum/c01_state_table.py", "$PY -X utf8 scripts/uer_v1_2/quantum/c02_four_point_cycle.py",
+ "$PY -X utf8 scripts/uer_v1_2/reporting/build_v12_docs.py", "$PY -X utf8 -m pytest tests/uer_v1_2 -q -p no:cacheprovider", "```", "",
+ "所有 v1.2 输出位于 `outputs/uer_v1_2/`、`registry/uer_v1_2/`、`docs/uer_v1_2/`；历史 v1.1 证据只读。", ""]), encoding="utf-8")
+
+(DOC / "15_NEXT_RESEARCH.md").write_text("\n".join([
+ "# UER v1.2 — 15 NEXT RESEARCH（下一批可执行步骤）", "", f"生成时间：{NOW}。", "",
+ "## 已完成（首批，零新增算力）", "", "- A01 版本冻结 + BASELINE_DELTA_AUDIT；A02 RECOVERY_ACCEPTANCE（18 行）；A03 20 问逐字映射；A04 来源图（314 资产 / 435 边）；A05 泄漏审计（14 项，2 个确认风险）；A06 功效模拟；A08 run_guard；C01 状态表首版（19 个 NDO 态对）；C02 四点循环（4 个 wB97X 态，闭合 <1e-9 eV）。", "",
+ "## 下一批（仍以零新增算力为主）", "",
+ "1. **B01–B04**：从 v1.1 证据中整理方法对齐子集（GFN2 / B3LYP / r2SCAN-3c / wB97X-D4 的 EA、偶极、极化率、gap、IP 等），计算 Spearman/Kendall/top-k/最坏 regret 与绝对误差；B04 区分均值平移与斜率/家族偏差。",
+ "2. **C03/C04**：整合 DME/EC2 的自旋、Δρ、NDO、Hirshfeld、Mulliken、Löwdin、rms、IPR、SOMO 到 ELECTRON_LOCALIZATION_ATLAS.csv；整理 cis/trans 几何与相对能量。",
+ "3. **D01–D03**：读取 design06 面板与 BR02，生成 124 对主表与非理想性终点；按 D03 分层候选池 + 预算/功效模拟给出采样清单（不提交 HPC）。",
+ "4. **E01–E03**：实现统一模型接口与经典基线（摩尔/体积线性、Lichtenecker、Looyenga、RK1–3），在冻结拆分上复现 RCI10 的 EXPLORATORY 结果作为诊断基线。",
+ "5. **F01–F03**：恢复 DESIGN08 理论资产并独立复核数学边界；构造不可辨识性反例。",
+ "6. **G01**：实际检索公开外部数据（NIST ThermoML、开放补充材料、Zenodo/Figshare/Dryad 等），登记 DOI/表号/温度/单位/方法；不得把仅 DOI 未见当作独立。",
+ "", "## 需要新算力（未授权前不做）", "", "- C05 剩余：wB97X NDO for DME CN=2 与 n=1（估计每个态 4 个 SP ≈ 1–2 core-h 量级，待预算批准）；C06 弥散基组与电子束缚审计；C07/C08/C09 状态竞争与弛豫路径。", ""]), encoding="utf-8")
+
+# ---------------- v1.2 state ----------------
+state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
+         "worktree": "05_code/uer-v1.2-boundary", "based_on_v11_head": freeze["v11"]["head"], "v11_head_short": freeze["v11"]["head_short"],
+         "wp_counts": {"total": len(wp), "DONE": sum(1 for x in wp if x["status"] == "DONE"), "IN_PROGRESS": sum(1 for x in wp if x["status"] == "IN_PROGRESS"), "NOT_STARTED": sum(1 for x in wp if x["status"] == "NOT_STARTED"), "PARTIAL": sum(1 for x in wp if x["status"] == "PARTIAL")},
+         "done_wps": [x["wp_id"] for x in wp if x["status"] == "DONE"], "in_progress_wps": [x["wp_id"] for x in wp if x["status"] == "IN_PROGRESS"],
+         "hypotheses": {h["hypothesis_id"]: h["status"] for h in hyp}, "gates": {g["gate_id"]: g["status"] for g in gates},
+         "new_core_hours": 0.0, "v11_ledger_total_core_hours": freeze["cost_baseline"]["total_core_hours"], "v11_ledger_jobs": freeze["cost_baseline"]["jobs"],
+         "first_batch_results": {"C02_four_point_cycle_eV": {k: {"EA_vert": v["EA_vert_eV"], "EA_ad": v["EA_ad_eV"], "lambda0": v["lambda0_eV"], "lambda_plus": v["lambda_plus_eV"], "closure_residual": v["closure_residual1_eV"]} for k, v in S.items()},
+                                 "A06_power_n9_deltaR2_0.10": P(9,0.10,'power_alpha_0.05_one_sided'), "A06_power_n30_deltaR2_0.10": P(30,0.10,'power_alpha_0.05_one_sided'), "A06_power_n50_deltaR2_0.10": P(50,0.10,'power_alpha_0.05_one_sided'),
+                                 "A05_leakage": {"solvents_in_multiple_folds": 37, "effective_n_icc_0.1": 96.7, "effective_n_icc_0.2": 81.4}},
+         "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
+                                       "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
+rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)
+print("docs/configs/registries written; state:", state["wp_counts"])

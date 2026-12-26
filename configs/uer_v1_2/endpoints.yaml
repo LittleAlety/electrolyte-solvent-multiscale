@@ -1,0 +1,16 @@
+# UER v1.2 endpoints (frozen 2026-12-26, before any confirmatory analysis)
+version: 1
+primary_nonideality_endpoints:
+  molar_linear_deviation: {formula: 'eps_meas - (phi_molar*eps_a + (1-phi_molar)*eps_b)', role: primary_historical}
+  volume_fraction_linear_deviation: {formula: 'eps_meas - (phi_vol*eps_a + (1-phi_vol)*eps_b)', role: secondary}
+  lichtenecker_deviation: {role: secondary}
+  looyenga_deviation: {role: secondary}
+  relative_deviation: {role: secondary}
+  signed_mean_bias: {role: reported_only_never_sole_primary}
+  mean_absolute_deviation: {role: primary_positive_control}
+  max_absolute_deviation: {role: secondary}
+  integral_bias: {role: secondary}
+  rk_coefficients: {role: secondary}
+  curve_asymmetry: {role: secondary}
+pair_level_target: 'mean(|dev|) over the pair points (dev_mean)'
+note: 'signed mean must never hide sign cancellation'

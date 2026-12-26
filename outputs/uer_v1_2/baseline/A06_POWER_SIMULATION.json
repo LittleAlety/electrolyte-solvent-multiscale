@@ -1,0 +1,74 @@
+{
+  "schema": "uer.v1_2.a06_power/1.0",
+  "generated_at": "2026-12-26T13:10:37+08:00",
+  "summary": {
+    "seed": 2026122601,
+    "n_reps_per_setting": 1500,
+    "design": "L0 = 2 predictors; z correlated 0.3 with x1; y = 0.5 x1 - 0.3 x2 + gamma z + N(0,1); OLS; delta R2_LOO",
+    "by_n": {
+      "9": {
+        "null_mean": -0.4777,
+        "null_sd": 0.8921,
+        "critical_95pct": 0.5825,
+        "power_at_delta_0.10": 0.119
+      },
+      "20": {
+        "null_mean": -0.0649,
+        "null_sd": 0.1093,
+        "critical_95pct": 0.1286,
+        "power_at_delta_0.10": 0.262
+      },
+      "30": {
+        "null_mean": -0.0359,
+        "null_sd": 0.058,
+        "critical_95pct": 0.0696,
+        "power_at_delta_0.10": 0.415
+      },
+      "50": {
+        "null_mean": -0.0177,
+        "null_sd": 0.0291,
+        "critical_95pct": 0.038,
+        "power_at_delta_0.10": 0.67
+      }
+    }
+  },
+  "design_effect_design06_119pairs_36components": {
+    "pairs": 119,
+    "components": 36,
+    "mean_cluster_size": 3.31,
+    "values": {
+      "0.0": {
+        "design_effect": 1.0,
+        "n_effective": 119.0
+      },
+      "0.05": {
+        "design_effect": 1.115,
+        "n_effective": 106.7
+      },
+      "0.1": {
+        "design_effect": 1.231,
+        "n_effective": 96.7
+      },
+      "0.2": {
+        "design_effect": 1.461,
+        "n_effective": 81.4
+      },
+      "0.3": {
+        "design_effect": 1.692,
+        "n_effective": 70.3
+      },
+      "0.5": {
+        "design_effect": 2.153,
+        "n_effective": 55.3
+      }
+    },
+    "note": "ICC values are illustrative scenarios, not estimated from the design06 outcomes; cluster structure itself is from RCI04/RCI09 evidence."
+  },
+  "interpretation": [
+    "n=9 (historical L1 panel) has low power: the null 95% critical delta R2_LOO is large and only very large population increments reach 80% power; a single influential point (formamide) can move delta R2 by ~0.68 (observed -0.192 vs +0.4852).",
+    "n=30-50 gives materially better power for moderate increments; this is why D03 targets 30-50 L1 pairs before any confirmatory claim.",
+    "The design06 panel (119 pairs in 36 DOI-linked components) is not 119 independent samples; effective n at plausible ICC 0.1-0.2 is about 85-100.",
+    "These are planning simulations (synthetic Gaussian designs), not evidence about real solvents; they only size the next sampling step."
+  ],
+  "new_core_hours": 0.0
+}

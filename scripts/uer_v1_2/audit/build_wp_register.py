@@ -1,0 +1,192 @@
+# -*- coding: utf-8 -*-
+"""A01/A07 infrastructure: build the 80-WP register, dependency graph, hypothesis register and gate status for UER v1.2.
+
+Outputs (all under the v1.2 worktree):
+  registry/uer_v1_2/WP_REGISTER.csv, WP_DEPENDENCIES.csv, HYPOTHESIS_STATUS.csv, GATE_STATUS.csv
+  configs/uer_v1_2/hypotheses.yaml (minimal, machine-readable preregistration skeleton)
+"""
+from __future__ import annotations
+import csv, io, sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+ROOT = Path(__file__).resolve().parents[3]
+REG = ROOT / "registry/uer_v1_2"
+CFG = ROOT / "configs/uer_v1_2"
+REG.mkdir(parents=True, exist_ok=True)
+CFG.mkdir(parents=True, exist_ok=True)
+
+# (wp_id, title, deps, cost_class, status, short_note)
+# cost_class: zero_new_compute | small_compute (<= 10 core-h) | medium_compute (<= 50) | large_compute (>50, needs gate)
+W = [
+ ("A01", "Version freeze: HEAD/parent/branch/evidence hashes/env/seeds/cost baseline", [], "zero_new_compute", "DONE", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json + docs/uer_v1_2/01_BASELINE_AUDIT.md + BASELINE_DELTA_AUDIT.md"),
+ ("A02", "Independent RECOVERY acceptance of RCI01-RCI18 (EXECUTED/SUPPORTED/... per task)", ["A01"], "zero_new_compute", "DONE", "registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv"),
+ ("A03", "Original 20-question verbatim mapping Q1-Q5 x 20 questions x evidence x hypotheses x WPs", ["A01"], "zero_new_compute", "DONE", "docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv"),
+ ("A04", "Data asset and provenance graph (molecule..calculation/trajectory)", ["A01"], "zero_new_compute", "IN_PROGRESS", "lineage graph from registry CSVs; first version written"),
+ ("A05", "Label and leakage audit (target-as-input, derived descriptors, cross-fold leakage, duplicate records, ...)", ["A01", "A04"], "zero_new_compute", "IN_PROGRESS", "leakage checklist + first machine checks on RCI10/11 evidence"),
+ ("A06", "Statistical power and effective sample size simulation", ["A01"], "zero_new_compute", "DONE", "outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.json/csv: n=9 power 0.119@dR2=0.10; n=30 0.415; n=50 0.670; design06 n_eff 96.7 (ICC 0.1) / 81.4 (ICC 0.2)"),
+ ("A07", "Preregistration and counterfactual tests for H1201-H1212 (frozen in Git)", ["A03", "A06"], "zero_new_compute", "IN_PROGRESS", "docs/uer_v1_2/04_PREREGISTRATION.md + configs/uer_v1_2/hypotheses.yaml"),
+ ("A08", "Data protection and execution environment (run_id, atomic write, refuse overwrite, cost/state registry)", ["A01"], "zero_new_compute", "DONE", "scripts/uer_v1_2/common/run_guard.py + tests/uer_v1_2"),
+ ("B01", "Method alignment: comparable subsets across GFN2/B3LYP/r2SCAN-3c/wB97X-D4", ["A01", "A02"], "zero_new_compute", "NOT_STARTED", ""),
+ ("B02", "Property-dependent surrogate accuracy (mu, alpha, HOMO, LUMO, gap, IP, EA, oxidation free energy)", ["B01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("B03", "Ranking stability: Spearman/Kendall/top-k/pairwise inversion/worst-case regret/decision margin", ["B01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("B04", "Absolute value vs difference separation (offset, scaling, family bias, heteroscedasticity)", ["B01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("B05", "Conformer sufficiency: primary vs minimum vs ensemble", ["B02"], "zero_new_compute", "NOT_STARTED", ""),
+ ("B06", "Method cost vs accuracy (MAE, robust flips, failure probability, core-h)", ["B02"], "zero_new_compute", "NOT_STARTED", ""),
+ ("B07", "Extrapolation and surrogate-failure early warning from design-time visible information", ["B02", "B03"], "zero_new_compute", "NOT_STARTED", ""),
+ ("B08", "Q1 boundary atlas: PROPERTY_METHOD_BOUNDARY.csv, RANK_CERTIFICATION_ATLAS.csv, CONFORMER_SUFFICIENCY_MAP.csv", ["B02", "B03", "B04", "B05", "B06", "B07"], "zero_new_compute", "NOT_STARTED", ""),
+ ("C01", "Integrate all electronic-state evidence into STATE_TRANSITION_TABLE.csv", ["A02"], "zero_new_compute", "PARTIAL", "first version: 19 NDO-characterised state pairs (r2SCAN + wB97X) in outputs/uer_v1_2/q2/STATE_TRANSITION_TABLE.csv; Hirshfeld/real-space spin states and n=3 channels to append"),
+ ("C02", "Same-geometry energy cycle: EA_vert, EA_ad, lambda0, lambda+ and closure check", ["C01"], "zero_new_compute", "DONE", "outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.json/csv (wB97X: EC2 trans, EC2 cis, DME CN=4, DME CN=3)"),
+ ("C03", "DME electron-localisation review (real-space spin, same-geometry dRho, NDO, Hirshfeld, Mulliken, Loewdin, rms, IPR, SOMO)", ["C01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("C04", "EC trans/cis review (geometries, Li-O coordination, C-O bonds, ring deformation, electronic attribution, relative energies)", ["C01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("C05", "DME higher-level NDO completion (CN=3 done at wB97X; CN=2 and n=1 pending)", ["C01"], "small_compute", "NOT_STARTED", "wB97X DME CN=3 relaxed+vertical already delivered in v1.1 rounds 53-54; CN=2 and n=1 remain"),
+ ("C06", "Finite-basis and electron-binding audit (def2-TZVP vs augmented basis, SCF stability, root switching)", ["C01"], "medium_compute", "NOT_STARTED", ""),
+ ("C07", "State competition and initial guesses (Li-centred, ligand-centred, mixed, diffuse, dissociative)", ["C06"], "medium_compute", "NOT_STARTED", ""),
+ ("C08", "Geometry relaxation paths (DME CN=4, EC2 trans, EC2 cis; 7-11 points; reuse optimisation trajectories)", ["C01", "C02"], "zero_new_compute", "NOT_STARTED", "interpolated geometries are NOT a true reaction path"),
+ ("C09", "Electronic-state conversion mechanism discrimination (continuous polarisation vs root crossing vs basis artefact ...)", ["C07", "C08"], "zero_new_compute", "NOT_STARTED", ""),
+ ("C10", "Same-composition conformer counterexample EC2 cis/trans; cis cation shallow saddle evidence grade", ["C04"], "zero_new_compute", "NOT_STARTED", ""),
+ ("C11", "Local energy-competition criteria usable before reduction (vertical EA, Li ESP, CN, asymmetry, acceptor orbital energy, ...)", ["C03", "C04", "C08"], "zero_new_compute", "NOT_STARTED", ""),
+ ("C12", "Prospective predictions for new systems frozen before computation", ["C11", "A07"], "medium_compute", "NOT_STARTED", ""),
+ ("C13", "Environment-model sensitivity (gas, equilibrium SMD, non-equilibrium vertical response, explicit shell, counter-ion)", ["C06"], "medium_compute", "NOT_STARTED", ""),
+ ("C14", "Q2 scientific verdict: ELECTRON_LOCALIZATION_ATLAS.csv, RELAXATION_PATHS.csv, STATE_COMPETITION_REPORT.md, ELECTRON_ATTACHMENT_BOUNDARY.md, FROZEN_ELECTRONIC_PREDICTIONS.csv", ["C03", "C04", "C05", "C08", "C09", "C10", "C11", "C12", "C13"], "zero_new_compute", "NOT_STARTED", ""),
+ ("D01", "124-pair master table with identity/family/T/composition/endpoints/experimental properties/source/L0-L4 coverage", ["A02", "A04"], "zero_new_compute", "NOT_STARTED", ""),
+ ("D02", "Redefine non-ideality endpoints (molar/volume/Lichtenecker/Looyenga/relative/signed/MAD/max/integral/RK/asymmetry)", ["D01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("D03", "Expanded common-sample design (stratified candidate pool; L1 30-50, L2 15-25, L3 12-20, L0-L4 >=12)", ["D01", "A06"], "zero_new_compute", "NOT_STARTED", ""),
+ ("D04", "Dimer conformer search (AA, AB, BB; multiple physical orientations; cheap prescreen then DFT)", ["D03"], "large_compute", "NOT_STARTED", ""),
+ ("D05", "Two-body energy definitions (binding, exchange, deformation, ZPE, thermal, free energy, BSSE)", ["D01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("D06", "Dimer ensembles (lowest E, lowest G, Boltzmann, conformer-pool sensitivity, degeneracy)", ["D04", "D05"], "zero_new_compute", "NOT_STARTED", ""),
+ ("D07", "Two-body electronic response descriptors (induced dipole/polarisability, charge redistribution, quadrupole, H-bond geometry, EDA)", ["D05", "D06"], "medium_compute", "NOT_STARTED", ""),
+ ("D08", "Strict two-body gain validation (L0 vs L0+|dEex| vs ...; LOSO/LOFO/LOO-DOI/remove-formamide/water/dominant-solvent)", ["D02", "D03", "D07", "A07"], "zero_new_compute", "NOT_STARTED", ""),
+ ("D09", "Three-body systems and strict many-body expansion with frozen fragment geometries", ["D05"], "medium_compute", "NOT_STARTED", ""),
+ ("D10", "Many-body truncation and response (three-body energies/dipoles/polarisability, four-body sensitivity)", ["D09"], "medium_compute", "NOT_STARTED", ""),
+ ("D11", "Liquid-phase simulation protocol recovery (force fields, charge schemes, versions, domains)", ["A02"], "zero_new_compute", "NOT_STARTED", ""),
+ ("D12", "MD convergence study (multi-seed, size, NPT density, fixed-density production, length, autocorrelation, ESS, block length, variance decomposition)", ["D11"], "medium_compute", "NOT_STARTED", "existing trajectories first; RCI17 5-seed 100 ps DMSO NOT_CONVERGED"),
+ ("D13", "Dielectric response physical decomposition (Var(M) self + cross terms; g_K; G_K(r); closure)", ["D12"], "zero_new_compute", "NOT_STARTED", ""),
+ ("D14", "Liquid-phase multiscale mechanism tests with competing explanations (correlation != causation)", ["D07", "D13"], "zero_new_compute", "NOT_STARTED", ""),
+ ("D15", "Salt-containing electrolyte boundary (RDF, CN, CIP, aggregation, diffusion, NE vs collective conductivity, finite size)", ["D11", "D12"], "medium_compute", "NOT_STARTED", ""),
+ ("D16", "Q3 boundary atlas: MULTISCALE_COMMON_PANEL.csv, PAIR_INTERACTION_ATLAS.csv, MANY_BODY_TRUNCATION.csv, LIQUID_RESPONSE_DECOMPOSITION.csv, MD_CONVERGENCE_ATLAS.csv, MICRO_MACRO_BOUNDARY.md", ["D02", "D08", "D10", "D14", "D15"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E01", "Unified model interface (fit/predict/predict_interval/estimate_cost/provenance/applicability/abstain/save/load)", ["A08"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E02", "Classical physics and empirical baselines (molar/volume linear, Lichtenecker, Looyenga, Clausius-Mossotti, Kirkwood-Frohlich, CRAFT-eps, RK1-3, Box-Cox/RK)", ["E01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E03", "Linear and sparse models (OLS, Ridge, ElasticNet, PLS, Huber, Bayesian Ridge, ARD)", ["E01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E04", "Kernel methods (Kernel Ridge, SVR, GP with kernels, heteroscedastic GP)", ["E01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E05", "Tree models (RF, ExtraTrees, GBR, HistGBR, XGBoost, LightGBM, CatBoost if available)", ["E01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E06", "Small-sample physics models (GAM, splines, low-order interactions, hierarchical Bayes, mixed effects, residual learning, multi-task)", ["E01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E07", "Structure and representation models (Morgan, RDKit descriptors, traceable pretrained embeddings, pair representations, small MLP, GNN if data allow)", ["E01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E08", "Physics-information block ablation (add-one, leave-one-out, nested increment, noise controls, permutation, provenance flags, missingness)", ["E01", "D07"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E09", "Same-denominator and coverage panels (complete, full-coverage, fixed train/test, missing-fallback, new-family)", ["E01", "A05"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E10", "Strict grouped generalisation (random diagnostic, LOO reproduction, LODO, LOSO, LOFO, leave-pair-out, leave-component-out, new binary extrapolation, T interpolation/extrapolation, source extrapolation)", ["E01", "A05"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E11", "Model capacity x information interaction (which features matter for which model class; redundancy L1 vs L2)", ["E08", "E09"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E12", "Learning curves by independent component/source (no counting repeated T/composition as new samples)", ["E01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E13", "Model selection and statistical inference (nested grouped CV; paired differences; cluster CIs; worst-family; failure rate; coverage; cost)", ["E01", "A06"], "zero_new_compute", "NOT_STARTED", ""),
+ ("E14", "Q4 products: MODEL_REGISTRY.csv, OOF_PREDICTIONS, BLOCK_ABLATION.csv, MODEL_INFORMATION_INTERACTION.csv, GROUPED_GENERALIZATION.csv, LEARNING_CURVES.csv, COST_ACCURACY_FRONTIER.csv, PHYSICAL_INFORMATION_VALUE.md", ["E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F01", "Recover DESIGN08 theoretical assets (Lipschitz envelope, L_crit, double witness, LP ordering, reachability, worst-case loss, budget, recovery error)", ["A02"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F02", "Independent proof check of the mathematical boundary (necessary/sufficient conditions, endpoints, minimax, noise propagation, tightness, counterexamples)", ["F01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F03", "Non-identifiability construction (mathematical witness vs physically feasible vs experimentally observed)", ["F01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F04", "Value of information and risk reduction (Value = Risk(I)-Risk(J); per core-h; per experiment; cost per correct decision)", ["F01", "A06"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F05", "Information acquisition strategies P0-P10", ["F04"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F06", "Ex-ante risk identification (threshold, global bound, local quantile, quantile regression, GP uncertainty, ensemble disagreement, conformal, Mondrian, risk-controlled selective prediction, hierarchical risk, physical envelope)", ["F04", "A05"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F07", "Risk-coverage boundary (overall hit rate, release rate, post-release risk, false release rate, coverage, abstention, worst family)", ["F06"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F08", "Realistic cost model (core-h, wall-clock, queue, retries, human, experiment prep, endpoint/mixture measurement; scenario analysis only for unknown prices)", ["F04"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F09", "Joint property design (epsilon, viscosity, oxidation stability evidence, reduced-state legality; Pareto/feasible-set/worst-case; no arbitrary weighted score)", ["F04", "F05"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F10", "Inverse-design real-grid replay (1104 historical tasks; b=0..3; identical visible points; no answer leakage)", ["F03", "F06"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F11", "Runnable design program (CLI + Python API; RECOMMEND/REQUEST_CALCULATION/REQUEST_EXPERIMENT/ABSTAIN/UNRESOLVED; no uncalibrated probabilities)", ["F05", "F07", "F09"], "zero_new_compute", "NOT_STARTED", ""),
+ ("F12", "Q5 minimum-information atlas (MINIMUM_INFORMATION_ATLAS.csv, RISK_COVERAGE.csv, DECISION_BOUNDARIES.csv, ADAPTIVE_ACQUISITION.csv, MULTIPROPERTY_FEASIBILITY.csv, COST_DECISION_FRONTIER.csv, DESIGN_CLI_GUIDE.md, MINIMUM_SUFFICIENT_INFORMATION.md)", ["F04", "F05", "F06", "F07", "F08", "F09", "F10", "F11"], "zero_new_compute", "NOT_STARTED", ""),
+ ("G01", "Independent data discovery (NIST ThermoML, open supplements, repositories, Zenodo/Figshare/Dryad, theses; DOI/table/T/units/method/frequency/uncertainty/duplicate relation)", ["A01"], "zero_new_compute", "IN_PROGRESS", "source inventory started; retrieval pending"),
+ ("G02", "External blind test (dev/historical test/seen external/unblinded external isolated; freeze then one-time unblinding; retrospective if already seen)", ["G01", "A05", "E13"], "zero_new_compute", "NOT_STARTED", ""),
+ ("G03", "New experimental protocol and frozen candidates (0/1/2-point budgets; wet-lab not done => NOT_TESTED)", ["G01", "A07"], "zero_new_compute", "NOT_STARTED", ""),
+ ("G04", "Multiscale information-boundary theory (dimensionless error/tolerance, response/uncertainty, gain/cost, decision loss/budget)", ["B08", "C14", "D16", "E14", "F12"], "zero_new_compute", "NOT_STARTED", ""),
+ ("G05", "Competing theories and novelty search (real papers/DOIs/methods/domains/limitations; NOVELTY_MATRIX.csv, COMPETING_THEORIES.md)", ["A01"], "zero_new_compute", "NOT_STARTED", ""),
+ ("G06", "Strongest counterexamples and independent review (sign-reversed systems, remove key samples, change splits/models/cost assumptions/state criteria)", ["G04"], "zero_new_compute", "NOT_STARTED", ""),
+ ("G07", "Paper-level deliverables (Paper A/B/C candidates; abstract, question, hypothesis, methods, results, evidence grade, counterexample, limits, contribution, figures)", ["G04", "G06"], "zero_new_compute", "NOT_STARTED", ""),
+ ("G08", "Final scientific review (Q1-Q5, verbatim 20 questions, 12 hypotheses, 80 WPs, all open items; direct answer + evidence + competing explanation + boundary + unresolved + verdict + next best information)", ["G04", "G06", "G07"], "zero_new_compute", "NOT_STARTED", ""),
+]
+assert len(W) == 80, len(W)
+ids = [w[0] for w in W]
+assert len(set(ids)) == 80
+by_id = {w[0]: w for w in W}
+
+# validate dependencies exist and graph is acyclic
+edges = []
+for wp in W:
+    for d in wp[2]:
+        assert d in by_id, (wp[0], d)
+        edges.append((wp[0], d))
+# topological sort (Kahn) to prove acyclicity
+indeg = {i: 0 for i in ids}
+adj = {i: [] for i in ids}
+for a, b in edges:  # a depends on b: edge b -> a
+    adj[b].append(a); indeg[a] += 1
+from collections import deque
+q = deque([i for i in ids if indeg[i] == 0]); order = []
+while q:
+    n = q.popleft(); order.append(n)
+    for m in adj[n]:
+        indeg[m] -= 1
+        if indeg[m] == 0: q.append(m)
+assert len(order) == 80, "dependency graph has a cycle"
+
+SQ = {"A": "INFRA", "B": "Q1", "C": "Q2", "D": "Q3", "E": "Q4", "F": "Q5", "G": "INTEGRATION"}
+MODULE = {"A": "A-audit-design", "B": "B-q1-single-molecule", "C": "C-q2-electronic-state", "D": "D-q3-liquid-multibody", "E": "E-q4-machine-learning", "F": "F-q5-decision", "G": "G-integration-validation"}
+
+buf = io.StringIO(); w = csv.writer(buf, lineterminator="\n")
+w.writerow(["wp_id", "title", "module", "scientific_question", "dependencies", "expected_compute_cost", "status", "note", "evidence_path"])
+for wp in W:
+    w.writerow([f"V12-{wp[0]}", wp[1], MODULE[wp[0][0]], SQ[wp[0][0]], ";".join(wp[2]), wp[3], wp[4], wp[5], ""])
+(REG / "WP_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
+
+buf = io.StringIO(); w = csv.writer(buf, lineterminator="\n")
+w.writerow(["wp_id", "depends_on", "dep_type"])
+for a, b in edges:
+    w.writerow([f"V12-{a}", f"V12-{b}", "hard"])
+(REG / "WP_DEPENDENCIES.csv").write_text(buf.getvalue(), encoding="utf-8")
+
+H = [
+ ("H1201", "Single-molecule surrogate sufficiency", "Cheap electronic-structure methods may have ranking sufficiency but not absolute-error sufficiency for some properties; test property x family x tolerance x rank-position interaction.", "PROPOSED", "B02,B03,B04,B08", "Spearman/Kendall/top-k/worst-case regret + MAE against higher-level reference; per property and family"),
+ ("H1202", "Differential-response failure", "Static electronic-structure correlation does not guarantee transferable environmental response; response SNR, residual variance and covariance may partially predict differential failure risk.", "PROPOSED", "B04,B07,C13", "Error of predicted vs reference response (EA vertical/adibatic, solvation shifts) vs static correlation; design-time predictors"),
+ ("H1203", "Configurational dependence of reduced-electron localisation", "Reduced-electron location is determined by local coordination, ligand accepting ability and geometric relaxation; same-composition states with different electronic centres exist.", "PROPOSED", "C03,C04,C10", "Li Loewdin weight of dominant attachment NDO and real-space VorLi spin; relaxed states; EC2 trans vs cis, DME CN=4..1"),
+ ("H1204", "Relaxation-induced electron redistribution", "The opposite relaxation directions in DME and EC arise from electronic-state energy competition and structural reorganisation; must separate continuous polarisation, true state exchange, SCF root switching and finite-basis artefacts.", "PROPOSED", "C02,C08,C09,C06", "Four-point cycle (EA_vert, EA_ad, lambda0, lambda+), along-path Li weight/spin, root tracking, basis comparison"),
+ ("H1205", "Applicability domain of single-molecule information", "L0 is conditionally task-sufficient for weakly non-ideal systems; failure risk in strongly associated systems is partly predictable from design-time visible information.", "PROPOSED", "B07,D08,E10", "Held-out-family / leave-one-solvent-out error vs design-time descriptors; abstention risk-coverage"),
+ ("H1206", "Independent gain of two-body exchange energy", "After controlling single-molecule properties, family, source and sample composition, two-body exchange energy reduces dielectric-nonideality prediction risk in part of chemical space.", "PROPOSED", "D07,D08,E08,E10", "Paired out-of-fold error difference (L0 vs L0+L1) with grouped CV; nested increments; permutation/noise controls"),
+ ("H1207", "Many-body information necessity", "L2 has task value only if two-body approximation error exceeds tolerance and many-body corrections give independent cross-system gain.", "PROPOSED", "D09,D10,D16", "Many-body expansion truncation error vs tolerance; independent gain beyond L0+L1"),
+ ("H1208", "Collective correlation and dielectric response", "Orientational correlation, dipole fluctuations and intermolecular fluctuations explain part of L0/L1 failure modes; sampling error, force-field error and physical mechanism must be separated.", "PROPOSED", "D12,D13,D14", "Var(M) self/cross decomposition closure; g_K; block/seed variance components"),
+ ("H1209", "Model dependence of information gain", "Predictive gain of microscopic physical information depends on model capacity, regularisation, training distribution and missingness; gain is not stable across models.", "PROPOSED", "E08,E09,E11", "Block ablation across model families; same-denominator panels; interaction terms"),
+ ("H1210", "Physics information vs a few measurements under cost", "One high-quality mixture measurement may reduce design risk more effectively than a higher single-molecule level.", "PROPOSED", "F04,F05,F08", "Risk reduction per core-h vs per measurement; cost-decision frontier (scenario analysis for prices)"),
+ ("H1211", "Ex-ante identifiable information boundary", "Design-time visible physical and statistical information can identify some tasks that need calculation, measurement or abstention.", "PROPOSED", "F06,F07", "Risk-coverage curves: release rate, post-release hit rate, false-release rate, worst family"),
+ ("H1212", "Unified sufficiency theory", "Electronic-structure ranking, dielectric prediction and inverse design can be expressed in one task-risk/information-cost framework; cross-task transferable quantitative criteria must survive frozen independent tests. H1212 may be falsified.", "PROPOSED", "G04,G06,G07", "Cross-task transfer of dimensionless boundary quantities on frozen independent tests"),
+]
+buf = io.StringIO(); w = csv.writer(buf, lineterminator="\n")
+w.writerow(["hypothesis_id", "short_name", "statement", "status", "work_packages", "primary_test"])
+for h in H:
+    w.writerow(list(h))
+(REG / "HYPOTHESIS_STATUS.csv").write_text(buf.getvalue(), encoding="utf-8")
+
+G = [
+ ("GATE-0", "Data and audit", "PARTIAL", "baseline frozen (A01), RECOVERY_ACCEPTANCE (A02) and 20-question traceability (A03) done; lineage/leakage audit in progress"),
+ ("GATE-1", "Surrogate method boundary", "NOT_TESTED", "B01-B08 not yet run"),
+ ("GATE-2", "Electronic-state mechanism", "NOT_TESTED", "C01-C14: only C02 four-point cycle done; no frozen prospective prediction yet"),
+ ("GATE-3", "Multiscale common data", "NOT_TESTED", "D01-D03 not yet run"),
+ ("GATE-4", "Information gain", "NOT_TESTED", "E01-E14 not yet run"),
+ ("GATE-5", "MD and liquid evidence", "NOT_TESTED", "D11-D15 not yet run; v1.1 RCI17 5-seed 100 ps DMSO NOT_CONVERGED"),
+ ("GATE-6", "Reliable decisions", "NOT_TESTED", "F06-F07 not yet run"),
+ ("GATE-7", "Cost and minimum information", "NOT_TESTED", "F04/F08/F12 not yet run"),
+ ("GATE-8", "External validation", "NOT_TESTED", "G01 source inventory started; no external data frozen yet"),
+ ("GATE-9", "Unified theory and contribution", "NOT_TESTED", "G04-G07 not yet run"),
+]
+buf = io.StringIO(); w = csv.writer(buf, lineterminator="\n")
+w.writerow(["gate_id", "name", "status", "note"])
+for g in G:
+    w.writerow(list(g))
+(REG / "GATE_STATUS.csv").write_text(buf.getvalue(), encoding="utf-8")
+
+# configs: hypotheses.yaml (machine-readable preregistration skeleton; thresholds to be frozen in A07 after A06 power simulation)
+lines = ["# UER v1.2 hypothesis register (machine-readable mirror of registry/uer_v1_2/HYPOTHESIS_STATUS.csv)",
+         "# status PROPOSED = candidate; thresholds frozen only in A07 commit. Do not edit after freezing without a CORRIGENDA entry.", "version: 1",
+         "frozen: false", "hypotheses:"]
+for h in H:
+    lines += [f"  {h[0]}:", f"    short_name: {h[1]}", "    status: PROPOSED", f"    work_packages: [{h[4]}]", f"    primary_test: \"{h[5]}\""]
+(CFG / "hypotheses.yaml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+print("WPs", len(W), "edges", len(edges), "topo ok", len(order) == 80)
+from collections import Counter
+print("status", dict(Counter(w[4] for w in W)))
+print("hypotheses", len(H), "gates", len(G))

@@ -1,0 +1,11 @@
+gate_id,name,status,note
+GATE-0,Data and audit,PARTIAL,"baseline frozen (A01), RECOVERY_ACCEPTANCE (A02) and 20-question traceability (A03) done; lineage/leakage audit in progress"
+GATE-1,Surrogate method boundary,NOT_TESTED,B01-B08 not yet run
+GATE-2,Electronic-state mechanism,NOT_TESTED,C01-C14: only C02 four-point cycle done; no frozen prospective prediction yet
+GATE-3,Multiscale common data,NOT_TESTED,D01-D03 not yet run
+GATE-4,Information gain,NOT_TESTED,E01-E14 not yet run
+GATE-5,MD and liquid evidence,NOT_TESTED,D11-D15 not yet run; v1.1 RCI17 5-seed 100 ps DMSO NOT_CONVERGED
+GATE-6,Reliable decisions,NOT_TESTED,F06-F07 not yet run
+GATE-7,Cost and minimum information,NOT_TESTED,F04/F08/F12 not yet run
+GATE-8,External validation,NOT_TESTED,G01 source inventory started; no external data frozen yet
+GATE-9,Unified theory and contribution,NOT_TESTED,G04-G07 not yet run

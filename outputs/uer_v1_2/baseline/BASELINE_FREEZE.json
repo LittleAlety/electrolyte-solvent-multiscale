@@ -1,0 +1,142 @@
+{
+  "schema": "uer.v1_2.baseline_freeze/1.0",
+  "generated_at": "2026-12-26T13:06:58+08:00",
+  "stage": "UER v1.2 — BOUNDARY",
+  "v12": {
+    "branch": "research/uer-v1.2-boundary",
+    "head": "bce3ae5d6787f923f6b4694ba83b0793ba792470",
+    "head_short": "bce3ae5d",
+    "parent": "94384a81c86f9f9d7a24efeea1de20a440d059a4",
+    "worktree": "E:/Claude Code/electrolyte-solvent-workspace/05_code/uer-v1.2-boundary",
+    "based_on": "research/uer-v1.0 @ bce3ae5d"
+  },
+  "v11": {
+    "branch": "research/uer-v1.0",
+    "head": "bce3ae5d6787f923f6b4694ba83b0793ba792470",
+    "head_short": "bce3ae5d",
+    "parent": "94384a81c86f9f9d7a24efeea1de20a440d059a4",
+    "worktree": "E:/Claude Code/electrolyte-solvent-workspace/05_code/electrolyte-solvent-multiscale",
+    "state_head_field": "94384a81",
+    "remote_origin_uer_v1_0": "bce3ae5d6787f923f6b4694ba83b0793ba792470",
+    "remote_has_v12_branch": null
+  },
+  "prompt_reference": {
+    "reference_head": "cd8f76ddececb0cf943bba36a999b889746dcf89",
+    "round53_content_commit": "83183f27",
+    "delta_commits_after_reference_on_uer_v1_0": [
+      {
+        "sha": "bce3ae5d6787f923f6b4694ba83b0793ba792470",
+        "subject": "RESEARCH_STATE: head 94384a81 (Round 54: RCI15 NDO extension 8 - wB97X DME CN=3 NDO: relaxed Li Loewdin 0.8895, vertical 0.8502, both strongly Li-centred; vertical->relaxed +0.0393 (r2SCAN 0.8015 -> 0.866); radical SP at the wB97X cation geometry -0.7352 eV below the cation (bound, unlike CN=4); jobs 5394929/5394930/5394935/5394936/5395172 = 1.6305 core-h; ledger 652.47 core-h/402 jobs; 314 assets/397 links; 289 tests; HPC queue empty)"
+      },
+      {
+        "sha": "94384a81c86f9f9d7a24efeea1de20a440d059a4",
+        "subject": "Round 54: RCI15 NDO extension 8 - wB97X-D4/def2-TZVP/SMD NDO for the DME n=2 CN=3 (bidentate + monodentate) reduced state [Li(DME)2] (nao 506; jobs 5394929/5394930 relaxed at the wB97X-relaxed radical geometry, 5394935/5394936 vertical at the wB97X cation geometry, all radical (0,2)+cation (+1,1) SP with AO density matrices, + molden 5395172 = 1.6305 core-h): RELAXED dominant attachment NDO occ 1.0 Li Loewdin 0.8895 (Mulliken 1.0594; strongly Li-centred, small relaxation 5 att 1.0558 / 4 det -0.0558), attachment-density Li 0.8961; VERTICAL occ 1.0 Li Loewdin 0.8502 (Mulliken 1.1664; strongly Li-centred; 7 att 1.0797 / 6 det -0.0797), attachment-density Li 0.859; vertical->relaxed +0.0393 (r2SCAN 0.8015 -> 0.866, +0.0645); ENERGETICS: radical SP at the wB97X cation geometry -0.7352 eV below the cation (bound, unlike CN=4 +0.0408 eV above), -1.0702 eV below the vertically referenced cation at the relaxed radical geometry; wB97X DME picture CN=4 vertical 0.5488 -> relaxed 0.889, CN=3 vertical 0.8502 -> relaxed 0.8895 (relaxed states converge to ~0.89); CONTRAST EC2 trans 0.9465 -> 0.0459 collapse, cis 0.9517 -> 0.9711; wB97X NDO now EC2 trans/cis + DME CN=4 + CN=3; remaining without wB97X NDO: DME CN=2, n=1; ledger 652.47 core-h/402 jobs; 314 assets/397 links; 289 tests"
+      }
+    ],
+    "n_delta_commits": 2
+  },
+  "delta_summary": "After the prompt reference HEAD cd8f76dd (round 53 state, content 83183f27) the v1.1 branch gained round 54: content 94384a81 + state bce3ae5d (RCI15 NDO extension 8: wB97X-D4/def2-TZVP/SMD NDO for the DME n=2 CN=3 complex, relaxed + vertical; 5 jobs 5394929/5394930/5394935/5394936/5395172 = 1.6305 core-h; ledger 650.84->652.47 core-h, 397->402 jobs, 313->314 assets, 395->397 links, 288->289 tests). Nothing was reverted or overwritten; the v1.2 branch is based on the updated bce3ae5d.",
+  "counts_at_freeze": {
+    "tests_unified": 289,
+    "assets_registered": 314,
+    "wp_asset_links": 397,
+    "ledger_total_core_hours": 652.47,
+    "ledger_jobs": 402,
+    "evidence_files_hashed": 242,
+    "evidence_manifest_sha256": "71cbefcee0d78138f0a5afd94bb964a439d3016ee10be7894f0d51d17f128550"
+  },
+  "cost_baseline": {
+    "total_core_hours": 652.47,
+    "jobs": 402,
+    "hpc_queue": "empty",
+    "v12_new_core_hours_so_far": 0.0,
+    "v12_budget_plan_core_hours": {
+      "batch1_max": 50,
+      "batch2_cumulative_max": 200,
+      "batch3_cumulative_max": 500
+    },
+    "note": "The v1.2 budget numbers are planning ceilings, NOT a granted authorization. No new HPC compute has been submitted in v1.2 so far."
+  },
+  "seeds": {
+    "historical_md_genseeds_documented": [
+      20261230,
+      20261231,
+      20261232,
+      20261233,
+      20261234,
+      20261235,
+      20261236,
+      20261237
+    ],
+    "v12_default_rng": "numpy.random.default_rng(seed) with explicit integer seed recorded per script; seeds frozen in outputs JSON",
+    "note": "exact historical ORCA/GROMACS seeds are recorded in the respective RCI16 evidence files"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "executable": "E:\\Claude Code\\electrolyte-solvent-workspace\\99_local\\environments\\unified\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26100",
+    "packages": {
+      "numpy": null,
+      "scipy": "1.18.1",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "pyscf": "2.15.1",
+      "pytest": "9.1.1",
+      "statsmodels": null,
+      "matplotlib": "3.11.2"
+    },
+    "generated_at": "2026-12-26T13:06:58+08:00"
+  },
+  "frozen_evidence_manifest_sha256": "71cbefcee0d78138f0a5afd94bb964a439d3016ee10be7894f0d51d17f128550",
+  "registry_manifest": [
+    {
+      "path": "registry/ASSET_REGISTRY.csv",
+      "size": 84552,
+      "sha256": "03c7acd07c6c69b68e0aebc8848339bad30a4d855daeaee53c5a693fe4704570"
+    },
+    {
+      "path": "registry/WP_ASSET_LINKS.csv",
+      "size": 23288,
+      "sha256": "1921f3a7496993bac499594d97bb8a82d6c7cf0fd46301b108d3956ce6e9cd6b"
+    },
+    {
+      "path": "registry/DATA_LINEAGE.csv",
+      "size": 1833,
+      "sha256": "b36edc1d741f3aa2a567194b81e46a554385482fed8a3303d447ce7d3c2a6572"
+    },
+    {
+      "path": "registry/status/RESEARCH_STATE.json",
+      "size": 258702,
+      "sha256": "9a0773d82b6739a57891b92c8760aec54c38da69e42c9256338166dba89a0c32"
+    },
+    {
+      "path": "docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md",
+      "size": 71024,
+      "sha256": "9abc76aa006f72f09e13a18bfe5c2d76d299b3cef230a3ca832fbad63ca1904a"
+    },
+    {
+      "path": "docs/CFM_ORIGINAL_20_QUESTIONS.md",
+      "size": 75521,
+      "sha256": "656b59a2083b264ae8a0c4891615e02e60e04f4605e9ea7a709a9538dc8af1a2"
+    },
+    {
+      "path": "docs/CFM_CONFIRMATION_STAGE_SUMMARY.md",
+      "size": 33939,
+      "sha256": "51beaa43e7c0f9269f3a5dff328400da141d5ec5795c129ad0ec3b6c88cfb16a"
+    },
+    {
+      "path": "docs/WORK_PACKAGE_REGISTER_v1.1.csv",
+      "size": 23245,
+      "sha256": "a8fa555e1eddf45af210523d9f3ff2f0742c80b7dc9a65f9cfbc6b60c24c45f8"
+    },
+    {
+      "path": "docs/CFM27_COST_BY_WORK_PACKAGE.csv",
+      "size": 13310,
+      "sha256": "a4195658dfe49ce6ccbed115896ad0348aba40f34b8fcf83ae7ef512f42aa700"
+    }
+  ],
+  "state_files_byte_identical_v11_vs_release": true,
+  "state_content_identical_after_newline_normalisation": true,
+  "state_note": "The v1.1 worktree and the release copy are byte-identical (CRLF). The new v1.2 worktree was checked out by git with LF line endings, so its working file differs in bytes but is identical in content after CRLF->LF normalisation; git blobs are identical (same commit).",
+  "frozen_evidence_policy": "v1.2 scripts never write into 08_evidence/07_* or 07_runs/06_* (enforced by run_guard._check_target); v1.2 outputs go to 08_evidence/uer_v1_2, 07_runs/uer_v1_2, outputs/uer_v1_2 and registry/uer_v1_2."
+}

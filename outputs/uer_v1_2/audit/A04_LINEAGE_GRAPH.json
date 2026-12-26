@@ -1,0 +1,6598 @@
+{
+  "schema": "uer.v1_2.a04_lineage_graph/1.0",
+  "generated_at": "2026-12-26T13:08:49+08:00",
+  "scope": "v1.1 registry carried into the v1.2 worktree (first version; v1.2 assets will be appended as they are registered)",
+  "n_asset_nodes": 314,
+  "n_wp_nodes": 34,
+  "n_edges": 435,
+  "asset_types": {
+    "dataset": 265,
+    "registry": 7,
+    "evidence_report": 33,
+    "panel": 1,
+    "specification": 8
+  },
+  "domains": {
+    "cross": 52,
+    "molecular_identity": 4,
+    "electronic_structure": 100,
+    "dielectric": 5,
+    "viscosity": 1,
+    "density": 1,
+    "intermolecular": 29,
+    "mixtures": 13,
+    "collective_response": 75,
+    "information_value": 29,
+    "decision_boundaries": 5
+  },
+  "storage_scope": {
+    "external": 314
+  },
+  "assets_with_canonical_path_present_in_workspace": 314,
+  "assets_missing_canonical_path": [],
+  "n_assets_missing_path": 0,
+  "note_on_missing": "Missing canonical paths are expected for external-scope assets whose large data live outside git (07_runs, 08_evidence) or in other repositories; they are registered by hash, not lost.",
+  "nodes": [
+    {
+      "id": "ASSET-A10-COMPUTATIONAL_OBSERVATIONS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/export/COMPUTATIONAL_OBSERVATIONS.csv"
+    },
+    {
+      "id": "ASSET-A10-CONFLICTS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/export/CONFLICTS.csv"
+    },
+    {
+      "id": "ASSET-A10-FEATURE_CATALOG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/export/FEATURE_CATALOG.csv"
+    },
+    {
+      "id": "ASSET-A10-FEATURE_VALUES",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/export/FEATURE_VALUES.csv"
+    },
+    {
+      "id": "ASSET-A10-MICROSTATES",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/export/MICROSTATES.csv"
+    },
+    {
+      "id": "ASSET-A10-MOLECULE_IDENTITY_MASTER",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "molecular_identity",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/export/MOLECULE_IDENTITY_MASTER.csv"
+    },
+    {
+      "id": "ASSET-A10-QC_COUNTS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/export/QC_COUNTS.csv"
+    },
+    {
+      "id": "ASSET-A10-SOURCE_MAP",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/export/SOURCE_MAP.csv"
+    },
+    {
+      "id": "ASSET-A10-MANIFEST",
+      "kind": "asset",
+      "asset_type": "registry",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/export/manifest.json"
+    },
+    {
+      "id": "ASSET-A11-COMPUTATIONAL_OBSERVATIONS_DELTA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/COMPUTATIONAL_OBSERVATIONS_DELTA.csv"
+    },
+    {
+      "id": "ASSET-A11-CONFLICTS_DELTA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/CONFLICTS_DELTA.csv"
+    },
+    {
+      "id": "ASSET-A11-CONTEXT_SELECTION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/CONTEXT_SELECTION.csv"
+    },
+    {
+      "id": "ASSET-A11-CORE_PROVENANCE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/CORE_PROVENANCE.csv"
+    },
+    {
+      "id": "ASSET-A11-COVERAGE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/COVERAGE.csv"
+    },
+    {
+      "id": "ASSET-A11-FEATURE_CATALOG_DELTA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/FEATURE_CATALOG_DELTA.csv"
+    },
+    {
+      "id": "ASSET-A11-FEATURE_DELTA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/FEATURE_DELTA.csv"
+    },
+    {
+      "id": "ASSET-A11-MICROSTATES_DELTA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/MICROSTATES_DELTA.csv"
+    },
+    {
+      "id": "ASSET-A11-MOLECULE_IDENTITY_MASTER_DELTA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/MOLECULE_IDENTITY_MASTER_DELTA.csv"
+    },
+    {
+      "id": "ASSET-A11-QC_COUNTS_DELTA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/QC_COUNTS_DELTA.csv"
+    },
+    {
+      "id": "ASSET-A11-QC_EXCLUSIONS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/QC_EXCLUSIONS.csv"
+    },
+    {
+      "id": "ASSET-A11-SOURCE_MAP_DELTA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/export/SOURCE_MAP_DELTA.csv"
+    },
+    {
+      "id": "ASSET-A11-MANIFEST",
+      "kind": "asset",
+      "asset_type": "registry",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1_1/import/a_1_1/manifest.json"
+    },
+    {
+      "id": "ASSET-FROZEN-core239_microphysics",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/frozen/data/design04/repoA_handoff/core239_microphysics.csv"
+    },
+    {
+      "id": "ASSET-FROZEN-w21_246_microphysics",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/frozen/data/design04/repoA_handoff/w21_246_microphysics.csv"
+    },
+    {
+      "id": "ASSET-FROZEN-cross_repo_identity_union",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/frozen/data/design04/repoA_handoff/cross_repo_identity_union.csv"
+    },
+    {
+      "id": "ASSET-FROZEN-identity_conflicts",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/outputs/cross_repo_v1/frozen/data/design04/repoA_handoff/identity_conflicts.csv"
+    },
+    {
+      "id": "ASSET-UER-EV-EVIDENCE_REGISTER",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/EVIDENCE_REGISTER.csv"
+    },
+    {
+      "id": "ASSET-UER-EV-UER051_052_METHOD_COMPARISON",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER051_052_METHOD_COMPARISON.csv"
+    },
+    {
+      "id": "ASSET-UER-EV-UER051_DIPOLE_FAILURE_RISK",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER051_DIPOLE_FAILURE_RISK.csv"
+    },
+    {
+      "id": "ASSET-UER-EV-UER_BLOCK_INCREMENT_FACTS",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER_BLOCK_INCREMENT_FACTS.csv"
+    },
+    {
+      "id": "ASSET-UER-EV-UER_LITERATURE_PATH_AUDIT",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER_LITERATURE_PATH_AUDIT.csv"
+    },
+    {
+      "id": "ASSET-UER-EV-UER_MIGRATION_ACCEPTANCE",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER_MIGRATION_ACCEPTANCE.md"
+    },
+    {
+      "id": "ASSET-UER-EV-UER_PANEL_BLOCK_FACTS",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER_PANEL_BLOCK_FACTS.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER_PANEL_COUNTS",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER_PANEL_COUNTS.csv"
+    },
+    {
+      "id": "ASSET-UER-EV-UER_WORKSPACE_INVENTORY",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER_WORKSPACE_INVENTORY.csv"
+    },
+    {
+      "id": "ASSET-NORM-DIELECTRIC-V1",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "dielectric",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "06_data/02_标准化数据/thermoml/dielectric_observations_normalized_v1.csv"
+    },
+    {
+      "id": "ASSET-NORM-VISCOSITY-V1",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "viscosity",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "06_data/02_标准化数据/thermoml/viscosity_observations_normalized_v1.csv"
+    },
+    {
+      "id": "ASSET-NORM-DENSITY-V1",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "density",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "06_data/02_标准化数据/thermoml/density_observations_normalized_v1.csv"
+    },
+    {
+      "id": "ASSET-PANEL-DIELECTRIC-V1",
+      "kind": "asset",
+      "asset_type": "panel",
+      "domain": "dielectric",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "06_data/04_冻结研究面板/panel_dielectric_static_293_303K_v1.csv"
+    },
+    {
+      "id": "ASSET-ID-MOLECULE-V1",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "molecular_identity",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "06_data/02_标准化数据/molecular_identity/molecule_identity_normalized_v1.csv"
+    },
+    {
+      "id": "ASSET-ID-MICROSTATE-V1",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "molecular_identity",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "06_data/02_标准化数据/molecular_identity/microstate_identity_normalized_v1.csv"
+    },
+    {
+      "id": "ASSET-ID-SOURCEMAP-V1",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "molecular_identity",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "06_data/02_标准化数据/molecular_identity/source_map_normalized_v1.csv"
+    },
+    {
+      "id": "ASSET-CALC-ORCA-STATE",
+      "kind": "asset",
+      "asset_type": "registry",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "07_runs/00_作业索引/CALCULATION_STATE_ORCA.csv"
+    },
+    {
+      "id": "ASSET-UER-EV-UER011_012_MODEL_ERROR_INVENTORY",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER011_012_MODEL_ERROR_INVENTORY.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER024_IDENTITY_IMPORT",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER024_IDENTITY_IMPORT.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER026_THERMOML_IMPORT",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER026_THERMOML_IMPORT.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER027_ORCA_STATE_IMPORT",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER027_ORCA_STATE_IMPORT.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER030_LINEAGE_REPORT",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER030_LINEAGE_REPORT.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER043_NEGATIVE_AND_INCONCLUSIVE_REGISTER",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER043_NEGATIVE_AND_INCONCLUSIVE_REGISTER.csv"
+    },
+    {
+      "id": "ASSET-UER-EV-UER053_054_GAP_ANALYSIS",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER053_054_GAP_ANALYSIS.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER055_056_066_SUFFICIENCY",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER055_056_066_SUFFICIENCY.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER057_065_ENVIRONMENT_BUNDLE",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER057_065_ENVIRONMENT_BUNDLE.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER059_060_ELECTRON_BINDING",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER059_060_ELECTRON_BINDING.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER064_FINITE_FIELD_AUDIT",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER064_FINITE_FIELD_AUDIT.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER067_082_LIQUID_BUNDLE",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER067_082_LIQUID_BUNDLE.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER083_094_PHYSICAL_INFORMATION",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER083_094_PHYSICAL_INFORMATION.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER084_091_SOURCE_FAMILY",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER084_091_SOURCE_FAMILY.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER095_106_DECISION_BUNDLE",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER095_106_DECISION_BUNDLE.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER107_120_INDEPENDENT_AUDIT",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER107_120_INDEPENDENT_AUDIT.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER121_130_THEORY_INTEGRATION",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER121_130_THEORY_INTEGRATION.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER_CONTRACT_VALIDATION",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER_CONTRACT_VALIDATION.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER_DEPENDENCY_GRAPH",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER_DEPENDENCY_GRAPH.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER_DUPLICATE_ASSET_REPORT",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER_DUPLICATE_ASSET_REPORT.json"
+    },
+    {
+      "id": "ASSET-UER-EV-UER_HISTORICAL_FIX_AUDIT",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/UER_v1/UER_HISTORICAL_FIX_AUDIT.json"
+    },
+    {
+      "id": "ASSET-HB24-wp2401_audit",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2401_20261218/wp2401_audit.json"
+    },
+    {
+      "id": "ASSET-HB24-wp2402_deep_orbital_table",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2402_20261218/wp2402_deep_orbital_table.csv"
+    },
+    {
+      "id": "ASSET-HB24-wp2402_summary",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2402_20261218/wp2402_summary.json"
+    },
+    {
+      "id": "ASSET-HB24-wp2403_orbital_matching",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2403_20261218/wp2403_orbital_matching.csv"
+    },
+    {
+      "id": "ASSET-HB24-EMBEDDING_CAPABILITY_MATRIX",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2409_20261218/EMBEDDING_CAPABILITY_MATRIX.csv"
+    },
+    {
+      "id": "ASSET-HB24-wp2412_K_summary",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2412_20261218/wp2412_K_summary.csv"
+    },
+    {
+      "id": "ASSET-HB24-wp2422_3d_field_points",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2422_20261218/wp2422_3d_field_points.csv"
+    },
+    {
+      "id": "ASSET-HB24-wp2422_3d_field_summary",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2422_20261218/wp2422_3d_field_summary.json"
+    },
+    {
+      "id": "ASSET-HB24-wp2423_polarizability_panel",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2423_20261218/wp2423_polarizability_panel.csv"
+    },
+    {
+      "id": "ASSET-HB24-wp2425_polarizability_anisotropy",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2423_20261218/wp2425_polarizability_anisotropy.csv"
+    },
+    {
+      "id": "ASSET-HB24-wp2433_explicit_cluster_rows",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2433_20261218/wp2433_explicit_cluster_rows.json"
+    },
+    {
+      "id": "ASSET-HB24-wp2433_explicit_cluster_summary",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2433_20261218/wp2433_explicit_cluster_summary.csv"
+    },
+    {
+      "id": "ASSET-HB24-wp2446_candidate_minimum",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2446_20261218/wp2446_candidate_minimum.xyz"
+    },
+    {
+      "id": "ASSET-HB24-wp2446_dec_search_summary",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2446_20261218/wp2446_dec_search_summary.json"
+    },
+    {
+      "id": "ASSET-HB24-wp2450_anion_water_retry",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/06_独立审计与历史复验/HB/outputs/physics_completion/open_research_2_4/wp2450_20261218/wp2450_anion_water_retry.csv"
+    },
+    {
+      "id": "ASSET-U11-INTERACTION-ENERGIES",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C09_C10_SYNERGY.json"
+    },
+    {
+      "id": "ASSET-U11-INTERACTION-CSV",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C09_INTERACTION_ENERGIES.csv"
+    },
+    {
+      "id": "ASSET-U11-SYNERGY-CSV",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C10_SYNERGY_VS_NONIDEALITY.csv"
+    },
+    {
+      "id": "ASSET-U11-INTERACTION-NOTE",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C09_SCIENTIFIC_NOTE.md"
+    },
+    {
+      "id": "ASSET-U11-MD-CAPABILITY",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "07_runs/07_液相MD/u11_md_capability/U11_D02_MD_CAPABILITY.json"
+    },
+    {
+      "id": "ASSET-U11-DIELECTRIC-ACN",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "dielectric",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dielectric/U11_D03_acetonitrile_eps.json"
+    },
+    {
+      "id": "ASSET-U11-DIMER-MANIFEST",
+      "kind": "asset",
+      "asset_type": "registry",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "07_runs/06_分子间相互作用/u11_interaction_energies/DIMER_GEOMETRY_MANIFEST.json"
+    },
+    {
+      "id": "ASSET-U11-HPC-MANIFEST",
+      "kind": "asset",
+      "asset_type": "registry",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "07_runs/06_分子间相互作用/u11_interaction_energies/HPC_SUBMISSION_MANIFEST.json"
+    },
+    {
+      "id": "ASSET-U11-INDEPENDENT-CANDIDATES",
+      "kind": "asset",
+      "asset_type": "evidence_report",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_E01_INDEPENDENT_SOURCE_CANDIDATES.md"
+    },
+    {
+      "id": "ASSET-U11-EA-PLAN",
+      "kind": "asset",
+      "asset_type": "specification",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/docs/UER_V1_1_EA_PLAN.md"
+    },
+    {
+      "id": "ASSET-U11-DEC-PLAN",
+      "kind": "asset",
+      "asset_type": "specification",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/docs/UER_V1_1_DEC_PLAN.md"
+    },
+    {
+      "id": "ASSET-U11-DIELECTRIC-SEEDS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "dielectric",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_D03_DIELECTRIC_SEED_SUMMARY.json"
+    },
+    {
+      "id": "ASSET-U11-DIPOLE-DECOMP",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_D04_acetonitrile_dipole_decomp.json"
+    },
+    {
+      "id": "ASSET-U11-HYPOTHESES",
+      "kind": "asset",
+      "asset_type": "specification",
+      "domain": "cross",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/docs/UER_V1_1_HYPOTHESES.csv"
+    },
+    {
+      "id": "ASSET-U11-EXCHANGE-DEF",
+      "kind": "asset",
+      "asset_type": "specification",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/docs/UER_V1_1_EXCHANGE_ENERGY_DEF.md"
+    },
+    {
+      "id": "ASSET-U11-PERMTEST",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C10_PERMUTATION_TEST.json"
+    },
+    {
+      "id": "ASSET-U11-EA-RESULT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C07_ELECTRON_AFFINITY.json"
+    },
+    {
+      "id": "ASSET-U11-L0-CEILING",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_E05_L0_CEILING.json"
+    },
+    {
+      "id": "ASSET-U11-BIAS-DECOMP",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "dielectric",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_D03_BIAS_DECOMPOSITION.json"
+    },
+    {
+      "id": "ASSET-U11-EXP01-05",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EXP01_05_L0_BASELINE.json"
+    },
+    {
+      "id": "ASSET-U11-INFO-LEVELS",
+      "kind": "asset",
+      "asset_type": "specification",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/docs/UER_V1_1_INFO_LEVELS.md"
+    },
+    {
+      "id": "ASSET-U11-PANEL24",
+      "kind": "asset",
+      "asset_type": "specification",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EXP07_PANEL24_DISCOVERY.json"
+    },
+    {
+      "id": "ASSET-U11-FREQ-VERIFICATION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C09_FREQUENCY_VERIFICATION.json"
+    },
+    {
+      "id": "ASSET-U11-H01-INFO-GAIN",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_H01_INFO_GAIN.json"
+    },
+    {
+      "id": "ASSET-U11-COST-LEDGER",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EXP18_COST_LEDGER.json"
+    },
+    {
+      "id": "ASSET-U11-SNAPSHOT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_STATUS_SNAPSHOT.json"
+    },
+    {
+      "id": "ASSET-U11-THREEBODY-E3",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C09_THREE_BODY_E3.json"
+    },
+    {
+      "id": "ASSET-U11-H01-SENS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_H01_INFO_GAIN_SENSITIVITY.json"
+    },
+    {
+      "id": "ASSET-U11-TRIMER-DIPOLE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C09_TRIMER_DIPOLE_NONADDITIVITY.json"
+    },
+    {
+      "id": "ASSET-U11-DIPOLE-DMSO",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_D04_dmso_dipole_decomp.json"
+    },
+    {
+      "id": "ASSET-U11-DIPOLE-DMF",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_D04_dmf_dipole_decomp.json"
+    },
+    {
+      "id": "ASSET-U11-EVIDENCE-REGISTER",
+      "kind": "asset",
+      "asset_type": "registry",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/EVIDENCE_REGISTER_v1.1.csv"
+    },
+    {
+      "id": "ASSET-U11-SUBTASKS",
+      "kind": "asset",
+      "asset_type": "registry",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/docs/UER_V11_SUBTASKS.csv"
+    },
+    {
+      "id": "ASSET-U11-S17",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_S17_acetonitrile_spatial_time_dipole.json"
+    },
+    {
+      "id": "ASSET-U11-S38",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S38_COUNTEREXAMPLE_LIBRARY.json"
+    },
+    {
+      "id": "ASSET-U11-S34",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S34_FEATURE_CORRELATION.json"
+    },
+    {
+      "id": "ASSET-U11-S17-DMSO",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_S17_dmso_spatial_time_dipole.json"
+    },
+    {
+      "id": "ASSET-U11-S36",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S36_COST_RISK_PARETO.json"
+    },
+    {
+      "id": "ASSET-U11-S16",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S16_ENERGY_VS_RESPONSE.json"
+    },
+    {
+      "id": "ASSET-U11-S22",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S22_SHAPE_SIZE.json"
+    },
+    {
+      "id": "ASSET-U11-S35",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S35_LOCAL_SUFFICIENCY.json"
+    },
+    {
+      "id": "ASSET-U11-S21",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_S21_methanol_hbond.json"
+    },
+    {
+      "id": "ASSET-U11-S06",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S06_SCAN_formamide__formamide.json"
+    },
+    {
+      "id": "ASSET-U11-E3-VS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C09_E3_VS_NONIDEALITY.json"
+    },
+    {
+      "id": "ASSET-U11-L2-FULL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C09_L2_FULL_ANALYSIS.json"
+    },
+    {
+      "id": "ASSET-U11-S11",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S11_BOLTZMANN_1D.json"
+    },
+    {
+      "id": "ASSET-U11-S06-BARRIER",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S06_SCAN_BARRIER_SUMMARY.json"
+    },
+    {
+      "id": "ASSET-U11-DIPOLE-METHANOL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_D04_methanol_dipole_decomp.json"
+    },
+    {
+      "id": "ASSET-U11-DIPOLE-ETHANOL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_D04_ethanol_dipole_decomp.json"
+    },
+    {
+      "id": "ASSET-U11-DIPOLE-EG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_D04_ethylene_glycol_dipole_decomp.json"
+    },
+    {
+      "id": "ASSET-U11-L3-LEDGER",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_L3_GK_LEDGER.json"
+    },
+    {
+      "id": "ASSET-U11-L3-CROSS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_L3_GK_CROSS_SOLVENT.json"
+    },
+    {
+      "id": "ASSET-U11-S23",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_mixture/U11_S23_dmso_water_x0.50.json"
+    },
+    {
+      "id": "ASSET-U11-S12",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S12_THREE_BODY_POLARIZABILITY.json"
+    },
+    {
+      "id": "ASSET-U11-S12-S16",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S12_S16_ANALYSIS.json"
+    },
+    {
+      "id": "ASSET-U11-GK-VARIANCE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_L3_GK_RUN_VARIANCE.json"
+    },
+    {
+      "id": "ASSET-U11-S06-GK",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S06_BARRIER_VS_GK.json"
+    },
+    {
+      "id": "ASSET-U11-S13",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S13_CONFORMER_PILOT.json"
+    },
+    {
+      "id": "ASSET-U11-S21-ETHANOL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_S21_ethanol_hbond.json"
+    },
+    {
+      "id": "ASSET-U11-S21-FORMAMIDE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_S21_formamide_hbond.json"
+    },
+    {
+      "id": "ASSET-U11-S21-EG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_S21_ethylene_glycol_hbond.json"
+    },
+    {
+      "id": "ASSET-U11-S17-LEDGER",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S17_S20_LEDGER.json"
+    },
+    {
+      "id": "ASSET-U11-S21-TAU",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S21_TAU_VS_COLL.json"
+    },
+    {
+      "id": "ASSET-U11-H01-BOOTSTRAP",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_H01_BOOTSTRAP.json"
+    },
+    {
+      "id": "ASSET-U11-H01-JACK",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_H01_JACKKNIFE.json"
+    },
+    {
+      "id": "ASSET-U11-S14",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S14_FOUR_BODY_PILOT.json"
+    },
+    {
+      "id": "ASSET-U11-S15",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S14_S15_TRUNCATION.json"
+    },
+    {
+      "id": "ASSET-U11-S29",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S29_IONIZATION_PILOT.json"
+    },
+    {
+      "id": "ASSET-U11-S01",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S01_S02_MONOMER_RESPONSE.json"
+    },
+    {
+      "id": "ASSET-U11-S04",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S04_QUADRUPOLE_MONOMERS.json"
+    },
+    {
+      "id": "ASSET-U11-S03",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S03_CHELPG.json"
+    },
+    {
+      "id": "ASSET-U11-S05",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S05_CONFORMER_RESPONSE.json"
+    },
+    {
+      "id": "ASSET-U11-S10",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S10_EDA_WATER_DIMER.json"
+    },
+    {
+      "id": "ASSET-U11-S10-SET",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S10_EDA_DIMERS.json"
+    },
+    {
+      "id": "ASSET-U11-S10-VSDEV",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S10_EDA_VS_DEV.json"
+    },
+    {
+      "id": "ASSET-U11-S10-BAR",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S10_EDA_VS_BARRIER.json"
+    },
+    {
+      "id": "ASSET-U11-S10-SYN",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S10_EDA_VS_SYNERGY.json"
+    },
+    {
+      "id": "ASSET-U11-S27",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S27_DIELECTRIC_VS_VISCOSITY.json"
+    },
+    {
+      "id": "ASSET-U11-S25",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_mixture/U11_S25_dmso_water_x0.5_hbond.json"
+    },
+    {
+      "id": "ASSET-U11-S25B",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_mixture/U11_S25_dmso_water_x0.05_hbond.json"
+    },
+    {
+      "id": "ASSET-U11-S09",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S09_EDA_TWIST180.json"
+    },
+    {
+      "id": "ASSET-U11-D04-DMSOLONG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_D04_DMSO_LENGTH_CONVERGENCE.json"
+    },
+    {
+      "id": "ASSET-U11-D04-FORMAMIDE-LONG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_D04_FORMAMIDE_LENGTH_CONVERGENCE.json"
+    },
+    {
+      "id": "ASSET-U11-D04-ETHANOL-LONG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_D04_ETHANOL_LENGTH_CONVERGENCE.json"
+    },
+    {
+      "id": "ASSET-U11-D04-METHANOL-LONG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_D04_METHANOL_LENGTH_CONVERGENCE.json"
+    },
+    {
+      "id": "ASSET-U11-D04-DMF-LONG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_D04_DMF_LENGTH_CONVERGENCE.json"
+    },
+    {
+      "id": "ASSET-U11-D04-EG-LONG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_D04_EG_LENGTH_CONVERGENCE.json"
+    },
+    {
+      "id": "ASSET-U11-D04-600PS-LEDGER",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_D04_600PS_LEDGER.json"
+    },
+    {
+      "id": "ASSET-U11-D04-ACN-LONG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_D04_ACETONITRILE_LENGTH_CONVERGENCE.json"
+    },
+    {
+      "id": "ASSET-U11-GK600-DESC",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_L3_GK600_CROSS_SOLVENT.json"
+    },
+    {
+      "id": "ASSET-U11-S30",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_mixture/U11_S30_CLUSTER_dmso_water_x0.5.xyz"
+    },
+    {
+      "id": "ASSET-U11-S30-META",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_mixture/U11_S30_CLUSTER_dmso_water_x0.5.json"
+    },
+    {
+      "id": "ASSET-U11-S21-WATER",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "07_runs/07_液相MD/u11_dipole/U11_S21_water_hbond.json"
+    },
+    {
+      "id": "ASSET-U11-H01-EXCH",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_H01_EXCHANGEABILITY_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-BR02",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR02_PROPANOL_FORMAMIDE.json"
+    },
+    {
+      "id": "ASSET-U11-BR02-EPS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR02_PROPANOL_FORMAMIDE_EPS.csv"
+    },
+    {
+      "id": "ASSET-U11-BR02-DERIVED",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR02_PROPANOL_FORMAMIDE_DERIVED.csv"
+    },
+    {
+      "id": "ASSET-U11-BR02-L0",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR02_L0_RETROSPECTIVE.json"
+    },
+    {
+      "id": "ASSET-U11-BR02-QC",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR02_QC_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-BR02-FROZENL0",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR02_FROZEN_L0_MODELS.json"
+    },
+    {
+      "id": "ASSET-U11-C07-DECHIGH",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_C07_DEC_HIGH_LEVEL.json"
+    },
+    {
+      "id": "ASSET-U11-S26-VOL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S26_VOLUME_VS_DIELECTRIC.json"
+    },
+    {
+      "id": "ASSET-U11-E3ALPHA-AUDIT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_E3_ALPHA_CONSISTENCY_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-BR23",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR23_IONIZATION_SITE.json"
+    },
+    {
+      "id": "ASSET-U11-BR19",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR19_DMSO_CANCELLATION.json"
+    },
+    {
+      "id": "ASSET-U11-BR20",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR20_FINITE_SIZE.json"
+    },
+    {
+      "id": "ASSET-U11-BR13",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR13_LOSO.json"
+    },
+    {
+      "id": "ASSET-U11-P1-L1",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_P1_L1_NEWPAIR.json"
+    },
+    {
+      "id": "ASSET-U11-BR21",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR21_DMSO_SEEDS.json"
+    },
+    {
+      "id": "ASSET-U11-BR22-EA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR22_EA_DME_EC_R2SC.json"
+    },
+    {
+      "id": "ASSET-U11-BR13-PT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "mixtures",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR13_LOSO_POINTLEVEL.json"
+    },
+    {
+      "id": "ASSET-U11-BR22-HIGH",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_BR22_EA_HIGHLEVEL.json"
+    },
+    {
+      "id": "ASSET-U11-P1-FREQ",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "intermolecular",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_P1_DIMERS_FREQ.json"
+    },
+    {
+      "id": "ASSET-U11-S32-RANK",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_S32_STABILITY_RANKING.json"
+    },
+    {
+      "id": "ASSET-U11-EA-AUDIT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-EA-STAB",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_STAB.json"
+    },
+    {
+      "id": "ASSET-U11-EA-BASIS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_BASIS_SENSITIVITY.json"
+    },
+    {
+      "id": "ASSET-U11-EA-UNIFIED",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_UNIFIED_R2SCAN3C.json"
+    },
+    {
+      "id": "ASSET-U11-EA-GAS-R0",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_GAS_R0.json"
+    },
+    {
+      "id": "ASSET-U11-EA-GAS-HL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_GAS_HL.json"
+    },
+    {
+      "id": "ASSET-U11-EA-R2-MICRO",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_R2_MICRO.json"
+    },
+    {
+      "id": "ASSET-U11-EA-DME-NUMFREQ",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_DME_NUMFREQ.json"
+    },
+    {
+      "id": "ASSET-U11-EA-R2-ANIONOPT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_R2_ANIONOPT.json"
+    },
+    {
+      "id": "ASSET-U11-EA-R3-LI",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_R3_LI.json"
+    },
+    {
+      "id": "ASSET-U11-EA-R3-LI-RADOPT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_R3_LI_RADOPT.json"
+    },
+    {
+      "id": "ASSET-U11-EA-R3-LI-ACCEPTANCE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_R3_LI_ACCEPTANCE.json"
+    },
+    {
+      "id": "ASSET-U11-EA-BARE-REF-FREEZE",
+      "kind": "asset",
+      "asset_type": "specification",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_BARE_REFERENCE_FREEZE.json"
+    },
+    {
+      "id": "ASSET-U11-EA-DEFINITION-AUDIT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_DEFINITION_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-EA-R3-GAS-BINDING",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_R3_GAS_BINDING.json"
+    },
+    {
+      "id": "ASSET-U11-EA-RANKING-COMPRESSION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_RANKING_COMPRESSION.json"
+    },
+    {
+      "id": "ASSET-U11-EA-MULTIGUESS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_MULTIGUESS.json"
+    },
+    {
+      "id": "ASSET-U11-EA-METHOD-SENSITIVITY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_METHOD_SENSITIVITY.json"
+    },
+    {
+      "id": "ASSET-U11-EA-ORBITAL-CHAR",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_ORBITAL_CHARACTER.json"
+    },
+    {
+      "id": "ASSET-U11-EA-ATTACHMENT-DENSITY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA_ATTACHMENT_DENSITY.json"
+    },
+    {
+      "id": "ASSET-U11-EA19-DME-BIDENTATE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA19_DME_BIDENTATE.json"
+    },
+    {
+      "id": "ASSET-U11-EA20-LI-DME2",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA20_LI_DME2.json"
+    },
+    {
+      "id": "ASSET-U11-EA20-DME-BINDING-CYCLE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA20_DME_BINDING_CYCLE.json"
+    },
+    {
+      "id": "ASSET-U11-EA20-LI-DME2-CONTROLS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA20_LI_DME2_CONTROLS.json"
+    },
+    {
+      "id": "ASSET-U11-EA20-WB97X-SENSITIVITY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/U11_EA20_WB97X_SENSITIVITY.json"
+    },
+    {
+      "id": "ASSET-U11-CFM-SPIN-DENSITY-CONVERGENCE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM_SPIN_DENSITY_CONVERGENCE.json"
+    },
+    {
+      "id": "ASSET-U11-CFM-ELECTRON-NUMBER-CONSERVATION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM_ELECTRON_NUMBER_CONSERVATION.json"
+    },
+    {
+      "id": "ASSET-U11-CFM-LOCALIZATION-THRESHOLD-SENSITIVITY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM_LOCALIZATION_THRESHOLD_SENSITIVITY.json"
+    },
+    {
+      "id": "ASSET-U11-CFM08-METHOD-BASIS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM08_METHOD_BASIS_MATRIX.json"
+    },
+    {
+      "id": "ASSET-U11-CFM21-L0-BENCHMARK",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM21_L0_BENCHMARK.json"
+    },
+    {
+      "id": "ASSET-U11-CFM22-L1-PAIR-FEATURES",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM22_L1_PAIR_FEATURES.json"
+    },
+    {
+      "id": "ASSET-U11-CFM08-HIGH-LEVEL-EA-QC",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM08_HIGH_LEVEL_EA_QC.json"
+    },
+    {
+      "id": "ASSET-U11-CFM17-MIXTURE-FLUCTUATION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM17_MIXTURE_FLUCTUATION.json"
+    },
+    {
+      "id": "ASSET-U11-CFM15-PURE-MD-CONVERGENCE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM15_PURE_MD_CONVERGENCE.json"
+    },
+    {
+      "id": "ASSET-U11-CFM26-STATE-DECISION-TABLE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "decision_boundaries",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM26_STATE_DECISION_TABLE.json"
+    },
+    {
+      "id": "ASSET-U11-CFM27-COST-RISK-PARETO",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "decision_boundaries",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM27_COST_RISK_PARETO.json"
+    },
+    {
+      "id": "ASSET-U11-CFM09-DME3-CAMPAIGN",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM09_DME3_CAMPAIGN.json"
+    },
+    {
+      "id": "ASSET-U11-CFM10-EC2-CAMPAIGN",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM10_EC2_CAMPAIGN.json"
+    },
+    {
+      "id": "ASSET-U11-CFM30-INDEPENDENT-AUDIT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "decision_boundaries",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM30_INDEPENDENT_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-CFM30-POPULATION-AUDIT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "decision_boundaries",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM30_POPULATION_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-CFM30-GEOMETRY-PROVENANCE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "decision_boundaries",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM30_GEOMETRY_PROVENANCE.json"
+    },
+    {
+      "id": "ASSET-U11-CFM-N1-VERTICAL-REDO",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM_N1_VERTICAL_REDO.json"
+    },
+    {
+      "id": "ASSET-U11-CFM23-25-INFO-VALUE-STATUS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM23_25_INFO_VALUE_STATUS.json"
+    },
+    {
+      "id": "ASSET-U11-CFM10-RADICAL-OPT-RESULTS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM10_RADICAL_OPT_RESULTS.json"
+    },
+    {
+      "id": "ASSET-U11-CFM03-TIGHT-NUMFREQ-ADJUDICATION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM03_TIGHT_NUMFREQ_ADJUDICATION.json"
+    },
+    {
+      "id": "ASSET-U11-CFM03-CN2-RELAXED-DENSITY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM03_CN2_RELAXED_DENSITY.json"
+    },
+    {
+      "id": "ASSET-U11-CFM10-RELAXED-DENSITY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM10_RELAXED_DENSITY.json"
+    },
+    {
+      "id": "ASSET-U11-CFM08-STAGE3-WB97X-RADICAL-OPT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM08_STAGE3_WB97X_RADICAL_OPT.json"
+    },
+    {
+      "id": "ASSET-U11-CFM09-RADICAL-OPT-RESULTS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM09_RADICAL_OPT_RESULTS.json"
+    },
+    {
+      "id": "ASSET-U11-CFM-RELAXED-RADICAL-DENSITIES",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM_RELAXED_RADICAL_DENSITIES.json"
+    },
+    {
+      "id": "ASSET-U11-CFM16-FORCEFIELD-ERROR-DECOMPOSITION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM16_FORCEFIELD_ERROR_DECOMPOSITION.json"
+    },
+    {
+      "id": "ASSET-U11-CFM18-MIXTURE-COMPOSITION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM18_MIXTURE_COMPOSITION_DEPENDENCE.json"
+    },
+    {
+      "id": "ASSET-U11-CFM12-CN3-WB97X-RADICAL-OPT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM12_CN3_WB97X_RADICAL_OPT.json"
+    },
+    {
+      "id": "ASSET-U11-CFM12-CN3-WB97X-RESULTS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/CFM12_CN3_WB97X_RESULTS.json"
+    },
+    {
+      "id": "ASSET-U11-RCI03-DRHO-ESTIMABILITY-AUDIT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI03_DRHO_ESTIMABILITY_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-RCI04-DESIGN06-PANEL-RECOVERY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI04_DESIGN06_PANEL_RECOVERY.json"
+    },
+    {
+      "id": "ASSET-U11-RCI05-BR02-RECOVERY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI05_BR02_RECOVERY.json"
+    },
+    {
+      "id": "ASSET-U11-RCI06-RCI11-N9-L1-RECOVERY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI06_RCI11_N9_L1_RECOVERY.json"
+    },
+    {
+      "id": "ASSET-U11-RCI07-PANEL-SEPARATION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI07_PANEL_SEPARATION.json"
+    },
+    {
+      "id": "ASSET-U11-RCI09-SOURCE-GROUPING-AUDIT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI09_SOURCE_GROUPING_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-RCI10-MIXTURE-L0-BASELINE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI10_MIXTURE_L0_BASELINE.json"
+    },
+    {
+      "id": "ASSET-U11-RCI12-COVERAGE-MATRIX",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI12_COVERAGE_MATRIX.json"
+    },
+    {
+      "id": "ASSET-U11-RCI18-RECOVERY-INTEGRATION-AUDIT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI18_RECOVERY_INTEGRATION_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-LIGAND-STAB",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_LIGAND_STAB.json"
+    },
+    {
+      "id": "ASSET-U11-RCI15-HIRSHFELD-PARTITION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI15_HIRSHFELD_PARTITION.json"
+    },
+    {
+      "id": "ASSET-U11-RCI14-CN3-CATION-FREQ",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI14_CN3_CATION_FREQ.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-LI-SALT-FF-AUDIT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_LI_SALT_FF_AUDIT.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-SALT-MD-PILOT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_SALT_MD_PILOT.json"
+    },
+    {
+      "id": "ASSET-U11-RCI17-MD-MULTISEED",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI17_MD_MULTISEED.json"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-HIGHER-LEVEL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_HIGHER_LEVEL.json"
+    },
+    {
+      "id": "ASSET-U11-RCI15-NDO-ANALYSIS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI15_NDO_ANALYSIS.json"
+    },
+    {
+      "id": "ASSET-U11-RCI08-ORIGINAL-QUESTIONS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI08_ORIGINAL_20_QUESTIONS_RECOVERED.json"
+    },
+    {
+      "id": "ASSET-U11-ELECTROLYTE-FF-REGISTRY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FORCE_FIELD_REGISTRY.csv"
+    },
+    {
+      "id": "ASSET-U11-ELECTROLYTE-FF-PROVENANCE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FORCE_FIELD_PROVENANCE.json"
+    },
+    {
+      "id": "ASSET-U11-ELECTROLYTE-FF-VALIDATION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/ELECTROLYTE_EXPERIMENTAL_VALIDATION.csv"
+    },
+    {
+      "id": "ASSET-U11-ELECTROLYTE-FF-COMPATIBILITY",
+      "kind": "asset",
+      "asset_type": "specification",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "05_code/electrolyte-solvent-multiscale/docs/ELECTROLYTE_FORCE_FIELD_COMPATIBILITY.md"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-WB97X-DENSITY",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_WB97X_DENSITY.json"
+    },
+    {
+      "id": "ASSET-U11-RCI14-DME-CN3-CN4-THERMO",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI14_DME_CN3_CN4_THERMO.json"
+    },
+    {
+      "id": "ASSET-U11-ELECTROLYTE-FF-BONDED-PARAMS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FORCE_FIELD_BONDED_PARAMETERS.csv"
+    },
+    {
+      "id": "ASSET-U11-ELECTROLYTE-FF-TRAPPE-FILES-MANIFEST",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/ELECTROLYTE_FF_FILES/trappe-2023/MANIFEST.json"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-WB97X-EA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_WB97X_EA.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-SMOKE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_SMOKE_TEST.json"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-WB97X-CATION-FOLLOWUP",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_WB97X_CATION_FOLLOWUP.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-NPT4NS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_NPT4NS.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT-PILOT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_SALT_PILOT.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-FF-NUMERICAL-VERIFICATION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_FF_NUMERICAL_VERIFICATION.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-PAPER-PROTOCOL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_PAPER_PROTOCOL.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-TRANSPORT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_TRANSPORT.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-TRANSPORT-LONG",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_TRANSPORT_LONG.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_ECDMC.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-BLOCKD",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_BLOCKD.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-CN-TIME",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_CN_TIME.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC-EXT24",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_ECDMC_EXT24.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT85",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_SALT85.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC85",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_ECDMC85.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRANSPORT-SYNTHESIS",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRANSPORT_SYNTHESIS.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC85-SEED2",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_ECDMC85_SEED2.json"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-CIS-TRANS-VERTICAL-RELAXED",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_TRANS_VERTICAL_RELAXED.json"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-CIS-WB97X-MINIMUM",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_WB97X_MINIMUM.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC85-SEED3",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_ECDMC85_SEED3.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT85-SEED2",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_SALT85_SEED2.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-EC-PURE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_EC_PURE.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-PC-PURE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_PC_PURE.json"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-CIS-CATION-STATIONARY-EA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_CATION_STATIONARY_EA.json"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-CIS-CATION-FOLLOWUP",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_CATION_FOLLOWUP.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-DME-PURE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_DME_PURE.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-DEC-PURE",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_DEC_PURE.json"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-CIS-CATION-FOLLOWUP2",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_CATION_FOLLOWUP2.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-DME-SEED2",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_DME_SEED2.json"
+    },
+    {
+      "id": "ASSET-U11-RCI13-EC2-CIS-CATION-OPT4-ATTEMPT",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI13_EC2_CIS_CATION_OPT4_ATTEMPT.json"
+    },
+    {
+      "id": "ASSET-U11-RCI18-FINAL-VERIFICATION",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "information_value",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-B",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI18_FINAL_VERIFICATION.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-PURE-SEED2",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_PURE_SEED2.json"
+    },
+    {
+      "id": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT85-SEED3",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "collective_response",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-C",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI16_TRAPPE_GROMACS_SALT85_SEED3.json"
+    },
+    {
+      "id": "ASSET-U11-RCI15-NDO-EC2",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI15_NDO_EC2.json"
+    },
+    {
+      "id": "ASSET-U11-RCI15-NDO-DME-EXTRA",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI15_NDO_DME_EXTRA.json"
+    },
+    {
+      "id": "ASSET-U11-RCI15-NDO-DME-VERTICAL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI15_NDO_DME_VERTICAL.json"
+    },
+    {
+      "id": "ASSET-U11-RCI15-NDO-EC2-VERTICAL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI15_NDO_EC2_VERTICAL.json"
+    },
+    {
+      "id": "ASSET-U11-RCI15-NDO-EC2-WB97X",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI15_NDO_EC2_WB97X.json"
+    },
+    {
+      "id": "ASSET-U11-RCI15-NDO-EC2-WB97X-VERTICAL",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI15_NDO_EC2_WB97X_VERTICAL.json"
+    },
+    {
+      "id": "ASSET-U11-RCI15-NDO-DME-WB97X",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI15_NDO_DME_WB97X.json"
+    },
+    {
+      "id": "ASSET-U11-RCI15-NDO-DME-CN3-WB97X",
+      "kind": "asset",
+      "asset_type": "dataset",
+      "domain": "electronic_structure",
+      "storage_scope": "external",
+      "availability": "present",
+      "qc_status": "passed",
+      "evidence_level": "QC-A",
+      "canonical_path": "08_evidence/07_分子间相互作用/RCI15_NDO_DME_CN3_WB97X.json"
+    },
+    {
+      "id": "U11-C01",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-C05",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-C07",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-C09",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-C10",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-D01",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-D02",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-D03",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-D04",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-D08",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-E01",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-E02",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-E05",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-E06",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-E07",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-F01",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-F03",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-G01",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-H01",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-S12",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-S26",
+      "kind": "work_package"
+    },
+    {
+      "id": "U11-S32",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER024",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER025",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER026",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER027",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER029",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER051",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER052",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER057",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER059",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER062",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER063",
+      "kind": "work_package"
+    },
+    {
+      "id": "UER064",
+      "kind": "work_package"
+    }
+  ],
+  "edges": [
+    {
+      "src": "UER024",
+      "dst": "ASSET-A10-MOLECULE_IDENTITY_MASTER",
+      "relation": "wp_input",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER025",
+      "dst": "ASSET-A11-MANIFEST",
+      "relation": "wp_input",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER051",
+      "dst": "ASSET-FROZEN-core239_microphysics",
+      "relation": "wp_input",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER052",
+      "dst": "ASSET-FROZEN-core239_microphysics",
+      "relation": "wp_input",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER026",
+      "dst": "ASSET-NORM-DIELECTRIC-V1",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER026",
+      "dst": "ASSET-NORM-VISCOSITY-V1",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER026",
+      "dst": "ASSET-NORM-DENSITY-V1",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER029",
+      "dst": "ASSET-PANEL-DIELECTRIC-V1",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER024",
+      "dst": "ASSET-ID-MOLECULE-V1",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER024",
+      "dst": "ASSET-ID-MICROSTATE-V1",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER024",
+      "dst": "ASSET-ID-SOURCEMAP-V1",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER027",
+      "dst": "ASSET-CALC-ORCA-STATE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER057",
+      "dst": "ASSET-HB24-EMBEDDING_CAPABILITY_MATRIX",
+      "relation": "wp_input",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER064",
+      "dst": "ASSET-HB24-wp2423_polarizability_panel",
+      "relation": "wp_input",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER059",
+      "dst": "ASSET-HB24-wp2450_anion_water_retry",
+      "relation": "wp_input",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER057",
+      "dst": "ASSET-HB24-wp2446_dec_search_summary",
+      "relation": "wp_input",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER062",
+      "dst": "ASSET-HB24-wp2412_K_summary",
+      "relation": "wp_input",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "UER063",
+      "dst": "ASSET-HB24-wp2433_explicit_cluster_summary",
+      "relation": "wp_input",
+      "required": "true",
+      "acceptance": "accepted"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-INTERACTION-ENERGIES",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-INTERACTION-CSV",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C10",
+      "dst": "ASSET-U11-SYNERGY-CSV",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-INTERACTION-NOTE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C10",
+      "dst": "ASSET-U11-INTERACTION-NOTE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D01",
+      "dst": "ASSET-U11-MD-CAPABILITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D02",
+      "dst": "ASSET-U11-MD-CAPABILITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D03",
+      "dst": "ASSET-U11-DIELECTRIC-ACN",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-DIMER-MANIFEST",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-HPC-MANIFEST",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-INDEPENDENT-CANDIDATES",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E02",
+      "dst": "ASSET-U11-INDEPENDENT-CANDIDATES",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-PLAN",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-DEC-PLAN",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D03",
+      "dst": "ASSET-U11-DIELECTRIC-SEEDS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-DIELECTRIC-SEEDS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-DIPOLE-DECOMP",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-HYPOTHESES",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-F01",
+      "dst": "ASSET-U11-HYPOTHESES",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-EXCHANGE-DEF",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C10",
+      "dst": "ASSET-U11-PERMTEST",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-RESULT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-L0-CEILING",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E07",
+      "dst": "ASSET-U11-L0-CEILING",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D03",
+      "dst": "ASSET-U11-BIAS-DECOMP",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-EXP01-05",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E07",
+      "dst": "ASSET-U11-EXP01-05",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-INFO-LEVELS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-F01",
+      "dst": "ASSET-U11-INFO-LEVELS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-PANEL24",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-PANEL24",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-FREQ-VERIFICATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-H01-INFO-GAIN",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-H01-INFO-GAIN",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E06",
+      "dst": "ASSET-U11-COST-LEDGER",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-F03",
+      "dst": "ASSET-U11-COST-LEDGER",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-SNAPSHOT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-F01",
+      "dst": "ASSET-U11-SNAPSHOT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-THREEBODY-E3",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-H01-SENS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-H01-SENS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-TRIMER-DIPOLE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-DIPOLE-DMSO",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-DIPOLE-DMF",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-EVIDENCE-REGISTER",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-H01",
+      "dst": "ASSET-U11-EVIDENCE-REGISTER",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-SUBTASKS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-F01",
+      "dst": "ASSET-U11-SUBTASKS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S17",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-S38",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-S34",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S17-DMSO",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-F03",
+      "dst": "ASSET-U11-S36",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E06",
+      "dst": "ASSET-U11-S36",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S16",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S22",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-S35",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S21",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S06",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-E3-VS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-L2-FULL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S11",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S06-BARRIER",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-DIPOLE-METHANOL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-DIPOLE-ETHANOL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-DIPOLE-EG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-L3-LEDGER",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-L3-CROSS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D08",
+      "dst": "ASSET-U11-S23",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S12",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S12-S16",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-GK-VARIANCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S06-GK",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S13",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S21-ETHANOL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S21-FORMAMIDE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S21-EG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S17-LEDGER",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S21-TAU",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-H01-BOOTSTRAP",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-H01-JACK",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S14",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S15",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-S29",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C05",
+      "dst": "ASSET-U11-S01",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C05",
+      "dst": "ASSET-U11-S04",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C05",
+      "dst": "ASSET-U11-S03",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C01",
+      "dst": "ASSET-U11-S05",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S10",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S10-SET",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S10-VSDEV",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S10-BAR",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S10-SYN",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D08",
+      "dst": "ASSET-U11-S27",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S25",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S25B",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-S09",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-D04-DMSOLONG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-D04-FORMAMIDE-LONG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-D04-ETHANOL-LONG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-D04-METHANOL-LONG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-D04-DMF-LONG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-D04-EG-LONG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-D04-600PS-LEDGER",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-D04-ACN-LONG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-GK600-DESC",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S30",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S30-META",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-S21-WATER",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-H01-EXCH",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-BR02",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-BR02-EPS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-BR02-DERIVED",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-BR02-L0",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-BR02-QC",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-BR02-FROZENL0",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-C07-DECHIGH",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S26",
+      "dst": "ASSET-U11-S26-VOL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-E3ALPHA-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S12",
+      "dst": "ASSET-U11-E3ALPHA-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-BR23",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-BR19",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-BR20",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-BR13",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-P1-L1",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-P1-L1",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-BR21",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-BR22-EA",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E05",
+      "dst": "ASSET-U11-BR13-PT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-BR22-HIGH",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C09",
+      "dst": "ASSET-U11-P1-FREQ",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-S32-RANK",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-S32-RANK",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-STAB",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-STAB",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-BASIS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-BASIS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-UNIFIED",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-UNIFIED",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-GAS-R0",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-GAS-R0",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-GAS-HL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-GAS-HL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-R2-MICRO",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-R2-MICRO",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-DME-NUMFREQ",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-DME-NUMFREQ",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-R2-ANIONOPT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-R2-ANIONOPT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-R3-LI",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-R3-LI",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-R3-LI-RADOPT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-R3-LI-RADOPT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-R3-LI-ACCEPTANCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-R3-LI-ACCEPTANCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-BARE-REF-FREEZE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-BARE-REF-FREEZE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-DEFINITION-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-DEFINITION-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-R3-GAS-BINDING",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-R3-GAS-BINDING",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-RANKING-COMPRESSION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-RANKING-COMPRESSION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-MULTIGUESS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-MULTIGUESS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-METHOD-SENSITIVITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-METHOD-SENSITIVITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-ORBITAL-CHAR",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-ORBITAL-CHAR",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA-ATTACHMENT-DENSITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA-ATTACHMENT-DENSITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA19-DME-BIDENTATE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA19-DME-BIDENTATE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA20-LI-DME2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA20-LI-DME2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA20-DME-BINDING-CYCLE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA20-DME-BINDING-CYCLE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA20-LI-DME2-CONTROLS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA20-LI-DME2-CONTROLS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-EA20-WB97X-SENSITIVITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-EA20-WB97X-SENSITIVITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM-SPIN-DENSITY-CONVERGENCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM-SPIN-DENSITY-CONVERGENCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM-ELECTRON-NUMBER-CONSERVATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM-ELECTRON-NUMBER-CONSERVATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM-LOCALIZATION-THRESHOLD-SENSITIVITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM-LOCALIZATION-THRESHOLD-SENSITIVITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM08-METHOD-BASIS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM08-METHOD-BASIS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-CFM21-L0-BENCHMARK",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM21-L0-BENCHMARK",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-CFM22-L1-PAIR-FEATURES",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM22-L1-PAIR-FEATURES",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM08-HIGH-LEVEL-EA-QC",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM08-HIGH-LEVEL-EA-QC",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM17-MIXTURE-FLUCTUATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-CFM17-MIXTURE-FLUCTUATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM15-PURE-MD-CONVERGENCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-CFM15-PURE-MD-CONVERGENCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM26-STATE-DECISION-TABLE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM26-STATE-DECISION-TABLE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-CFM27-COST-RISK-PARETO",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM27-COST-RISK-PARETO",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM09-DME3-CAMPAIGN",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM09-DME3-CAMPAIGN",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM10-EC2-CAMPAIGN",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM10-EC2-CAMPAIGN",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM30-INDEPENDENT-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM30-INDEPENDENT-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM30-INDEPENDENT-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM30-POPULATION-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM30-POPULATION-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM30-POPULATION-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM30-GEOMETRY-PROVENANCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM30-GEOMETRY-PROVENANCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM30-GEOMETRY-PROVENANCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM-N1-VERTICAL-REDO",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM-N1-VERTICAL-REDO",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-CFM23-25-INFO-VALUE-STATUS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM23-25-INFO-VALUE-STATUS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM10-RADICAL-OPT-RESULTS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM10-RADICAL-OPT-RESULTS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM03-TIGHT-NUMFREQ-ADJUDICATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM03-TIGHT-NUMFREQ-ADJUDICATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM03-CN2-RELAXED-DENSITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM03-CN2-RELAXED-DENSITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM10-RELAXED-DENSITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM10-RELAXED-DENSITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM08-STAGE3-WB97X-RADICAL-OPT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM08-STAGE3-WB97X-RADICAL-OPT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM09-RADICAL-OPT-RESULTS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM09-RADICAL-OPT-RESULTS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM-RELAXED-RADICAL-DENSITIES",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM-RELAXED-RADICAL-DENSITIES",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM16-FORCEFIELD-ERROR-DECOMPOSITION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-CFM16-FORCEFIELD-ERROR-DECOMPOSITION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-CFM18-MIXTURE-COMPOSITION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-CFM18-MIXTURE-COMPOSITION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM12-CN3-WB97X-RADICAL-OPT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM12-CN3-WB97X-RADICAL-OPT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-CFM12-CN3-WB97X-RESULTS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-CFM12-CN3-WB97X-RESULTS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI03-DRHO-ESTIMABILITY-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI03-DRHO-ESTIMABILITY-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI04-DESIGN06-PANEL-RECOVERY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI04-DESIGN06-PANEL-RECOVERY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI05-BR02-RECOVERY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI05-BR02-RECOVERY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI06-RCI11-N9-L1-RECOVERY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI06-RCI11-N9-L1-RECOVERY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI07-PANEL-SEPARATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI07-PANEL-SEPARATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI09-SOURCE-GROUPING-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI09-SOURCE-GROUPING-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI10-MIXTURE-L0-BASELINE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI10-MIXTURE-L0-BASELINE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI12-COVERAGE-MATRIX",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI12-COVERAGE-MATRIX",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI18-RECOVERY-INTEGRATION-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI18-RECOVERY-INTEGRATION-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-LIGAND-STAB",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-LIGAND-STAB",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI15-HIRSHFELD-PARTITION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI15-HIRSHFELD-PARTITION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI14-CN3-CATION-FREQ",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI14-CN3-CATION-FREQ",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-LI-SALT-FF-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-LI-SALT-FF-AUDIT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-SALT-MD-PILOT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-SALT-MD-PILOT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-D04",
+      "dst": "ASSET-U11-RCI17-MD-MULTISEED",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI17-MD-MULTISEED",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI17-MD-MULTISEED",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-HIGHER-LEVEL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-HIGHER-LEVEL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI15-NDO-ANALYSIS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI15-NDO-ANALYSIS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI08-ORIGINAL-QUESTIONS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI08-ORIGINAL-QUESTIONS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-REGISTRY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-REGISTRY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-PROVENANCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-PROVENANCE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-VALIDATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-VALIDATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-COMPATIBILITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-COMPATIBILITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-WB97X-DENSITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-WB97X-DENSITY",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI14-DME-CN3-CN4-THERMO",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI14-DME-CN3-CN4-THERMO",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-BONDED-PARAMS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-BONDED-PARAMS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-TRAPPE-FILES-MANIFEST",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-ELECTROLYTE-FF-TRAPPE-FILES-MANIFEST",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-WB97X-EA",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-WB97X-EA",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-SMOKE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-SMOKE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-WB97X-CATION-FOLLOWUP",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-WB97X-CATION-FOLLOWUP",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-NPT4NS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-NPT4NS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT-PILOT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT-PILOT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-FF-NUMERICAL-VERIFICATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-FF-NUMERICAL-VERIFICATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-PAPER-PROTOCOL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-PAPER-PROTOCOL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-TRANSPORT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-TRANSPORT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-TRANSPORT-LONG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-TRANSPORT-LONG",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-BLOCKD",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-BLOCKD",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-CN-TIME",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-CN-TIME",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC-EXT24",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC-EXT24",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT85",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT85",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC85",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC85",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRANSPORT-SYNTHESIS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRANSPORT-SYNTHESIS",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC85-SEED2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC85-SEED2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-TRANS-VERTICAL-RELAXED",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-TRANS-VERTICAL-RELAXED",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-WB97X-MINIMUM",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-WB97X-MINIMUM",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC85-SEED3",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-ECDMC85-SEED3",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT85-SEED2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT85-SEED2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-EC-PURE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-EC-PURE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-PC-PURE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-PC-PURE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-CATION-STATIONARY-EA",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-CATION-STATIONARY-EA",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-CATION-FOLLOWUP",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-CATION-FOLLOWUP",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-DME-PURE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-DME-PURE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-DEC-PURE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-DEC-PURE",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-CATION-FOLLOWUP2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-CATION-FOLLOWUP2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-DME-SEED2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-DME-SEED2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-CATION-OPT4-ATTEMPT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI13-EC2-CIS-CATION-OPT4-ATTEMPT",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI18-FINAL-VERIFICATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI18-FINAL-VERIFICATION",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-PURE-SEED2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-PURE-SEED2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-G01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT85-SEED3",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-E01",
+      "dst": "ASSET-U11-RCI16-TRAPPE-GROMACS-SALT85-SEED3",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI15-NDO-EC2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI15-NDO-EC2",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI15-NDO-DME-EXTRA",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI15-NDO-DME-EXTRA",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI15-NDO-DME-VERTICAL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI15-NDO-DME-VERTICAL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI15-NDO-EC2-VERTICAL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI15-NDO-EC2-VERTICAL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI15-NDO-EC2-WB97X",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI15-NDO-EC2-WB97X",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI15-NDO-EC2-WB97X-VERTICAL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI15-NDO-EC2-WB97X-VERTICAL",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI15-NDO-DME-WB97X",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI15-NDO-DME-WB97X",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-C07",
+      "dst": "ASSET-U11-RCI15-NDO-DME-CN3-WB97X",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "U11-S32",
+      "dst": "ASSET-U11-RCI15-NDO-DME-CN3-WB97X",
+      "relation": "wp_output",
+      "required": "true",
+      "acceptance": "pending"
+    },
+    {
+      "src": "ASSET-A11-COMPUTATIONAL_OBSERVATIONS_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-CONFLICTS_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-CONTEXT_SELECTION",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-CORE_PROVENANCE",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-COVERAGE",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-FEATURE_CATALOG_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-FEATURE_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-MICROSTATES_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-MOLECULE_IDENTITY_MASTER_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-QC_COUNTS_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-QC_EXCLUSIONS",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-SOURCE_MAP_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-MANIFEST",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-ID-MICROSTATE-V1",
+      "dst": "ASSET-ID-MOLECULE-V1",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-ID-SOURCEMAP-V1",
+      "dst": "ASSET-ID-MOLECULE-V1",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-U11-BR02",
+      "dst": "ASSET-U11-BR02-EPS",
+      "relation": "describes"
+    },
+    {
+      "src": "ASSET-U11-BR02-DERIVED",
+      "dst": "ASSET-U11-BR02-EPS",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-U11-BR02-QC",
+      "dst": "ASSET-U11-BR02-DERIVED",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-U11-BR02-FROZENL0",
+      "dst": "ASSET-U11-BR02-DERIVED",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-U11-BR02-L0",
+      "dst": "ASSET-U11-BR02-DERIVED",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-U11-S26-VOL",
+      "dst": "ASSET-U11-BR02-DERIVED",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-U11-BR13",
+      "dst": "ASSET-U11-H01-EXCH",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-U11-P1-L1",
+      "dst": "ASSET-U11-BR02",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-COMPUTATIONAL_OBSERVATIONS_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-CONFLICTS_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-CONTEXT_SELECTION",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-CORE_PROVENANCE",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-COVERAGE",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-FEATURE_CATALOG_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-FEATURE_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-MICROSTATES_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-MOLECULE_IDENTITY_MASTER_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-QC_COUNTS_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-QC_EXCLUSIONS",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-SOURCE_MAP_DELTA",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-A11-MANIFEST",
+      "dst": "ASSET-A10-MANIFEST",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-ID-MICROSTATE-V1",
+      "dst": "ASSET-ID-MOLECULE-V1",
+      "relation": "derived_from"
+    },
+    {
+      "src": "ASSET-ID-SOURCEMAP-V1",
+      "dst": "ASSET-ID-MOLECULE-V1",
+      "relation": "derived_from"
+    }
+  ]
+}

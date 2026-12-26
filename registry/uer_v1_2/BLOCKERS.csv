@@ -1,0 +1,4 @@
+id,date,blocker,affected_wps,status,workaround
+B001,2026-12-26,No new external dataset retrieved yet (G01 source search started),G01;G02;G03,OPEN,proceed with zero-compute WPs
+B002,2026-12-26,wB97X NDO missing for DME CN=2 and n=1,C05;C14,OPEN,requires new HPC compute (not authorized yet)
+B003,2026-12-26,No wet-lab experiment,G03,OPEN,mark NOT_TESTED

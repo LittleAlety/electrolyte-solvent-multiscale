@@ -1,0 +1,9 @@
+evidence_id,work_package,path,claim
+V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline
+V12-RECOVERY-ACCEPTANCE,A02,registry/uer_v1_2/RECOVERY_ACCEPTANCE.csv,RCI01-18 independent acceptance
+V12-QUESTION-TRACEABILITY,A03,docs/uer_v1_2/02_QUESTION_TRACEABILITY.csv,verbatim 20 questions mapping
+V12-LINEAGE-GRAPH,A04,outputs/uer_v1_2/audit/A04_LINEAGE_GRAPH.json,asset and WP provenance graph
+V12-LEAKAGE-AUDIT,A05,outputs/uer_v1_2/audit/A05_LEAKAGE_AUDIT.json,label leakage audit
+V12-A06-POWER,A06,outputs/uer_v1_2/baseline/A06_POWER_SIMULATION.json,power and design effect
+V12-C02-FOUR-POINT-CYCLE,C02,outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.json,same-geometry four-point cycle
+V12-C01-STATE-TRANSITION-TABLE,C01,outputs/uer_v1_2/q2/STATE_TRANSITION_TABLE.csv,19 NDO-characterised state pairs (first version)

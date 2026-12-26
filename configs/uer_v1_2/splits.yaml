@@ -1,0 +1,7 @@
+# UER v1.2 split protocol (frozen)
+version: 1
+historical_reproduction: {design06_main_folds: 5, grouping: 'pair-DOI graph components (RCI04)'}
+diagnostic_only: [random_kfold, loo]
+confirmatory_grouped: [leave_one_solvent_out, leave_one_family_out, leave_one_document_out, leave_one_component_out, leave_pair_out]
+extrapolation: [new_binary_component, temperature_interpolation, temperature_extrapolation, source_extrapolation]
+rules: ['all preprocessing/scaling/imputation/model selection inside the training fold', 'same DOI never in train and test', 'shared-solvent leakage must be reported for every fold scheme', 'n=9 L1 pairs remain EXPLORATORY']

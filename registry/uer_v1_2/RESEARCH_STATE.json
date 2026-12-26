@@ -1,0 +1,110 @@
+{
+  "schema": "uer.v1_2.research_state/1.0",
+  "generated_at": "2026-12-26T13:11:01+08:00",
+  "stage": "UER v1.2 — BOUNDARY",
+  "branch": "research/uer-v1.2-boundary",
+  "worktree": "05_code/uer-v1.2-boundary",
+  "based_on_v11_head": "bce3ae5d6787f923f6b4694ba83b0793ba792470",
+  "v11_head_short": "bce3ae5d",
+  "wp_counts": {
+    "total": 80,
+    "DONE": 6,
+    "IN_PROGRESS": 4,
+    "NOT_STARTED": 69,
+    "PARTIAL": 1
+  },
+  "done_wps": [
+    "V12-A01",
+    "V12-A02",
+    "V12-A03",
+    "V12-A06",
+    "V12-A08",
+    "V12-C02"
+  ],
+  "in_progress_wps": [
+    "V12-A04",
+    "V12-A05",
+    "V12-A07",
+    "V12-G01"
+  ],
+  "hypotheses": {
+    "H1201": "PROPOSED",
+    "H1202": "PROPOSED",
+    "H1203": "PROPOSED",
+    "H1204": "PROPOSED",
+    "H1205": "PROPOSED",
+    "H1206": "PROPOSED",
+    "H1207": "PROPOSED",
+    "H1208": "PROPOSED",
+    "H1209": "PROPOSED",
+    "H1210": "PROPOSED",
+    "H1211": "PROPOSED",
+    "H1212": "PROPOSED"
+  },
+  "gates": {
+    "GATE-0": "PARTIAL",
+    "GATE-1": "NOT_TESTED",
+    "GATE-2": "NOT_TESTED",
+    "GATE-3": "NOT_TESTED",
+    "GATE-4": "NOT_TESTED",
+    "GATE-5": "NOT_TESTED",
+    "GATE-6": "NOT_TESTED",
+    "GATE-7": "NOT_TESTED",
+    "GATE-8": "NOT_TESTED",
+    "GATE-9": "NOT_TESTED"
+  },
+  "new_core_hours": 0.0,
+  "v11_ledger_total_core_hours": 652.47,
+  "v11_ledger_jobs": 402,
+  "first_batch_results": {
+    "C02_four_point_cycle_eV": {
+      "EC2_trans": {
+        "EA_vert": 1.01933,
+        "EA_ad": 1.76003,
+        "lambda0": 0.74071,
+        "lambda_plus": 2.16869,
+        "closure_residual": 0.0
+      },
+      "EC2_cis": {
+        "EA_vert": 1.05219,
+        "EA_ad": 1.32373,
+        "lambda0": 0.27154,
+        "lambda_plus": 0.00301,
+        "closure_residual": 0.0
+      },
+      "DME_n2_CN4": {
+        "EA_vert": -0.04079,
+        "EA_ad": 0.60152,
+        "lambda0": 0.64231,
+        "lambda_plus": 0.30249,
+        "closure_residual": 0.0
+      },
+      "DME_n2_CN3": {
+        "EA_vert": 0.73523,
+        "EA_ad": 0.94884,
+        "lambda0": 0.21361,
+        "lambda_plus": 0.12138,
+        "closure_residual": -0.0
+      }
+    },
+    "A06_power_n9_deltaR2_0.10": 0.119,
+    "A06_power_n30_deltaR2_0.10": 0.415,
+    "A06_power_n50_deltaR2_0.10": 0.67,
+    "A05_leakage": {
+      "solvents_in_multiple_folds": 37,
+      "effective_n_icc_0.1": 96.7,
+      "effective_n_icc_0.2": 81.4
+    }
+  },
+  "overall_scientific_status": {
+    "execution": "IN_PROGRESS (first batch delivered)",
+    "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)",
+    "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
+    "multiscale_information": "NOT_ESTABLISHED (unchanged)",
+    "independent_validation": "NOT_TESTED",
+    "decision_reliability": "NOT_TESTED",
+    "unified_theory": "NOT_ESTABLISHED",
+    "overall_scientific_closeout": "NOT_ACCEPTED",
+    "MPIST": "NOT_IDENTIFIABLE"
+  }
+}

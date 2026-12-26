@@ -1,0 +1,2 @@
+date,job_id,kind,core_hours,new_in_v12,note
+2026-12-26,,zero_new_compute,0.0,true,all v1.2 outputs of this commit used existing evidence only

@@ -1,0 +1,21 @@
+q_no,verbatim_question,primary_v12_question,secondary_v12_question,hypotheses,work_packages,v1_1_evidence_anchor,verbatim_preserved
+1,CN=4 电子附着后，真实电子密度变化发生在哪里？,Q2,Q1,H1203;H1204,C03;C05;C06,RCI15_HIRSHFELD_PARTITION.json;RCI15_NDO_ANALYSIS.json;RCI15_NDO_DME_WB97X.json,true
+2,自旋密度与片段净电子数变化为什么给出不同判定？,Q2,Q1,H1203,C03;C06,RCI15_NDO_ANALYSIS.json;RCI15_HIRSHFELD_PARTITION.json,true
+3,这种差异属于电子重排还是电子接受中心改变？,Q2,,H1203;H1204,C08;C09;C14,RCI15_NDO_ANALYSIS.json;RCI15_NDO_DME_WB97X.json;RCI15_NDO_EC2_WB97X.json,true
+4,增广基组是否改变电子态身份？,Q2,Q1,H1202;H1204,C06;B04,CFM08_diffuse_basis (state scientific_status.CFM08_diffuse_basis),true
+5,更高层级方法是否保持 CN=4 的 EA 边界现象？,Q2,Q1,H1201;H1202,C05;C06;B01,RCI13_EC2_WB97X_EA.json;RCI14_DME_CN3_CN4_THERMO.json;RCI15_NDO_DME_WB97X.json,true
+6,还原前后不同配位构型的竞争是否发生改变？,Q2,,H1203;H1204,C01;C11,RCI14_DME_CN3_CN4_THERMO.json;RCI13_EC2_CIS_WB97X_MINIMUM.json,true
+7,现有人工团簇是否具有液相结构代表性？,Q3,Q2,H1208,D11;D12;D14,RCI16_TRAPPE_GROMACS_*;RCI17_MD_MULTISEED.json,true
+8,DME 中的现象是否可以迁移至 EC？,Q2,Q3,H1203;H1204,C04;C10,RCI13_EC2_LIGAND_STAB.json;RCI13_EC2_CIS_TRANS_VERTICAL_RELAXED.json;RCI15_NDO_EC2_WB97X.json,true
+9,是否存在可认证的电子接受中心转换？,Q2,,H1204,C08;C09;C10,RCI13_EC2_CIS_CATION_STATIONARY_EA.json;RCI15_NDO_EC2_WB97X_VERTICAL.json,true
+10,是否存在足够证据建立临界配位数？,Q2,,H1203;H1211,C11;C12;C14,RCI14_DME_CN3_CN4_THERMO.json;RCI15_NDO_DME_EXTRA.json;RCI15_NDO_DME_VERTICAL.json,true
+11,代表性纯液体介电常数能否实现收敛？,Q3,,H1208,D11;D12;D13,RCI16_TRAPPE_GROMACS_EC_PURE.json;RCI16_TRAPPE_GROMACS_PURE_SEED2.json;RCI17_MD_MULTISEED.json,true
+12,固定电荷模型的主要误差来源是什么？,Q3,,H1208,D11;D12;D13;D15,RCI16_TRAPPE_GROMACS_SALT85.json;RCI16_TRANSPORT_SYNTHESIS.json,true
+13,二元混合物的 AA/AB/BB 贡献如何改变？,Q3,,H1206;H1207;H1208,D07;D09;D10;D13;D14,RCI12_COVERAGE_MATRIX.json; scientific_status.CFM17_mixture_fluctuation,true
+14,二体交换能的增益是否仍依赖甲酰胺？,Q3,Q4,H1206;H1209,D03;D08;E08;E10,RCI06_RCI11_N9_L1_RECOVERY.json,true
+15,三体非加和响应是否具有独立预测价值？,Q3,,H1207,D09;D10;D16,RCI12_COVERAGE_MATRIX.json,true
+16,液相信息能否修复纯组分信息造成的预测失败？,Q3,Q4,H1205;H1206;H1208,D03;D08;D14;E08,RCI10_MIXTURE_L0_BASELINE.json;RCI11 evidence;RCI12_COVERAGE_MATRIX.json,true
+17,是否存在获得新物理信息却降低预测性能的情况？,Q4,Q5,H1209;H1211,E08;E09;E11;F06,RCI10_MIXTURE_L0_BASELINE.json;RCI09_SOURCE_GROUPING_AUDIT.json,true
+18,对不同任务，最低充分信息集合是什么？,Q5,Q4,H1210;H1211;H1212,F04;F05;F06;F07;F12,scientific_status.CFM26_decision_table; CFM27_cost_risk,true
+19,MPIST 是否具有跨任务、跨体系的真实预测或决策价值？,Q5,,H1212,G04;F03;F02,RCI18_RECOVERY_INTEGRATION_AUDIT.json verdict.MPIST,true
+20,哪些核心科学问题目前仍然不可辨识？,Q5,Q2;Q3;Q4,H1211;H1212,G04;G08;F03,RCI18_RECOVERY_INTEGRATION_AUDIT.json open_items,true

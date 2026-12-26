@@ -1,0 +1,6 @@
+# UER v1.2 acquisition / decision config (skeleton; thresholds frozen with F04-F12)
+version: 1
+actions: [RECOMMEND, REQUEST_CALCULATION, REQUEST_EXPERIMENT, ABSTAIN, UNRESOLVED]
+gate6_default_candidates: {release_rate_min: 0.50, post_release_hit_rate_min: 0.90, false_release_upper_bound_95_one_sided_max: 0.10}
+gate4_main_effect: {relative_MAE_or_RMSE_improvement_min: 0.10, ci95_excludes_zero: true, independent_source_or_component_extrapolation: true, single_component_removal_reversal_forbidden: true}
+note: 'these are candidate thresholds for preregistration; none has been tested yet'

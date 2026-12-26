@@ -1,0 +1,9 @@
+# UER v1.2 model registry (planned classes; E01-E07)
+version: 1
+classical_baselines: [molar_linear, volume_linear, lichtenecker, looyenga, clausius_mossotti, kirkwood_frohlich, craft_eps, rk1, rk2, rk3]
+linear_sparse: [ols, ridge, elasticnet, pls, huber, bayesian_ridge, ard]
+kernel: [kernel_ridge, svr, gp, heteroscedastic_gp]
+trees: [random_forest, extra_trees, gradient_boosting, hist_gradient_boosting, xgboost_if_available, lightgbm_if_available, catboost_if_available]
+small_sample_physics: [gam, spline, low_order_interactions, hierarchical_bayes, mixed_effects, residual_learning, multi_task]
+representations: [morgan, rdkit_descriptors, traceable_pretrained_embedding, pair_representation, small_mlp, gnn_if_data_allow]
+status: 'planned; no model has been fitted in v1.2 yet'

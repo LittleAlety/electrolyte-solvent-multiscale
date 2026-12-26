@@ -1,0 +1,9 @@
+# UER v1.2 QC rules
+version: 1
+scf: {require_terminated_normally: true, report_imaginary_modes: true, scf_convergence_is_not_state_legality: true}
+four_point_cycle: {closure_tolerance_eV: 1.0e-6}
+ndo: {trace_dD: 1.0, sum_occupation_tolerance: 0.02}
+spin: {integral_target: 1.0, tolerance: 0.01}
+drho: {same_geometry_required: true, integral_target: 1.0, tolerance: 0.01}
+md: {single_seed_block_se_is_not_population_uncertainty: true, report_between_seed_variance: true}
+frozen_evidence: {overwrite_forbidden: true, v12_outputs_only: ['08_evidence/uer_v1_2', '07_runs/uer_v1_2', 'outputs/uer_v1_2', 'registry/uer_v1_2']}

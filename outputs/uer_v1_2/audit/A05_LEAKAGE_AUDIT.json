@@ -1,0 +1,121 @@
+{
+  "schema": "uer.v1_2.a05_leakage_audit/1.0",
+  "generated_at": "2026-12-26T13:08:49+08:00",
+  "n_items": 14,
+  "status_counts": {
+    "PASS": 10,
+    "RISK": 2,
+    "OPEN": 1,
+    "NOT_APPLICABLE": 1
+  },
+  "machine_findings": {
+    "design06_solvents_in_multiple_folds": 37,
+    "design06_cross_fold_pairs": 0,
+    "design06_dois_in_multiple_folds": 0,
+    "design06_pairs": 119,
+    "design06_graph_components": 36,
+    "rci10_feature_sets": [
+      "L0a_endpoints",
+      "L0b_pure_component_extended"
+    ],
+    "rci10_models": [
+      "elasticnet",
+      "extratrees",
+      "hist_gbr",
+      "mean_baseline",
+      "randomforest",
+      "ridge_a1"
+    ],
+    "n9_pairs": 9,
+    "rci11_verdict": "EXPLORATORY_POSITIVE_ON_LOO_ONLY / NOT_SOURCE_INDEPENDENT. On the 9 recovered pairs, LOO R2 rises from 0.2107 (L0: eps endpoints) to 0.6959 (L0+|DE_ex|), delta 0.4852 (permutation p 0.0075), reproducing the historical H-U11-01 number. However the 9 pairs share 7 solvents and form 2 connected components (dmso+water isolated; 8 pairs connected); shared-solvent group (leave-one-solvent-out) predictions give delta R2 0.4048 (L0 R2 0.4049, L0+L1 R2 0.8097). Dropping one solvent changes the LOO delta from -0.192 to 0.864 (drop formamide: -0.192). Conclusion: the historical n=9 positive LOO result is reproducible but is NOT a source-independent incremental-value confirmation; it remains exploratory. The historical claim 'n=9 L1 labels missing' was wrong - they existed in U11_C10_SYNERGY_VS_NONIDEALITY.csv.",
+    "rci09_pure_liquid_multi_doi": "43/100 molecules >1 DOI (from RCI09 evidence)",
+    "rci09_largest_component": 60
+  },
+  "verdict": "No target-as-input leakage found in RCI10 L0a; imputation is inside folds; DOI and pair grouping is respected. Two confirmed risks: (1) 37 solvents span multiple graph-component folds (shared-solvent leakage not excluded by the fold definition); (2) effective sample size < row count (119 pairs in 36 components; pure-liquid 7 components, largest 60). Scaling audit and T-resolved aggregation remain OPEN. Therefore RCI10/RCI11 stay EXPLORATORY and v1.2 must use solvent/family/source-disjoint splits for any confirmatory claim.",
+  "items": [
+    {
+      "leakage_item": "experimental target used as input feature",
+      "status": "PASS",
+      "evidence": "RCI10 feature sets are only ['L0a_endpoints', 'L0b_pure_component_extended']; target dev_mean is derived from eps_meas and is not a feature; models: ['elasticnet', 'extratrees', 'hist_gbr', 'mean_baseline', 'randomforest', 'ridge_a1']",
+      "action_for_v12": "keep target list frozen; E08 feature provenance test"
+    },
+    {
+      "leakage_item": "descriptors derived from the target",
+      "status": "PASS (by construction) / OPEN (audit of L0b)",
+      "evidence": "L0a = eps_a, eps_b endpoints + composition; L0b = pure-component extended descriptors (no mixture measurement by definition in RCI10); exact L0b column list to be re-verified in E01/E08",
+      "action_for_v12": "machine-check L0b column names against the mixture-measurement list before any confirmatory model"
+    },
+    {
+      "leakage_item": "mixture measurement entering a zero-measurement task",
+      "status": "PASS",
+      "evidence": "L0a uses only pure-component dielectric endpoints (pure-liquid measurements, allowed L4 endpoints) and composition; BR02 external check uses eps endpoints only and is retrospective",
+      "action_for_v12": "keep endpoint-only and mixture-informed tasks in separate panels (E09)"
+    },
+    {
+      "leakage_item": "test-set participation in standardisation or imputation",
+      "status": "PASS (imputation) / OPEN (scaling)",
+      "evidence": "RCI10 caveat: missing extended features imputed by median inside each fold; scaling code not independently re-inspected here",
+      "action_for_v12": "E13 nested CV: fit scaler/imputer inside training fold only; add unit test"
+    },
+    {
+      "leakage_item": "same molecule across folds (shared solvent)",
+      "status": "RISK - CONFIRMED PRESENT",
+      "evidence": "RCI04 graph grouping: cross_fold_pairs=0, dois_in_multiple_folds=0, BUT solvents_in_multiple_folds=37 of the solvents appear in more than one fold; folds are DOI-pair graph components, not solvent-disjoint",
+      "action_for_v12": "E10 must add leave-one-solvent-out / leave-family-out; RCI10/RCI11 numbers stay EXPLORATORY"
+    },
+    {
+      "leakage_item": "same mixture at different temperatures across folds",
+      "status": "OPEN - NOT CHECKED",
+      "evidence": "pair-level aggregation (dev_mean over the pair's points) means a pair's temperatures are aggregated into one target; whether pair ordering is stable across T not audited",
+      "action_for_v12": "D02: report T-resolved endpoints and check pair-level aggregation sensitivity"
+    },
+    {
+      "leakage_item": "same paper / duplicate DOI records",
+      "status": "PASS (within panel)",
+      "evidence": "design06: 37 DOIs, 36 pair-DOI graph components, dois_in_multiple_folds=0; same-DOI pairs kept in the same component",
+      "action_for_v12": "G01: record DOI/table/row provenance for any new external data"
+    },
+    {
+      "leakage_item": "same curve, different composition",
+      "status": "PASS (aggregated)",
+      "evidence": "target dev_mean aggregates all points of a pair's curve(s); points belong to one pair; 368 curves -> 124 pairs",
+      "action_for_v12": "D02: composition-grid sensitivity and integral bias"
+    },
+    {
+      "leakage_item": "duplicate conformers",
+      "status": "PASS (n=9 table)",
+      "evidence": "RCI06 recovered_table: 9 verified_minimum pairs, saddle ethanol+formamide excluded",
+      "action_for_v12": "D04/D06: deduplicate dimer conformers by RMSD/energy before weighting"
+    },
+    {
+      "leakage_item": "pretrained baseline training-set overlap",
+      "status": "NOT_APPLICABLE (v1.1)",
+      "evidence": "RCI10/RCI11 models are Ridge/ElasticNet/RF/ExtraTrees/HistGBR/mean baseline; no pretrained molecular representation was used",
+      "action_for_v12": "E07: if a pretrained representation is introduced, record its training corpus and check overlap"
+    },
+    {
+      "leakage_item": "constructed zero vs real zero",
+      "status": "PASS",
+      "evidence": "dev_mean over 124 pairs: min 0.0068, median 0.8083, max 17.6043 (all positive; no zeros)",
+      "action_for_v12": "keep |dev| mean; do not let sign cancellation hide deviations (D02 signed vs absolute)"
+    },
+    {
+      "leakage_item": "row count vs effective sample size",
+      "status": "RISK - CONFIRMED PRESENT",
+      "evidence": "design06 119 pairs in 36 graph components (mean cluster 3.31); RCI09: pure-liquid 43/100 molecules have >1 DOI; molecule-DOI graph 7 components, largest 60",
+      "action_for_v12": "A06 design-effect (n_eff 81-97 at ICC 0.1-0.2); report cluster-aware CIs; never treat rows as independent"
+    },
+    {
+      "leakage_item": "outcome leakage through fold definition / selection of the 118-pair subset",
+      "status": "PASS (reported)",
+      "evidence": "RCI04: 118 = pairs with n_points>=8 after dropna on eps_meas/phi_meas/eps_a/eps_b (pre-target availability filter); 119 = non-external pairs with target; the 5 external pairs are excluded from training",
+      "action_for_v12": "E09 fixed train/test panel; keep exclusion list frozen"
+    },
+    {
+      "leakage_item": "exploratory result presented as confirmatory",
+      "status": "PASS (noted) / MONITOR",
+      "evidence": "RCI11 verdict: EXPLORATORY_POSITIVE_ON_LOO_ONLY / NOT_SOURCE_INDEPENDENT; drop-one-solvent delta range includes -0.192 (formamide)",
+      "action_for_v12": "GATE-4 not passed; no confirmatory claim until D03/D08/E10 done"
+    }
+  ]
+}

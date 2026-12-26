@@ -1,0 +1,8 @@
+# UER v1.2 compute budget: planning ceilings only, NOT a granted authorization
+version: 1
+new_core_hours_used_so_far: 0.0
+batch1: {max_new_core_hours: 50, status: open_for_zero_compute_first}
+batch2: {cumulative_max_new_core_hours: 200, requires: 'batch1 proved information value'}
+batch3: {cumulative_max_new_core_hours: 500, requires: 'explicit resource authorization; planning ceiling only'}
+stop_rule: 'two consecutive batches of the same compute class without changing a key verdict or uncertainty => stop and reassess'
+priority: {P0: 'reuse existing evidence / recovery', P1: 'L1 common sample expansion; DME/EC mechanism counterexamples; independent data and ML', P2: 'L2 many-body; MD convergence', P3: 'large high-level campaigns'}
