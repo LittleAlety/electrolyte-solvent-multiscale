@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T16:32:52+08:00",
+  "generated_at": "2026-12-26T16:35:18+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -10,8 +10,8 @@
     "total": 80,
     "DONE": 21,
     "IN_PROGRESS": 2,
-    "NOT_STARTED": 46,
-    "PARTIAL": 11
+    "NOT_STARTED": 45,
+    "PARTIAL": 12
   },
   "done_wps": [
     "V12-A01",
@@ -326,6 +326,51 @@
         "blind": false,
         "g02_evaluation_blocked_by_missing_molar_volumes": true
       }
+    },
+    "G02_retrospective_eps_only": {
+      "evaluation_type": "RETROSPECTIVE not blind not confirmatory",
+      "model": "Ridge(alpha=1) on [eps_a, eps_b] standardised, trained on all 119 design06 pairs, target dev_mean",
+      "training": {
+        "in_sample_r2": 0.5999,
+        "in_sample_mae": 1.0964,
+        "graph5_oof_r2_E08_reference": 0.3392,
+        "ridge_coef_standardised": [
+          1.7811,
+          0.6311
+        ],
+        "intercept": 1.5431
+      },
+      "external": {
+        "n_temperatures": 10,
+        "model_mae": 5.5126,
+        "model_rmse": 6.2903,
+        "bias_pred_minus_obs": -5.5126,
+        "r2_across_T": -0.432,
+        "baseline_zero_deviation": {
+          "mae": 14.8971,
+          "rmse": 15.7973,
+          "r2_across_T": -8.0318
+        },
+        "baseline_design06_training_mean": {
+          "mae": 13.354,
+          "rmse": 14.3513,
+          "r2_across_T": -6.4541
+        },
+        "baseline_oracle_constant_observed_T_mean": {
+          "mae": 4.4666,
+          "rmse": 5.2565,
+          "r2_across_T": 0.0
+        }
+      },
+      "observed_dev_mean_abs_range": [
+        7.8951,
+        24.517
+      ],
+      "predicted_range": [
+        6.3153,
+        13.3371
+      ],
+      "verdict": "eps-only reduced model beats zero and training-mean baselines in MAE (5.5126 vs 14.8971 / 13.354) but is worse than a constant oracle mean (4.4666) and has negative R2 across T (-0.432): its T-slope is too flat and it under-predicts at every T (largest error 11.18 at 303.15 K, smallest 1.58 at 393.15 K); stress test of the reduced model on a strongly non-ideal amide-amide mixture far outside the design06 dev_mean range; NOT a test of full L0a/L0b models; blind external test NOT done"
     },
     "E04_E06": {
       "graph5_best_by_class": {

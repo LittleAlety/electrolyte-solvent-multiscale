@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 85
+    assert len(rows) >= 87
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 21 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 11 and st["wp_counts"]["NOT_STARTED"] == 46
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 21 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 12 and st["wp_counts"]["NOT_STARTED"] == 45
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -594,7 +594,7 @@ def test_g02_nma_dma_external_dataset_freeze_and_rk():
     st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
     assert st["first_batch_results"]["G01"]["G02_prep"]["frozen_rows"] == 130 and st["first_batch_results"]["G01"]["G02_prep"]["component_level_overlap"] is True
     wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
-    assert wp["V12-G01"]["status"] == "PARTIAL" and "G01->G02 PREP" in wp["V12-G01"]["note"] and wp["V12-G02"]["status"] == "NOT_STARTED"
+    assert wp["V12-G01"]["status"] == "PARTIAL" and "G01->G02 PREP" in wp["V12-G01"]["note"] and wp["V12-G02"]["status"] == "PARTIAL"
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "29. **NMA+DMA 外部集：组分级重叠、许可未核查、缺摩尔体积、非盲测" in neg
 
@@ -743,3 +743,32 @@ def test_midterm_audit_r20():
     st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
     assert st["midterm_audit_r20"]["all_checks_pass"] is True and st["midterm_audit_r20"]["preregistration_freeze_valid"] is True and st["midterm_audit_r20"]["n_checks"] == 19
     assert st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
+
+
+def test_g02_retrospective_eps_only_external_evaluation():
+    d = _j(OUT / "external/G02_RETROSPECTIVE_EVAL.json")
+    assert d["plan_fixed_before_metrics"]["evaluation_type"].startswith("RETROSPECTIVE")
+    tr = d["training"]
+    assert tr["n_pairs"] == 119 and tr["in_sample"] == {"r2": 0.5999, "mae": 1.0964} and tr["graph5_oof_r2_reference_E08"] == 0.3392
+    assert tr["ridge_coef_standardised"] == [1.7811, 0.6311] and tr["ridge_intercept"] == 1.5431 and tr["target_mean"] == 1.5431
+    ex = d["external_evaluation"]
+    assert ex["n_temperatures"] == 10
+    assert ex["model"] == {"mae": 5.5126, "rmse": 6.2903, "bias_pred_minus_obs": -5.5126, "r2_across_T": -0.432}
+    assert ex["baseline_zero_deviation"]["mae"] == 14.8971 and ex["baseline_zero_deviation"]["r2_across_T"] == -8.0318
+    assert ex["baseline_design06_training_mean"]["mae"] == 13.354 and ex["baseline_design06_training_mean"]["rmse"] == 14.3513
+    assert ex["baseline_oracle_constant_observed_T_mean"] == {"mae": 4.4666, "rmse": 5.2565, "bias_pred_minus_obs": 0.0, "r2_across_T": 0.0}
+    # model beats zero/training-mean baselines in MAE but is worse than the oracle constant and has negative R2 across T
+    assert ex["model"]["mae"] < ex["baseline_zero_deviation"]["mae"] and ex["model"]["mae"] < ex["baseline_design06_training_mean"]["mae"]
+    assert ex["model"]["mae"] > ex["baseline_oracle_constant_observed_T_mean"]["mae"] and ex["model"]["r2_across_T"] < 0
+    pt = {r["temperature_K"]: r for r in d["per_temperature"]}
+    assert pt[303.15]["eps_NMA_pure"] == 178.47 and pt[303.15]["eps_DMA_pure"] == 38.67 and pt[303.15]["observed_dev_mean_abs"] == 24.517 and pt[303.15]["predicted_dev_mean_eps_only_ridge_a1"] == 13.3371 and pt[303.15]["abs_error"] == 11.1799
+    assert pt[393.15]["observed_dev_mean_abs"] == 7.8951 and pt[393.15]["predicted_dev_mean_eps_only_ridge_a1"] == 6.3153 and pt[393.15]["abs_error"] == 1.5798
+    assert all(r["error_pred_minus_obs"] < 0 for r in d["per_temperature"])   # under-predicts at every T
+    rows = _csv(OUT / "external/G02_RETROSPECTIVE_EVAL.csv")
+    assert len(rows) == 10
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-G02"]["status"] == "PARTIAL" and "RETROSPECTIVE ONLY" in wp["V12-G02"]["note"] and "NOT a test of the full L0a/L0b models" in wp["V12-G02"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["G02_retrospective_eps_only"]["external"]["model_mae"] == 5.5126 and st["first_batch_results"]["G02_retrospective_eps_only"]["external"]["r2_across_T"] == -0.432
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "34. **G02 回顾性（非盲）外部评估" in neg

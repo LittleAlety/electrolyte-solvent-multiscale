@@ -142,6 +142,8 @@ reg("V12-F02-F03-FOLLOWUP", "F02/F03 follow-up: R(m) minimax, LP ranking extreme
 reg("V12-G02-NMA-DMA-PERMITTIVITY", "G02 external dataset frozen tidy table (NMA+DMA ThermoML, 130 rows)", "outputs/uer_v1_2/external/G02_NMA_DMA_PERMITTIVITY.csv", "csv", "g02_nma_dma_freeze.py")
 reg("V12-G02-NMA-DMA-RK-FITS", "G02 Redlich-Kister K=2 fits per temperature", "outputs/uer_v1_2/external/G02_NMA_DMA_RK_FITS.csv", "csv", "g02_nma_dma_freeze.py")
 reg("V12-G02-NMA-DMA-DATASET", "G02 external dataset dictionary + duplicate audit + licence status", "outputs/uer_v1_2/external/G02_NMA_DMA_DATASET.json", "json", "g02_nma_dma_freeze.py")
+reg("V12-G02-RETROSPECTIVE-EVAL", "G02 retrospective eps-only external evaluation (NMA+DMA, 10 temperatures)", "outputs/uer_v1_2/external/G02_RETROSPECTIVE_EVAL.csv", "csv", "g02_retrospective_eps_only_eval.py")
+reg("V12-G02-RETROSPECTIVE-EVAL-JSON", "G02 retrospective evaluation summary JSON", "outputs/uer_v1_2/external/G02_RETROSPECTIVE_EVAL.json", "json", "g02_retrospective_eps_only_eval.py")
 reg("V12-E08-BLOCK-ABLATION", "E08 physics-information block ablation (add-one / leave-one-out)", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv", "csv", "e08_block_ablation.py")
 reg("V12-E08-BLOCK-ABLATION-JSON", "E08 block ablation summary JSON", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json", "json", "e08_block_ablation.py")
 reg("V12-E08-CONTROLS", "E08 dimension-matched noise and permutation controls", "outputs/uer_v1_2/q4/E08_CONTROLS.csv", "csv", "e08_block_ablation_controls.py")
@@ -302,6 +304,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "31. **E08 跟进：电子块与同维噪声/置换不可区分；缺失模式本身与 stratum 一样有信息；完整案例仅 9（GFN2）/27（ORCA）对（E08）**：20 次同维噪声/行置换对照下，经典描述符（0.4726 vs 置换 p95 0.3300）、氢键对（0.4127 vs 0.3611）、stratum（0.4398 vs 0.3835）真实高于置换 p95；GFN2（0.2707 vs p95 0.3121）、ORCA（0.3276 vs 0.3412）未超过置换 p95；eps+16 个 GFN2 缺失标志 R² 0.4412 与 eps+stratum 相当 → 缺失模式极有信息，插补结果受覆盖混杂。完整案例：gfn2 全 16 列仅 9/119 对（+gfn2 使 R² 0.2801→−1.4022）、ORCA 全 6 列 27/119（0.0669→−0.0724）；子块 gfn2 偶极/ORCA 偶极/ORCA gap 在 27 对上为正（0.2153/0.2207/0.2313），极化率/前线轨道/D_orb_IP/env_amp 为负。→ 电子描述符的真实价值在当前覆盖下无法干净检验；需要补齐覆盖或完整覆盖的外部数据。",
  "32. **成本—精度前沿目前只有零成本点；D03 情景成本不是报价且精度未知（E14）**：所有实际精度点的新增 core-h 均为 0.0；+21 个 L1 对情景 31.5/63/126 core-h 仅为规划上限（未授权、非报价），且其可达精度未知；L2/L3 与补齐 GFN2/ORCA 覆盖未估价。→ 不能声称“多花算力可换多少精度”，也不能把情景成本当作预算请求的报价。另：OOF 重算与 E02/E04 逐位一致；模型排名随拆分类型反转（SVR_rbf_C10 graph5 0.0968 → LOSO 0.6981；gp_rbf_white 0.0122 → 0.6751）。",
  "33. **L0b 扩展特征的优势依赖训练样本量；约 19 个训练对时 L0b huber 崩塌（E14/E12 学习曲线）**：graph5 折内子采样（~19/38/57/76/95 训练对）：L0a ridge R² 0.2993→0.3064（早饱和），L0b ridge 0.1350→0.2854→0.3689→0.4557→0.4793，L0b EN 0.0919→0.4890；L0b huber 在 ~19 对时 R² −1.4272±1.2452、MAE 2.3864±0.5390，到 ~38 对才回到 0.1683；20% 训练量下 L0a ridge/huber/EN 均优于对应 L0b 模型。SVR 在 graph5 下各规模均弱（R² ≤0.097）。→ 小样本下简单 L0a 更稳；L0b 优势需 ~57+ 训练对。",
+ "34. **G02 回顾性（非盲）外部评估：eps-only 简化模型在 NMA+DMA 上优于零/训练均值基线，但劣于神谕常数、跨 T R² 为负（G02）**：Ridge(α=1) [eps_a, eps_b] 训练于 119 个 design06 对（graph5 OOF R² 0.3392），应用于 NMA+DMA 10 个温度：预测 13.3371→6.3153，观测 mean|dev| 24.5170→7.8951；模型 MAE 5.5126、RMSE 6.2903、偏差 −5.5126、跨 T R² −0.432；零偏差基线 MAE 14.8971、训练均值基线 13.354、神谕常数（观测 T 均值）MAE 4.4666/RMSE 5.2565/R² 0。→ 简化模型只捕捉到趋势方向，T 斜率太平、全程低估；强非理想酰胺体系是压力测试，不是对完整 L0a/L0b 模型的检验；明确非盲、非确认性；L0a/L0b 因缺 V 仍无法评估（B004）。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -597,7 +600,24 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- → **L0b 吃数据**：R² 随训练量近单调上升（ridge 0.135→0.479、EN 0.092→0.489），要到约 57 个训练对（0.6）才接近 0.37；**在约 19 个训练对时 L0b huber 崩塌（R² −1.4272 ± 1.2452、MAE 2.3864 ± 0.5390）**，L0b ridge/EN 也只有 0.135/0.092。",
  "- → **小样本时简单模型更好**：20% 训练量下 L0a ridge（0.2993）> L0b ridge（0.1350）、L0a huber（0.1808）> L0b huber（−1.4272）、L0a EN（0.2796）> L0b EN（0.0919）。→ L0b 扩展特征的优势是**样本量依赖**的（需要 ~57+ 训练对）；这与 E10 的 LOFO 塌缩一致：特征多而数据少时外推脆弱。",
  "- **SVR 在 graph5 下对所有训练规模都弱且平**（R² ≤0.097），再次说明其 LOSO 优势是拆分类型效应。",
- "- 局限：仅 L0 特征集；子采样在训练折内按对随机（未按图分量整组抽样），曲线混合了“更多对”与“更多分量”；比例 1.0 为确定性单点，其余 20 个种子；合并 OOF 的 R² 对小训练量下方差大（如 0.2 时 L0a ridge R² SD 0.2135、L0b huber SD 1.2452）；未做外推预测（只做插值式学习曲线）。", ""]), encoding="utf-8")
+ "- 局限：仅 L0 特征集；子采样在训练折内按对随机（未按图分量整组抽样），曲线混合了“更多对”与“更多分量”；比例 1.0 为确定性单点，其余 20 个种子；合并 OOF 的 R² 对小训练量下方差大（如 0.2 时 L0a ridge R² SD 0.2135、L0b huber SD 1.2452）；未做外推预测（只做插值式学习曲线）。", "",
+ "## 18. G02 回顾性外部评估（明确非盲、非确认性）：eps-only 简化模型在 NMA+DMA 上的压力测试", "",
+ "- **为什么只能做 eps-only**：ThermoML 文件无密度 → NMA/DMA 的摩尔体积 V 缺失（BLOCKER B004）→ 冻结的 L0a/L0b 模型无法应用。唯一与冻结规格兼容的简化模型：**Ridge(α=1)，特征 [eps_a, eps_b] 标准化，训练于全部 119 个 design06 对，目标 dev_mean**（E08 的 eps-only 基准，graph5 OOF R² 0.3392）。",
+ "- **训练**：标准化系数 [1.7811, 0.6311]、截距 1.5431（训练均值）；样本内 R² 0.5999 / MAE 1.0964；scaler 均值 [21.84, 19.98]、尺度 [24.87, 20.48]。",
+ "- **外部输入**：每个 T 取纯组分块的 eps_NMA(T)、eps_DMA(T)（303.15 K：178.47 / 38.67；393.15 K：86.35 / 24.92）；**外部目标**=该 T 下 9 个内点 |dev| 的均值（design06 dev_mean 的类比）：303.15 K **24.5170** → 393.15 K **7.8951**。", "",
+ "| T (K) | eps_NMA | eps_DMA | 观测 mean abs dev | 预测 | 绝对误差 |", "|---|---|---|---|---|---|",
+ "| 303.15 | 178.47 | 38.67 | 24.5170 | 13.3371 | 11.1799 |",
+ "| 313.15 | 163.79 | 36.55 | 21.6154 | 12.2202 | 9.3951 |",
+ "| 323.15 | 150.27 | 34.68 | 18.9979 | 11.1940 | 7.8039 |",
+ "| 333.15 | 137.94 | 32.95 | 16.6773 | 10.2579 | 6.4194 |",
+ "| 343.15 | 127.62 | 31.46 | 15.0111 | 9.4725 | 5.5386 |",
+ "| 353.15 | 118.13 | 29.95 | 13.4064 | 8.7470 | 4.6594 |",
+ "| 363.15 | 108.85 | 28.58 | 11.6373 | 8.0400 | 3.5973 |",
+ "| 373.15 | 100.73 | 27.29 | 10.2303 | 7.4184 | 2.8119 |",
+ "| 383.15 | 93.22 | 26.07 | 8.9832 | 6.8430 | 2.1402 |",
+ "| 393.15 | 86.35 | 24.92 | 7.8951 | 6.3153 | 1.5798 |", "",
+ "- **汇总（10 个温度）**：模型 **MAE 5.5126、RMSE 6.2903、偏差 −5.5126（全部低估）、跨 T R² −0.432**；基线：零偏差 MAE 14.8971 / RMSE 15.7973 / R² −8.0318；design06 训练均值 1.5431 预测 MAE 13.354 / RMSE 14.3513 / R² −6.4541；**神谕常数（观测 T 均值 14.8971，用了外部信息）MAE 4.4666 / RMSE 5.2565 / R² 0**。",
+ "- **诚实解读**：① eps-only 简化模型比零偏差与训练均值基线 MAE 好约 2.4–2.7 倍，方向正确（预测随 T 下降 13.34→6.32）；② **但它的 MAE 5.5126 比一个用了外部信息的常数神谕（4.4666）还差，跨 T R² 为负**——其 T 斜率太平，在每个 T 都低估（最大误差 11.18 在 303.15 K，最小 1.58 在 393.15 K）；③ 这是对一个**强非理想酰胺–酰胺体系**（mean|dev| 7.9–24.5，远在 design06 dev_mean 范围 0–17.6 的高端之外）的**压力测试**，**不是**对完整 L0a/L0b 模型的检验；④ **明确非盲、非确认性**：数值在第 6/15 轮已看过；⑤ 特征温度口径不同（design06 的 eps 多为 ~298 K 纯溶剂值，外部为 303.15–393.15 K 的纯 NMA/DMA 值），303.15 K 时 eps_NMA=178.47 已超出训练特征最大值 169.76，属外推；⑥ 许可未正式核查。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -640,6 +660,13 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                       "n_interior_points": 90, "mean_dev": -14.8971, "all_dev_negative": True, "mean_dev_by_T": {"303.15": -24.517, "393.15": -7.8951},
                                                       "rk_K2_A0_range": [-128.1935, -42.9222], "rk_K2_A1_range": [-56.551, -10.823], "rk_K2_A2_range": [-24.0138, 0.6539], "rk_K2_rmse_mean": 0.3521, "rk_K2_rmse_range": [0.2589, 0.5007], "zero_baseline_mae": 14.8971,
                                                       "licence_status": "not_formally_cleared", "blind": False, "g02_evaluation_blocked_by_missing_molar_volumes": True}},
+                                 "G02_retrospective_eps_only": {"evaluation_type": "RETROSPECTIVE not blind not confirmatory", "model": "Ridge(alpha=1) on [eps_a, eps_b] standardised, trained on all 119 design06 pairs, target dev_mean",
+                                                                  "training": {"in_sample_r2": 0.5999, "in_sample_mae": 1.0964, "graph5_oof_r2_E08_reference": 0.3392, "ridge_coef_standardised": [1.7811, 0.6311], "intercept": 1.5431},
+                                                                  "external": {"n_temperatures": 10, "model_mae": 5.5126, "model_rmse": 6.2903, "bias_pred_minus_obs": -5.5126, "r2_across_T": -0.432,
+                                                                               "baseline_zero_deviation": {"mae": 14.8971, "rmse": 15.7973, "r2_across_T": -8.0318}, "baseline_design06_training_mean": {"mae": 13.354, "rmse": 14.3513, "r2_across_T": -6.4541},
+                                                                               "baseline_oracle_constant_observed_T_mean": {"mae": 4.4666, "rmse": 5.2565, "r2_across_T": 0.0}},
+                                                                  "observed_dev_mean_abs_range": [7.8951, 24.517], "predicted_range": [6.3153, 13.3371],
+                                                                  "verdict": "eps-only reduced model beats zero and training-mean baselines in MAE (5.5126 vs 14.8971 / 13.354) but is worse than a constant oracle mean (4.4666) and has negative R2 across T (-0.432): its T-slope is too flat and it under-predicts at every T (largest error 11.18 at 303.15 K, smallest 1.58 at 393.15 K); stress test of the reduced model on a strongly non-ideal amide-amide mixture far outside the design06 dev_mean range; NOT a test of full L0a/L0b models; blind external test NOT done"}, 
                                  "E04_E06": {"graph5_best_by_class": {"E04_kernel": {"model": "svr_rbf_C10", "feature_set": "L0b_pure_component_extended", "r2": 0.0968, "mae": 1.0747},
                                                                        "E05_trees": {"model": "hist_gbr", "feature_set": "L0b_pure_component_extended", "r2": 0.164, "mae": 1.29},
                                                                        "E06_small_sample": {"model": "poly2_ridge", "feature_set": "L0b_pure_component_extended", "r2": 0.4127, "mae": 1.1208}},

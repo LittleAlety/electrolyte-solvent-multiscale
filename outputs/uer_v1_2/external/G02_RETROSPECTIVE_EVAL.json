@@ -1,0 +1,218 @@
+{
+  "schema": "uer.v1_2.g02_retrospective_eval/1.0",
+  "generated_at": "2026-12-26T16:34:15+08:00",
+  "plan_fixed_before_metrics": {
+    "evaluation_type": "RETROSPECTIVE (not blind): external values were inspected in v1.2 rounds 6 and 15",
+    "model": "Ridge(alpha=1.0) on features [eps_a, eps_b] (standardised), target dev_mean, trained on all 119 design06 pairs",
+    "why_this_model": "the ThermoML file has no density -> V_a, V_b missing -> L0a/L0b models cannot be applied (BLOCKER B004); the eps-endpoints-only model is the only frozen-compatible reduced model",
+    "external_inputs": "per temperature T: eps_a = pure NMA (component 1) permittivity at T, eps_b = pure DMA (component 2) permittivity at T, from the pure-component blocks of the same ThermoML file",
+    "external_target": "observed mean |dev| over the 9 interior mole-fraction points at each T (analog of design06 dev_mean)",
+    "metrics": [
+      "MAE over 10 temperatures",
+      "RMSE",
+      "bias (mean predicted - observed)",
+      "R2 across the 10 temperature means"
+    ],
+    "n_external_points": 10
+  },
+  "training": {
+    "n_pairs": 119,
+    "target_mean": 1.5431,
+    "in_sample": {
+      "r2": 0.5999,
+      "mae": 1.0964
+    },
+    "graph5_oof_r2_reference_E08": 0.3392,
+    "ridge_coef_standardised": [
+      1.7811,
+      0.6311
+    ],
+    "ridge_intercept": 1.5431,
+    "scaler_mean": [
+      21.8389,
+      19.9847
+    ],
+    "scaler_scale": [
+      24.8685,
+      20.4801
+    ]
+  },
+  "external_evaluation": {
+    "n_temperatures": 10,
+    "model": {
+      "mae": 5.5126,
+      "rmse": 6.2903,
+      "bias_pred_minus_obs": -5.5126,
+      "r2_across_T": -0.432
+    },
+    "baseline_zero_deviation": {
+      "mae": 14.8971,
+      "rmse": 15.7973,
+      "bias_pred_minus_obs": -14.8971,
+      "r2_across_T": -8.0318
+    },
+    "baseline_design06_training_mean": {
+      "mae": 13.354,
+      "rmse": 14.3513,
+      "bias_pred_minus_obs": -13.354,
+      "r2_across_T": -6.4541
+    },
+    "baseline_oracle_constant_observed_T_mean": {
+      "mae": 4.4666,
+      "rmse": 5.2565,
+      "bias_pred_minus_obs": 0.0,
+      "r2_across_T": 0.0
+    }
+  },
+  "per_temperature": [
+    {
+      "temperature_K": 303.15,
+      "n_interior_points": 9,
+      "eps_NMA_pure": 178.47,
+      "eps_DMA_pure": 38.67,
+      "observed_dev_mean_abs": 24.517,
+      "observed_dev_mean_signed": -24.517,
+      "predicted_dev_mean_eps_only_ridge_a1": 13.3371,
+      "error_pred_minus_obs": -11.1799,
+      "abs_error": 11.1799,
+      "baseline_zero_pred_abs_error": 24.517,
+      "baseline_design06_mean_pred": 1.5431,
+      "baseline_design06_mean_abs_error": 22.9739
+    },
+    {
+      "temperature_K": 313.15,
+      "n_interior_points": 9,
+      "eps_NMA_pure": 163.788,
+      "eps_DMA_pure": 36.551,
+      "observed_dev_mean_abs": 21.6154,
+      "observed_dev_mean_signed": -21.6154,
+      "predicted_dev_mean_eps_only_ridge_a1": 12.2202,
+      "error_pred_minus_obs": -9.3951,
+      "abs_error": 9.3951,
+      "baseline_zero_pred_abs_error": 21.6154,
+      "baseline_design06_mean_pred": 1.5431,
+      "baseline_design06_mean_abs_error": 20.0723
+    },
+    {
+      "temperature_K": 323.15,
+      "n_interior_points": 9,
+      "eps_NMA_pure": 150.266,
+      "eps_DMA_pure": 34.678,
+      "observed_dev_mean_abs": 18.9979,
+      "observed_dev_mean_signed": -18.9979,
+      "predicted_dev_mean_eps_only_ridge_a1": 11.194,
+      "error_pred_minus_obs": -7.8039,
+      "abs_error": 7.8039,
+      "baseline_zero_pred_abs_error": 18.9979,
+      "baseline_design06_mean_pred": 1.5431,
+      "baseline_design06_mean_abs_error": 17.4548
+    },
+    {
+      "temperature_K": 333.15,
+      "n_interior_points": 9,
+      "eps_NMA_pure": 137.94,
+      "eps_DMA_pure": 32.949,
+      "observed_dev_mean_abs": 16.6773,
+      "observed_dev_mean_signed": -16.6773,
+      "predicted_dev_mean_eps_only_ridge_a1": 10.2579,
+      "error_pred_minus_obs": -6.4194,
+      "abs_error": 6.4194,
+      "baseline_zero_pred_abs_error": 16.6773,
+      "baseline_design06_mean_pred": 1.5431,
+      "baseline_design06_mean_abs_error": 15.1342
+    },
+    {
+      "temperature_K": 343.15,
+      "n_interior_points": 9,
+      "eps_NMA_pure": 127.615,
+      "eps_DMA_pure": 31.458,
+      "observed_dev_mean_abs": 15.0111,
+      "observed_dev_mean_signed": -15.0111,
+      "predicted_dev_mean_eps_only_ridge_a1": 9.4725,
+      "error_pred_minus_obs": -5.5386,
+      "abs_error": 5.5386,
+      "baseline_zero_pred_abs_error": 15.0111,
+      "baseline_design06_mean_pred": 1.5431,
+      "baseline_design06_mean_abs_error": 13.468
+    },
+    {
+      "temperature_K": 353.15,
+      "n_interior_points": 9,
+      "eps_NMA_pure": 118.132,
+      "eps_DMA_pure": 29.954,
+      "observed_dev_mean_abs": 13.4064,
+      "observed_dev_mean_signed": -13.4064,
+      "predicted_dev_mean_eps_only_ridge_a1": 8.747,
+      "error_pred_minus_obs": -4.6594,
+      "abs_error": 4.6594,
+      "baseline_zero_pred_abs_error": 13.4064,
+      "baseline_design06_mean_pred": 1.5431,
+      "baseline_design06_mean_abs_error": 11.8633
+    },
+    {
+      "temperature_K": 363.15,
+      "n_interior_points": 9,
+      "eps_NMA_pure": 108.853,
+      "eps_DMA_pure": 28.578,
+      "observed_dev_mean_abs": 11.6373,
+      "observed_dev_mean_signed": -11.6373,
+      "predicted_dev_mean_eps_only_ridge_a1": 8.04,
+      "error_pred_minus_obs": -3.5973,
+      "abs_error": 3.5973,
+      "baseline_zero_pred_abs_error": 11.6373,
+      "baseline_design06_mean_pred": 1.5431,
+      "baseline_design06_mean_abs_error": 10.0942
+    },
+    {
+      "temperature_K": 373.15,
+      "n_interior_points": 9,
+      "eps_NMA_pure": 100.73,
+      "eps_DMA_pure": 27.287,
+      "observed_dev_mean_abs": 10.2303,
+      "observed_dev_mean_signed": -10.2303,
+      "predicted_dev_mean_eps_only_ridge_a1": 7.4184,
+      "error_pred_minus_obs": -2.8119,
+      "abs_error": 2.8119,
+      "baseline_zero_pred_abs_error": 10.2303,
+      "baseline_design06_mean_pred": 1.5431,
+      "baseline_design06_mean_abs_error": 8.6873
+    },
+    {
+      "temperature_K": 383.15,
+      "n_interior_points": 9,
+      "eps_NMA_pure": 93.218,
+      "eps_DMA_pure": 26.074,
+      "observed_dev_mean_abs": 8.9832,
+      "observed_dev_mean_signed": -8.9832,
+      "predicted_dev_mean_eps_only_ridge_a1": 6.843,
+      "error_pred_minus_obs": -2.1402,
+      "abs_error": 2.1402,
+      "baseline_zero_pred_abs_error": 8.9832,
+      "baseline_design06_mean_pred": 1.5431,
+      "baseline_design06_mean_abs_error": 7.4401
+    },
+    {
+      "temperature_K": 393.15,
+      "n_interior_points": 9,
+      "eps_NMA_pure": 86.345,
+      "eps_DMA_pure": 24.923,
+      "observed_dev_mean_abs": 7.8951,
+      "observed_dev_mean_signed": -7.8951,
+      "predicted_dev_mean_eps_only_ridge_a1": 6.3153,
+      "error_pred_minus_obs": -1.5798,
+      "abs_error": 1.5798,
+      "baseline_zero_pred_abs_error": 7.8951,
+      "baseline_design06_mean_pred": 1.5431,
+      "baseline_design06_mean_abs_error": 6.352
+    }
+  ],
+  "verdict": "RETROSPECTIVE ONLY. The eps-endpoints-only Ridge model (trained on 119 design06 pairs, graph5 OOF R2 0.3392) is applied to the NMA+DMA external pair at 10 temperatures; see metrics. Because the external pair is a strongly non-ideal amide-amide mixture (mean |dev| 7.9-24.5, far outside the design06 dev_mean range up to 17.6 and mostly > 3), and because the model only sees the two pure permittivities, this is a stress test of the reduced model, not a test of the full L0a/L0b models. It is NOT blind and NOT confirmatory.",
+  "new_core_hours": 0.0,
+  "limitations": [
+    "NOT blind: external values were already inspected in v1.2 rounds 6 and 15.",
+    "Features: design06 eps_a/eps_b are the pure-solvent permittivities tabulated for each pair (mostly ~298 K); the external inputs are pure NMA/DMA permittivities at 303.15-393.15 K, so at T>298 K the feature values are not on the same temperature footing as training (extrapolation in T).",
+    "External target is the mean |dev| over the 9 interior points at each T (analog of dev_mean); the design06 dev_mean is averaged over the measured points of each pair curve (which include different x/T coverage).",
+    "Only the eps-endpoints-only Ridge model is applicable without molar volumes; L0a/L0b/full models are NOT evaluated on this pair (BLOCKER B004).",
+    "Licence not formally cleared; raw data not redistributed."
+  ]
+}
