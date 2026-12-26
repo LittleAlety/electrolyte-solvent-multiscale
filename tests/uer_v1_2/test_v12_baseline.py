@@ -1175,3 +1175,27 @@ def test_d02_unit_verification_against_upstream():
     assert st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["D02_unit_verification"]["upstream_mw_alignment"]["swapped"] == 1264
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "48. **仓库内不存在可用的逐组分独立参照：B005 只能靠原始文献收口（D02 验证）**" in neg
+
+
+def test_unit_correction_annex_applied_to_narrative_documents():
+    fr = (ROOT / "docs/uer_v1_2/14_FINAL_REPORT.md").read_text(encoding="utf-8")
+    cc = (ROOT / "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md").read_text(encoding="utf-8")
+    for t in (fr, cc):
+        assert t.count("附录 U（单位尺度更正，Round 29–35）") == 1
+        assert "L0b−L0a R² 差距（Ridge）" in t and "0.1729" in t and "0.0381" in t
+        assert "L0b−L0a R² 差距（Huber）" in t and "-0.0076" in t
+        assert "摩尔体积块高于置换 p95？" in t and "B005" in t
+        assert "附录 U（单位尺度更正，Round 29–35）" in t and "候选而非定稿" in t
+    assert "**单位修正后 0.4553 / 1.1522**" in fr and "单位修正后**：L0b ElasticNet 0.4553/1.1522" in cc
+    assert "B005" in fr and "B001" in fr and "B005" in cc
+    # idempotency: re-running the annotator must not duplicate the annex
+    import subprocess, sys
+    PY = r"E:/Claude Code/electrolyte-solvent-workspace/99_local/environments/unified/Scripts/python.exe"
+    subprocess.run([PY, "-X", "utf8", str(ROOT / "scripts/uer_v1_2/reporting/apply_unit_correction_to_docs.py")], check=True, capture_output=True)
+    fr2 = (ROOT / "docs/uer_v1_2/14_FINAL_REPORT.md").read_text(encoding="utf-8")
+    cc2 = (ROOT / "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md").read_text(encoding="utf-8")
+    assert fr2.count("附录 U（单位尺度更正，Round 29–35）") == 1 and cc2.count("附录 U（单位尺度更正，Round 29–35）") == 1
+    assert fr2.count("**单位修正后 0.4553 / 1.1522**") == 1
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    nr = st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["narrative_rewrite"]
+    assert nr["annotated_claims"] == 11 and nr["idempotent"] is True and len(nr["documents"]) == 2

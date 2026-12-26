@@ -25,9 +25,9 @@
 
 **Q4（物理信息进入 ML 后的独立增益）** — *本阶段最实质的量化进展；结论对拆分与超参高度敏感。*
 - E03 逐位复现 RCI10（mean MAE 1.3651；ridge_a1 R² 0.3064/MAE 1.2707；elasticnet 0.3079/1.2624）。
-- graph5 折、固定超参：线性/稀疏最佳（L0b ElasticNet R² 0.4890/MAE 1.1597；L0a Huber MAE 1.0559）；核/树/样条弱（R² ≤ 0.16，除 poly2 0.41）。
+- graph5 折、固定超参：线性/稀疏最佳（L0b ElasticNet R² 0.4890/MAE 1.1597；L0a Huber MAE 1.0559）；核/树/样条弱（R² ≤ 0.16，除 poly2 0.41）。**单位修正后**：L0b ElasticNet 0.4553/1.1522、L0a Huber R² 0.3914、Huber MAE 1.0672。
 - LOSO（73 溶剂）：排序反转——SVR/L0a R² 0.6981/MAE 0.8248、GP/L0a 0.6751，优于线性 L0a（ridge 0.5129）。
-- **嵌套分组 CV（内层按 MAE 选超参）**：ridge 选 α=10–100 → L0b ridge R² 0.2951、elasticnet 0.3184（先验固定时的 0.4793/0.4890 消失）；**Huber 保持最佳（L0a 0.3212/1.0548；L0b 0.4775/1.0651）**。
+- **嵌套分组 CV（内层按 MAE 选超参）**：ridge 选 α=10–100 → L0b ridge R² 0.2951、elasticnet 0.3184（先验固定时的 0.4793/0.4890 消失）；**Huber 保持最佳（L0a 0.3212/1.0548；L0b 0.4775/1.0651）**。**单位修正后**：L0b Huber 0.4010/1.1405，L0a Huber 0.3920/1.0646 → 最佳嵌套模型变为 L0a Huber。
 - **折重抽（20 次，34 分量分组 5 折）**：elasticnet > mean baseline 20/20；SVR > ridge 0/20；线性 R² SD ≈ 0.07–0.10。→ graph5 型排序稳定；LOSO 反转是拆分类型效应。
 - **聚类 bootstrap（34 分量，B=2000）**：除 Huber/L0a R² 外所有 R² CI 跨 0；**全部 ΔMAE vs 均值基线的 95% CI 含 0**（如 Huber/L0a −0.3092 [−1.0397, 0.4101]）。→ 点估计改善真实，但 34 簇不足以与抽样波动区分。
 - E07：补全 73/73 溶剂（17 个 PubChem SMILES）后全 119 对重跑——**覆盖偏差被证实**（同一 L0b ridge_a1 全 119 对 R² 0.4793 vs 86 对子集 0.0023）；结构-only 表示在 graph5 下最佳 R² 0.1677（RDKit-desc ExtraTrees）、LOSO 最佳 0.5359（Morgan Ridge α=10），均低于 L0b 参照（graph5 0.4890，LOSO 0.6380）。
@@ -62,7 +62,7 @@
 
 ## 4. Round 20 中期更新（Round 10 之后 10 轮的增量，均为探索性）
 
-- **E10 分组泛化**：留一图分量（34 折）L0b 线性模型仍稳健（ridge R² 0.5030、EN 0.5080、huber 0.4917）；但留一主家族（7 折）塌缩（ridge −6.4422、EN −5.5840、huber −1.5761）、留一层 −8.63/−3.00/−4.62；去掉含 formamide 的 4 对后 L0b ridge R² 0.4793→0.1768、EN 0.4890→0.1795；去掉最大残差分量（8 对）后 0.1631/0.0718。L0a 模型与 SVR 退化较小 → **L0b 高 R² 依赖少数高偏差对，不满足 GATE-4 的"去掉关键单一组分不得决定性反转"**。
+- **E10 分组泛化**：留一图分量（34 折）L0b 线性模型仍稳健（ridge R² 0.5030、EN 0.5080、huber 0.4917）；但留一主家族（7 折）塌缩（ridge −6.4422、EN −5.5840、huber −1.5761）、留一层 −8.63/−3.00/−4.62；去掉含 formamide 的 4 对后 L0b ridge R² 0.4793→0.1768、EN 0.4890→0.1795；去掉最大残差分量（8 对）后 0.1631/0.0718。L0a 模型与 SVR 退化较小 → **L0b 高 R² 依赖少数高偏差对，不满足 GATE-4 的"去掉关键单一组分不得决定性反转"**。**单位修正后**：L0a 的 LOFO 失败转为正（ridge −0.0128→+0.1065），L0b 的 LOFO 崩溃更严重（ridge −1.7113→−2.0586），且 L0b 去 formamide 优势 0.0996→0.0282（跌破 10%）→ C4 对 L0b 在修正后仍失败。
 - **A07 预注册已冻结**（9 个规则文件哈希；假说仍全 PROPOSED；此前所有分析为探索性）。
 - **E13 嵌套 CV/折重抽**：内层 MAE 选超参抹掉 L0b ridge/EN 的 ~0.49 优势（→0.2951/0.3184），仅 huber 保持 L0b R² 0.4775；20 次分组重抽 elasticnet>均值基线 20/20、SVR>ridge 0/20 → graph5 型排序稳定，LOSO 反转是拆分类型效应。
 - **E13 最差家族/层**：最差家族 sulfone（n=2，MAE 3.80–8.77）、最差层 water（n=3，3.76–5.41）；amide 主家族 5 对上均值基线 MAE 0.2032 优于所有拟合模型（EN 1.6777）→ 平均改善掩盖家族级失败。
@@ -82,3 +82,31 @@
 - **文档**：`14_FINAL_REPORT.md`（Round 24 草案）与 `12_NOVELTY_ASSESSMENT.md`（草案）。
 
 **Round 24 结论不变**：overall NOT_ACCEPTED；MPIST NOT_IDENTIFIABLE；多尺度独立增益 NOT_ESTABLISHED；GATE-0 PARTIAL，GATE-1..9 NOT_TESTED；12 条假说全 PROPOSED；v1.2 新增 0.0 core-h；v1.1 冻结证据 242 文件哈希未变；WP：Round 26 更新为 DONE 25 / PARTIAL 10 / IN_PROGRESS 0 / NOT_STARTED 45（首批 DONE 20 / PARTIAL 6 / IN_PROGRESS 0）；E01 统一模型接口闭合（区间未校准、弃权未对照 GATE-6）；A04/A05 闭合（A04 v2 555 节点/685 边、A05 v2 16 项 11 PASS/4 RISK/1 N/A，三个 OPEN 项解决）。
+
+---
+
+## 附录 U（单位尺度更正，Round 29–35）
+
+**背景**：design06 的纯组分摩尔体积 V_a/V_b 在不同论文之间混用了两种尺度（L/mol 与 cm³/mol；150 个（论文 × 组分）记录中 45 个在 cm³/mol 尺度，74 个溶剂中 19 个在不同论文里带有两种尺度）。该问题继承自上游数据摄入（design06 逐行复制 design04/design05 的体积列），并非 v1.2 引入。
+
+**判定**：用 **InChIKey 键控的结构推导摩尔质量**（RDKit MolWt，来自仓库 identity master + E07 的 PubChem 缓存）判定每条记录的单位分支（ρ·V 对 L/mol、ρ·V/1000 对 cm³/mol）。171 条记录全部有参照，**模糊 0 条**（相对误差 >5%），所选分支的相对误差中位数 **2.9×10⁻⁴**。
+
+**影响台账**（`outputs/uer_v1_2/q4/UNIT_ARTEFACT_CONSOLIDATED.csv`，127 行；其中 95 行有数值配对、**75 行变化、5 行符号翻转**）：
+
+| 条目 | 原值 | 单位修正后 |
+|---|---|---|
+| L0b−L0a R² 差距（Ridge） | 0.1729 | **0.0381** |
+| L0b−L0a R² 差距（ElasticNet） | 0.1811 | **0.0851** |
+| L0b−L0a R² 差距（Huber） | 0.1366 | **-0.0076**（符号翻转） |
+| L0b Huber 嵌套 CV R² | 0.4798 | 0.401 |
+| L0a Huber 嵌套 CV R² | 0.3212 | **0.392**（成为最佳嵌套模型） |
+| L0b LOFO（ridge）相对 MAE 改善 | -1.7113 | **-2.0586**（崩溃更严重） |
+| L0b 去 formamide（ridge） | 0.0996 | **0.0282**（跌破 10%） |
+| 摩尔体积块高于置换 p95？ | 否 | **是** |
+| GATE-4 的 C4（L0b ridge） | 通过 | **不通过** |
+
+**单位无关（结论不变）**：classical descriptors 0.4726；hbond-pair descriptors 0.4127；stratum 0.4398；eps-only base 0.3392；no model's relative MAE improvement passes a bootstrap CI in either variant。
+
+**必须重述的结论**：特征集优劣（L0b vs L0a）、模型优劣（Huber 在 L0a 还是 L0b）、鲁棒性四连击（LOFO / 去 formamide）、CI 排除集合、GATE-4 的 C4。
+
+**未闭合**：B005 —— 仓库内没有可用的逐组分独立参照（design04 源表的 `mw1/mw2` 在 2788 行中有 1264 行（45%）与 `ik_a/ik_b` **互换**，不能充当参照），真正核对**原始论文写明的摩尔体积**属外部工作。**因此所有“单位修正后”数字是候选而非定稿。**

@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T18:20:06+08:00",
+  "generated_at": "2026-12-26T18:23:16+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1535,7 +1535,18 @@
           },
           "conclusion": "the upstream mw1/mw2 columns are swapped relative to ik_a/ik_b in 45% of rows and therefore cannot serve as a per-component reference; the InChIKey-keyed structure-derived mass (median relative error 2.9e-4) is the only ordering-safe reference and is the basis of the corrected re-runs; B005 stays OPEN because the ORIGINAL PAPER's stated molar volume still has to be checked, which the repository cannot supply"
         },
-        "open_blocker": "B005"
+        "open_blocker": "B005",
+        "narrative_rewrite": {
+          "script": "scripts/uer_v1_2/reporting/apply_unit_correction_to_docs.py",
+          "documents": [
+            "docs/uer_v1_2/14_FINAL_REPORT.md",
+            "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md"
+          ],
+          "annex_title": "附录 U（单位尺度更正，Round 29–35）",
+          "idempotent": true,
+          "annotated_claims": 11,
+          "note": "the annex and the inline shipped/corrected pairs were added to the two hand-written narrative documents (the builder does not regenerate 11/14)"
+        }
       },
       "D02_volume_unit_final": {
         "a_side_units": {
