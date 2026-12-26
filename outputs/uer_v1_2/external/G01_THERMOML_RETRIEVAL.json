@@ -1,0 +1,133 @@
+{
+  "schema": "uer.v1_2.g01_thermoml_retrieval/1.0",
+  "generated_at": "2026-12-26T13:31:39+08:00",
+  "fetch": [
+    {
+      "doi": "10.1021/je9002515",
+      "url": "https://trc.nist.gov/ThermoML/10.1021/je9002515.xml",
+      "http_status": 200,
+      "bytes": 187526,
+      "sha256": "e3b7b25d5181fd5311a011898c9629362f31e309f35e43aa6b9c42b0a0abad6d",
+      "saved_to": "E:/Claude Code/electrolyte-solvent-workspace/08_evidence/uer_v1_2/external/raw/10.1021_je9002515.xml",
+      "status": "unchanged_existing",
+      "elapsed_s": 1.17
+    },
+    {
+      "doi": "10.1016/j.jct.2011.07.021",
+      "url": "https://trc.nist.gov/ThermoML/10.1016/j.jct.2011.07.021.xml",
+      "http_status": 200,
+      "bytes": 185499,
+      "sha256": "6bba0fe8b1a4dbfd0d27aadeb4b360739d7a111d8eec00f38d76640e1fa84da0",
+      "saved_to": "E:/Claude Code/electrolyte-solvent-workspace/08_evidence/uer_v1_2/external/raw/10.1016_j.jct.2011.07.021.xml",
+      "status": "unchanged_existing",
+      "elapsed_s": 1.11
+    }
+  ],
+  "files": {
+    "10.1021/je9002515": {
+      "file": "10.1021_je9002515.xml",
+      "sTitle": "Static Dielectric Permittivity and Electric Conductivity of N-Methylacetamide + N,N-Dimethylacetamide Mixtures",
+      "authors": [
+        "Swiergiel, J.[Jolanta]",
+        "Jadzyn, J.[Jan]"
+      ],
+      "journal": "J. Chem. Eng. Data",
+      "year": "2009",
+      "doi_in_file": "10.1021/je9002515",
+      "compounds": [
+        {
+          "nOrgNum": "1",
+          "inchikey": "OHLUUHNLEMFGTQ-UHFFFAOYSA-N",
+          "name": "N-methylacetamide",
+          "formula": "C3H7NO"
+        },
+        {
+          "nOrgNum": "2",
+          "inchikey": "FXHOOIRPVKKKFG-UHFFFAOYSA-N",
+          "name": "N,N-dimethylethanamide",
+          "formula": "C4H9NO"
+        }
+      ],
+      "n_blocks": 6,
+      "n_rows": 260,
+      "n_permittivity_rows": 130,
+      "n_conductivity_rows": 130,
+      "permittivity_temperatures_K": [
+        303.15,
+        313.15,
+        323.15,
+        333.15,
+        343.15,
+        353.15,
+        363.15,
+        373.15,
+        383.15,
+        393.15
+      ]
+    },
+    "10.1016/j.jct.2011.07.021": {
+      "file": "10.1016_j.jct.2011.07.021.xml",
+      "sTitle": "Dielectric data of binary mixtures of 1,2-butanediol with 2-ethyl-1-hexanol and 1,4-dioxane at T = (298.2, 308.2, and 318.2) K",
+      "authors": [
+        "Gilani, A. G.",
+        "Gilani, H. G.",
+        "Ansari, M.",
+        "Ojani, N."
+      ],
+      "journal": "J. Chem. Thermodyn.",
+      "year": "2012",
+      "doi_in_file": "10.1016/j.jct.2011.07.021",
+      "compounds": [
+        {
+          "nOrgNum": "1",
+          "inchikey": "YIWUKEYIRIRTPP-UHFFFAOYSA-N",
+          "name": "2-ethyl-1-hexanol",
+          "formula": "C8H18O"
+        },
+        {
+          "nOrgNum": "2",
+          "inchikey": "BMRWNKZVCUKKSR-UHFFFAOYSA-N",
+          "name": "1,2-butanediol",
+          "formula": "C4H10O2"
+        },
+        {
+          "nOrgNum": "3",
+          "inchikey": "RYHBNJHYFVUHQT-UHFFFAOYSA-N",
+          "name": "1,4-dioxane",
+          "formula": "C4H8O2"
+        }
+      ],
+      "n_blocks": 13,
+      "n_rows": 231,
+      "n_permittivity_rows": 111,
+      "n_conductivity_rows": 0,
+      "permittivity_temperatures_K": [
+        298.2,
+        308.2,
+        318.2
+      ]
+    }
+  },
+  "overlap_audit": {
+    "10.1021/je9002515": {
+      "doi": "10.1021/je9002515",
+      "in_design06_dois": false,
+      "in_br02_dois": false,
+      "n_design06_dois": 37,
+      "br02_dois_found": [
+        "10.18596/jotcsa.1349140"
+      ]
+    },
+    "10.1016/j.jct.2011.07.021": {
+      "doi": "10.1016/j.jct.2011.07.021",
+      "in_design06_dois": true,
+      "in_br02_dois": false,
+      "n_design06_dois": 37,
+      "br02_dois_found": [
+        "10.18596/jotcsa.1349140"
+      ]
+    }
+  },
+  "new_core_hours": 0.0,
+  "note": "raw XML saved in workspace 08_evidence/uer_v1_2/external/raw (outside git, hashed here); tidy CSV in outputs/uer_v1_2/external"
+}

@@ -1,6 +1,6 @@
 # UER v1.2 — 10 FIRST BATCH FINDINGS（滚动：零新增算力分析结果）
 
-生成时间：2026-12-26T13:25:44+08:00。
+生成时间：2026-12-26T13:32:01+08:00。
 
 ## 1. C02 四点能量循环（wB97X-D4/def2-TZVP/SMD，单位 eV）
 
@@ -87,4 +87,16 @@
 - 共记录 **10 个候选**：HIGH 2、MEDIUM 3、LOW-MEDIUM 1、LOW 2、NOT_RELEVANT 2。
 - 首选待取：[NIST ThermoML 10.1021/je9002515](https://trc.nist.gov/ThermoML/10.1021/je9002515.xml)（303.15/313.15 K 摩尔分数–εr）、[NIST ThermoML 10.1016/j.jct.2011.07.021](https://trc.nist.gov/ThermoML/10.1016/j.jct.2011.07.021.xml)（298.2/308.2 K）、[ThermoML Converter 097187](https://www.stuchalk.domains.unf.edu/trc/datasets/view/097187)、[116911](https://www.trc.stuchalk.domains.unf.edu/datasets/view/116911)。
 - [Figshare 10.1021/je1000632.s001](https://data-staging.niaid.nih.gov/resources?id=figshare_2731678) 很可能是文献汇编（Jouyban–Acree/Abraham 训练集）→ 不能自动算独立来源；[ACS JCED 10.1021/acs.jced.9b01100](https://pubs.acs.org/jceaax/article-abstract/65/4/1886/1468980/) 为付费墙文章需查开放补充；RepOD VVFAEP（硝基苯–癸烷临界混合物）与 3 个 Zenodo/EPFL 数据集（表面活性剂/盐水/冰/仿体）判为 LOW 或 NOT_RELEVANT。
-- **独立性规则**：DOI 不在 design06 的 37 个 DOI 与 BR02 DOI 中；不是 design06 来源的二次汇编；许可允许复用；解析成带 sha256 的冻结文件并通过单位/组成基准检查。以上均未开始。
+- **独立性规则**：DOI 不在 design06 的 37 个 DOI 与 BR02 DOI 中；不是 design06 来源的二次汇编；许可允许复用；解析成带 sha256 的冻结文件并通过单位/组成基准检查。
+
+### 6.4 G01 实际抓取与解析结果（2026-12-26 后续；网络抓取 + 解析，零新增量化算力）
+
+| 文件 | 来源/体系 | 数据 | 与 design06 关系 | sha256 前 16 位 |
+|---|---|---|---|---|
+| `10.1021_je9002515.xml` | Swiergiel & Jadzyn, J. Chem. Eng. Data 2009, 54, 2296–2300；N-甲基乙酰胺 (NMA, InChIKey OHLUUHNLEMFGTQ-UHFFFAOYSA-N) + N,N-二甲基乙酰胺 (DMA, FXHOOIRPVKKKFG-UHFFFAOYSA-N) | 静态相对介电常数 **130 行**（10 个纯组分/纯端点 + 110 混合物点）+ 电导率 130 行；T = 303.15–393.15 K（10 个温度）；x 为 NMA 的摩尔分数 | **新**：DOI 不在 design06 的 37 个 DOI 中，也不在 BR02 DOI（10.18596/jotcsa.1349140）中 | `e3b7b25d5181fd53` |
+| `10.1016_j.jct.2011.07.021.xml` | J. Chem. Thermodyn. 2012；2-乙基-1-己醇 + 1,2-丁二醇，及 1,4-二氧六环 + 1,2-丁二醇 | 相对介电常数 111 行（3 个纯组分 × 3 T + 48 + 54 混合物点）；T = 298.2/308.2/318.2 K | **已在 design06 中** → 不能算独立；仅用于解析器交叉校验 | `6bba0fe8b1a4dbfd` |
+
+- **解析器交叉校验（强证据）**：对第二个文件的两个二元系，我们的解析结果与 design06 的 `eps_meas` 逐点比对：2-乙基-1-己醇+1,2-丁二醇 **48/48 点匹配，最大绝对差 0.0**；1,4-二氧六环+1,2-丁二醇 **54/54 点匹配，最大绝对差 0.0**。→ 说明我们的 ThermoML 解析（含摩尔分数变量指向哪个组分、温度匹配）与 design06 的编译口径一致。
+- **新体系 NMA + DMA 的摩尔分数线性偏差**（dev = ε_mix − [x·ε_NMA + (1−x)·ε_DMA]，同一 T 的纯端点取自同一文件）：90 个内点（0<x<1）；**均值 −14.8971，MAD 14.8971，范围 −33.2302 至 −3.447，全部为负**——与论文摘要“permittivity deviations from the concentration additive rule are strongly negative, fitted to Redlich–Kister”方向一致。
+- **范围限制**：NMA+DMA 是强氢键酰胺体系（高非理想性端），不属于典型碳酸酯/醚电解液溶剂；它可作为“强非理想性外部反例/压力测试”，不能直接当作电解液溶剂外推验证。
+- **尚未完成**：许可/复用条款尚未核查；未冻结为正式分析数据集（仍是 raw + tidy 解析产物）；密度、黏度、过量焓/体积、折射率等其它性质未检索；NIST 文件之外的 8 个候选未验证；未做与 design06 的 DOI 级/分子级去重图审计（除 DOI 比对）。

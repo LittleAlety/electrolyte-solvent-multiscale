@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 40
+    assert len(rows) >= 44
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 16 and st["wp_counts"]["IN_PROGRESS"] == 4 and st["wp_counts"]["PARTIAL"] == 6
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 16 and st["wp_counts"]["IN_PROGRESS"] == 3 and st["wp_counts"]["PARTIAL"] == 7
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -317,3 +317,35 @@ def test_g01_source_candidates_are_unverified_only():
     rows = _csv(OUT / "external/G01_SOURCE_CANDIDATES.csv")
     assert len(rows) == 10 and all(r["status"] == "candidate_unverified" for r in rows)
     assert any("10.1021/je9002515" in r["doi_or_id"] for r in rows) and d["new_core_hours"] == 0.0
+
+
+def test_g01_thermoml_retrieval_parse_and_crosscheck():
+    ret = _j(OUT / "external/G01_THERMOML_RETRIEVAL.json")
+    assert len(ret["fetch"]) == 2 and all(f["http_status"] == 200 for f in ret["fetch"])
+    shas = {f["doi"]: f["sha256"] for f in ret["fetch"]}
+    assert shas["10.1021/je9002515"].startswith("e3b7b25d5181fd53") and shas["10.1016/j.jct.2011.07.021"].startswith("6bba0fe8b1a4dbfd")
+    # raw files exist in the workspace v1.2 evidence area and match the recorded sha256
+    for f in ret["fetch"]:
+        p = WS / f["saved_to"]
+        assert p.exists() and rg.sha256_file(p) == f["sha256"]
+    ov = ret["overlap_audit"]
+    assert ov["10.1021/je9002515"]["in_design06_dois"] is False and ov["10.1021/je9002515"]["in_br02_dois"] is False
+    assert ov["10.1016/j.jct.2011.07.021"]["in_design06_dois"] is True
+    m1 = ret["files"]["10.1021/je9002515"]
+    assert m1["n_permittivity_rows"] == 130 and m1["n_conductivity_rows"] == 130 and len(m1["permittivity_temperatures_K"]) == 10
+    assert [c["inchikey"] for c in m1["compounds"]] == ["OHLUUHNLEMFGTQ-UHFFFAOYSA-N", "FXHOOIRPVKKKFG-UHFFFAOYSA-N"]
+    tidy = _csv(OUT / "external/G01_THERMOML_TIDY.csv")
+    assert len(tidy) == 491 and "x_component" in tidy[0]
+    a = _j(OUT / "external/G01_THERMOML_ANALYSIS.json")
+    sy = a["systems"]
+    new = [v for k, v in sy.items() if v["doi"] == "10.1021/je9002515"][0]
+    assert new["n_temperatures"] == 10 and new["n_interior_points"] == 90
+    assert new["mean_dev"] == -14.8971 and new["mad"] == 14.8971 and new["min_dev"] == -33.2302 and new["max_dev"] == -3.447 and new["all_dev_negative"] is True
+    assert len([v for v in sy.values() if v["doi"] == "10.1016/j.jct.2011.07.021"]) == 2
+    cc = {c["system"]: c for c in a["design06_crosscheck"]}
+    assert cc["2-ethyl-1-hexanol + 1,2-butanediol"]["matched_T_x_points"] == 48 and cc["2-ethyl-1-hexanol + 1,2-butanediol"]["design06_points_for_pair"] == 48
+    assert cc["1,4-dioxane + 1,2-butanediol"]["matched_T_x_points"] == 54 and cc["1,4-dioxane + 1,2-butanediol"]["design06_points_for_pair"] == 54
+    assert all(c["max_abs_eps_diff"] == 0.0 for c in a["design06_crosscheck"])
+    dev = _csv(OUT / "external/G01_THERMOML_DEVIATIONS.csv")
+    assert len(dev) >= 180 and sum(1 for r in dev if r["is_interior"] == "True") == 90 + 42 + 48
+    assert a["new_core_hours"] == 0.0

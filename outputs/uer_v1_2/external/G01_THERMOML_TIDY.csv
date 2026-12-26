@@ -1,0 +1,492 @@
+source_file,doi,property,method,phase,n_components_in_block,components,temperature_K,x_var_number,x_component,x_value,value,expanded_uncertainty
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,1,303.15,,,,0.03245,0.00519
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,1,313.15,,,,0.04468,0.00715
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,1,323.15,,,,0.06136,0.00982
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,1,333.15,,,,0.07754,0.01241
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,1,343.15,,,,0.10489,0.01678
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,1,353.15,,,,0.12892,0.02063
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,1,363.15,,,,0.16476,0.02636
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,1,373.15,,,,0.19163,0.03066
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,1,383.15,,,,0.21925,0.03508
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,1,393.15,,,,0.24716,0.03955
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,303.15,,,,178.47,1.785
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,313.15,,,,163.788,1.638
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,323.15,,,,150.266,1.503
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,333.15,,,,137.94,1.379
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,343.15,,,,127.615,1.276
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,353.15,,,,118.132,1.181
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,363.15,,,,108.853,1.089
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,373.15,,,,100.73,1.007
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,383.15,,,,93.218,0.932
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,393.15,,,,86.345,0.863
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,2,303.15,,,,0.01487,0.00238
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,2,313.15,,,,0.01947,0.00312
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,2,323.15,,,,0.024,0.00384
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,2,333.15,,,,0.0307,0.00491
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,2,343.15,,,,0.03996,0.00639
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,2,353.15,,,,0.04619,0.00739
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,2,363.15,,,,0.05078,0.00812
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,2,373.15,,,,0.05342,0.00855
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,2,383.15,,,,0.05438,0.0087
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,1,2,393.15,,,,0.05182,0.00829
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,303.15,,,,38.67,0.387
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,313.15,,,,36.551,0.366
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,323.15,,,,34.678,0.347
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,333.15,,,,32.949,0.329
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,343.15,,,,31.458,0.315
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,353.15,,,,29.954,0.3
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,363.15,,,,28.578,0.286
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,373.15,,,,27.287,0.273
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,383.15,,,,26.074,0.261
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,393.15,,,,24.923,0.249
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,0.0,0.01487,0.00238
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,0.1041,0.01075,0.00172
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,0.2077,0.01733,0.00277
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,0.3056,0.0162,0.00259
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,0.4019,0.02031,0.00325
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,0.506,0.02394,0.00383
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,0.6088,0.0215,0.00344
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,0.6985,0.03276,0.00524
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,0.7974,0.03139,0.00502
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,0.9001,0.03291,0.00527
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,303.15,2,1,1.0,0.03245,0.00519
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,0.0,0.01947,0.00312
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,0.1041,0.01305,0.00209
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,0.2077,0.02009,0.00321
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,0.3056,0.01921,0.00307
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,0.4019,0.02414,0.00386
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,0.506,0.02872,0.0046
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,0.6088,0.02622,0.0042
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,0.6985,0.04,0.0064
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,0.7974,0.03903,0.00624
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,0.9001,0.04214,0.00674
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,313.15,2,1,1.0,0.04468,0.00715
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,0.0,0.024,0.00384
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,0.1041,0.01509,0.00241
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,0.2077,0.02295,0.00367
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,0.3056,0.02287,0.00366
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,0.4019,0.02854,0.00457
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,0.506,0.03401,0.00544
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,0.6088,0.03153,0.00504
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,0.6985,0.04852,0.00776
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,0.7974,0.04773,0.00764
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,0.9001,0.05279,0.00845
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,323.15,2,1,1.0,0.06136,0.00982
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,0.0,0.0307,0.00491
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,0.1041,0.01748,0.0028
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,0.2077,0.02608,0.00417
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,0.3056,0.02732,0.00437
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,0.4019,0.03352,0.00536
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,0.506,0.03969,0.00635
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,0.6088,0.03729,0.00597
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,0.6985,0.05839,0.00934
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,0.7974,0.05708,0.00913
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,0.9001,0.06446,0.01031
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,333.15,2,1,1.0,0.07754,0.01241
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,0.0,0.03996,0.00639
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,0.1041,0.02023,0.00324
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,0.2077,0.02991,0.00479
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,0.3056,0.03308,0.00529
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,0.4019,0.03937,0.0063
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,0.506,0.04593,0.00735
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,0.6088,0.04364,0.00698
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,0.6985,0.06884,0.01101
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,0.7974,0.06661,0.01066
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,0.9001,0.07778,0.01244
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,343.15,2,1,1.0,0.10489,0.01678
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,0.0,0.04619,0.00739
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,0.1041,0.02341,0.00375
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,0.2077,0.03489,0.00558
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,0.3056,0.04027,0.00644
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,0.4019,0.04636,0.00742
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,0.506,0.05319,0.00851
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,0.6088,0.05095,0.00815
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,0.6985,0.07982,0.01277
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,0.7974,0.07604,0.01217
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,0.9001,0.09288,0.01486
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,353.15,2,1,1.0,0.12892,0.02063
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,0.0,0.05078,0.00812
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,0.1041,0.02689,0.0043
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,0.2077,0.04132,0.00661
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,0.3056,0.04955,0.00793
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,0.4019,0.05478,0.00876
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,0.506,0.06189,0.0099
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,0.6088,0.05975,0.00956
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,0.6985,0.09221,0.01475
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,0.7974,0.08537,0.01366
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,0.9001,0.10952,0.01752
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,363.15,2,1,1.0,0.16476,0.02636
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,0.0,0.05342,0.00855
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,0.1041,0.03046,0.00487
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,0.2077,0.04901,0.00784
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,0.3056,0.05996,0.00959
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,0.4019,0.06458,0.01033
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,0.506,0.07143,0.01143
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,0.6088,0.07024,0.01124
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,0.6985,0.10567,0.01691
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,0.7974,0.09476,0.01516
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,0.9001,0.12708,0.02033
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,373.15,2,1,1.0,0.19163,0.03066
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,0.0,0.05438,0.0087
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,0.1041,0.03438,0.0055
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,0.2077,0.05668,0.00907
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,0.3056,0.07082,0.01133
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,0.4019,0.07496,0.01199
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,0.506,0.08134,0.01301
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,0.6088,0.08157,0.01305
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,0.6985,0.11884,0.01901
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,0.7974,0.10528,0.01684
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,0.9001,0.14604,0.02337
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,383.15,2,1,1.0,0.21925,0.03508
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,0.0,0.05182,0.00829
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,0.1041,0.03955,0.00633
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,0.2077,0.06415,0.01026
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,0.3056,0.08101,0.01296
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,0.4019,0.08514,0.01362
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,0.506,0.09069,0.01451
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,0.6088,0.0934,0.01494
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,0.6985,0.13067,0.02091
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,0.7974,0.11778,0.01884
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,0.9001,0.16733,0.02677
+10.1021_je9002515.xml,10.1021/je9002515,"Electrical conductivity, S/m",Alternating current cell with electrodes,Liquid,2,1;2,393.15,2,1,1.0,0.24716,0.03955
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,0.0,38.67,0.387
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,0.1041,43.95,0.44
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,0.2077,50.51,0.505
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,0.3056,58.27,0.583
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,0.4019,66.662,0.667
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,0.506,76.952,0.77
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,0.6088,90.55,0.906
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,0.6985,103.311,1.033
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,0.7974,122.244,1.222
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,0.9001,148.236,1.482
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,303.15,2,1,1.0,178.47,1.785
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,0.0,36.551,0.366
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,0.1041,41.479,0.415
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,0.2077,47.772,0.478
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,0.3056,54.986,0.55
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,0.4019,62.665,0.627
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,0.506,72.11,0.721
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,0.6088,84.669,0.847
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,0.6985,96.288,0.963
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,0.7974,113.519,1.135
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,0.9001,137.329,1.373
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,313.15,2,1,1.0,163.788,1.638
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,0.0,34.678,0.347
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,0.1041,39.283,0.393
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,0.2077,45.139,0.451
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,0.3056,52.07,0.521
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,0.4019,58.922,0.589
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,0.506,67.677,0.677
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,0.6088,79.186,0.792
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,0.6985,89.859,0.899
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,0.7974,105.499,1.055
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,0.9001,127.111,1.271
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,323.15,2,1,1.0,150.266,1.503
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,0.0,32.949,0.329
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,0.1041,37.29,0.373
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,0.2077,42.732,0.427
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,0.3056,49.353,0.494
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,0.4019,55.453,0.555
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,0.506,63.638,0.636
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,0.6088,74.152,0.742
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,0.6985,83.956,0.84
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,0.7974,98.207,0.982
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,0.9001,117.284,1.173
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,333.15,2,1,1.0,137.94,1.379
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,0.0,31.458,0.315
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,0.1041,35.46,0.355
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,0.2077,40.504,0.405
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,0.3056,46.701,0.467
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,0.4019,52.384,0.524
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,0.506,59.929,0.599
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,0.6088,69.543,0.695
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,0.6985,78.622,0.786
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,0.7974,91.732,0.917
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,0.9001,108.748,1.087
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,343.15,2,1,1.0,127.615,1.276
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,0.0,29.954,0.3
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,0.1041,33.736,0.337
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,0.2077,38.536,0.385
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,0.3056,43.904,0.439
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,0.4019,49.589,0.496
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,0.506,56.545,0.565
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,0.6088,65.503,0.655
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,0.6985,73.777,0.738
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,0.7974,85.688,0.857
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,0.9001,101.106,1.011
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,353.15,2,1,1.0,118.132,1.181
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,0.0,28.578,0.286
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,0.1041,32.154,0.322
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,0.2077,36.736,0.367
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,0.3056,41.559,0.416
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,0.4019,46.964,0.47
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,0.506,53.459,0.535
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,0.6088,61.685,0.617
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,0.6985,69.231,0.692
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,0.7974,80.159,0.802
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,0.9001,94.173,0.942
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,363.15,2,1,1.0,108.853,1.089
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,0.0,27.287,0.273
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,0.1041,30.736,0.307
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,0.2077,35.021,0.35
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,0.3056,39.45,0.395
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,0.4019,44.536,0.445
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,0.506,50.494,0.505
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,0.6088,58.197,0.582
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,0.6985,65.028,0.65
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,0.7974,75.044,0.75
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,0.9001,87.708,0.877
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,373.15,2,1,1.0,100.73,1.007
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,0.0,26.074,0.261
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,0.1041,29.279,0.293
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,0.2077,33.34,0.333
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,0.3056,37.455,0.375
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,0.4019,42.225,0.422
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,0.506,47.73,0.477
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,0.6088,54.872,0.549
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,0.6985,61.108,0.611
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,0.7974,70.275,0.703
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,0.9001,81.702,0.817
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,383.15,2,1,1.0,93.218,0.932
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,0.0,24.923,0.249
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,0.1041,27.87,0.279
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,0.2077,31.711,0.317
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,0.3056,35.573,0.356
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,0.4019,40.041,0.4
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,0.506,45.144,0.451
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,0.6088,51.741,0.517
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,0.6985,57.411,0.574
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,0.7974,65.866,0.659
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,0.9001,76.142,0.761
+10.1021_je9002515.xml,10.1021/je9002515,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,393.15,2,1,1.0,86.345,0.863
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,1,1,298.2,,,,1.4293,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,1,1,308.2,,,,1.4252,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,1,1,318.2,,,,1.4213,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,298.2,,,,7.353,0.022
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,308.2,,,,6.361,0.021
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,1,318.2,,,,5.522,0.02
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,"Mass density, kg/m3",Vibrating tube method,Liquid,1,1,298.2,,,,830.62,0.22
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,"Mass density, kg/m3",Vibrating tube method,Liquid,1,1,308.2,,,,823.1,0.22
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,"Mass density, kg/m3",Vibrating tube method,Liquid,1,1,318.2,,,,814.91,0.23
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,1,2,298.2,,,,1.4372,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,1,2,308.2,,,,1.433,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,1,2,318.2,,,,1.4288,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,298.2,,,,22.143,0.037
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,308.2,,,,20.365,0.036
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,2,318.2,,,,18.661,0.036
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,"Mass density, kg/m3",Vibrating tube method,Liquid,1,2,298.2,,,,998.67,0.85
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,"Mass density, kg/m3",Vibrating tube method,Liquid,1,2,308.2,,,,991.15,0.84
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,"Mass density, kg/m3",Vibrating tube method,Liquid,1,2,318.2,,,,983.55,0.83
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,1,3,298.2,,,,1.4201,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,1,3,308.2,,,,1.4142,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,1,3,318.2,,,,1.4084,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,3,298.2,,,,2.228,0.01
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,3,308.2,,,,2.21,0.01
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,1,3,318.2,,,,2.187,0.01
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,"Mass density, kg/m3",Vibrating tube method,Liquid,1,3,298.2,,,,1027.9,0.27
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,"Mass density, kg/m3",Vibrating tube method,Liquid,1,3,308.2,,,,1016.11,0.26
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,"Mass density, kg/m3",Vibrating tube method,Liquid,1,3,318.2,,,,1005,0.3
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.0,1.4201,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.099,1.4212,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.148,1.4221,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.197,1.4227,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.246,1.4236,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.299,1.4242,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.349,1.4253,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.401,1.4259,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.448,1.4268,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.51,1.428,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.55,1.4287,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.611,1.4297,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.685,1.4311,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.788,1.433,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.855,1.4341,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.907,1.4353,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,0.96,1.436,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,298.2,2,2,1.0,1.4372,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.0,1.4142,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.099,1.416,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.148,1.4166,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.197,1.4173,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.246,1.4182,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.299,1.4189,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.349,1.42,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.401,1.4208,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.448,1.4218,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.51,1.4231,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.55,1.4237,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.611,1.4248,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.685,1.4263,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.788,1.4285,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.855,1.4295,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.907,1.4307,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,0.96,1.432,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,308.2,2,2,1.0,1.433,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.0,1.4084,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.099,1.4103,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.148,1.4115,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.197,1.4124,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.246,1.4133,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.299,1.4142,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.349,1.415,0.001
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.401,1.4162,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.448,1.4168,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.51,1.4177,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.55,1.4191,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.611,1.4203,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.685,1.4218,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.788,1.4236,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.855,1.4253,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.907,1.4265,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,0.96,1.4278,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,3;2,318.2,2,2,1.0,1.4288,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.0,2.228,0.01
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.099,3.127,0.022
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.148,3.659,0.025
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.197,4.254,0.027
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.246,4.882,0.03
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.299,5.685,0.033
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.349,6.472,0.036
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.401,7.376,0.039
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.448,8.243,0.041
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.51,9.466,0.043
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.55,10.263,0.047
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.611,11.646,0.05
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.685,13.401,0.054
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.788,16.007,0.058
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.855,17.761,0.063
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.907,19.272,0.067
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,0.96,20.867,0.071
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,298.2,2,2,1.0,22.143,0.037
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.0,2.209,0.01
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.099,3.015,0.02
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.148,3.496,0.024
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.197,4.064,0.026
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.246,4.632,0.029
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.299,5.407,0.031
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.349,6.079,0.031
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.401,6.854,0.036
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.448,7.732,0.039
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.51,8.817,0.04
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.55,9.592,0.044
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.611,10.84,0.046
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.685,12.41,0.05
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.788,14.739,0.054
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.855,16.335,0.058
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.907,17.748,0.063
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,0.96,19.214,0.066
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,308.2,2,2,1.0,20.365,0.036
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.0,2.187,0.01
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.099,2.92,0.019
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.148,3.359,0.022
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.197,3.875,0.024
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.246,4.406,0.025
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.299,5.046,0.028
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.349,5.696,0.03
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.401,6.419,0.033
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.448,7.193,0.035
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.51,8.122,0.035
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.55,8.783,0.04
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.611,9.908,0.043
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.685,11.301,0.047
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.788,13.469,0.051
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.855,15.027,0.055
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.907,16.307,0.058
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,0.96,17.628,0.06
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,3;2,318.2,2,2,1.0,18.661,0.036
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.0,1.4293,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.111,1.4295,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.199,1.4295,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.291,1.4299,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.345,1.4301,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.399,1.4303,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.448,1.4307,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.501,1.431,0.001
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.563,1.4313,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.625,1.432,0.001
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.667,1.4323,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.702,1.4327,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.75,1.4335,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.814,1.4342,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,0.897,1.4354,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,298.2,2,2,1.0,1.4372,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.0,1.4252,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.111,1.4254,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.199,1.4257,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.291,1.4259,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.345,1.4261,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.399,1.4265,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.448,1.4269,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.501,1.4272,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.563,1.4275,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.625,1.4281,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.667,1.4284,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.702,1.4289,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.75,1.4295,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.814,1.4303,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,0.897,1.4314,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,308.2,2,2,1.0,1.4312,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.0,1.4213,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.111,1.4215,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.199,1.4219,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.291,1.4222,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.345,1.4225,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.399,1.4228,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.448,1.423,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.501,1.4234,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.563,1.4237,0.0004
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.625,1.4241,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.667,1.4245,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.702,1.4249,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.75,1.4253,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.814,1.4259,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,0.897,1.427,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Refractive index (Na D-line),Standard Abbe refractometry,Liquid,2,1;2,318.2,2,2,1.0,1.4281,0.0005
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.0,7.353,0.022
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.111,7.683,0.021
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.199,8.152,0.022
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.291,8.91,0.02
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.345,9.464,0.027
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.399,10.065,0.029
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.448,10.678,0.031
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.501,11.404,0.035
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.563,12.382,0.038
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.625,13.435,0.04
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.667,14.198,0.044
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.702,14.955,0.045
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.75,15.885,0.05
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.814,17.454,0.054
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,0.897,19.447,0.059
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,298.2,2,2,1.0,22.143,0.037
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.0,6.362,0.021
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.111,6.922,0.021
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.199,7.52,0.023
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.291,8.32,0.024
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.345,8.8,0.027
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.399,9.44,0.029
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.448,9.995,0.03
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.501,10.69,0.032
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.563,11.556,0.036
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.625,12.625,0.039
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.667,13.357,0.041
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.702,14.023,0.044
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.75,15.005,0.047
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.814,16.338,0.048
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,0.897,18.115,0.051
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,308.2,2,2,1.0,20.365,0.036
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.0,5.52,0.02
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.111,6.232,0.021
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.199,6.851,0.022
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.291,7.636,0.024
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.345,8.14,0.026
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.399,8.701,0.029
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.448,9.312,0.03
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.501,9.954,0.032
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.563,10.873,0.034
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.625,11.819,0.037
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.667,12.559,0.041
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.702,13.21,0.04
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.75,14.022,0.044
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.814,15.347,0.046
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,0.897,16.989,0.044
+10.1016_j.jct.2011.07.021.xml,10.1016/j.jct.2011.07.021,Relative permittivity at zero frequency,Parallel plate capacitor,Liquid,2,1;2,318.2,2,2,1.0,18.661,0.036

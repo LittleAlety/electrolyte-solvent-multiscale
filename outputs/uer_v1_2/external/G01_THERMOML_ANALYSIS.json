@@ -1,0 +1,101 @@
+{
+  "schema": "uer.v1_2.g01_thermoml_analysis/1.0",
+  "generated_at": "2026-12-26T13:31:45+08:00",
+  "systems": {
+    "10.1016/j.jct.2011.07.021|2-ethyl-1-hexanol+1,2-butanediol": {
+      "doi": "10.1016/j.jct.2011.07.021",
+      "system": "2-ethyl-1-hexanol + 1,2-butanediol",
+      "inchikeys": [
+        "YIWUKEYIRIRTPP-UHFFFAOYSA-N",
+        "BMRWNKZVCUKKSR-UHFFFAOYSA-N"
+      ],
+      "n_temperatures": 3,
+      "temperatures_K": [
+        298.2,
+        308.2,
+        318.2
+      ],
+      "n_points_total": 48,
+      "n_interior_points": 42,
+      "mean_dev": -2.0823,
+      "mad": 2.0823,
+      "min_dev": -3.3588,
+      "max_dev": -0.3187,
+      "all_dev_negative": true
+    },
+    "10.1016/j.jct.2011.07.021|1,4-dioxane+1,2-butanediol": {
+      "doi": "10.1016/j.jct.2011.07.021",
+      "system": "1,4-dioxane + 1,2-butanediol",
+      "inchikeys": [
+        "RYHBNJHYFVUHQT-UHFFFAOYSA-N",
+        "BMRWNKZVCUKKSR-UHFFFAOYSA-N"
+      ],
+      "n_temperatures": 3,
+      "temperatures_K": [
+        298.2,
+        308.2,
+        318.2
+      ],
+      "n_points_total": 54,
+      "n_interior_points": 48,
+      "mean_dev": -1.9256,
+      "mad": 1.9256,
+      "min_dev": -2.9187,
+      "max_dev": -0.374,
+      "all_dev_negative": true
+    },
+    "10.1021/je9002515|N-methylacetamide+N,N-dimethylethanamide": {
+      "doi": "10.1021/je9002515",
+      "system": "N-methylacetamide + N,N-dimethylethanamide",
+      "inchikeys": [
+        "OHLUUHNLEMFGTQ-UHFFFAOYSA-N",
+        "FXHOOIRPVKKKFG-UHFFFAOYSA-N"
+      ],
+      "n_temperatures": 10,
+      "temperatures_K": [
+        303.15,
+        313.15,
+        323.15,
+        333.15,
+        343.15,
+        353.15,
+        363.15,
+        373.15,
+        383.15,
+        393.15
+      ],
+      "n_points_total": 110,
+      "n_interior_points": 90,
+      "mean_dev": -14.8971,
+      "mad": 14.8971,
+      "min_dev": -33.2302,
+      "max_dev": -3.447,
+      "all_dev_negative": true
+    }
+  },
+  "design06_crosscheck": [
+    {
+      "system": "2-ethyl-1-hexanol + 1,2-butanediol",
+      "doi": "10.1016/j.jct.2011.07.021",
+      "design06_pair_key": "BMRWNKZVCUKKSR-UHFFFAOYSA-N|YIWUKEYIRIRTPP-UHFFFAOYSA-N",
+      "design06_points_for_pair": 48,
+      "matched_T_x_points": 48,
+      "max_abs_eps_diff": 0.0
+    },
+    {
+      "system": "1,4-dioxane + 1,2-butanediol",
+      "doi": "10.1016/j.jct.2011.07.021",
+      "design06_pair_key": "BMRWNKZVCUKKSR-UHFFFAOYSA-N|RYHBNJHYFVUHQT-UHFFFAOYSA-N",
+      "design06_points_for_pair": 54,
+      "matched_T_x_points": 54,
+      "max_abs_eps_diff": 0.0
+    }
+  ],
+  "n_deviation_rows": 212,
+  "new_core_hours": 0.0,
+  "independence_verdict": {
+    "10.1021/je9002515": "NEW relative to design06 (DOI not among the 37 design06 DOIs nor BR02 DOI): N-methylacetamide + N,N-dimethylacetamide, static permittivity and conductivity 303.15-393.15 K; NOT frozen as an analysis dataset yet - needs licence/unit/composition review",
+    "10.1016/j.jct.2011.07.021": "ALREADY in design06 -> NOT independent; used only as a parsing/cross-check"
+  },
+  "new_core_hours_note": "network fetch + parsing only; no quantum chemistry"
+}

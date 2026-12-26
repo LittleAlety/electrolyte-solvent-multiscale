@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T13:25:44+08:00",
+  "generated_at": "2026-12-26T13:32:01+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -9,9 +9,9 @@
   "wp_counts": {
     "total": 80,
     "DONE": 16,
-    "IN_PROGRESS": 4,
+    "IN_PROGRESS": 3,
     "NOT_STARTED": 54,
-    "PARTIAL": 6
+    "PARTIAL": 7
   },
   "done_wps": [
     "V12-A01",
@@ -34,8 +34,7 @@
   "in_progress_wps": [
     "V12-A04",
     "V12-A05",
-    "V12-A07",
-    "V12-G01"
+    "V12-A07"
   ],
   "hypotheses": {
     "H1201": "PROPOSED",
@@ -229,8 +228,35 @@
     },
     "G01": {
       "candidates_recorded": 10,
-      "downloaded_or_frozen": 0,
-      "high_priority": 2
+      "files_retrieved_and_parsed": 2,
+      "new_vs_design06": [
+        "10.1021/je9002515"
+      ],
+      "already_in_design06_crosscheck": [
+        "10.1016/j.jct.2011.07.021"
+      ],
+      "parsed_rows": 491,
+      "new_source_interior_points": 90,
+      "new_source_dev_mean": -14.8971,
+      "new_source_dev_range": [
+        -33.2302,
+        -3.447
+      ],
+      "new_source_all_dev_negative": true,
+      "design06_crosscheck_matched_points": {
+        "2-ethyl-1-hexanol+1,2-butanediol": [
+          48,
+          48
+        ],
+        "1,4-dioxane+1,2-butanediol": [
+          54,
+          54
+        ]
+      },
+      "design06_crosscheck_max_abs_eps_diff": 0.0,
+      "licence_reviewed": false,
+      "frozen_as_analysis_dataset": false,
+      "new_core_hours": 0.0
     }
   },
   "overall_scientific_status": {

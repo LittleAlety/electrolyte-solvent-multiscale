@@ -115,6 +115,10 @@ reg("V12-F03-SAME-OBS-WITNESS", "F03 same-observation witness record", "outputs/
 reg("V12-F01-F03-SUMMARY", "F01-F03 summary JSON", "outputs/uer_v1_2/q5/F01_F03_SUMMARY.json", "json", "f01_f03_design08_review.py")
 reg("V12-G01-SOURCE-CANDIDATES", "G01 external source candidates (candidate_unverified)", "outputs/uer_v1_2/external/G01_SOURCE_CANDIDATES.csv", "csv", "g01_source_candidates.py")
 reg("V12-G01-SOURCE-CANDIDATES-JSON", "G01 source candidates summary JSON", "outputs/uer_v1_2/external/G01_SOURCE_CANDIDATES.json", "json", "g01_source_candidates.py")
+reg("V12-G01-THERMOML-RETRIEVAL", "G01 ThermoML retrieval + sha256 + overlap audit", "outputs/uer_v1_2/external/G01_THERMOML_RETRIEVAL.json", "json", "g01_fetch_thermoml.py")
+reg("V12-G01-THERMOML-TIDY", "G01 ThermoML tidy table (491 rows, 2 files)", "outputs/uer_v1_2/external/G01_THERMOML_TIDY.csv", "csv", "g01_fetch_thermoml.py")
+reg("V12-G01-THERMOML-DEVIATIONS", "G01 ThermoML mole-fraction linear deviations", "outputs/uer_v1_2/external/G01_THERMOML_DEVIATIONS.csv", "csv", "g01_thermoml_analysis.py")
+reg("V12-G01-THERMOML-ANALYSIS", "G01 ThermoML analysis summary JSON", "outputs/uer_v1_2/external/G01_THERMOML_ANALYSIS.json", "json", "g01_thermoml_analysis.py")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
  "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
@@ -331,7 +335,15 @@ reg("V12-G01-SOURCE-CANDIDATES-JSON", "G01 source candidates summary JSON", "out
  "- 共记录 **10 个候选**：HIGH 2、MEDIUM 3、LOW-MEDIUM 1、LOW 2、NOT_RELEVANT 2。",
  "- 首选待取：[NIST ThermoML 10.1021/je9002515](https://trc.nist.gov/ThermoML/10.1021/je9002515.xml)（303.15/313.15 K 摩尔分数–εr）、[NIST ThermoML 10.1016/j.jct.2011.07.021](https://trc.nist.gov/ThermoML/10.1016/j.jct.2011.07.021.xml)（298.2/308.2 K）、[ThermoML Converter 097187](https://www.stuchalk.domains.unf.edu/trc/datasets/view/097187)、[116911](https://www.trc.stuchalk.domains.unf.edu/datasets/view/116911)。",
  "- [Figshare 10.1021/je1000632.s001](https://data-staging.niaid.nih.gov/resources?id=figshare_2731678) 很可能是文献汇编（Jouyban–Acree/Abraham 训练集）→ 不能自动算独立来源；[ACS JCED 10.1021/acs.jced.9b01100](https://pubs.acs.org/jceaax/article-abstract/65/4/1886/1468980/) 为付费墙文章需查开放补充；RepOD VVFAEP（硝基苯–癸烷临界混合物）与 3 个 Zenodo/EPFL 数据集（表面活性剂/盐水/冰/仿体）判为 LOW 或 NOT_RELEVANT。",
- "- **独立性规则**：DOI 不在 design06 的 37 个 DOI 与 BR02 DOI 中；不是 design06 来源的二次汇编；许可允许复用；解析成带 sha256 的冻结文件并通过单位/组成基准检查。以上均未开始。", ""]), encoding="utf-8")
+ "- **独立性规则**：DOI 不在 design06 的 37 个 DOI 与 BR02 DOI 中；不是 design06 来源的二次汇编；许可允许复用；解析成带 sha256 的冻结文件并通过单位/组成基准检查。", "",
+ "### 6.4 G01 实际抓取与解析结果（2026-12-26 后续；网络抓取 + 解析，零新增量化算力）", "",
+ "| 文件 | 来源/体系 | 数据 | 与 design06 关系 | sha256 前 16 位 |", "|---|---|---|---|---|",
+ "| `10.1021_je9002515.xml` | Swiergiel & Jadzyn, J. Chem. Eng. Data 2009, 54, 2296–2300；N-甲基乙酰胺 (NMA, InChIKey OHLUUHNLEMFGTQ-UHFFFAOYSA-N) + N,N-二甲基乙酰胺 (DMA, FXHOOIRPVKKKFG-UHFFFAOYSA-N) | 静态相对介电常数 **130 行**（10 个纯组分/纯端点 + 110 混合物点）+ 电导率 130 行；T = 303.15–393.15 K（10 个温度）；x 为 NMA 的摩尔分数 | **新**：DOI 不在 design06 的 37 个 DOI 中，也不在 BR02 DOI（10.18596/jotcsa.1349140）中 | `e3b7b25d5181fd53` |",
+ "| `10.1016_j.jct.2011.07.021.xml` | J. Chem. Thermodyn. 2012；2-乙基-1-己醇 + 1,2-丁二醇，及 1,4-二氧六环 + 1,2-丁二醇 | 相对介电常数 111 行（3 个纯组分 × 3 T + 48 + 54 混合物点）；T = 298.2/308.2/318.2 K | **已在 design06 中** → 不能算独立；仅用于解析器交叉校验 | `6bba0fe8b1a4dbfd` |", "",
+ "- **解析器交叉校验（强证据）**：对第二个文件的两个二元系，我们的解析结果与 design06 的 `eps_meas` 逐点比对：2-乙基-1-己醇+1,2-丁二醇 **48/48 点匹配，最大绝对差 0.0**；1,4-二氧六环+1,2-丁二醇 **54/54 点匹配，最大绝对差 0.0**。→ 说明我们的 ThermoML 解析（含摩尔分数变量指向哪个组分、温度匹配）与 design06 的编译口径一致。",
+ "- **新体系 NMA + DMA 的摩尔分数线性偏差**（dev = ε_mix − [x·ε_NMA + (1−x)·ε_DMA]，同一 T 的纯端点取自同一文件）：90 个内点（0<x<1）；**均值 −14.8971，MAD 14.8971，范围 −33.2302 至 −3.447，全部为负**——与论文摘要“permittivity deviations from the concentration additive rule are strongly negative, fitted to Redlich–Kister”方向一致。",
+ "- **范围限制**：NMA+DMA 是强氢键酰胺体系（高非理想性端），不属于典型碳酸酯/醚电解液溶剂；它可作为“强非理想性外部反例/压力测试”，不能直接当作电解液溶剂外推验证。",
+ "- **尚未完成**：许可/复用条款尚未核查；未冻结为正式分析数据集（仍是 raw + tidy 解析产物）；密度、黏度、过量焓/体积、折射率等其它性质未检索；NIST 文件之外的 8 个候选未验证；未做与 design06 的 DOI 级/分子级去重图审计（除 DOI 比对）。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -362,7 +374,10 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                  "F01_F03": {"design08_files_inventoried": 40, "theory_checks_pass": "16/16", "independent_sup_q_abs_x_minus_half": 0.048112522432468816,
                                              "independent_check_diff": 1.57e-14, "witness_L10_envelope_halfwidth_analytic": 0.4811252243246882, "recorded_grid_value": 0.48112431,
                                              "same_obs_state_re_derivable_from_csv": False},
-                                 "G01": {"candidates_recorded": 10, "downloaded_or_frozen": 0, "high_priority": 2}},
+                                 "G01": {"candidates_recorded": 10, "files_retrieved_and_parsed": 2, "new_vs_design06": ["10.1021/je9002515"], "already_in_design06_crosscheck": ["10.1016/j.jct.2011.07.021"],
+                                         "parsed_rows": 491, "new_source_interior_points": 90, "new_source_dev_mean": -14.8971, "new_source_dev_range": [-33.2302, -3.447], "new_source_all_dev_negative": True,
+                                         "design06_crosscheck_matched_points": {"2-ethyl-1-hexanol+1,2-butanediol": [48, 48], "1,4-dioxane+1,2-butanediol": [54, 54]}, "design06_crosscheck_max_abs_eps_diff": 0.0,
+                                         "licence_reviewed": False, "frozen_as_analysis_dataset": False, "new_core_hours": 0.0}},
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)
