@@ -383,28 +383,35 @@ def test_rci16_trappe_gromacs_pure_solvent_seed2():
 def test_rci18_final_verification_record():
     d = _j("RCI18_FINAL_VERIFICATION.json")
     assert d["schema"] == "uer.rci18.final_verification/1.0"
-    assert d["revision"].startswith("v2 (round 46 refresh)")
+    assert d["revision"].startswith("v3 (round 50 refresh)")
     assert d["checks"] and all(d["checks"].values()), [k for k, v in d["checks"].items() if not v]
     assert len(d["checks"]) == 20
     c = d["counts_before_this_record"]
-    assert c["tests_passed"] == 282 and c["assets_registered"] == 307 and c["wp_asset_links"] == 383
-    assert c["ledger_core_hours"] == 645.67 and c["ledger_jobs"] == 365 and c["rci18_audit_task_entries"] == 17
+    assert c["tests_passed"] == 285 and c["assets_registered"] == 310 and c["wp_asset_links"] == 389
+    assert c["ledger_core_hours"] == 646.66 and c["ledger_jobs"] == 382 and c["rci18_audit_task_entries"] == 17
     ts = d["task_status_one_line"]
     assert sorted(ts.keys()) == [f"RCI{i:02d}" for i in range(1, 19)]
     assert ts["RCI16"].startswith("DONE (with limitations)") and "REPRODUCED WITH THE AUTHORS' 85% ION-CHARGE VARIANT" in ts["RCI16"]
     assert "pure DMC 3 seeds" in ts["RCI16"] and "two seeds for DMC/PC/DEC/DME, EC single-seed" in ts["RCI16"]
     assert ts["RCI13"].startswith("DONE (with limitations)") and "Li-centred (VorLi 0.880" in ts["RCI13"]
-    assert ts["RCI15"].startswith("DONE") and "NDO extended to EC2" in ts["RCI15"] and "0.9444 Li-centred" in ts["RCI15"]
+    assert ts["RCI15"].startswith("DONE (Hirshfeld for the two CN=4 states only; NDO now for")
+    for s in ("CN=4 vertical 0.6647 / relaxed 0.8302", "CN=3 vertical 0.8015 / relaxed 0.866", "n=1 vertical 0.9322 / relaxed 0.9359", "EC2 vertical trans 0.8342 / cis 0.9044", "relaxed trans 0.0366 (ligand-centred: relaxation effect)", "wB97X-level NDO not done"):
+        assert s in ts["RCI15"], s
     assert ts["RCI17"].startswith("DONE (result: NOT_CONVERGED")
     assert ts["RCI08"].startswith("RECOVERED_VERBATIM")
     assert d["verdict"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and d["verdict"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert len(d["residual_limitations"]) == 5 and "NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE" in d["final_note"]
     assert len(d["changes_since_v1"]) == 3 and any("5391551" in x for x in d["changes_since_v1"]) and any("5392873" in x for x in d["changes_since_v1"])
+    assert len(d["changes_since_v2"]) == 3 and any("0.4084" in x for x in d["changes_since_v2"]) and any("0.3281" in x for x in d["changes_since_v2"])
     import csv
     assets = list(csv.DictReader(open(WS / "05_code/electrolyte-solvent-multiscale/registry/ASSET_REGISTRY.csv", encoding="utf-8-sig")))
     links = list(csv.DictReader(open(WS / "05_code/electrolyte-solvent-multiscale/registry/WP_ASSET_LINKS.csv", encoding="utf-8-sig")))
     assert len(assets) >= c["assets_registered"] and len(links) >= c["wp_asset_links"]
     assert any(a["asset_id"] == "ASSET-U11-RCI18-FINAL-VERIFICATION" for a in assets)
+    r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
+    assert r18["tasks"]["RCI15"].startswith("DONE (Hirshfeld for the two CN=4 states only; NDO now for")
+    md = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
+    assert "Hirshfeld 仅 CN=4 两态；NDO 覆盖全部命名 DME 态（垂直+弛豫）与 EC2 trans/cis（垂直+弛豫）" in md
 
 
 def test_rci18_status_strings_refreshed_2026_12_26():
@@ -472,7 +479,7 @@ def test_rci13_rci14_rci15_results_honest():
     assert v["li_hirshfeld_spin"] < v["reference_populations"]["loewdin_li"]
     d = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
     assert d["tasks"]["RCI13"].startswith("DONE") and d["tasks"]["RCI14"].startswith("DONE: CN=3 cation")
-    assert d["tasks"]["RCI15"].startswith("DONE (Hirshfeld + NDO")
+    assert d["tasks"]["RCI15"].startswith("DONE (Hirshfeld for the two CN=4 states only; NDO now for")
 
 
 def test_rci13_higher_level_wb97x_minimum_confirmed_after_follow_up():
@@ -553,7 +560,7 @@ def test_rci15_ndo_analysis_vertical_vs_relaxed():
     assert r15["ndo_analysis"]["vertical"]["li_loewdin"] == 0.6647 and r15["ndo_analysis"]["relaxed"]["li_loewdin"] == 0.8302
     assert r15["status"].startswith("DONE (Hirshfeld + NDO")
     r18 = _j("RCI18_RECOVERY_INTEGRATION_AUDIT.json")
-    assert r18["tasks"]["RCI15"].startswith("DONE (Hirshfeld + NDO")
+    assert r18["tasks"]["RCI15"].startswith("DONE (Hirshfeld for the two CN=4 states only; NDO now for")
     assert "RCI15_NDO_ANALYSIS.json" in r18["artifacts"]["RCI15"]
     assert r18["ledger"]["total_core_hours"] == 646.66 and r18["ledger"]["job_records"] == 382
     t = (WS / "05_code/electrolyte-solvent-multiscale/docs/RCI18_RECOVERY_INTEGRATION_AUDIT.md").read_text(encoding="utf-8")
