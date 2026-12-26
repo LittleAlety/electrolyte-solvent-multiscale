@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 69
+    assert len(rows) >= 71
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 21 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 9
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 21 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 10 and st["wp_counts"]["NOT_STARTED"] == 47
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -597,3 +597,32 @@ def test_g02_nma_dma_external_dataset_freeze_and_rk():
     assert wp["V12-G01"]["status"] == "PARTIAL" and "G01->G02 PREP" in wp["V12-G01"]["note"] and wp["V12-G02"]["status"] == "NOT_STARTED"
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "29. **NMA+DMA 外部集：组分级重叠、许可未核查、缺摩尔体积、非盲测" in neg
+
+
+def test_e08_physics_information_block_ablation():
+    d = _j(OUT / "q4/E08_BLOCK_ABLATION.json")
+    assert d["n_pairs"] == 119 and d["seed"] == 20261226 and d["new_core_hours"] == 0.0
+    assert d["coverage"]["gfn2_electronic"] == {"n_features": 16, "feature_value_missing_fraction": 0.4112, "n_pairs_any_missing": 110}
+    assert d["coverage"]["orca_sp_electronic"] == {"n_features": 6, "feature_value_missing_fraction": 0.4958, "n_pairs_any_missing": 92}
+    b = d["base"]["ridge_a1"]
+    assert b["r2"] == 0.3392 and b["mae"] == 1.2373 and b["rmse"] == 2.1558
+    ao = d["add_one_from_eps_base"]["ridge_a1"]
+    assert ao["eps_endpoints+classical_descriptors"] == {"r2": 0.4726, "mae": 1.2197, "rmse": 1.9259}
+    assert ao["eps_endpoints+stratum"] == {"r2": 0.4398, "mae": 1.182, "rmse": 1.9848}
+    assert ao["eps_endpoints+gfn2_electronic"] == {"r2": 0.2707, "mae": 1.4461, "rmse": 2.2648}
+    assert ao["eps_endpoints+hbond_pair_descriptors"] == {"r2": 0.4127, "mae": 1.2115, "rmse": 2.0323}
+    assert ao["eps_endpoints+orca_sp_electronic"] == {"r2": 0.3276, "mae": 1.2035, "rmse": 2.1746}
+    assert ao["eps_endpoints+molar_volume"] == {"r2": 0.3064, "mae": 1.2707, "rmse": 2.2087}
+    f = d["full_all_blocks"]["ridge_a1"]
+    assert f["r2"] == 0.0517 and f["mae"] == 1.6751 and f["rmse"] == 2.5825
+    loo = d["leave_one_block_out_from_full"]["ridge_a1"]
+    assert loo["full_minus_gfn2_electronic"]["r2"] == 0.2337 and loo["full_minus_eps_endpoints"]["r2"] == -0.9931 and loo["full_minus_stratum"]["r2"] == 0.0053
+    assert d["reference_L0b_no_stratum"]["ridge_a1"]["r2"] == 0.3473 and d["reference_L0a"]["ridge_a1"]["r2"] == 0.3064
+    assert d["base"]["huber"]["r2"] == 0.3355 and d["base"]["huber"]["mae"] == 1.0298 and d["full_all_blocks"]["huber"]["r2"] == -0.6745
+    assert d["base"]["elasticnet_a0.03"]["r2"] == 0.3412 and d["add_one_from_eps_base"]["elasticnet_a0.03"]["eps_endpoints+classical_descriptors"]["r2"] == 0.446
+    rows = _csv(OUT / "q4/E08_BLOCK_ABLATION.csv")
+    assert len(rows) == 51
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-E08"]["status"] == "PARTIAL" and "single-point electronic descriptors (GFN2/ORCA) do NOT add gain" in wp["V12-E08"]["note"]
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "30. **单点电子描述符在 graph5 下没有带来增益" in neg

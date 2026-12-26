@@ -142,6 +142,8 @@ reg("V12-F02-F03-FOLLOWUP", "F02/F03 follow-up: R(m) minimax, LP ranking extreme
 reg("V12-G02-NMA-DMA-PERMITTIVITY", "G02 external dataset frozen tidy table (NMA+DMA ThermoML, 130 rows)", "outputs/uer_v1_2/external/G02_NMA_DMA_PERMITTIVITY.csv", "csv", "g02_nma_dma_freeze.py")
 reg("V12-G02-NMA-DMA-RK-FITS", "G02 Redlich-Kister K=2 fits per temperature", "outputs/uer_v1_2/external/G02_NMA_DMA_RK_FITS.csv", "csv", "g02_nma_dma_freeze.py")
 reg("V12-G02-NMA-DMA-DATASET", "G02 external dataset dictionary + duplicate audit + licence status", "outputs/uer_v1_2/external/G02_NMA_DMA_DATASET.json", "json", "g02_nma_dma_freeze.py")
+reg("V12-E08-BLOCK-ABLATION", "E08 physics-information block ablation (add-one / leave-one-out)", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.csv", "csv", "e08_block_ablation.py")
+reg("V12-E08-BLOCK-ABLATION-JSON", "E08 block ablation summary JSON", "outputs/uer_v1_2/q4/E08_BLOCK_ABLATION.json", "json", "e08_block_ablation.py")
 reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10", "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md", "md", "hand-written")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
@@ -282,6 +284,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "27. **LOCO 稳健但 LOFO/去 formamide/去最大残差分量暴露 L0b 线性模型的脆弱性（E10）**：留一图分量（34 折）L0b ridge R² 0.5030、EN 0.5080、huber 0.4917（优于 graph5 的 0.48–0.49）；但留一主家族（7 折）时 L0b ridge R² −6.4422、EN −5.5840、huber −1.5761（塌缩），留一层时 −8.63/−3.00/−4.62；去掉含 formamide 的 4 对后 L0b ridge 0.4793→0.1768、EN 0.4890→0.1795；去掉最大残差分量（8 对）后 L0b ridge 0.1631、EN 0.0718。L0a 模型与 SVR 退化较小（LOFO L0a SVR 0.5864）。→ L0b 线性模型的高 R² 依赖少数高偏差对与最大残差分量，不满足 GATE-4 的“去掉关键单一组分不得决定性反转”。",
  "28. **F03 的 AMBIGUOUS flag 已解决——记录一致（更正上一条 flag 的解读）**：读 design08 decision_at 的命中规则后：包络 [6.269299, 10.653299] 跨过命中带 [7.365299, 9.557299]，F_low/F_high 是两个极端（未命中）见证，而中间可行 Lipschitz 函数（h(0.5)=z=7.428571，h(0.2)=7.428571，|h(0.2)−z|≤35×0.3）给出 F(0.2)=target=8.461299 的合法命中见证 → AMBIGUOUS 正确。同时 F02 独立复算：R(0.5)=1.202813060811328=L/(12√3)（差 3.9e−13，argmin m=0.5）；排序 demo 的记录 LP D_min 0.659484/D_max 7.906591 的见证满足全部约束、D 值精确重现，我们的可行网格采样落在 LP 区间内（1.499484/7.516734）。",
  "29. **NMA+DMA 外部集：组分级重叠、许可未核查、缺摩尔体积、非盲测（G01→G02 准备）**：DOI 10.1021/je9002515 是新的（不在 design06 37 DOI 与 BR02 中），但 DMA（FXHOOIRPVKKKFG）已是 design06 的组分 → 不是全新溶剂；许可未正式核查（ACS JCED 复用条款未审）；ThermoML 无密度 → NMA/DMA 的摩尔体积 V 缺失，冻结的 L0a/L0b 模型不能应用于该外部对（BLOCKER B004）；数值已在第 6 轮查看 → 任何评估只能称回顾性而非盲测。RK(K=2) 拟合：A0 −128.19→−42.92、RMSE 均值 0.3521 vs 零偏差基线 MAE 14.8971；dev 均值 −24.52（303.15 K）→ −7.90（393.15 K）。",
+ "30. **单点电子描述符在 graph5 下没有带来增益，全块拼接反而崩塌（E08）**：Ridge eps 基准 R² 0.3392；+经典描述符 0.4726、+stratum 0.4398、+氢键对 0.4127、+ORCA 单点 0.3276、+GFN2 0.2707（变差）、+摩尔体积 0.3064（变差）；全部 7 块（51 维）R² 0.0517、Huber −0.6745。GFN2 特征值缺失 41.1%（110/119 对有缺失）、ORCA 49.6%（92/119），中位数插补 + 高维小样本导致过拟合。L0b 去掉 stratum 后 0.4793→0.3473。→ 在本设计下电子单点块无增益；不能推广为“电子结构无用”（无构象/L1/L2/L3/L4 块，无维度匹配对照）。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -521,7 +524,27 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- **一致性**：混合物块中 x=0/1 的 20 个端点值与纯组分块同 T 值比较，**最大绝对差 0.0**；10 个温度都有两个纯端点。",
  "- **重复/独立审计**：DOI 不在 design06 的 37 个 DOI 中，也不在 BR02 中；**NMA（OHLUUHNLEMFGTQ）不在 design06 组分中，但 DMA（FXHOOIRPVKKKFG）已是 design06 的组分** → 混合物对与 DOI 是新的，但存在**组分级重叠**（不是全新溶剂）。",
  "- **非理想性刻画**：90 个内点、全部为负，均值 −14.8971；按 T 的均值从 303.15 K 的 **−24.5170** 单调降到 393.15 K 的 **−7.8951**。Redlich–Kister（K=2，dev = x(1−x)Σ A_k(2x−1)^k）每个 T 拟合：**A0 从 −128.1935（303.15 K）到 −42.9222（393.15 K）**，A1 −56.5510 到 −10.8230，A2 −24.0138 到 +0.6539；**RK RMSE 均值 0.3521（0.2589–0.5007）**，而零偏差基线 MAE 14.8971 → RK 把误差降低约 42 倍。",
- "- **诚实限制**：① 许可**未正式核查**（NIST 公开提供的 ThermoML 文件；ACS JCED 原文的复用条款未审查；原始 XML 留在本地工作区，未再分发）；② 数值已在第 6 轮被查看并计算过偏差 → 只能是**回顾性**外部来源，不是盲测；③ ThermoML 文件不含密度 → NMA/DMA 的纯组分摩尔体积 V 缺失，冻结的 L0a/L0b 对级模型**无法**在该外部对上评估（已记 BLOCKER B004）；目前能做的比较只是零偏差物理基线 MAE 14.8971。", ""]), encoding="utf-8")
+ "- **诚实限制**：① 许可**未正式核查**（NIST 公开提供的 ThermoML 文件；ACS JCED 原文的复用条款未审查；原始 XML 留在本地工作区，未再分发）；② 数值已在第 6 轮被查看并计算过偏差 → 只能是**回顾性**外部来源，不是盲测；③ ThermoML 文件不含密度 → NMA/DMA 的纯组分摩尔体积 V 缺失，冻结的 L0a/L0b 对级模型**无法**在该外部对上评估（已记 BLOCKER B004）；目前能做的比较只是零偏差物理基线 MAE 14.8971。", "",
+ "## 14. E08 物理信息分块消融（首版）：哪些 L0 特征块真正带来增益？", "",
+ "- 119 对、graph5 折；块：eps 端点（2）、摩尔体积（2）、经典描述符（18）、氢键/组成对描述符（6）、GFN2 电子描述符（16，**41.1% 特征值缺失、110/119 对有缺失**）、ORCA 单点描述符（6，**49.6% 缺失、92/119 对有缺失**）、stratum 哑变量（3）。缺失值在每个训练折内用中位数插补。",
+ "### 14.1 Ridge α=1（主模型）", "",
+ "| 特征集合 | R² | MAE | RMSE |", "|---|---|---|---|",
+ "| eps 端点（基准，2 维） | 0.3392 | 1.2373 | 2.1558 |",
+ "| eps + 摩尔体积（= L0a，4 维） | 0.3064 | 1.2707 | 2.2087 |",
+ "| eps + GFN2 电子描述符 | 0.2707 | 1.4461 | 2.2648 |",
+ "| eps + ORCA 单点描述符 | 0.3276 | 1.2035 | 2.1746 |",
+ "| eps + 氢键/组成对描述符 | 0.4127 | 1.2115 | 2.0323 |",
+ "| eps + 经典描述符 | **0.4726** | 1.2197 | 1.9259 |",
+ "| eps + stratum | 0.4398 | **1.1820** | 1.9848 |",
+ "| **全部块（51 维）** | **0.0517** | 1.6751 | 2.5825 |",
+ "| 参照：L0b 去掉 stratum | 0.3473 | 1.3737 | 2.1426 |",
+ "| 参照：L0b 含 stratum（E03） | 0.4793 | 1.1707 | 1.9137 |", "",
+ "（参考：L0b = eps + 摩尔体积 + 经典描述符 + 氢键/组成对描述符；E03 的 L0b 另含 stratum 哑变量。）",
+ "### 14.2 其他模型", "",
+ "- **Huber**：eps 基准 R² 0.3355 / MAE 1.0298（MAE 最优）；+氢键对描述符 R² 0.4341 / MAE 1.0635；+GFN2 0.2316 / 1.3497（变差）；+ORCA 0.3432 / 1.0422；全块 R² −0.6745。",
+ "- **ElasticNet α=0.03**：eps 基准 0.3412；+经典 0.4460；+stratum 0.4232；+GFN2 0.3135；全块 0.2580。", "",
+ "→ **结论**：① 在这个小样本设计下，**单点电子描述符（GFN2/ORCA：偶极、极化率、HOMO/LUMO/gap、D_orb、IP 等）没有带来增益**——GFN2 块加一即变差，ORCA 块几乎不变；② **经典分子描述符与氢键/组成对描述符贡献最大**，stratum 也有实质贡献（L0b 去掉 stratum 后 Ridge R² 从 0.4793 降到 0.3473）；③ **把全部块拼在一起反而崩塌**（Ridge R² 0.0517、Huber −0.6745）：51 维 vs 119 样本，加上 41–50% 缺失的中位数插补，过拟合严重；④ 摩尔体积在 eps 之上反而略降 Ridge R²（0.3392→0.3064）但提升 Huber MAE（1.0298 基准已最优）。",
+ "- 局限：仅 L0 可用块，**没有**构象系综、显式溶剂、L1 交换能、L2 多体、L3 集体、L4 实测块（119 对里 L1 9、L2 4）；块维度不同（2 vs 18），未做维度匹配的随机噪声/置换对照；GFN2/ORCA 缺失严重，插补本身可能引入偏差；固定超参、graph5 折；结论不能推广到“电子结构信息无用”（只是在 119 对、graph5、中位数插补与固定超参下未见增益）。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -599,7 +622,11 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                  "F02_F03_followup": {"R_of_m_ours_L25": 1.202813060811328, "analytic_L_over_12sqrt3": 1.2028130608117202, "diff": 3.92e-13, "argmin_m": 0.49999999999999994,
                                                       "ranking_recorded_D_min": 0.659484, "ranking_recorded_D_max": 7.906591, "ranking_our_grid_D_min": 1.499484, "ranking_our_grid_D_max": 7.516734,
                                                       "stored_LP_witnesses_D": [0.659484, 7.906591], "stored_LP_witnesses_lipschitz_violation_max": 8.88e-16,
-                                                      "F03_flag_resolved": True, "F03_ambiguous_consistent": True, "F03_hit_witness_h_at_x0.2": 7.428571, "F03_hit_band": [7.365299, 9.557299], "F03_envelope": [6.269299, 10.653299]}}, 
+                                                      "F03_flag_resolved": True, "F03_ambiguous_consistent": True, "F03_hit_witness_h_at_x0.2": 7.428571, "F03_hit_band": [7.365299, 9.557299], "F03_envelope": [6.269299, 10.653299]},
+                                 "E08_block_ablation": {"ridge_base_eps_only": {"r2": 0.3392, "mae": 1.2373, "rmse": 2.1558}, "ridge_add_one": {"molar_volume": [0.3064, 1.2707], "classical_descriptors": [0.4726, 1.2197], "hbond_pair_descriptors": [0.4127, 1.2115], "gfn2_electronic": [0.2707, 1.4461], "orca_sp_electronic": [0.3276, 1.2035], "stratum": [0.4398, 1.182]},
+                                                         "ridge_full_all_blocks": {"r2": 0.0517, "mae": 1.6751, "rmse": 2.5825}, "ridge_reference_L0b_no_stratum_r2": 0.3473, "huber_base_eps_only": {"r2": 0.3355, "mae": 1.0298}, "huber_full": {"r2": -0.6745},
+                                                         "gfn2_missing_feature_fraction": 0.4112, "gfn2_pairs_any_missing": 110, "orca_missing_feature_fraction": 0.4958, "orca_pairs_any_missing": 92,
+                                                         "verdict": "single-point electronic blocks (GFN2/ORCA) do NOT add gain under graph5 in this small-sample design (gfn2 add-one worse, full model collapses with 51 features vs 119 pairs + median-imputed missing values); classical and H-bond/composition descriptors and stratum dummies do help; no conformer/L1/L2/L3/L4 blocks available; dimension-matched controls not run"}}, 
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

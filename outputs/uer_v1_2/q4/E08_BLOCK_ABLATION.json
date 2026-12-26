@@ -1,0 +1,432 @@
+{
+  "schema": "uer.v1_2.e08_block_ablation/1.0",
+  "generated_at": "2026-12-26T16:17:24+08:00",
+  "seed": 20261226,
+  "n_pairs": 119,
+  "blocks": {
+    "eps_endpoints": [
+      "eps_a",
+      "eps_b"
+    ],
+    "molar_volume": [
+      "V_a",
+      "V_b"
+    ],
+    "classical_descriptors": [
+      "MW_mean",
+      "MW_diff",
+      "TPSA_mean",
+      "TPSA_diff",
+      "HBD_mean",
+      "HBD_diff",
+      "HBA_mean",
+      "HBA_diff",
+      "LogP_mean",
+      "LogP_diff",
+      "RotB_mean",
+      "RotB_diff",
+      "Rings_mean",
+      "Rings_diff",
+      "Fsp3_mean",
+      "Fsp3_diff",
+      "Heavy_mean",
+      "Heavy_diff"
+    ],
+    "hbond_pair_descriptors": [
+      "hb_complement",
+      "hb_sum",
+      "hba_sum",
+      "size_ratio",
+      "logp_diff",
+      "charge_polarity_diff"
+    ],
+    "gfn2_electronic": [
+      "gfn2_dipole_D_mean",
+      "gfn2_dipole_D_diff",
+      "gfn2_polarizability_au_mean",
+      "gfn2_polarizability_au_diff",
+      "gfn2_homo_ev_mean",
+      "gfn2_homo_ev_diff",
+      "gfn2_lumo_ev_mean",
+      "gfn2_lumo_ev_diff",
+      "gfn2_gap_ev_mean",
+      "gfn2_gap_ev_diff",
+      "gfn2_D_orb_gas_ev_mean",
+      "gfn2_D_orb_gas_ev_diff",
+      "gfn2_D_IP_gas_ev_mean",
+      "gfn2_D_IP_gas_ev_diff",
+      "gfn2_environment_amp_free_ev_mean",
+      "gfn2_environment_amp_free_ev_diff"
+    ],
+    "orca_sp_electronic": [
+      "orca_sp_dipole_D_mean",
+      "orca_sp_dipole_D_diff",
+      "orca_sp_polarizability_au_mean",
+      "orca_sp_polarizability_au_diff",
+      "orca_sp_gap_ev_mean",
+      "orca_sp_gap_ev_diff"
+    ],
+    "stratum": [
+      "stratum"
+    ]
+  },
+  "coverage": {
+    "eps_endpoints": {
+      "n_features": 2,
+      "feature_value_missing_fraction": 0.0,
+      "n_pairs_any_missing": 0
+    },
+    "molar_volume": {
+      "n_features": 2,
+      "feature_value_missing_fraction": 0.0,
+      "n_pairs_any_missing": 0
+    },
+    "classical_descriptors": {
+      "n_features": 18,
+      "feature_value_missing_fraction": 0.0,
+      "n_pairs_any_missing": 0
+    },
+    "hbond_pair_descriptors": {
+      "n_features": 6,
+      "feature_value_missing_fraction": 0.0,
+      "n_pairs_any_missing": 0
+    },
+    "gfn2_electronic": {
+      "n_features": 16,
+      "feature_value_missing_fraction": 0.4112,
+      "n_pairs_any_missing": 110
+    },
+    "orca_sp_electronic": {
+      "n_features": 6,
+      "feature_value_missing_fraction": 0.4958,
+      "n_pairs_any_missing": 92
+    },
+    "stratum": {
+      "n_features": 3,
+      "feature_value_missing_fraction": 0.0,
+      "n_pairs_any_missing": 0
+    }
+  },
+  "base": {
+    "ridge_a1": {
+      "r2": 0.3392,
+      "mae": 1.2373,
+      "rmse": 2.1558,
+      "model": "ridge_a1",
+      "protocol": "base_eps_only",
+      "blocks": "eps_endpoints"
+    },
+    "huber": {
+      "r2": 0.3355,
+      "mae": 1.0298,
+      "rmse": 2.1619,
+      "model": "huber",
+      "protocol": "base_eps_only",
+      "blocks": "eps_endpoints"
+    },
+    "elasticnet_a0.03": {
+      "r2": 0.3412,
+      "mae": 1.2259,
+      "rmse": 2.1525,
+      "model": "elasticnet_a0.03",
+      "protocol": "base_eps_only",
+      "blocks": "eps_endpoints"
+    }
+  },
+  "reference_L0a": {
+    "ridge_a1": {
+      "r2": 0.3064,
+      "mae": 1.2707,
+      "rmse": 2.2087,
+      "model": "ridge_a1",
+      "protocol": "reference_L0a_endpoints+volume",
+      "blocks": "eps_endpoints+molar_volume"
+    },
+    "huber": {
+      "r2": 0.3211,
+      "mae": 1.0559,
+      "rmse": 2.1851,
+      "model": "huber",
+      "protocol": "reference_L0a_endpoints+volume",
+      "blocks": "eps_endpoints+molar_volume"
+    },
+    "elasticnet_a0.03": {
+      "r2": 0.3079,
+      "mae": 1.2624,
+      "rmse": 2.2063,
+      "model": "elasticnet_a0.03",
+      "protocol": "reference_L0a_endpoints+volume",
+      "blocks": "eps_endpoints+molar_volume"
+    }
+  },
+  "reference_L0b_no_stratum": {
+    "ridge_a1": {
+      "r2": 0.3473,
+      "mae": 1.3737,
+      "rmse": 2.1426,
+      "model": "ridge_a1",
+      "protocol": "reference_L0b_no_stratum",
+      "blocks": "eps_endpoints+molar_volume+classical_descriptors+hbond_pair_descriptors"
+    },
+    "huber": {
+      "r2": 0.2916,
+      "mae": 1.4556,
+      "rmse": 2.232,
+      "model": "huber",
+      "protocol": "reference_L0b_no_stratum",
+      "blocks": "eps_endpoints+molar_volume+classical_descriptors+hbond_pair_descriptors"
+    },
+    "elasticnet_a0.03": {
+      "r2": 0.3737,
+      "mae": 1.2685,
+      "rmse": 2.0987,
+      "model": "elasticnet_a0.03",
+      "protocol": "reference_L0b_no_stratum",
+      "blocks": "eps_endpoints+molar_volume+classical_descriptors+hbond_pair_descriptors"
+    }
+  },
+  "add_one_from_eps_base": {
+    "ridge_a1": {
+      "eps_endpoints+molar_volume": {
+        "r2": 0.3064,
+        "mae": 1.2707,
+        "rmse": 2.2087
+      },
+      "eps_endpoints+classical_descriptors": {
+        "r2": 0.4726,
+        "mae": 1.2197,
+        "rmse": 1.9259
+      },
+      "eps_endpoints+hbond_pair_descriptors": {
+        "r2": 0.4127,
+        "mae": 1.2115,
+        "rmse": 2.0323
+      },
+      "eps_endpoints+gfn2_electronic": {
+        "r2": 0.2707,
+        "mae": 1.4461,
+        "rmse": 2.2648
+      },
+      "eps_endpoints+orca_sp_electronic": {
+        "r2": 0.3276,
+        "mae": 1.2035,
+        "rmse": 2.1746
+      },
+      "eps_endpoints+stratum": {
+        "r2": 0.4398,
+        "mae": 1.182,
+        "rmse": 1.9848
+      }
+    },
+    "huber": {
+      "eps_endpoints+molar_volume": {
+        "r2": 0.3211,
+        "mae": 1.0559,
+        "rmse": 2.1851
+      },
+      "eps_endpoints+classical_descriptors": {
+        "r2": 0.3618,
+        "mae": 1.253,
+        "rmse": 2.1186
+      },
+      "eps_endpoints+hbond_pair_descriptors": {
+        "r2": 0.4341,
+        "mae": 1.0635,
+        "rmse": 1.995
+      },
+      "eps_endpoints+gfn2_electronic": {
+        "r2": 0.2316,
+        "mae": 1.3497,
+        "rmse": 2.3246
+      },
+      "eps_endpoints+orca_sp_electronic": {
+        "r2": 0.3432,
+        "mae": 1.0422,
+        "rmse": 2.1492
+      },
+      "eps_endpoints+stratum": {
+        "r2": 0.3458,
+        "mae": 1.1009,
+        "rmse": 2.145
+      }
+    },
+    "elasticnet_a0.03": {
+      "eps_endpoints+molar_volume": {
+        "r2": 0.3079,
+        "mae": 1.2624,
+        "rmse": 2.2063
+      },
+      "eps_endpoints+classical_descriptors": {
+        "r2": 0.446,
+        "mae": 1.2337,
+        "rmse": 1.9739
+      },
+      "eps_endpoints+hbond_pair_descriptors": {
+        "r2": 0.4091,
+        "mae": 1.2039,
+        "rmse": 2.0386
+      },
+      "eps_endpoints+gfn2_electronic": {
+        "r2": 0.3135,
+        "mae": 1.3695,
+        "rmse": 2.1973
+      },
+      "eps_endpoints+orca_sp_electronic": {
+        "r2": 0.3126,
+        "mae": 1.2041,
+        "rmse": 2.1988
+      },
+      "eps_endpoints+stratum": {
+        "r2": 0.4232,
+        "mae": 1.1794,
+        "rmse": 2.0142
+      }
+    }
+  },
+  "full_all_blocks": {
+    "ridge_a1": {
+      "r2": 0.0517,
+      "mae": 1.6751,
+      "rmse": 2.5825,
+      "model": "ridge_a1",
+      "protocol": "full_all_blocks",
+      "blocks": "eps_endpoints+molar_volume+classical_descriptors+hbond_pair_descriptors+gfn2_electronic+orca_sp_electronic+stratum"
+    },
+    "huber": {
+      "r2": -0.6745,
+      "mae": 2.2409,
+      "rmse": 3.4317,
+      "model": "huber",
+      "protocol": "full_all_blocks",
+      "blocks": "eps_endpoints+molar_volume+classical_descriptors+hbond_pair_descriptors+gfn2_electronic+orca_sp_electronic+stratum"
+    },
+    "elasticnet_a0.03": {
+      "r2": 0.258,
+      "mae": 1.4535,
+      "rmse": 2.2844,
+      "model": "elasticnet_a0.03",
+      "protocol": "full_all_blocks",
+      "blocks": "eps_endpoints+molar_volume+classical_descriptors+hbond_pair_descriptors+gfn2_electronic+orca_sp_electronic+stratum"
+    }
+  },
+  "leave_one_block_out_from_full": {
+    "ridge_a1": {
+      "full_minus_eps_endpoints": {
+        "r2": -0.9931,
+        "mae": 2.6011,
+        "rmse": 3.744
+      },
+      "full_minus_molar_volume": {
+        "r2": 0.0467,
+        "mae": 1.7156,
+        "rmse": 2.5893
+      },
+      "full_minus_classical_descriptors": {
+        "r2": 0.0768,
+        "mae": 1.6251,
+        "rmse": 2.548
+      },
+      "full_minus_hbond_pair_descriptors": {
+        "r2": 0.1371,
+        "mae": 1.6641,
+        "rmse": 2.4635
+      },
+      "full_minus_gfn2_electronic": {
+        "r2": 0.2337,
+        "mae": 1.4283,
+        "rmse": 2.3215
+      },
+      "full_minus_orca_sp_electronic": {
+        "r2": 0.01,
+        "mae": 1.6808,
+        "rmse": 2.6387
+      },
+      "full_minus_stratum": {
+        "r2": 0.0053,
+        "mae": 1.7853,
+        "rmse": 2.6449
+      }
+    },
+    "huber": {
+      "full_minus_eps_endpoints": {
+        "r2": -0.9901,
+        "mae": 2.3835,
+        "rmse": 3.7411
+      },
+      "full_minus_molar_volume": {
+        "r2": -0.3302,
+        "mae": 2.0068,
+        "rmse": 3.0586
+      },
+      "full_minus_classical_descriptors": {
+        "r2": -0.0486,
+        "mae": 1.6366,
+        "rmse": 2.7156
+      },
+      "full_minus_hbond_pair_descriptors": {
+        "r2": -0.2641,
+        "mae": 1.9777,
+        "rmse": 2.9816
+      },
+      "full_minus_gfn2_electronic": {
+        "r2": 0.1072,
+        "mae": 1.5127,
+        "rmse": 2.5057
+      },
+      "full_minus_orca_sp_electronic": {
+        "r2": -0.6031,
+        "mae": 2.1163,
+        "rmse": 3.3577
+      },
+      "full_minus_stratum": {
+        "r2": -0.3489,
+        "mae": 2.0571,
+        "rmse": 3.08
+      }
+    },
+    "elasticnet_a0.03": {
+      "full_minus_eps_endpoints": {
+        "r2": -0.5014,
+        "mae": 2.0853,
+        "rmse": 3.2495
+      },
+      "full_minus_molar_volume": {
+        "r2": 0.2481,
+        "mae": 1.4805,
+        "rmse": 2.2995
+      },
+      "full_minus_classical_descriptors": {
+        "r2": 0.2169,
+        "mae": 1.4431,
+        "rmse": 2.3468
+      },
+      "full_minus_hbond_pair_descriptors": {
+        "r2": 0.3365,
+        "mae": 1.4319,
+        "rmse": 2.1601
+      },
+      "full_minus_gfn2_electronic": {
+        "r2": 0.3018,
+        "mae": 1.3786,
+        "rmse": 2.2159
+      },
+      "full_minus_orca_sp_electronic": {
+        "r2": 0.2593,
+        "mae": 1.4492,
+        "rmse": 2.2824
+      },
+      "full_minus_stratum": {
+        "r2": 0.2767,
+        "mae": 1.4795,
+        "rmse": 2.2555
+      }
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "Only feature blocks available in design06 curves.csv are tested; there are no conformer-ensemble, explicit-solvent, L1 exchange-energy, L2 many-body, L3 collective or L4 measurement blocks for these 119 pairs (L1 9/124, L2 4/124).",
+    "GFN2/ORCA single-point descriptor columns are missing for a fraction of pairs (see coverage) and are median-imputed inside each training fold; constructed-zero columns dipole_product/polarizability_product were NOT used as a separate electronic block.",
+    "Blocks differ in dimension (eps 2, volume 2, classical ~18, hbond 6, gfn2 16, orca 6, stratum dummies); add-one deltas therefore mix information content and dimensionality (no noise/dimension-matched controls here).",
+    "Hyperparameters fixed a priori (no nested tuning); graph5 folds only (grouped redraws / LOFO from E10 show L0b-family sensitivity)."
+  ]
+}
