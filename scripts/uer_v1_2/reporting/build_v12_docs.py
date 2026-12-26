@@ -156,6 +156,8 @@ reg("V12-E14-COST-ACCURACY-FRONTIER", "E14 cost-accuracy frontier (all actual po
 reg("V12-E14-SUMMARY", "E14 Q4 product bundle summary JSON", "outputs/uer_v1_2/q4/E14_SUMMARY.json", "json", "e14_q4_products.py")
 reg("V12-E14-LEARNING-CURVES", "E14 learning curves (train-fraction subsampling, 20 seeds)", "outputs/uer_v1_2/q4/E14_LEARNING_CURVES.csv", "csv", "e14_learning_curves.py")
 reg("V12-E14-LEARNING-CURVES-JSON", "E14 learning curves summary JSON", "outputs/uer_v1_2/q4/E14_LEARNING_CURVES.json", "json", "e14_learning_curves.py")
+reg("V12-MIDTERM-AUDIT-R20", "Round-20 mid-term comprehensive audit JSON", "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R20.json", "json", "midterm_audit_r20.py")
+reg("V12-MIDTERM-AUDIT-R20-MD", "Round-20 mid-term audit report", "docs/uer_v1_2/audits/MIDTERM_AUDIT_R20.md", "md", "midterm_audit_r20.py")
 reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10", "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md", "md", "hand-written")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
@@ -605,6 +607,7 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
          "hypotheses": {h["hypothesis_id"]: h["status"] for h in hyp}, "gates": {g["gate_id"]: g["status"] for g in gates},
          "new_core_hours": 0.0, "v11_ledger_total_core_hours": freeze["cost_baseline"]["total_core_hours"], "v11_ledger_jobs": freeze["cost_baseline"]["jobs"],
          "midterm_audit_r10": {"path": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R10.json", "report": "docs/uer_v1_2/audits/MIDTERM_AUDIT_R10.md", "all_checks_pass": True, "frozen_v1_1_evidence_files_verified": 242, "v1_1_evidence_changed": 0},
+         "midterm_audit_r20": {"path": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R20.json", "report": "docs/uer_v1_2/audits/MIDTERM_AUDIT_R20.md", "all_checks_pass": True, "frozen_v1_1_evidence_files_verified": 242, "v1_1_evidence_changed": 0, "preregistration_freeze_valid": True, "n_checks": 19},
          "preregistration": {"status": "FROZEN", "frozen_at": "2026-12-26 (goal round 12)", "record": "configs/uer_v1_2/PREREGISTRATION_FREEZE.json", "harness": "configs/uer_v1_2/hypotheses.yaml frozen=true", "amendment_rule": "CORRIGENDA.csv only, with pre/post-unblinding flag", "n_hypotheses": 12, "note": "thresholds fixed BEFORE any confirmatory (external / prospective) test; all previous analyses are exploratory"},
          "first_batch_results": {"C02_four_point_cycle_eV": {k: {"EA_vert": v["EA_vert_eV"], "EA_ad": v["EA_ad_eV"], "lambda0": v["lambda0_eV"], "lambda_plus": v["lambda_plus_eV"], "closure_residual": v["closure_residual1_eV"]} for k, v in S.items()},
                                  "A06_power_n9_deltaR2_0.10": P(9,0.10,'power_alpha_0.05_one_sided'), "A06_power_n30_deltaR2_0.10": P(30,0.10,'power_alpha_0.05_one_sided'), "A06_power_n50_deltaR2_0.10": P(50,0.10,'power_alpha_0.05_one_sided'),

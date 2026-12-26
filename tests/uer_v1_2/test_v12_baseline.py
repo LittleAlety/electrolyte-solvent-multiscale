@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 83
+    assert len(rows) >= 85
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -722,3 +722,24 @@ def test_e14_learning_curves():
     assert wp["V12-E14"]["status"] == "PARTIAL" and "LEARNING CURVES DONE" in wp["V12-E14"]["note"]
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "33. **L0b 扩展特征的优势依赖训练样本量" in neg
+
+
+def test_midterm_audit_r20():
+    a = _j(OUT / "audit/MIDTERM_AUDIT_R20.json")
+    assert a["round"] == 20 and a["all_checks_pass"] is True
+    assert len(a["checks"]) == 19 and all(a["checks"].values()), [k for k, v in a["checks"].items() if not v]
+    assert a["v1_1_evidence_files_checked"] == 242 and a["v1_1_evidence_changed"] == [] and a["v1_1_evidence_missing"] == []
+    assert a["new_core_hours"] == 0.0 and a["v12_assets_bad_excluding_own_audit_outputs"] == [] and a["v12_assets"] >= 83
+    assert a["wp_status_counts"] == {"DONE": 21, "IN_PROGRESS": 2, "PARTIAL": 11, "NOT_STARTED": 46}
+    assert a["first_batch_counts"] == {"DONE": 17, "PARTIAL": 7, "IN_PROGRESS": 2} and len(a["first_batch_status"]) == 26
+    assert a["negative_results_items"] == 33 and a["n_tests_defined"] >= 31
+    assert a["preregistration_freeze"] == {"status": "FROZEN", "n_files": 9, "hashes_valid": True}
+    assert any(d.endswith("MIDTERM_AUDIT_R20.md") for d in a["docs_md_files"]) and "11_SCIENTIFIC_CONCLUSIONS.md" in a["docs_md_files"]
+    assert len(a["midterm_reading"]["new_since_r10_audit"]) == 9
+    doc = (ROOT / "docs/uer_v1_2/audits/MIDTERM_AUDIT_R20.md").read_text(encoding="utf-8")
+    assert "中期综合审计 #2（Round 20 / 120）" in doc and "PASS" in doc
+    conc = (ROOT / "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md").read_text(encoding="utf-8")
+    assert "Round 20 中期更新" in conc and "NOT_ACCEPTED" in conc and "GATE-1..9 NOT_TESTED" in conc
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["midterm_audit_r20"]["all_checks_pass"] is True and st["midterm_audit_r20"]["preregistration_freeze_valid"] is True and st["midterm_audit_r20"]["n_checks"] == 19
+    assert st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"

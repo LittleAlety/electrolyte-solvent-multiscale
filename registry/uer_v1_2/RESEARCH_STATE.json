@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T16:29:58+08:00",
+  "generated_at": "2026-12-26T16:32:52+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -75,6 +75,15 @@
     "all_checks_pass": true,
     "frozen_v1_1_evidence_files_verified": 242,
     "v1_1_evidence_changed": 0
+  },
+  "midterm_audit_r20": {
+    "path": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R20.json",
+    "report": "docs/uer_v1_2/audits/MIDTERM_AUDIT_R20.md",
+    "all_checks_pass": true,
+    "frozen_v1_1_evidence_files_verified": 242,
+    "v1_1_evidence_changed": 0,
+    "preregistration_freeze_valid": true,
+    "n_checks": 19
   },
   "preregistration": {
     "status": "FROZEN",
