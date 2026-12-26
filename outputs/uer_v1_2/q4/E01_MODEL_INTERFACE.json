@@ -1,0 +1,462 @@
+{
+  "schema": "uer.v1_2.e01_model_interface/1.0",
+  "generated_at": "2026-12-26T17:26:20+08:00",
+  "seed": 20261226,
+  "n_pairs": 119,
+  "n_models_per_feature_set": 6,
+  "interface": {
+    "fit": "fit(X, y, feature_names) -> self; imputer/scaler/model fitted on the given training rows only",
+    "predict": "predict(X) -> point prediction (dev_mean units)",
+    "predict_interval": "predict_interval(X) -> (lo, hi, halfwidth) from the empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside the training fold",
+    "estimate_cost": "estimate_cost() -> {new_core_hours: 0.0, cost_class, note}",
+    "get_feature_provenance": "get_feature_provenance() -> feature set, column list, provenance statement (no mixture measurement in features)",
+    "applicability": "applicability(X) -> per-row boolean: all features inside the training min/max envelope (per-feature box)",
+    "abstain": "abstain(X, target, tol) -> per-row state: ABSTAIN_OUT_OF_APPLICABILITY | ABSTAIN_INTERVAL_EXCLUDES_TARGET | RECOMMEND",
+    "save": "save(path) -> JSON with imputer statistics, scaler mean/scale, model params/coef/intercept, applicability box, residual quantile",
+    "load": "UnifiedModel.load(path) -> model whose predictions are identical (round trip verified)"
+  },
+  "models": [
+    {
+      "name": "mean_baseline",
+      "feature_set": "L0a_endpoints",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": -0.0277,
+      "oof_mae_graph5": 1.3651,
+      "interval90_coverage_oof": 0.916,
+      "mean_interval_halfwidth": 1.7248,
+      "fraction_inside_applicability_box": 0.8908,
+      "n_abstain_out_of_applicability": 13,
+      "n_abstain_interval_excludes_target": 0,
+      "n_recommend": 106,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0a_endpoints",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)"
+    },
+    {
+      "name": "ridge_a1",
+      "feature_set": "L0a_endpoints",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": 0.3064,
+      "oof_mae_graph5": 1.2707,
+      "interval90_coverage_oof": 0.8487,
+      "mean_interval_halfwidth": 2.1326,
+      "fraction_inside_applicability_box": 0.8908,
+      "n_abstain_out_of_applicability": 13,
+      "n_abstain_interval_excludes_target": 7,
+      "n_recommend": 99,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0a_endpoints",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)"
+    },
+    {
+      "name": "ridge_a10",
+      "feature_set": "L0a_endpoints",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": 0.3285,
+      "oof_mae_graph5": 1.2134,
+      "interval90_coverage_oof": 0.8487,
+      "mean_interval_halfwidth": 2.0219,
+      "fraction_inside_applicability_box": 0.8908,
+      "n_abstain_out_of_applicability": 13,
+      "n_abstain_interval_excludes_target": 7,
+      "n_recommend": 99,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0a_endpoints",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)"
+    },
+    {
+      "name": "elasticnet_a0.03",
+      "feature_set": "L0a_endpoints",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": 0.3079,
+      "oof_mae_graph5": 1.2624,
+      "interval90_coverage_oof": 0.8487,
+      "mean_interval_halfwidth": 2.0924,
+      "fraction_inside_applicability_box": 0.8908,
+      "n_abstain_out_of_applicability": 13,
+      "n_abstain_interval_excludes_target": 7,
+      "n_recommend": 99,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0a_endpoints",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)"
+    },
+    {
+      "name": "huber",
+      "feature_set": "L0a_endpoints",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": 0.3211,
+      "oof_mae_graph5": 1.0559,
+      "interval90_coverage_oof": 0.8739,
+      "mean_interval_halfwidth": 1.7988,
+      "fraction_inside_applicability_box": 0.8908,
+      "n_abstain_out_of_applicability": 13,
+      "n_abstain_interval_excludes_target": 1,
+      "n_recommend": 105,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0a_endpoints",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)"
+    },
+    {
+      "name": "svr_C10",
+      "feature_set": "L0a_endpoints",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": 0.0919,
+      "oof_mae_graph5": 1.1261,
+      "interval90_coverage_oof": 0.916,
+      "mean_interval_halfwidth": 2.1699,
+      "fraction_inside_applicability_box": 0.8908,
+      "n_abstain_out_of_applicability": 13,
+      "n_abstain_interval_excludes_target": 2,
+      "n_recommend": 104,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0a_endpoints",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)"
+    },
+    {
+      "name": "mean_baseline",
+      "feature_set": "L0b_pure_component_extended",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": -0.0277,
+      "oof_mae_graph5": 1.3651,
+      "interval90_coverage_oof": 0.916,
+      "mean_interval_halfwidth": 1.7248,
+      "fraction_inside_applicability_box": 0.7647,
+      "n_abstain_out_of_applicability": 28,
+      "n_abstain_interval_excludes_target": 0,
+      "n_recommend": 91,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0b_pure_component_extended",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b",
+          "MW_mean",
+          "MW_diff",
+          "TPSA_mean",
+          "TPSA_diff",
+          "HBD_mean",
+          "HBA_mean",
+          "LogP_mean",
+          "dipole_product",
+          "hb_complement",
+          "stratum_aprotic",
+          "stratum_protic",
+          "stratum_water"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)",
+      "save_load_roundtrip_identical_predictions": true
+    },
+    {
+      "name": "ridge_a1",
+      "feature_set": "L0b_pure_component_extended",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": 0.4793,
+      "oof_mae_graph5": 1.1707,
+      "interval90_coverage_oof": 0.8487,
+      "mean_interval_halfwidth": 2.4272,
+      "fraction_inside_applicability_box": 0.7647,
+      "n_abstain_out_of_applicability": 28,
+      "n_abstain_interval_excludes_target": 7,
+      "n_recommend": 84,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0b_pure_component_extended",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b",
+          "MW_mean",
+          "MW_diff",
+          "TPSA_mean",
+          "TPSA_diff",
+          "HBD_mean",
+          "HBA_mean",
+          "LogP_mean",
+          "dipole_product",
+          "hb_complement",
+          "stratum_aprotic",
+          "stratum_protic",
+          "stratum_water"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)",
+      "save_load_roundtrip_identical_predictions": true
+    },
+    {
+      "name": "ridge_a10",
+      "feature_set": "L0b_pure_component_extended",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": 0.4607,
+      "oof_mae_graph5": 1.1042,
+      "interval90_coverage_oof": 0.8571,
+      "mean_interval_halfwidth": 2.1116,
+      "fraction_inside_applicability_box": 0.7647,
+      "n_abstain_out_of_applicability": 28,
+      "n_abstain_interval_excludes_target": 10,
+      "n_recommend": 81,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0b_pure_component_extended",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b",
+          "MW_mean",
+          "MW_diff",
+          "TPSA_mean",
+          "TPSA_diff",
+          "HBD_mean",
+          "HBA_mean",
+          "LogP_mean",
+          "dipole_product",
+          "hb_complement",
+          "stratum_aprotic",
+          "stratum_protic",
+          "stratum_water"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)",
+      "save_load_roundtrip_identical_predictions": true
+    },
+    {
+      "name": "elasticnet_a0.03",
+      "feature_set": "L0b_pure_component_extended",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": 0.489,
+      "oof_mae_graph5": 1.1597,
+      "interval90_coverage_oof": 0.8403,
+      "mean_interval_halfwidth": 2.3323,
+      "fraction_inside_applicability_box": 0.7647,
+      "n_abstain_out_of_applicability": 28,
+      "n_abstain_interval_excludes_target": 7,
+      "n_recommend": 84,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0b_pure_component_extended",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b",
+          "MW_mean",
+          "MW_diff",
+          "TPSA_mean",
+          "TPSA_diff",
+          "HBD_mean",
+          "HBA_mean",
+          "LogP_mean",
+          "dipole_product",
+          "hb_complement",
+          "stratum_aprotic",
+          "stratum_protic",
+          "stratum_water"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)",
+      "save_load_roundtrip_identical_predictions": true
+    },
+    {
+      "name": "huber",
+      "feature_set": "L0b_pure_component_extended",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": 0.4577,
+      "oof_mae_graph5": 1.0828,
+      "interval90_coverage_oof": 0.8992,
+      "mean_interval_halfwidth": 2.2391,
+      "fraction_inside_applicability_box": 0.7647,
+      "n_abstain_out_of_applicability": 28,
+      "n_abstain_interval_excludes_target": 6,
+      "n_recommend": 85,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0b_pure_component_extended",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b",
+          "MW_mean",
+          "MW_diff",
+          "TPSA_mean",
+          "TPSA_diff",
+          "HBD_mean",
+          "HBA_mean",
+          "LogP_mean",
+          "dipole_product",
+          "hb_complement",
+          "stratum_aprotic",
+          "stratum_protic",
+          "stratum_water"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)",
+      "save_load_roundtrip_identical_predictions": true
+    },
+    {
+      "name": "svr_C10",
+      "feature_set": "L0b_pure_component_extended",
+      "class": "E02/E03/E04",
+      "oof_r2_graph5": 0.0968,
+      "oof_mae_graph5": 1.0747,
+      "interval90_coverage_oof": 0.8739,
+      "mean_interval_halfwidth": 2.1495,
+      "fraction_inside_applicability_box": 0.7647,
+      "n_abstain_out_of_applicability": 28,
+      "n_abstain_interval_excludes_target": 5,
+      "n_recommend": 86,
+      "cost": {
+        "new_core_hours": 0.0,
+        "cost_class": "zero_new_compute",
+        "note": "existing design06 features; no new quantum or sampling cost; historical feature-production cost not valued"
+      },
+      "feature_provenance": {
+        "feature_set": "L0b_pure_component_extended",
+        "columns": [
+          "eps_a",
+          "eps_b",
+          "V_a",
+          "V_b",
+          "MW_mean",
+          "MW_diff",
+          "TPSA_mean",
+          "TPSA_diff",
+          "HBD_mean",
+          "HBA_mean",
+          "LogP_mean",
+          "dipole_product",
+          "hb_complement",
+          "stratum_aprotic",
+          "stratum_protic",
+          "stratum_water"
+        ],
+        "provenance": "design06 outputs/design06/data/curves.csv pure-component fields (eps_a/eps_b pure permittivity endpoints; V_a/V_b pure molar volumes; MW/TPSA/HBD/HBA/LogP pure-component RDKit descriptors; dipole_product/hb_complement pure-component pair combinations) + stratum dummies; no mixture measurement (eps_meas/phi_meas/x/T) enters any feature"
+      },
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (NOT a calibrated predictive distribution; coverage is reported, not guaranteed)",
+      "save_load_roundtrip_identical_predictions": true
+    }
+  ],
+  "saved_models": {
+    "mean_baseline": "outputs/uer_v1_2/q4/E01_SAVED_mean_baseline.json",
+    "ridge_a1": "outputs/uer_v1_2/q4/E01_SAVED_ridge_a1.json",
+    "ridge_a10": "outputs/uer_v1_2/q4/E01_SAVED_ridge_a10.json",
+    "elasticnet_a0.03": "outputs/uer_v1_2/q4/E01_SAVED_elasticnet_a0.03.json",
+    "huber": "outputs/uer_v1_2/q4/E01_SAVED_huber.json",
+    "svr_C10": "outputs/uer_v1_2/q4/E01_SAVED_svr_C10.json"
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "The 90% interval is an empirical residual quantile from leave-one-fold-out residuals inside the training folds; it is NOT a calibrated predictive distribution and its coverage (reported per model) may be far from nominal.",
+    "Applicability is a per-feature min/max box of the training data, a deliberately weak domain test: it flags gross extrapolation only, not subtle distribution shift (e.g. a feature inside its range but on a joint outlier).",
+    "The abstain rule is a placeholder decision layer that uses the classical zero-deviation reference (target 0) and a training-fold residual tolerance; the frozen GATE-6 decision thresholds (release_rate_min 0.50, post_release_hit_rate_min 0.90, false_release_upper_bound 0.10) are NOT tested and this rule is not validated against them.",
+    "All costs are 0.0 new core-h because the features already exist in design06; the historical cost of producing those features is not valued.",
+    "Only the six main models are wired; E04-E07 family models, nested-CV variants and structure models are not part of this interface yet."
+  ]
+}

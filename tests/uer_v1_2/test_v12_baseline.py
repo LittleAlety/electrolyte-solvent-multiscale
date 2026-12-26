@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 96
+    assert len(rows) >= 98
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 24 and st["wp_counts"]["IN_PROGRESS"] == 0 and st["wp_counts"]["PARTIAL"] == 11 and st["wp_counts"]["NOT_STARTED"] == 45
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 25 and st["wp_counts"]["IN_PROGRESS"] == 0 and st["wp_counts"]["PARTIAL"] == 10 and st["wp_counts"]["NOT_STARTED"] == 45
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -840,19 +840,19 @@ def test_e13_paired_model_differences():
 def test_final_report_and_novelty_assessment_drafts():
     fr = (ROOT / "docs/uer_v1_2/14_FINAL_REPORT.md").read_text(encoding="utf-8")
     assert "14 FINAL REPORT（草案，Round 24/120；非结题）" in fr and "NOT_ACCEPTED" in fr and "MPIST = NOT_IDENTIFIABLE" in fr
-    assert "DONE 24 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 45" in fr and "DONE 19 / PARTIAL 7 / IN_PROGRESS 0" in fr
+    assert "DONE 25 / PARTIAL 10 / IN_PROGRESS 0 / NOT_STARTED 45" in fr and "DONE 20 / PARTIAL 6 / IN_PROGRESS 0" in fr
     assert "0.0 core-h" in fr and "0/14" in fr and "12 条假说全部仍为 **PROPOSED**" in fr
-    assert "B004" in fr and "G02" in fr and "37 条" in fr
+    assert "B004" in fr and "G02" in fr and "38 条" in fr
     nv = (ROOT / "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md").read_text(encoding="utf-8")
     assert "12 NOVELTY ASSESSMENT（草案，Round 24/120；临时判断）" in nv and "不是新的" in nv and "1/(12√3)" in nv
     assert "N1" in nv and "N9" in nv and "NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE" in nv
     conc = (ROOT / "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md").read_text(encoding="utf-8")
-    assert "Round 24 更新" in conc and "0/14 模型通过 GATE-4" in conc and "DONE 24 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 45" in conc
+    assert "Round 24 更新" in conc and "0/14 模型通过 GATE-4" in conc and "DONE 25 / PARTIAL 10 / IN_PROGRESS 0 / NOT_STARTED 45" in conc
     assets = _csv(ROOT / "registry/uer_v1_2/ASSET_REGISTER.csv")
     ids = {a["asset_id"] for a in assets}
     assert {"V12-FINAL-REPORT-DRAFT", "V12-NOVELTY-ASSESSMENT-DRAFT"} <= ids
     st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
-    assert st["wp_counts"]["DONE"] == 24 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
+    assert st["wp_counts"]["DONE"] == 25 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert all(h["status"] == "PROPOSED" for h in _csv(ROOT / "registry/uer_v1_2/HYPOTHESIS_STATUS.csv"))
 
 
@@ -884,3 +884,34 @@ def test_a04_lineage_v2_and_a05_leakage_v2():
     assert st["first_batch_results"]["A04_A05_v2"]["A04"]["totals"] == {"nodes": 555, "edges": 685} and st["first_batch_results"]["A04_A05_v2"]["A05"]["n_items"] == 16
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "37. **泄漏审计 v2：三个 OPEN 项解决，但四个 RISK 保留（A05）**" in neg
+
+
+def test_e01_unified_model_interface():
+    d = _j(OUT / "q4/E01_MODEL_INTERFACE.json")
+    assert d["schema"] == "uer.v1_2.e01_model_interface/1.0" and d["n_pairs"] == 119 and d["n_models_per_feature_set"] == 6 and d["new_core_hours"] == 0.0
+    assert set(d["interface"]) == {"fit", "predict", "predict_interval", "estimate_cost", "get_feature_provenance", "applicability", "abstain", "save", "load"}
+    assert len(d["models"]) == 12 and len(d["saved_models"]) == 6
+    for k, v in d["saved_models"].items():
+        assert (ROOT / v).exists()
+    cards = {(c["feature_set"], c["name"]): c for c in d["models"]}
+    c = cards[("L0b_pure_component_extended", "ridge_a1")]
+    assert c["oof_r2_graph5"] == 0.4793 and c["oof_mae_graph5"] == 1.1707 and c["interval90_coverage_oof"] == 0.8487
+    assert c["fraction_inside_applicability_box"] == 0.7647 and c["n_abstain_out_of_applicability"] == 28 and c["n_abstain_interval_excludes_target"] == 7 and c["n_recommend"] == 84
+    assert c["save_load_roundtrip_identical_predictions"] is True and c["cost"]["new_core_hours"] == 0.0
+    assert "no mixture measurement" in c["feature_provenance"]["provenance"]
+    a = cards[("L0a_endpoints", "mean_baseline")]
+    assert a["oof_r2_graph5"] == -0.0277 and a["oof_mae_graph5"] == 1.3651 and a["fraction_inside_applicability_box"] == 0.8908 and a["n_abstain_out_of_applicability"] == 13 and a["n_recommend"] == 106
+    h = cards[("L0b_pure_component_extended", "huber")]
+    assert h["oof_r2_graph5"] == 0.4577 and h["oof_mae_graph5"] == 1.0828 and h["interval90_coverage_oof"] == 0.8992 and h["n_recommend"] == 85
+    e = cards[("L0b_pure_component_extended", "elasticnet_a0.03")]
+    assert e["interval90_coverage_oof"] == 0.8403 and e["n_recommend"] == 84
+    assert cards[("L0a_endpoints", "svr_C10")]["oof_r2_graph5"] == 0.0919 and cards[("L0b_pure_component_extended", "svr_C10")]["n_recommend"] == 86
+    rows = _csv(OUT / "q4/E01_PREDICT_INTERVALS.csv")
+    assert len(rows) == 1428 and set(r["decision_state"] for r in rows) <= {"ABSTAIN_OUT_OF_APPLICABILITY", "ABSTAIN_INTERVAL_EXCLUDES_TARGET", "RECOMMEND"}
+    assert len(set(r["pair_key"] for r in rows)) == 119 and len(set(r["model"] for r in rows)) == 6
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-E01"]["status"] == "DONE" and "COMPLETE (E01_MODEL_INTERFACE.json" in wp["V12-E01"]["note"] and "GATE-6 remains NOT_TESTED" in wp["V12-E01"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["E01_interface"]["gate6_validated"] is False and st["first_batch_results"]["E01_interface"]["save_load_roundtrip_identical_predictions"] is True
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "38. **E01 区间未校准、弃权规则未对照 GATE-6 验证（E01）**" in neg

@@ -81,4 +81,4 @@
 - **E13 配对差异**（round 23）：30 个比较仅 2 个 ΔMAE 的 95% CI 不含 0（L0a huber 优于 ridge +0.2147 [0.1162,0.3171]、优于 EN +0.2065 [0.1124,0.3055]），0/30 个 ΔRMSE 显著，L0b 无任何显著配对差异；huber 逐对胜率仅 30.25%/26.05%（靠尾部大误差对取胜）→ E13 → DONE。
 - **文档**：`14_FINAL_REPORT.md`（Round 24 草案）与 `12_NOVELTY_ASSESSMENT.md`（草案）。
 
-**Round 24 结论不变**：overall NOT_ACCEPTED；MPIST NOT_IDENTIFIABLE；多尺度独立增益 NOT_ESTABLISHED；GATE-0 PARTIAL，GATE-1..9 NOT_TESTED；12 条假说全 PROPOSED；v1.2 新增 0.0 core-h；v1.1 冻结证据 242 文件哈希未变；WP：Round 25 更新为 DONE 24 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 45（首批 DONE 19 / PARTIAL 7 / IN_PROGRESS 0）；A04/A05 闭合（A04 v2 555 节点/685 边、A05 v2 16 项 11 PASS/4 RISK/1 N/A，三个 OPEN 项解决）。
+**Round 24 结论不变**：overall NOT_ACCEPTED；MPIST NOT_IDENTIFIABLE；多尺度独立增益 NOT_ESTABLISHED；GATE-0 PARTIAL，GATE-1..9 NOT_TESTED；12 条假说全 PROPOSED；v1.2 新增 0.0 core-h；v1.1 冻结证据 242 文件哈希未变；WP：Round 26 更新为 DONE 25 / PARTIAL 10 / IN_PROGRESS 0 / NOT_STARTED 45（首批 DONE 20 / PARTIAL 6 / IN_PROGRESS 0）；E01 统一模型接口闭合（区间未校准、弃权未对照 GATE-6）；A04/A05 闭合（A04 v2 555 节点/685 边、A05 v2 16 项 11 PASS/4 RISK/1 N/A，三个 OPEN 项解决）。

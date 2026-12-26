@@ -1,6 +1,6 @@
 # UER v1.2 — 10 FIRST BATCH FINDINGS（滚动：零新增算力分析结果）
 
-生成时间：2026-12-26T17:24:09+08:00。
+生成时间：2026-12-26T17:28:06+08:00。
 
 ## 1. C02 四点能量循环（wB97X-D4/def2-TZVP/SMD，单位 eV）
 
@@ -425,3 +425,13 @@ Ridge α=1、graph5、基准 eps 端点（R² 0.3392 / MAE 1.2373 / RMSE 2.1558�
 - **保留的两个确认结构性 RISK**：① 37 个溶剂跨多个图分量折（共享溶剂重叠）——已由 E10 的 LOSO（73 溶剂）/LOFO/LOCO 与 E13 的 34 分量聚类 bootstrap 量化与缓解，但风险是结构性的；② 有效样本量小于行数（119 对在 36 个分量中；ICC 0.1 时 n_eff 96.7）。→ RCI10/RCI11 保持 EXPLORATORY。
 - **新增两个 v1.2 特有 RISK**：③ 缺失模式本身有信息（eps + 16 个 GFN2 缺失标志 R² 0.4412 ≈ stratum；GFN2 完整仅 9/119 对）；④ 外部数据集（NMA+DMA）组分重叠（DMA 已在 design06）、许可未清、非盲、仅回顾性。
 - 审计结论：**未发现目标泄漏**；插补/标准化折内、配对/DOI 分组与温度聚合均机检通过；剩余 4 项 RISK 已文档化并有缓解/量化；不构成任何确认性依据。→ A05 DONE。
+
+## 22. E01 闭合：统一模型接口（fit/predict/interval/cost/provenance/applicability/abstain/save/load）
+
+对 6 个模型 × 2 特征集在 119 对面板、graph5 折下实现并实际调用完整接口（`E01_MODEL_INTERFACE.json`、`E01_PREDICT_INTERVALS.csv` 1428 行、`E01_SAVED_*.json` + 工作区证据区的 pickle 管线）：
+- **接口**：fit（imputer/scaler/model 仅用训练行）→ predict → predict_interval（**训练折内留一折残差的经验 90% 绝对残差分位数**）→ estimate_cost（0.0 新 core-h）→ get_feature_provenance（13 个纯组分列 + stratum，无混合测量）→ applicability（逐特征训练 min/max 盒）→ abstain（ABSTAIN_OUT_OF_APPLICABILITY / ABSTAIN_INTERVAL_EXCLUDES_TARGET / RECOMMEND）→ save（JSON 状态 + pickle 管线）→ load（**往返预测完全一致**，6 个 L0b 模型全部通过）。
+- **OOF 指标复现**：L0a ridge 0.3064/1.2707、EN 0.3079/1.2624、huber 0.3211/1.0559、SVR 0.0919/1.1261；L0b ridge 0.4793/1.1707、EN 0.4890/1.1597、huber 0.4577/1.0828、SVR 0.0968/1.0747。
+- **区间覆盖率（名义 90%）实测只有 0.8403–0.9160**（L0b huber 0.8992、L0b EN 0.8403）→ 区间是粗糙/保守的经验区间，**不是校准过的预测分布**，不可当作置信区间使用。
+- **适用域**：落在训练 min/max 盒内的对比例 L0a 0.8908、L0b 0.7647 → 119 对中 13（L0a）与 28（L0b）被判为出域；L0b 因特征范围更宽而出域更多。
+- **弃权统计**：L0b ridge 28 出域 + 7 区间不含目标 = 84 RECOMMEND/119；L0b EN 84、huber 85、SVR 86、均值基线 91。
+- **诚实限制**：弃权规则用经典零偏差参照与训练折残差容差，**未对照冻结的 GATE-6 阈值验证**（release_rate_min 0.50 / post_release_hit_rate_min 0.90 / false_release_upper_bound_95 0.10）→ **GATE-6 仍 NOT_TESTED**；适用域只是逐特征 min/max 盒（只能发现粗外推，不能发现联合分布偏移）；成本 0.0 只针对新增计算，历史特征生产成本未计价；仅 6 个主模型接入接口。

@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T17:24:09+08:00",
+  "generated_at": "2026-12-26T17:28:06+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,10 +8,10 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 24,
+    "DONE": 25,
     "IN_PROGRESS": 0,
     "NOT_STARTED": 45,
-    "PARTIAL": 11
+    "PARTIAL": 10
   },
   "done_wps": [
     "V12-A01",
@@ -30,6 +30,7 @@
     "V12-C04",
     "V12-D01",
     "V12-D03",
+    "V12-E01",
     "V12-E03",
     "V12-E04",
     "V12-E05",
@@ -997,6 +998,45 @@
         ],
         "RCI10_RCI11_stay": "EXPLORATORY"
       }
+    },
+    "E01_interface": {
+      "n_model_feature_set_combinations": 12,
+      "n_interval_rows": 1428,
+      "interface_methods": [
+        "fit",
+        "predict",
+        "predict_interval",
+        "estimate_cost",
+        "get_feature_provenance",
+        "applicability",
+        "abstain",
+        "save",
+        "load"
+      ],
+      "save_load_roundtrip_identical_predictions": true,
+      "interval_definition": "empirical 90% absolute-residual quantile of leave-one-fold-out residuals inside each training fold (not calibrated)",
+      "interval90_coverage_range": [
+        0.8403,
+        0.916
+      ],
+      "inside_applicability_fraction": {
+        "L0a": 0.8908,
+        "L0b": 0.7647
+      },
+      "n_abstain_out_of_applicability": {
+        "L0a": 13,
+        "L0b": 28
+      },
+      "n_recommend_L0b": {
+        "ridge_a1": 84,
+        "elasticnet_a0.03": 84,
+        "huber": 85,
+        "svr_C10": 86,
+        "mean_baseline": 91
+      },
+      "oof_r2_reproduces_earlier": true,
+      "gate6_validated": false,
+      "new_core_hours": 0.0
     },
     "E14_learning_curves": {
       "n_rows": 50,

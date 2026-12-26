@@ -8,11 +8,11 @@
 目标：恢复最新仓库状态、冻结基线、在不覆盖 v1.1 冻结证据的前提下审计 RCI01–18 验收结论；建立 80-WP 寄存器/依赖图、12 条假说寄存器与预注册；实际执行第一批零新增量化算力分析（A01–A08、B01–B04、C01–C04、D01–D03、E01–E03、F01–F03、G01 源搜索），记录证据、测试、成本与诚实的负面/局限发现；除非证据通过冻结门，否则保持 NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE。
 
 执行结果（Round 24 时点）：
-- 80 个 WP：**DONE 24 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 45**；首批 26 个 WP：**DONE 19 / PARTIAL 7 / IN_PROGRESS 0**（无 NOT_STARTED、无 IN_PROGRESS）。
+- 80 个 WP：**DONE 25 / PARTIAL 10 / IN_PROGRESS 0 / NOT_STARTED 45**；首批 26 个 WP：**DONE 20 / PARTIAL 6 / IN_PROGRESS 0**（无 NOT_STARTED、无 IN_PROGRESS）。
 - **v1.2 新增量化算力 0.0 core-h**；未提交任何 HPC 作业；v1.1 台账 652.47 core-h / 402 jobs 未动；v1.1 冻结证据 242 个文件 sha256 在 Round 10 与 Round 20 两次审计中均未变。
 - 12 条假说全部仍为 **PROPOSED**；预注册已于 goal round 12 **FROZEN**（9 个规则文件哈希，假说仍 PROPOSED；此前所有分析均为探索性）。
 - 测试：`tests/uer_v1_2` **35 passed**；v1.1 `tests/unified` 289 项可收集、未改动。
-- 负结果 **37 条**；文档 15 份；注册资产 91 项（Round 20 审计时 83 项，其后新增 G02 回顾性评估、E13 GATE-4 与配对差异、E13 配对等）；v1.2 脚本位于 `scripts/uer_v1_2/`，输出位于 `outputs/uer_v1_2/`。
+- 负结果 **38 条**；文档 15 份；注册资产 91 项（Round 20 审计时 83 项，其后新增 G02 回顾性评估、E13 GATE-4 与配对差异、E13 配对等）；v1.2 脚本位于 `scripts/uer_v1_2/`，输出位于 `outputs/uer_v1_2/`。
 
 ## 2. 已完成的工作（按任务组）
 
@@ -25,7 +25,7 @@
 **D 组（液相宏观数据）**：D01 124 对 / 5190 点主表（dev_mean 复现 RCI04，最大差 5e−7；min 0.006774 / median 0.808311 / max 17.604289 / mean 1.5431）；D02 非理想性终点（119 有目标对 MAD 中位数：Looyenga 0.6122 < Lichtenecker 0.7640 < 摩尔线性 0.8083）；D03 候选池 124 行 + 采样设计（P1=34 对；到 30/50 对需 +21/+41 对；情景 31.5/63/126 core-h 只是规划；ICC 0.1 时 30/40/50 对 n_eff 24.4/32.5/40.6）；D04–D16 需新算力/实验，未做。
 
 **E 组（物理信息 ML 与统计推断）**——本阶段最实质进展：
-- E01–E03：逐位复现 RCI10（mean MAE 1.3651；ridge_a1 R² 0.3064 / MAE 1.2707；elasticnet 0.3079/1.2624；Huber/L0a MAE 1.0559；graph5 下 L0b ElasticNet R² 0.4890 / MAE 1.1597；LOSO 下 SVR/L0a R² 0.6981 / MAE 0.8248、GP/L0a 0.6751）。
+- E01：统一模型接口（fit/predict/predict_interval/estimate_cost/provenance/applicability/abstain/save/load）完整实现并实际调用，save/load 往返预测一致；区间为未校准的经验 90% 残差分位（实测覆盖 0.8403–0.9160），弃权规则未对照 GATE-6 验证；E02–E03：逐位复现 RCI10（mean MAE 1.3651；ridge_a1 R² 0.3064 / MAE 1.2707；elasticnet 0.3079/1.2624；Huber/L0a MAE 1.0559；graph5 下 L0b ElasticNet R² 0.4890 / MAE 1.1597；LOSO 下 SVR/L0a R² 0.6981 / MAE 0.8248、GP/L0a 0.6751）。
 - E04–E07：graph5 下线性/稀疏最佳、核/树/样条弱；LOSO 下排序反转（核方法最佳）；嵌套分组 CV（内层按 MAE 选超参）使 L0b ridge/EN 的 ~0.49 优势消失（0.2951/0.3184），仅 Huber 保持 L0b R² 0.4775；20 次分组折重抽 elasticnet>均值基线 20/20、SVR>ridge 0/20 → graph5 型排序稳定、LOSO 反转是拆分类型效应；E07 补全 17 个 PubChem SMILES → 73/73 溶剂、119/119 对；覆盖偏差被证实（L0b ridge_a1 回到 0.4793 vs 86 对子集 0.0023）；结构-only 最佳 graph5 R² 0.1677（RDKit-desc ET）、LOSO 0.5359（Morgan Ridge α=10），仍低于 L0b（0.4890/0.6380）。
 - E08：分块消融 + 20 次同维噪声/置换对照：经典描述符（0.4726）、氢键/组成对（0.4127）、stratum（0.4398）真实高于置换 p95；GFN2（0.2707 vs p95 0.3121）与 ORCA（0.3276 vs p95 0.3412）与噪声不可区分；**缺失指示对照 R² 0.4412 ≈ stratum** → 缺失模式本身极有信息；GFN2 完整仅 9/119 对、ORCA 27/119 → 电子描述符价值在当前覆盖下无法干净检验。
 - E10：LOCO（34 分量）L0b 线性稳健（R² 0.49–0.51）；LOFO/留层塌缩（−1.6 至 −8.6）；去掉 4 对 formamide 后 L0b ridge 0.4793→0.1768、EN 0.4890→0.1795；去掉最大残差分量（8 对）→0.1631/0.0718；L0a 与 SVR 退化较小。
