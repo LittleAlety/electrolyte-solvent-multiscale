@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T18:14:01+08:00",
+  "generated_at": "2026-12-26T18:16:26+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1457,6 +1457,65 @@
           ]
         },
         "verdict": "the V-free block conclusions SURVIVE unit correction, while the MOLAR-VOLUME block flips from 'no gain' to 'real gain' after correction"
+      },
+      "UNIT_ARTEFACT_CONSOLIDATED": {
+        "rows_total": 127,
+        "rows_with_numeric_pair": 95,
+        "rows_changed": 75,
+        "rows_with_sign_flip": 5,
+        "groups": {
+          "D03_baseline_R2": 30,
+          "D03_baseline_R2_paired": 15,
+          "E08_above_perm_p95": 4,
+          "E08_add_one_R2": 4,
+          "E10_relMAE_improvement": 48,
+          "E13_deltaMAE_CI_excludes_zero": 8,
+          "E13_nested_cv_R2": 8,
+          "E13_redraw_R2_mean": 8,
+          "GATE4_L0b_ridge_C4": 2
+        },
+        "headline": {
+          "L0b_minus_L0a_gap_Ridge": [
+            0.1729,
+            0.0381
+          ],
+          "L0b_minus_L0a_gap_EN": [
+            0.1811,
+            0.0851
+          ],
+          "L0b_minus_L0a_gap_Huber": [
+            0.1366,
+            -0.0076
+          ],
+          "L0b_huber_nested": [
+            0.4798,
+            0.401
+          ],
+          "L0a_huber_nested": [
+            0.3212,
+            0.392
+          ],
+          "L0b_LOFO_ridge": [
+            -1.7113,
+            -2.0586
+          ],
+          "L0b_remove_formamide_ridge": [
+            0.0996,
+            0.0282
+          ],
+          "molar_volume_block_vs_perm_p95": [
+            false,
+            true
+          ]
+        },
+        "unit_invariant": [
+          "classical descriptors 0.4726",
+          "hbond-pair descriptors 0.4127",
+          "stratum 0.4398",
+          "eps-only base 0.3392",
+          "no model's relative MAE improvement passes a bootstrap CI in either variant"
+        ],
+        "open_blocker": "B005"
       },
       "D02_volume_unit_final": {
         "a_side_units": {

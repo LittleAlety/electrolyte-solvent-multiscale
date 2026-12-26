@@ -1,0 +1,86 @@
+{
+  "schema": "uer.v1_2.unit_artefact_consolidated/1.0",
+  "generated_at": "2026-12-26T18:16:26+08:00",
+  "the_unit_decision": {
+    "reference": "RDKit MolWt on the SMILES of each InChIKey (repo identity master + E07 PubChem cache)",
+    "n_records": 171,
+    "unit_counts": {
+      "L/mol": 121,
+      "cm3/mol": 50
+    },
+    "n_ambiguous": 0,
+    "median_rel_err": 7e-05
+  },
+  "counts": {
+    "rows_total": 127,
+    "rows_with_numeric_pair": 95,
+    "rows_changed": 75,
+    "rows_with_sign_flip": 5,
+    "by_group": {
+      "D03_baseline_R2": 30,
+      "D03_baseline_R2_paired": 15,
+      "E08_above_perm_p95": 4,
+      "E08_add_one_R2": 4,
+      "E10_relMAE_improvement": 48,
+      "E13_deltaMAE_CI_excludes_zero": 8,
+      "E13_nested_cv_R2": 8,
+      "E13_redraw_R2_mean": 8,
+      "GATE4_L0b_ridge_C4": 2
+    }
+  },
+  "headline": {
+    "L0b_minus_L0a_gap_Ridge": [
+      0.1729,
+      0.0381
+    ],
+    "L0b_minus_L0a_gap_EN": [
+      0.1811,
+      0.0851
+    ],
+    "L0b_minus_L0a_gap_Huber": [
+      0.1366,
+      -0.0076
+    ],
+    "L0b_huber_nested": [
+      0.4798,
+      0.401
+    ],
+    "L0a_huber_nested": [
+      0.3212,
+      0.392
+    ],
+    "L0b_LOFO_ridge": [
+      -1.7113,
+      -2.0586
+    ],
+    "L0b_remove_formamide_ridge": [
+      0.0996,
+      0.0282
+    ],
+    "molar_volume_block_vs_perm_p95": [
+      false,
+      true
+    ]
+  },
+  "unit_invariant": [
+    "classical descriptors 0.4726",
+    "hbond-pair descriptors 0.4127",
+    "stratum 0.4398",
+    "eps-only base 0.3392",
+    "no model's relative MAE improvement passes a bootstrap CI in either variant"
+  ],
+  "what_changes": [
+    "D03/E13/E10/E08 numbers that involve the V columns change; the V-free numbers (eps-only base, classical descriptors, hbond-pair descriptors, stratum dummies) are identical in both variants by construction.",
+    "The headline L0b-over-L0a advantage (Ridge gap 0.1729 -> 0.0381; ElasticNet 0.1811 -> 0.0851; Huber 0.1366 -> -0.0076 with a sign flip) was largely a unit-scale artefact.",
+    "E13's whole statistical picture moves: L0b huber's nested-CV advantage 0.4798 -> 0.4010, L0a huber 0.3212 -> 0.3920 becomes the best nested model; the redraw ranking flips (L0a up, L0b down); the set of models whose delta-MAE CI excludes zero changes.",
+    "E10's grouped-generalisation conclusions move in both directions: the L0a LOFO failures were partly an artefact (L0a ridge/EN/huber turn positive), while the L0b LOFO collapse is real and worse (ridge -2.0586, huber -2.0965) and L0b's remove-formamide edge falls below the 10% criterion (ridge 0.0282, EN 0.0549, huber 0.0304) -> C4 fails for L0b after correction as well.",
+    "E08: the molar-volume block itself flips from 'no gain' (0.3064 below permutation p95 0.3633) to 'real gain' (0.3865 above p95 0.3411) once the unit is correct -> the unit artefact was suppressing a genuine signal as well as creating a spurious one."
+  ],
+  "what_does_not_change": [
+    "The classical-descriptor, hbond/composition-pair and stratum blocks keep their permutation-controlled gains (0.4726 / 0.4127 / 0.4398) and the classical block remains the load-bearing one in the leave-one-out view.",
+    "No model's relative MAE improvement passes a bootstrap CI test in either variant (the CI crosses zero for the large majority), so the central negative conclusion is unit-invariant.",
+    "The frozen verdicts (v1.1 acceptance, GATE status, overall NOT_ACCEPTED, MPIST NOT_IDENTIFIABLE) are unchanged; no v1.1 artefact and no design06 output was modified."
+  ],
+  "open_blocker": "B005 - the resolved volumes rest on structure-derived reference molar masses and are not yet checked against the original papers; the corrected numbers must be re-confirmed before any confirmatory use.",
+  "new_core_hours": 0.0
+}

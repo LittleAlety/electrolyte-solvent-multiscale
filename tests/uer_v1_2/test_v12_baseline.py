@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 118
+    assert len(rows) >= 120
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -1130,3 +1130,26 @@ def test_e08_unit_corrected_block_ablation():
     assert st["first_batch_results"]["D02_volume_unit_audit"]["E08_unit_corrected"]["above_perm_p95"]["molar_volume"] == [False, True]
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "46. **E08 的不含 V 的块结论存活，但摩尔体积块由“无增益”翻为“有增益”（E08 单位修正重跑）**" in neg
+
+
+def test_unit_artefact_consolidated_table():
+    d = _j(OUT / "q4/UNIT_ARTEFACT_CONSOLIDATED.json")
+    assert d["schema"] == "uer.v1_2.unit_artefact_consolidated/1.0" and d["new_core_hours"] == 0.0
+    assert d["the_unit_decision"]["n_records"] == 171 and d["the_unit_decision"]["n_ambiguous"] == 0
+    c = d["counts"]
+    assert c["rows_total"] == 127 and c["rows_with_numeric_pair"] == 95 and c["rows_changed"] == 75 and c["rows_with_sign_flip"] == 5
+    assert set(c["by_group"]) == {"D03_baseline_R2", "D03_baseline_R2_paired", "E08_above_perm_p95", "E08_add_one_R2", "E10_relMAE_improvement", "E13_deltaMAE_CI_excludes_zero", "E13_nested_cv_R2", "E13_redraw_R2_mean", "GATE4_L0b_ridge_C4"}
+    h = d["headline"]
+    assert h["L0b_minus_L0a_gap_Ridge"] == [0.1729, 0.0381] and h["L0b_minus_L0a_gap_Huber"] == [0.1366, -0.0076]
+    assert h["molar_volume_block_vs_perm_p95"] == [False, True]
+    assert d["open_blocker"].startswith("B005")
+    rows = _csv(OUT / "q4/UNIT_ARTEFACT_CONSOLIDATED.csv")
+    assert len(rows) == 127
+    g = {r["group"] + "|" + r["item"] + "|" + r["protocol"]: r for r in rows}
+    assert g["E08_above_perm_p95|molar_volume|permutation_control"]["shipped"] == "False" and g["E08_above_perm_p95|molar_volume|permutation_control"]["unit_corrected"] == "True"
+    assert g["E13_nested_cv_R2|L0b|huber|nested_grouped_cv"]["shipped"] == "0.4798" and g["E13_nested_cv_R2|L0b|huber|nested_grouped_cv"]["unit_corrected"] == "0.401"
+    assert g["E13_nested_cv_R2|L0a|huber|nested_grouped_cv"]["unit_corrected"] == "0.392"
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["rows_with_sign_flip"] == 5
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "47. **单位假象的合并台账" in neg
