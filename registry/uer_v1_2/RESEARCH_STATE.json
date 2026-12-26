@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T13:33:12+08:00",
+  "generated_at": "2026-12-26T13:37:15+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,10 +8,10 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 16,
+    "DONE": 19,
     "IN_PROGRESS": 3,
-    "NOT_STARTED": 54,
-    "PARTIAL": 7
+    "NOT_STARTED": 50,
+    "PARTIAL": 8
   },
   "done_wps": [
     "V12-A01",
@@ -28,6 +28,9 @@
     "V12-D01",
     "V12-D03",
     "V12-E03",
+    "V12-E04",
+    "V12-E05",
+    "V12-E06",
     "V12-F01",
     "V12-F03"
   ],
@@ -257,6 +260,71 @@
       "licence_reviewed": false,
       "frozen_as_analysis_dataset": false,
       "new_core_hours": 0.0
+    },
+    "E04_E06": {
+      "graph5_best_by_class": {
+        "E04_kernel": {
+          "model": "svr_rbf_C10",
+          "feature_set": "L0b_pure_component_extended",
+          "r2": 0.0968,
+          "mae": 1.0747
+        },
+        "E05_trees": {
+          "model": "hist_gbr",
+          "feature_set": "L0b_pure_component_extended",
+          "r2": 0.164,
+          "mae": 1.29
+        },
+        "E06_small_sample": {
+          "model": "poly2_ridge",
+          "feature_set": "L0b_pure_component_extended",
+          "r2": 0.4127,
+          "mae": 1.1208
+        }
+      },
+      "loso_best": {
+        "model": "svr_rbf_C10",
+        "feature_set": "L0a_endpoints",
+        "r2": 0.6981,
+        "mae": 0.8248
+      },
+      "ranking_reversal_graph5_vs_loso": true,
+      "lightgbm_installed": false,
+      "catboost_installed": false,
+      "E07_rdkit_installed": true,
+      "E07_run": false
+    },
+    "E13": {
+      "method": "cluster bootstrap over 34 graph components of the 119-pair target panel (124-pair panel has 36), B=2000, seed 20261226, OOF predictions fixed",
+      "r2_ci": {
+        "ridge_a1_L0a": [
+          -0.4681,
+          0.4599
+        ],
+        "elasticnet_a0.03_L0b": [
+          -0.4032,
+          0.669
+        ],
+        "huber_L0a": [
+          0.0868,
+          0.4168
+        ]
+      },
+      "delta_mae_vs_mean_ci": {
+        "ridge_a1_L0a": [
+          -0.885,
+          0.6529
+        ],
+        "elasticnet_a0.03_L0b": [
+          -0.8593,
+          0.4567
+        ],
+        "huber_L0a": [
+          -1.0397,
+          0.4101
+        ]
+      },
+      "all_delta_mae_ci_include_zero": true
     }
   },
   "overall_scientific_status": {

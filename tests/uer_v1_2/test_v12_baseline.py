@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 44
+    assert len(rows) >= 47
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 16 and st["wp_counts"]["IN_PROGRESS"] == 3 and st["wp_counts"]["PARTIAL"] == 7
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 19 and st["wp_counts"]["IN_PROGRESS"] == 3 and st["wp_counts"]["PARTIAL"] == 8
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -351,3 +351,34 @@ def test_g01_thermoml_retrieval_parse_and_crosscheck():
     assert a["new_core_hours"] == 0.0
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "18. **G01 更新" in neg and "17. **G01 外部数据" in neg and "12. **“L0 混合物基线弱可预测”" in neg
+
+
+def test_e04_e06_model_families_and_e13_cluster_bootstrap():
+    rows = _csv(OUT / "q4/E04_E07_MODEL_FAMILIES.csv")
+    assert len(rows) == 34
+    g = {(r["feature_set"], r["model"], r["split"]): r for r in rows}
+    assert g[("L0b_pure_component_extended", "svr_rbf_C10", "graph5")]["r2"] == "0.0968" and g[("L0b_pure_component_extended", "svr_rbf_C10", "graph5")]["mae"] == "1.0747"
+    assert g[("L0a_endpoints", "gp_rbf_white", "graph5")]["r2"] == "0.0122"
+    assert g[("L0b_pure_component_extended", "hist_gbr", "graph5")]["r2"] == "0.164"
+    assert g[("L0b_pure_component_extended", "extra_trees", "graph5")]["r2"] == "-0.0158" and g[("L0b_pure_component_extended", "extra_trees", "graph5")]["mae"] == "1.1255"
+    assert g[("L0b_pure_component_extended", "poly2_ridge", "graph5")]["r2"] == "0.4127"
+    assert g[("L0b_pure_component_extended", "kernel_ridge_rbf_a1", "graph5")]["r2"] == "-0.1683"
+    assert g[("L0a_endpoints", "svr_rbf_C10", "loso")]["r2"] == "0.6981" and g[("L0a_endpoints", "svr_rbf_C10", "loso")]["mae"] == "0.8248"
+    assert g[("L0a_endpoints", "gp_rbf_white", "loso")]["r2"] == "0.6751" and g[("L0a_endpoints", "xgboost", "loso")]["r2"] == "0.5594"
+    # ranking reversal: graph5 linear (E03) beats kernel/tree, LOSO kernel beats linear L0a (0.5129)
+    assert float(g[("L0a_endpoints", "svr_rbf_C10", "loso")]["r2"]) > 0.5129 > float(g[("L0b_pure_component_extended", "svr_rbf_C10", "graph5")]["r2"])
+    ci = _csv(OUT / "q4/E13_CLUSTER_BOOTSTRAP_CI.csv")
+    assert len(ci) == 30 and all(r["n_components"] == "34" and r["B"] == "2000" for r in ci)
+    c = {(r["feature_set"], r["model"]): r for r in ci}
+    assert c[("L0a_endpoints", "ridge_a1")]["r2_point"] == "0.3064" and c[("L0a_endpoints", "ridge_a1")]["r2_ci95_low"] == "-0.4681" and c[("L0a_endpoints", "ridge_a1")]["r2_ci95_high"] == "0.4599"
+    assert c[("L0b_pure_component_extended", "elasticnet_a0.03")]["r2_point"] == "0.489" and c[("L0b_pure_component_extended", "elasticnet_a0.03")]["r2_ci95_low"] == "-0.4032"
+    assert c[("L0a_endpoints", "huber")]["r2_ci95_low"] == "0.0868" and c[("L0a_endpoints", "huber")]["r2_ci95_high"] == "0.4168"
+    assert c[("L0a_endpoints", "huber")]["delta_mae_vs_mean_baseline"] == "-0.3092" and c[("L0a_endpoints", "huber")]["delta_mae_ci95_low"] == "-1.0397" and c[("L0a_endpoints", "huber")]["delta_mae_ci95_high"] == "0.4101"
+    # every delta-MAE CI vs mean baseline includes zero
+    for r in ci:
+        if r["model"] == "mean_baseline": continue
+        assert float(r["delta_mae_ci95_low"]) <= 0 <= float(r["delta_mae_ci95_high"]), (r["feature_set"], r["model"])
+    s = _j(OUT / "q4/E04_E07_E13_SUMMARY.json")
+    assert s["n_pairs"] == 119 and s["n_components"] == 34 and s["new_core_hours"] == 0.0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "19. **模型族排序随拆分反转" in neg and "20. **34 个簇的样本量不足" in neg

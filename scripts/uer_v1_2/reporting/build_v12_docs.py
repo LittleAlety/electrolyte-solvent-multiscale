@@ -119,6 +119,9 @@ reg("V12-G01-THERMOML-RETRIEVAL", "G01 ThermoML retrieval + sha256 + overlap aud
 reg("V12-G01-THERMOML-TIDY", "G01 ThermoML tidy table (491 rows, 2 files)", "outputs/uer_v1_2/external/G01_THERMOML_TIDY.csv", "csv", "g01_fetch_thermoml.py")
 reg("V12-G01-THERMOML-DEVIATIONS", "G01 ThermoML mole-fraction linear deviations", "outputs/uer_v1_2/external/G01_THERMOML_DEVIATIONS.csv", "csv", "g01_thermoml_analysis.py")
 reg("V12-G01-THERMOML-ANALYSIS", "G01 ThermoML analysis summary JSON", "outputs/uer_v1_2/external/G01_THERMOML_ANALYSIS.json", "json", "g01_thermoml_analysis.py")
+reg("V12-E04-E07-MODEL-FAMILIES", "E04-E06 kernel/tree/small-sample model families", "outputs/uer_v1_2/q4/E04_E07_MODEL_FAMILIES.csv", "csv", "e04_e07_e13_model_families.py")
+reg("V12-E13-CLUSTER-BOOTSTRAP-CI", "E13 cluster bootstrap CIs (36 components, B=2000)", "outputs/uer_v1_2/q4/E13_CLUSTER_BOOTSTRAP_CI.csv", "csv", "e04_e07_e13_model_families.py")
+reg("V12-E04-E07-E13-SUMMARY", "E04-E07/E13 summary JSON", "outputs/uer_v1_2/q4/E04_E07_E13_SUMMARY.json", "json", "e04_e07_e13_model_families.py")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
  "V12-BASELINE-FREEZE,A01,outputs/uer_v1_2/baseline/BASELINE_FREEZE.json,version freeze and cost baseline",
@@ -247,6 +250,8 @@ reg("V12-G01-THERMOML-ANALYSIS", "G01 ThermoML analysis summary JSON", "outputs/
  "16. **D03 采样目标在预算内难以达成（规划情景）**：L1 从 9 对增至 30 对需 +21 对；按 1.5/3/6 core-h 每对的情景为 31.5/63/126 core-h，只有 ≤~2 core-h/对 才可能装进第一批 50 core-h 上限；达到 50 对需 +41 对（61.5–246 core-h）。且 ICC 0.1–0.2 时 50 对的有效样本仅 40.6/34.2。这些是规划数字，不是报价，也未提交任何计算。",
  "17. **G01 外部数据（首轮仅候选，随后已抓取 2 个文件——见第 18 条）**：最初记录 10 个检索候选，全部 candidate_unverified；随后实际抓取并解析 2 个 NIST ThermoML 文件（见第 18 条），其余 8 个候选仍未验证。",
  "18. **G01 更新：已抓取并解析 2 个 NIST ThermoML 文件；新体系是强氢键酰胺，不是典型电解液溶剂**：10.1021/je9002515（NMA + DMA，2009）是相对 design06 的新 DOI，含静态相对介电常数 130 行（10 个纯端点/纯组分温度点 + 110 混合物点）+ 电导率 130 行，T=303.15–393.15 K；按同一 T 的纯端点算摩尔分数线性偏差：90 个内点全部为负，均值 −14.8971、范围 −33.2302 至 −3.447。→ 可作为强非理想性外部压力测试，但 NMA/DMA 是酰胺强氢键体系，不能直接外推到碳酸酯/醚电解液溶剂。10.1016/j.jct.2011.07.021 的 DOI 已在 design06 中（非独立），但我们的解析与 design06 的 eps_meas 逐点比对 48/48 与 54/54 完全一致（最大差 0.0）→ 解析口径通过交叉校验。尚未做许可/复用条款核查，未冻结为正式分析数据集；其余 8 个候选仍未验证；密度/黏度/过量焓/折射率未检索。",
+ "19. **模型族排序随拆分反转（E04–E06，零新增算力）**：graph5 折下线性/稀疏模型（L0b R² 0.46–0.49）明显优于核方法、树模型、样条模型（R² ≤ 0.16；SVR 0.097、GP −0.104、ExtraTrees −0.016、XGBoost 0.091、样条 0.053、poly2 0.413）；但 LOSO 下核方法/GP 最好（SVR/L0a R² 0.6981、GP/L0a 0.6751、XGBoost 0.5594），线性 L0a 只有 0.5129。→ 不能凭 graph5 的 R² 宣布某类模型或某层信息无效（H1209 的直接证据）。",
+ "20. **34 个簇的样本量不足以确认任何相对均值基线的 MAE 改善（E13）**：聚类 bootstrap（119 个有目标的对 → 34 个图分量，B=2000）下，ridge/elasticnet/huber 在 L0a/L0b 的 ΔMAE vs 均值基线的 95% CI 全部包含 0（如 huber/L0a −0.3092 [−1.0397, 0.4101]）；R² 的 CI 除 huber/L0a（0.3211 [0.0868, 0.4168]）外也都跨 0（如 elasticnet/L0b 0.4890 [−0.4032, 0.6690]）。点估计的改善真实存在，但统计上不能与抽样波动区分。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -354,7 +359,43 @@ reg("V12-G01-THERMOML-ANALYSIS", "G01 ThermoML analysis summary JSON", "outputs/
  "- **解析器交叉校验（强证据）**：对第二个文件的两个二元系，我们的解析结果与 design06 的 `eps_meas` 逐点比对：2-乙基-1-己醇+1,2-丁二醇 **48/48 点匹配，最大绝对差 0.0**；1,4-二氧六环+1,2-丁二醇 **54/54 点匹配，最大绝对差 0.0**。→ 说明我们的 ThermoML 解析（含摩尔分数变量指向哪个组分、温度匹配）与 design06 的编译口径一致。",
  "- **新体系 NMA + DMA 的摩尔分数线性偏差**（dev = ε_mix − [x·ε_NMA + (1−x)·ε_DMA]，同一 T 的纯端点取自同一文件）：90 个内点（0<x<1）；**均值 −14.8971，MAD 14.8971，范围 −33.2302 至 −3.447，全部为负**——与论文摘要“permittivity deviations from the concentration additive rule are strongly negative, fitted to Redlich–Kister”方向一致。",
  "- **范围限制**：NMA+DMA 是强氢键酰胺体系（高非理想性端），不属于典型碳酸酯/醚电解液溶剂；它可作为“强非理想性外部反例/压力测试”，不能直接当作电解液溶剂外推验证。",
- "- **尚未完成**：许可/复用条款尚未核查；未冻结为正式分析数据集（仍是 raw + tidy 解析产物）；密度、黏度、过量焓/体积、折射率等其它性质未检索；NIST 文件之外的 8 个候选未验证；未做与 design06 的 DOI 级/分子级去重图审计（除 DOI 比对）。", ""]), encoding="utf-8")
+ "- **尚未完成**：许可/复用条款尚未核查；未冻结为正式分析数据集（仍是 raw + tidy 解析产物）；密度、黏度、过量焓/体积、折射率等其它性质未检索；NIST 文件之外的 8 个候选未验证；未做与 design06 的 DOI 级/分子级去重图审计（除 DOI 比对）。", "",
+ "## 7. E04–E06 模型族扩展与 E13 聚类 bootstrap 置信区间（design06，119 对，target dev_mean）", "",
+ "### 7.1 graph5 折（与 RCI10/E03 同协议）下的点估计 R² / MAE", "",
+ "| 模型类 | 代表模型 | L0a R² / MAE | L0b R² / MAE | 备注 |", "|---|---|---|---|---|",
+ "| E03 线性/稀疏 | Ridge α=1 | 0.3064 / 1.2707 | 0.4793 / 1.1707 | E03 |",
+ "| E03 线性/稀疏 | ElasticNet α=0.03 | 0.3079 / 1.2624 | **0.4890** / 1.1597 | L0b 的 R² 最佳 |",
+ "| E03 线性/稀疏 | Huber | 0.3211 / **1.0559** | 0.4577 / 1.0828 | L0a 的 MAE 最佳 |",
+ "| E04 核 | SVR rbf C=10 | 0.0919 / 1.1261 | 0.0968 / 1.0747 | 核模型在 graph5 下很弱 |",
+ "| E04 核 | GP rbf+white | 0.0122 / 1.2105 | −0.1038 / 1.2666 | |",
+ "| E04 核 | KernelRidge rbf α=1 | −0.1049 / 1.1867 | −0.1683 / 1.2044 | |",
+ "| E05 树 | ExtraTrees (400) | 0.0222 / 1.1621 | −0.0158 / 1.1255 | |",
+ "| E05 树 | HistGBR | 0.0995 / 1.4876 | 0.1640 / 1.2900 | |",
+ "| E05 树 | XGBoost | −0.1058 / 1.1964 | 0.0905 / 1.1376 | |",
+ "| E05 树 | RandomForest | 0.0116 / 1.1706 | −0.0718 / 1.3295 | |",
+ "| E06 小样本物理 | 三次样条加性 + Ridge（GAM 型） | 0.0500 / 1.1926 | 0.0530 / 1.2214 | |",
+ "| E06 小样本物理 | 二次多项式 + Ridge α=10 | −0.6289 / 1.3324 | 0.4127 / 1.1208 | 仅 L0b 接近线性 |", "",
+ "→ **在 graph5 折下，线性/稀疏模型（L0b R² 0.46–0.49）明显优于核方法、树模型和样条模型（R² ≤ 0.16）**；核/树模型对 119 对的小样本没有带来增益。",
+ "### 7.2 LOSO 诊断（73 个溶剂，每对一次预测）下的 R² / MAE", "",
+ "| 模型 | L0a R² / MAE | L0b R² / MAE |", "|---|---|---|",
+ "| SVR rbf C=10 | **0.6981 / 0.8248** | 0.5427 / 0.8705 |",
+ "| GP rbf+white | 0.6751 / 0.8756 | 0.5415 / 0.8784 |",
+ "| XGBoost | 0.5594 / 0.8565 | 0.5468 / 0.8688 |",
+ "| ExtraTrees | 0.4403 / 0.9167 | 0.4043 / 0.8812 |",
+ "| KernelRidge rbf | 0.4268 / 0.9986 | 0.0615 / 1.1168 |",
+ "| 样条加性 Ridge | 0.4917 / 1.0331 | 0.5008 / 1.0250 |",
+ "| （E03 线性）ElasticNet L0b | — | 0.6380 / 0.9785 |", "",
+ "→ **排序在两种拆分间反转**：graph5 下线性模型最好（0.49 vs ≤0.16），LOSO 下核方法/GP 最好（0.70/0.68，L0a 甚至优于线性 L0a 0.51）。这是 H1209（信息增益/模型表现依赖拆分与模型族）的直接证据，也说明**不能仅凭 graph5 的 R² 宣布某类模型或某层信息无效**。",
+ "### 7.3 E13 聚类 bootstrap 95% CI（119 个有目标的对 → 34 个图分量重采样，B=2000；OOF 预测固定）", "",
+ "| 模型（特征集） | R² 点估计 [95% CI] | MAE 点估计 [95% CI] | ΔMAE vs 均值基线 [95% CI] |", "|---|---|---|---|",
+ "| ridge_a1（L0a） | 0.3064 [−0.4681, 0.4599] | 1.2707 [0.7822, 1.8651] | −0.0945 [−0.8850, 0.6529] |",
+ "| elasticnet_a0.03（L0a） | 0.3079 [−0.2855, 0.4575] | 1.2624 [0.7816, 1.8010] | −0.1027 [−0.8184, 0.6633] |",
+ "| huber（L0a） | **0.3211 [0.0868, 0.4168]** | 1.0559 [0.6121, 1.5854] | −0.3092 [−1.0397, 0.4101] |",
+ "| ridge_a1（L0b） | 0.4793 [−0.4654, 0.6555] | 1.1707 [0.7871, 1.6280] | −0.1945 [−0.8662, 0.4588] |",
+ "| elasticnet_a0.03（L0b） | 0.4890 [−0.4032, 0.6690] | 1.1597 [0.7642, 1.6338] | −0.2055 [−0.8593, 0.4567] |",
+ "| huber（L0b） | 0.4577 [−0.7202, 0.6718] | 1.0828 [0.7148, 1.5007] | −0.2823 [−0.9579, 0.3949] |",
+ "| mean_baseline（L0a） | −0.0277 [−0.3677, −0.0163] | 1.3651 [0.9039, 1.9335] | 0 |", "",
+ "→ **诚实结论**：在 34 个图分量的聚类 bootstrap 下（119 个有目标的对覆盖 34 个图分量；124 对全panel为 36 个），除 huber/L0a 的 R² 之外，所有模型的 R² CI 都跨 0；**所有模型相对均值基线的 ΔMAE 的 95% CI 都包含 0**（例如 huber/L0a 点估计 −0.31，但 CI [−1.04, 0.41]）。即：点估计上线性模型比均值基线好，但以图分量为聚类单位时，**没有证据把这种改善与抽样波动区分开**。这不是说模型无效，而是说 36 个簇的样本量不足以支持确认性推断（与 A06 的功效结论一致）。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -388,7 +429,16 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                  "G01": {"candidates_recorded": 10, "files_retrieved_and_parsed": 2, "new_vs_design06": ["10.1021/je9002515"], "already_in_design06_crosscheck": ["10.1016/j.jct.2011.07.021"],
                                          "parsed_rows": 491, "new_source_interior_points": 90, "new_source_dev_mean": -14.8971, "new_source_dev_range": [-33.2302, -3.447], "new_source_all_dev_negative": True,
                                          "design06_crosscheck_matched_points": {"2-ethyl-1-hexanol+1,2-butanediol": [48, 48], "1,4-dioxane+1,2-butanediol": [54, 54]}, "design06_crosscheck_max_abs_eps_diff": 0.0,
-                                         "licence_reviewed": False, "frozen_as_analysis_dataset": False, "new_core_hours": 0.0}},
+                                         "licence_reviewed": False, "frozen_as_analysis_dataset": False, "new_core_hours": 0.0},
+                                 "E04_E06": {"graph5_best_by_class": {"E04_kernel": {"model": "svr_rbf_C10", "feature_set": "L0b_pure_component_extended", "r2": 0.0968, "mae": 1.0747},
+                                                                       "E05_trees": {"model": "hist_gbr", "feature_set": "L0b_pure_component_extended", "r2": 0.164, "mae": 1.29},
+                                                                       "E06_small_sample": {"model": "poly2_ridge", "feature_set": "L0b_pure_component_extended", "r2": 0.4127, "mae": 1.1208}},
+                                              "loso_best": {"model": "svr_rbf_C10", "feature_set": "L0a_endpoints", "r2": 0.6981, "mae": 0.8248},
+                                              "ranking_reversal_graph5_vs_loso": True, "lightgbm_installed": False, "catboost_installed": False, "E07_rdkit_installed": True, "E07_run": False},
+                                 "E13": {"method": "cluster bootstrap over 34 graph components of the 119-pair target panel (124-pair panel has 36), B=2000, seed 20261226, OOF predictions fixed",
+                                         "r2_ci": {"ridge_a1_L0a": [-0.4681, 0.4599], "elasticnet_a0.03_L0b": [-0.4032, 0.669], "huber_L0a": [0.0868, 0.4168]},
+                                         "delta_mae_vs_mean_ci": {"ridge_a1_L0a": [-0.885, 0.6529], "elasticnet_a0.03_L0b": [-0.8593, 0.4567], "huber_L0a": [-1.0397, 0.4101]},
+                                         "all_delta_mae_ci_include_zero": True}},
          "overall_scientific_status": {"execution": "IN_PROGRESS (first batch delivered)", "data_recovery": "INHERITED_FROM_v1.1_RCI18 (verified)", "quantum_mechanism": "PARTIAL (C02 cycle done; C03-C14 open)",
                                        "multiscale_information": "NOT_ESTABLISHED (unchanged)", "independent_validation": "NOT_TESTED", "decision_reliability": "NOT_TESTED", "unified_theory": "NOT_ESTABLISHED", "overall_scientific_closeout": "NOT_ACCEPTED", "MPIST": "NOT_IDENTIFIABLE"}}
 rg.atomic_write_json(REG / "RESEARCH_STATE.json", state, allow_overwrite=True)

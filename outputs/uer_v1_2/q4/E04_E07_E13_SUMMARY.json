@@ -1,0 +1,222 @@
+{
+  "schema": "uer.v1_2.e04_e07_e13/1.0",
+  "generated_at": "2026-12-26T13:36:24+08:00",
+  "seed": 20261226,
+  "n_pairs": 119,
+  "n_components": 34,
+  "graph5": {
+    "L0a_endpoints|kernel_ridge_rbf_a1": {
+      "class": "E04",
+      "r2": -0.1049,
+      "mae": 1.1867,
+      "rmse": 2.7876
+    },
+    "L0a_endpoints|kernel_ridge_linear_a1": {
+      "class": "E04",
+      "r2": -0.091,
+      "mae": 1.9433,
+      "rmse": 2.77
+    },
+    "L0a_endpoints|svr_rbf_C10": {
+      "class": "E04",
+      "r2": 0.0919,
+      "mae": 1.1261,
+      "rmse": 2.5271
+    },
+    "L0a_endpoints|gp_rbf_white": {
+      "class": "E04",
+      "r2": 0.0122,
+      "mae": 1.2105,
+      "rmse": 2.6357
+    },
+    "L0a_endpoints|random_forest": {
+      "class": "E05",
+      "r2": 0.0116,
+      "mae": 1.1706,
+      "rmse": 2.6366
+    },
+    "L0a_endpoints|extra_trees": {
+      "class": "E05",
+      "r2": 0.0222,
+      "mae": 1.1621,
+      "rmse": 2.6223
+    },
+    "L0a_endpoints|gradient_boosting": {
+      "class": "E05",
+      "r2": -0.1583,
+      "mae": 1.3216,
+      "rmse": 2.8541
+    },
+    "L0a_endpoints|hist_gbr": {
+      "class": "E05",
+      "r2": 0.0995,
+      "mae": 1.4876,
+      "rmse": 2.5166
+    },
+    "L0a_endpoints|xgboost": {
+      "class": "E05",
+      "r2": -0.1058,
+      "mae": 1.1964,
+      "rmse": 2.7887
+    },
+    "L0a_endpoints|spline_additive_ridge": {
+      "class": "E06",
+      "r2": 0.05,
+      "mae": 1.1926,
+      "rmse": 2.5848
+    },
+    "L0a_endpoints|poly2_ridge": {
+      "class": "E06",
+      "r2": -0.6289,
+      "mae": 1.3324,
+      "rmse": 3.3847
+    },
+    "L0b_pure_component_extended|kernel_ridge_rbf_a1": {
+      "class": "E04",
+      "r2": -0.1683,
+      "mae": 1.2044,
+      "rmse": 2.8664
+    },
+    "L0b_pure_component_extended|kernel_ridge_linear_a1": {
+      "class": "E04",
+      "r2": 0.0728,
+      "mae": 1.9465,
+      "rmse": 2.5536
+    },
+    "L0b_pure_component_extended|svr_rbf_C10": {
+      "class": "E04",
+      "r2": 0.0968,
+      "mae": 1.0747,
+      "rmse": 2.5203
+    },
+    "L0b_pure_component_extended|gp_rbf_white": {
+      "class": "E04",
+      "r2": -0.1038,
+      "mae": 1.2666,
+      "rmse": 2.7861
+    },
+    "L0b_pure_component_extended|random_forest": {
+      "class": "E05",
+      "r2": -0.0718,
+      "mae": 1.3295,
+      "rmse": 2.7456
+    },
+    "L0b_pure_component_extended|extra_trees": {
+      "class": "E05",
+      "r2": -0.0158,
+      "mae": 1.1255,
+      "rmse": 2.6729
+    },
+    "L0b_pure_component_extended|gradient_boosting": {
+      "class": "E05",
+      "r2": -0.1556,
+      "mae": 1.2931,
+      "rmse": 2.8508
+    },
+    "L0b_pure_component_extended|hist_gbr": {
+      "class": "E05",
+      "r2": 0.164,
+      "mae": 1.29,
+      "rmse": 2.4248
+    },
+    "L0b_pure_component_extended|xgboost": {
+      "class": "E05",
+      "r2": 0.0905,
+      "mae": 1.1376,
+      "rmse": 2.5291
+    },
+    "L0b_pure_component_extended|spline_additive_ridge": {
+      "class": "E06",
+      "r2": 0.053,
+      "mae": 1.2214,
+      "rmse": 2.5807
+    },
+    "L0b_pure_component_extended|poly2_ridge": {
+      "class": "E06",
+      "r2": 0.4127,
+      "mae": 1.1208,
+      "rmse": 2.0324
+    }
+  },
+  "loso": {
+    "L0a_endpoints|kernel_ridge_rbf_a1": {
+      "r2": 0.4268,
+      "mae": 0.9986
+    },
+    "L0a_endpoints|svr_rbf_C10": {
+      "r2": 0.6981,
+      "mae": 0.8248
+    },
+    "L0a_endpoints|gp_rbf_white": {
+      "r2": 0.6751,
+      "mae": 0.8756
+    },
+    "L0a_endpoints|extra_trees": {
+      "r2": 0.4403,
+      "mae": 0.9167
+    },
+    "L0a_endpoints|xgboost": {
+      "r2": 0.5594,
+      "mae": 0.8565
+    },
+    "L0a_endpoints|spline_additive_ridge": {
+      "r2": 0.4917,
+      "mae": 1.0331
+    },
+    "L0b_pure_component_extended|kernel_ridge_rbf_a1": {
+      "r2": 0.0615,
+      "mae": 1.1168
+    },
+    "L0b_pure_component_extended|svr_rbf_C10": {
+      "r2": 0.5427,
+      "mae": 0.8705
+    },
+    "L0b_pure_component_extended|gp_rbf_white": {
+      "r2": 0.5415,
+      "mae": 0.8784
+    },
+    "L0b_pure_component_extended|extra_trees": {
+      "r2": 0.4043,
+      "mae": 0.8812
+    },
+    "L0b_pure_component_extended|xgboost": {
+      "r2": 0.5468,
+      "mae": 0.8688
+    },
+    "L0b_pure_component_extended|spline_additive_ridge": {
+      "r2": 0.5008,
+      "mae": 1.025
+    }
+  },
+  "E13_bootstrap": {
+    "method": "cluster bootstrap over the 36 graph components of the OOF predictions (B=2000); OOF predictions held fixed",
+    "note": "CI reflects sampling variability of the metric given fixed OOF predictions; it does not include fold-definition variability or model-selection variability"
+  },
+  "best_graph5_by_class": {
+    "E04": {
+      "feature_set": "L0b_pure_component_extended",
+      "model": "svr_rbf_C10",
+      "r2": 0.0968,
+      "mae": 1.0747
+    },
+    "E05": {
+      "feature_set": "L0b_pure_component_extended",
+      "model": "extra_trees",
+      "r2": -0.0158,
+      "mae": 1.1255
+    },
+    "E06": {
+      "feature_set": "L0b_pure_component_extended",
+      "model": "poly2_ridge",
+      "r2": 0.4127,
+      "mae": 1.1208
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "E07 (Morgan/RDKit/pretrained representations) not run yet: design06 curves.csv does not carry SMILES/InChI for the pair components in the columns used here.",
+    "XGBoost available and run; LightGBM and CatBoost are not installed in this environment.",
+    "Hyperparameters are fixed a priori, not nested-tuned; GP kernel hyperparameters are optimised inside each training fold by sklearn.",
+    "Cluster bootstrap holds OOF predictions fixed; fold re-drawing variability is not included."
+  ]
+}
