@@ -2,3 +2,4 @@ id,date,blocker,affected_wps,status,workaround
 B001,2026-12-26,No new external dataset retrieved yet (G01 source search started),G01;G02;G03,OPEN,proceed with zero-compute WPs
 B002,2026-12-26,wB97X NDO missing for DME CN=2 and n=1,C05;C14,OPEN,requires new HPC compute (not authorized yet)
 B003,2026-12-26,No wet-lab experiment,G03,OPEN,mark NOT_TESTED
+B004,2026-12-26,NMA+DMA ThermoML file has no density -> pure-component molar volumes V_a/V_b missing for the frozen L0a/L0b pair models -> G02 retrospective evaluation of those models blocked,G02;G01,OPEN,source V from a separate density dataset or restrict to eps-only baseline (zero-deviation MAE 14.8971)

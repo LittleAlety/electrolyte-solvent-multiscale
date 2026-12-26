@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 66
+    assert len(rows) >= 69
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -562,3 +562,38 @@ def test_f02_f03_followup_checks_and_flag_resolution():
     assert d["new_core_hours"] == 0.0
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "28. **F03 的 AMBIGUOUS flag 已解决" in neg
+
+
+def test_g02_nma_dma_external_dataset_freeze_and_rk():
+    import hashlib
+    rows = _csv(OUT / "external/G02_NMA_DMA_PERMITTIVITY.csv")
+    assert len(rows) == 130
+    assert sum(1 for r in rows if r["n_components_in_block"] == "1") == 20 and sum(1 for r in rows if r["n_components_in_block"] == "2") == 110
+    assert sum(1 for r in rows if r["n_components_in_block"] == "2" and r["x_mole_fraction"] != "") == 110
+    rk = _csv(OUT / "external/G02_NMA_DMA_RK_FITS.csv")
+    assert len(rk) == 10
+    byT = {r["temperature_K"]: r for r in rk}
+    assert byT["303.15"]["A0"] == "-128.1935" and abs(float(byT["303.15"]["rk_rmse_eV_units"]) - 0.381819) < 1e-6 and byT["303.15"]["mean_dev"] == "-24.517"
+    assert byT["393.15"]["A0"] == "-42.9222" and byT["393.15"]["mean_dev"] == "-7.8951" and byT["393.15"]["n_interior_points"] == "9"
+    d = _j(OUT / "external/G02_NMA_DMA_DATASET.json")
+    assert d["dataset_id"] == "G02-EXT-NMA-DMA" and d["status"].startswith("FROZEN_RETROSPECTIVE_EXTERNAL_CANDIDATE")
+    assert d["licence"]["status"] == "not_formally_cleared"
+    du = d["duplicate_audit"]
+    assert du["doi_in_design06_37_dois"] is False and du["NMA_in_design06_components"] is False and du["DMA_in_design06_components"] is True and du["verdict"].startswith("NEW DOI and NEW binary mixture")
+    ni = d["nonideality_summary"]
+    assert ni["n_interior_points"] == 90 and ni["mean_dev"] == -14.8971 and ni["all_dev_negative"] is True
+    assert ni["rk_fit_K2_mean_RMSE"] == 0.3521 and ni["rk_fit_K2_min_RMSE"] == 0.2589 and ni["rk_fit_K2_max_RMSE"] == 0.5007
+    assert ni["rk_A0_range"] == [-128.1935, -42.9222] and ni["rk_zero_baseline_MAE"] == 14.8971
+    cc = d["consistency_checks"]
+    assert cc["pure_endpoints_present_every_T"] is True and cc["mixture_block_endmember_points_vs_pure_blocks_max_abs_diff"] == 0.0 and cc["n_endmember_points"] == 20
+    assert d["use_in_G02"]["not_blind"] is True and "molar volumes" in d["use_in_G02"]["blocker"]
+    for f, h in d["frozen_files"].items():
+        assert hashlib.sha256((OUT / "external" / f).read_bytes()).hexdigest() == h, f
+    blockers = _csv(ROOT / "registry/uer_v1_2/BLOCKERS.csv")
+    assert any(b["id"] == "B004" and "molar volumes" in b["blocker"] for b in blockers)
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["G01"]["G02_prep"]["frozen_rows"] == 130 and st["first_batch_results"]["G01"]["G02_prep"]["component_level_overlap"] is True
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-G01"]["status"] == "PARTIAL" and "G01->G02 PREP" in wp["V12-G01"]["note"] and wp["V12-G02"]["status"] == "NOT_STARTED"
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "29. **NMA+DMA 外部集：组分级重叠、许可未核查、缺摩尔体积、非盲测" in neg

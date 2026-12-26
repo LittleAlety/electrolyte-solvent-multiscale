@@ -139,6 +139,9 @@ reg("V12-PREREGISTRATION-FREEZE", "A07 preregistration freeze record (sha256 of 
 reg("V12-E10-GROUPED-GENERALISATION", "E10 grouped generalisation (LOCO/LOFO/stratum-out/sensitivity)", "outputs/uer_v1_2/q4/E10_GROUPED_GENERALISATION.csv", "csv", "e10_grouped_generalisation.py")
 reg("V12-E10-GROUPED-GENERALISATION-JSON", "E10 grouped generalisation JSON", "outputs/uer_v1_2/q4/E10_GROUPED_GENERALISATION.json", "json", "e10_grouped_generalisation.py")
 reg("V12-F02-F03-FOLLOWUP", "F02/F03 follow-up: R(m) minimax, LP ranking extremes, F03 flag resolution", "outputs/uer_v1_2/q5/F02_F03_FOLLOWUP.json", "json", "f02_f03_followup.py")
+reg("V12-G02-NMA-DMA-PERMITTIVITY", "G02 external dataset frozen tidy table (NMA+DMA ThermoML, 130 rows)", "outputs/uer_v1_2/external/G02_NMA_DMA_PERMITTIVITY.csv", "csv", "g02_nma_dma_freeze.py")
+reg("V12-G02-NMA-DMA-RK-FITS", "G02 Redlich-Kister K=2 fits per temperature", "outputs/uer_v1_2/external/G02_NMA_DMA_RK_FITS.csv", "csv", "g02_nma_dma_freeze.py")
+reg("V12-G02-NMA-DMA-DATASET", "G02 external dataset dictionary + duplicate audit + licence status", "outputs/uer_v1_2/external/G02_NMA_DMA_DATASET.json", "json", "g02_nma_dma_freeze.py")
 reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5, 12 hypotheses) Round 10", "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md", "md", "hand-written")
 (REG / "ASSET_REGISTER.csv").write_text(buf.getvalue(), encoding="utf-8")
 (REG / "EVIDENCE_LINKS.csv").write_text("evidence_id,work_package,path,claim\n" + "\n".join([
@@ -151,7 +154,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "V12-C02-FOUR-POINT-CYCLE,C02,outputs/uer_v1_2/q2/C02_FOUR_POINT_CYCLE.json,same-geometry four-point cycle", "V12-C01-STATE-TRANSITION-TABLE,C01,outputs/uer_v1_2/q2/STATE_TRANSITION_TABLE.csv,19 NDO-characterised state pairs (first version)"]) + "\n", encoding="utf-8")
 (REG / "COMPUTE_LEDGER.csv").write_text("date,job_id,kind,core_hours,new_in_v12,note\n2026-12-26,,zero_new_compute,0.0,true,all v1.2 outputs of this commit used existing evidence only\n", encoding="utf-8")
 (REG / "CORRIGENDA.csv").write_text("id,date,target,correction,reason\n", encoding="utf-8")
-(REG / "BLOCKERS.csv").write_text("id,date,blocker,affected_wps,status,workaround\nB001,2026-12-26,No new external dataset retrieved yet (G01 source search started),G01;G02;G03,OPEN,proceed with zero-compute WPs\nB002,2026-12-26,wB97X NDO missing for DME CN=2 and n=1,C05;C14,OPEN,requires new HPC compute (not authorized yet)\nB003,2026-12-26,No wet-lab experiment,G03,OPEN,mark NOT_TESTED\n", encoding="utf-8")
+(REG / "BLOCKERS.csv").write_text("id,date,blocker,affected_wps,status,workaround\nB001,2026-12-26,No new external dataset retrieved yet (G01 source search started),G01;G02;G03,OPEN,proceed with zero-compute WPs\nB002,2026-12-26,wB97X NDO missing for DME CN=2 and n=1,C05;C14,OPEN,requires new HPC compute (not authorized yet)\nB003,2026-12-26,No wet-lab experiment,G03,OPEN,mark NOT_TESTED\nB004,2026-12-26,NMA+DMA ThermoML file has no density -> pure-component molar volumes V_a/V_b missing for the frozen L0a/L0b pair models -> G02 retrospective evaluation of those models blocked,G02;G01,OPEN,source V from a separate density dataset or restrict to eps-only baseline (zero-deviation MAE 14.8971)\n", encoding="utf-8")
 
 # ---------------- docs ----------------
 (DOC / "00_MASTER_PLAN.md").write_text("\n".join([
@@ -278,6 +281,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "26. **最差家族/最差层与“模型比均值基线更差”的家族（E13）**：graph5 OOF 下最差家族按 MAE 为 sulfone（n=2；L0b ElasticNet 3.8668、Huber 4.1373、SVR 8.1722、均值基线 8.7653），最差层为 water（n=3；MAE 3.76–5.41、R² −1.36 至 −3.71）；amide 主家族 5 对（dev_mean 1.04–1.64）上均值基线 OOF MAE 0.2032 优于所有拟合模型（L0b ElasticNet 1.6777、Ridge 1.5455、Huber 1.3026、SVR 0.3432）。→ 不存在全家族最优模型；模型的“平均改善”会掩盖某些家族上的失败。",
  "27. **LOCO 稳健但 LOFO/去 formamide/去最大残差分量暴露 L0b 线性模型的脆弱性（E10）**：留一图分量（34 折）L0b ridge R² 0.5030、EN 0.5080、huber 0.4917（优于 graph5 的 0.48–0.49）；但留一主家族（7 折）时 L0b ridge R² −6.4422、EN −5.5840、huber −1.5761（塌缩），留一层时 −8.63/−3.00/−4.62；去掉含 formamide 的 4 对后 L0b ridge 0.4793→0.1768、EN 0.4890→0.1795；去掉最大残差分量（8 对）后 L0b ridge 0.1631、EN 0.0718。L0a 模型与 SVR 退化较小（LOFO L0a SVR 0.5864）。→ L0b 线性模型的高 R² 依赖少数高偏差对与最大残差分量，不满足 GATE-4 的“去掉关键单一组分不得决定性反转”。",
  "28. **F03 的 AMBIGUOUS flag 已解决——记录一致（更正上一条 flag 的解读）**：读 design08 decision_at 的命中规则后：包络 [6.269299, 10.653299] 跨过命中带 [7.365299, 9.557299]，F_low/F_high 是两个极端（未命中）见证，而中间可行 Lipschitz 函数（h(0.5)=z=7.428571，h(0.2)=7.428571，|h(0.2)−z|≤35×0.3）给出 F(0.2)=target=8.461299 的合法命中见证 → AMBIGUOUS 正确。同时 F02 独立复算：R(0.5)=1.202813060811328=L/(12√3)（差 3.9e−13，argmin m=0.5）；排序 demo 的记录 LP D_min 0.659484/D_max 7.906591 的见证满足全部约束、D 值精确重现，我们的可行网格采样落在 LP 区间内（1.499484/7.516734）。",
+ "29. **NMA+DMA 外部集：组分级重叠、许可未核查、缺摩尔体积、非盲测（G01→G02 准备）**：DOI 10.1021/je9002515 是新的（不在 design06 37 DOI 与 BR02 中），但 DMA（FXHOOIRPVKKKFG）已是 design06 的组分 → 不是全新溶剂；许可未正式核查（ACS JCED 复用条款未审）；ThermoML 无密度 → NMA/DMA 的摩尔体积 V 缺失，冻结的 L0a/L0b 模型不能应用于该外部对（BLOCKER B004）；数值已在第 6 轮查看 → 任何评估只能称回顾性而非盲测。RK(K=2) 拟合：A0 −128.19→−42.92、RMSE 均值 0.3521 vs 零偏差基线 MAE 14.8971；dev 均值 −24.52（303.15 K）→ −7.90（393.15 K）。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -511,7 +515,13 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- **R(m) 独立复核**（L=25、δ=0，q(x)=x(1−x)）：R(0.5)=max_x 25·x(1−x)|x−0.5| = **1.202813060811328** = L/(12√3)（解析 1.2028130608117202，差 3.9e−13）；在 m∈[0.05,0.95] 91 点网格上 argmin m=0.5（0.49999999999999994），与 THEORY_CHECKS 记录值完全一致。→ R(m) 在精确中点、零噪声下以 m=0.5 为极小，符合经典 Lipschitz 插值几何。",
  "- **LP 排序极值独立复核**（合成 demo 参数：ea=30、eb=5、Va=40、Vb=100、m=0.5、y=14、δ=0.8、L=35、xa=0.25、xb=0.6、target=15）：记录 LP 给出 D_min **0.659484**、D_max **7.906591**；我们独立重算 z=7.428571、r=1.714286；对可行 (h_a,h_b) 做 401×801 网格采样得到 D_min 1.499484、D_max 7.516734——**位于 LP 极值区间内部**（网格是可行集的子集，故其 min ≥ LP min、max ≤ LP max，方向一致）；直接代入记录的两个 LP 见证 h_min/h_max：D 值分别等于 0.659484 / 7.906591（与 LP 报告一致），Lipschitz 违反 ≤8.9e−16、测量带约束满足。→ demo 的 LP 极值可信、`B_STABLE_WIN`（D_min>0）与见证区间一致。",
  "- **F03 flag 解决**：读 `scripts/design08/bounds.py` 的 `decision_at`：命中=包络整体在 [t−τ, t+τ] 内；未命中=包络整体在某一侧带外；其余为 AMBIGUOUS（要求同时存在可行 hit 与 miss 见证）。该行：包络 [6.269299, 10.653299]、命中带 [7.365299, 9.557299]，**包络跨过命中带**。F_low/F_high 只是两个极端的（未命中）见证；我们构造中间可行 Lipschitz 函数：取 h(0.5)=z=7.428571，令 h(0.2)=(t−F0(0.2))/q(0.2)=7.428571，满足 |h(0.2)−z|≤L·0.3（可行），此时 F(0.2)=8.461299=target → **存在合法 hit 见证**。→ **AMBIGUOUS 是一致的**；上一轮 flag 只是因为只检查了两个极值见证。该见证为合成数学示例（data_note 明言），不是实验声明。",
- "- 仍未独立复核：非零 δ 的 R(m)、端点不确定性的保守传播、包络收缩与采集的完整逻辑；仅复核了中点几何、R(m) 与排序 LP 的 demo 实例。", ""]), encoding="utf-8")
+ "- 仍未独立复核：非零 δ 的 R(m)、端点不确定性的保守传播、包络收缩与采集的完整逻辑；仅复核了中点几何、R(m) 与排序 LP 的 demo 实例。", "",
+ "## 13. G01→G02 准备：NMA+DMA 外部数据集冻结 + Redlich–Kister 拟合 + 重复/许可审计", "",
+ "- **冻结**：`outputs/uer_v1_2/external/G02_NMA_DMA_PERMITTIVITY.csv`（130 行 = 20 个纯端点行 + 110 个混合物点，全部带 x）+ 数据字典 `G02_NMA_DMA_DATASET.json`（DOI 10.1021/je9002515、标题/作者/期刊/年、原始 XML sha256、单位、x 为 NMA 摩尔分数、方法 Parallel plate capacitor、不确定度为 ThermoML 给出的扩展不确定度）。",
+ "- **一致性**：混合物块中 x=0/1 的 20 个端点值与纯组分块同 T 值比较，**最大绝对差 0.0**；10 个温度都有两个纯端点。",
+ "- **重复/独立审计**：DOI 不在 design06 的 37 个 DOI 中，也不在 BR02 中；**NMA（OHLUUHNLEMFGTQ）不在 design06 组分中，但 DMA（FXHOOIRPVKKKFG）已是 design06 的组分** → 混合物对与 DOI 是新的，但存在**组分级重叠**（不是全新溶剂）。",
+ "- **非理想性刻画**：90 个内点、全部为负，均值 −14.8971；按 T 的均值从 303.15 K 的 **−24.5170** 单调降到 393.15 K 的 **−7.8951**。Redlich–Kister（K=2，dev = x(1−x)Σ A_k(2x−1)^k）每个 T 拟合：**A0 从 −128.1935（303.15 K）到 −42.9222（393.15 K）**，A1 −56.5510 到 −10.8230，A2 −24.0138 到 +0.6539；**RK RMSE 均值 0.3521（0.2589–0.5007）**，而零偏差基线 MAE 14.8971 → RK 把误差降低约 42 倍。",
+ "- **诚实限制**：① 许可**未正式核查**（NIST 公开提供的 ThermoML 文件；ACS JCED 原文的复用条款未审查；原始 XML 留在本地工作区，未再分发）；② 数值已在第 6 轮被查看并计算过偏差 → 只能是**回顾性**外部来源，不是盲测；③ ThermoML 文件不含密度 → NMA/DMA 的纯组分摩尔体积 V 缺失，冻结的 L0a/L0b 对级模型**无法**在该外部对上评估（已记 BLOCKER B004）；目前能做的比较只是零偏差物理基线 MAE 14.8971。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -547,7 +557,12 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                  "G01": {"candidates_recorded": 10, "files_retrieved_and_parsed": 2, "new_vs_design06": ["10.1021/je9002515"], "already_in_design06_crosscheck": ["10.1016/j.jct.2011.07.021"],
                                          "parsed_rows": 491, "new_source_interior_points": 90, "new_source_dev_mean": -14.8971, "new_source_dev_range": [-33.2302, -3.447], "new_source_all_dev_negative": True,
                                          "design06_crosscheck_matched_points": {"2-ethyl-1-hexanol+1,2-butanediol": [48, 48], "1,4-dioxane+1,2-butanediol": [54, 54]}, "design06_crosscheck_max_abs_eps_diff": 0.0,
-                                         "licence_reviewed": False, "frozen_as_analysis_dataset": False, "new_core_hours": 0.0},
+                                         "licence_reviewed": False, "frozen_as_analysis_dataset": False, "new_core_hours": 0.0,
+                                         "G02_prep": {"dataset_id": "G02-EXT-NMA-DMA", "frozen_rows": 130, "pure_endpoint_rows": 20, "mixture_rows": 110, "mixture_rows_with_x": 110, "endmember_points_vs_pure_blocks_max_abs_diff": 0.0,
+                                                      "doi_in_design06": False, "NMA_in_design06_components": False, "DMA_in_design06_components": True, "component_level_overlap": True,
+                                                      "n_interior_points": 90, "mean_dev": -14.8971, "all_dev_negative": True, "mean_dev_by_T": {"303.15": -24.517, "393.15": -7.8951},
+                                                      "rk_K2_A0_range": [-128.1935, -42.9222], "rk_K2_A1_range": [-56.551, -10.823], "rk_K2_A2_range": [-24.0138, 0.6539], "rk_K2_rmse_mean": 0.3521, "rk_K2_rmse_range": [0.2589, 0.5007], "zero_baseline_mae": 14.8971,
+                                                      "licence_status": "not_formally_cleared", "blind": False, "g02_evaluation_blocked_by_missing_molar_volumes": True}},
                                  "E04_E06": {"graph5_best_by_class": {"E04_kernel": {"model": "svr_rbf_C10", "feature_set": "L0b_pure_component_extended", "r2": 0.0968, "mae": 1.0747},
                                                                        "E05_trees": {"model": "hist_gbr", "feature_set": "L0b_pure_component_extended", "r2": 0.164, "mae": 1.29},
                                                                        "E06_small_sample": {"model": "poly2_ridge", "feature_set": "L0b_pure_component_extended", "r2": 0.4127, "mae": 1.1208}},

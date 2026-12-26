@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T16:09:38+08:00",
+  "generated_at": "2026-12-26T16:14:35+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -276,7 +276,47 @@
       "design06_crosscheck_max_abs_eps_diff": 0.0,
       "licence_reviewed": false,
       "frozen_as_analysis_dataset": false,
-      "new_core_hours": 0.0
+      "new_core_hours": 0.0,
+      "G02_prep": {
+        "dataset_id": "G02-EXT-NMA-DMA",
+        "frozen_rows": 130,
+        "pure_endpoint_rows": 20,
+        "mixture_rows": 110,
+        "mixture_rows_with_x": 110,
+        "endmember_points_vs_pure_blocks_max_abs_diff": 0.0,
+        "doi_in_design06": false,
+        "NMA_in_design06_components": false,
+        "DMA_in_design06_components": true,
+        "component_level_overlap": true,
+        "n_interior_points": 90,
+        "mean_dev": -14.8971,
+        "all_dev_negative": true,
+        "mean_dev_by_T": {
+          "303.15": -24.517,
+          "393.15": -7.8951
+        },
+        "rk_K2_A0_range": [
+          -128.1935,
+          -42.9222
+        ],
+        "rk_K2_A1_range": [
+          -56.551,
+          -10.823
+        ],
+        "rk_K2_A2_range": [
+          -24.0138,
+          0.6539
+        ],
+        "rk_K2_rmse_mean": 0.3521,
+        "rk_K2_rmse_range": [
+          0.2589,
+          0.5007
+        ],
+        "zero_baseline_mae": 14.8971,
+        "licence_status": "not_formally_cleared",
+        "blind": false,
+        "g02_evaluation_blocked_by_missing_molar_volumes": true
+      }
     },
     "E04_E06": {
       "graph5_best_by_class": {
