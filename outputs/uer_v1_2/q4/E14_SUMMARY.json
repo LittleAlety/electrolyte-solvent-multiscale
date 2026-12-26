@@ -1,0 +1,153 @@
+{
+  "schema": "uer.v1_2.e14_q4_products/1.0",
+  "generated_at": "2026-12-26T16:27:32+08:00",
+  "n_pairs": 119,
+  "n_components": 34,
+  "n_model_registry_rows": 137,
+  "n_oof_rows": 1666,
+  "n_block_ablation_rows": 57,
+  "n_model_information_rows": 70,
+  "n_grouped_rows": 60,
+  "n_cost_rows": 12,
+  "oof_main_models_graph5": {
+    "L0a_endpoints|mean_baseline": {
+      "r2": -0.0277,
+      "mae": 1.3651,
+      "rmse": 2.6884
+    },
+    "L0a_endpoints|ridge_a1": {
+      "r2": 0.3064,
+      "mae": 1.2707,
+      "rmse": 2.2087
+    },
+    "L0a_endpoints|elasticnet_a0.03": {
+      "r2": 0.3079,
+      "mae": 1.2624,
+      "rmse": 2.2063
+    },
+    "L0a_endpoints|huber": {
+      "r2": 0.3211,
+      "mae": 1.0559,
+      "rmse": 2.1851
+    },
+    "L0a_endpoints|svr_C10": {
+      "r2": 0.0919,
+      "mae": 1.1261,
+      "rmse": 2.5271
+    },
+    "L0a_endpoints|random_forest": {
+      "r2": 0.0146,
+      "mae": 1.1705,
+      "rmse": 2.6325
+    },
+    "L0a_endpoints|extra_trees": {
+      "r2": 0.0218,
+      "mae": 1.1639,
+      "rmse": 2.6229
+    },
+    "L0b_pure_component_extended|mean_baseline": {
+      "r2": -0.0277,
+      "mae": 1.3651,
+      "rmse": 2.6884
+    },
+    "L0b_pure_component_extended|ridge_a1": {
+      "r2": 0.4793,
+      "mae": 1.1707,
+      "rmse": 1.9137
+    },
+    "L0b_pure_component_extended|elasticnet_a0.03": {
+      "r2": 0.489,
+      "mae": 1.1597,
+      "rmse": 1.8957
+    },
+    "L0b_pure_component_extended|huber": {
+      "r2": 0.4577,
+      "mae": 1.0828,
+      "rmse": 1.9529
+    },
+    "L0b_pure_component_extended|svr_C10": {
+      "r2": 0.0968,
+      "mae": 1.0747,
+      "rmse": 2.5203
+    },
+    "L0b_pure_component_extended|random_forest": {
+      "r2": -0.0781,
+      "mae": 1.3378,
+      "rmse": 2.7535
+    },
+    "L0b_pure_component_extended|extra_trees": {
+      "r2": -0.018,
+      "mae": 1.1256,
+      "rmse": 2.6757
+    }
+  },
+  "rank_reversal_graph5_vs_loso": [
+    {
+      "model": "elasticnet_a0.03",
+      "best_r2_graph5": 0.489,
+      "best_r2_loso": 0.638
+    },
+    {
+      "model": "extra_trees",
+      "best_r2_graph5": 0.0222,
+      "best_r2_loso": 0.4403
+    },
+    {
+      "model": "gp_rbf_white",
+      "best_r2_graph5": 0.0122,
+      "best_r2_loso": 0.6751
+    },
+    {
+      "model": "kernel_ridge_rbf_a1",
+      "best_r2_graph5": -0.1049,
+      "best_r2_loso": 0.4268
+    },
+    {
+      "model": "mean_baseline",
+      "best_r2_graph5": -0.0277,
+      "best_r2_loso": -0.0236
+    },
+    {
+      "model": "ols",
+      "best_r2_graph5": 0.4597,
+      "best_r2_loso": 0.6092
+    },
+    {
+      "model": "pls2",
+      "best_r2_graph5": 0.3862,
+      "best_r2_loso": 0.5255
+    },
+    {
+      "model": "ridge_a1",
+      "best_r2_graph5": 0.4793,
+      "best_r2_loso": 0.6313
+    },
+    {
+      "model": "spline_additive_ridge",
+      "best_r2_graph5": 0.053,
+      "best_r2_loso": 0.5008
+    },
+    {
+      "model": "svr_rbf_C10",
+      "best_r2_graph5": 0.0968,
+      "best_r2_loso": 0.6981
+    },
+    {
+      "model": "xgboost",
+      "best_r2_graph5": 0.0905,
+      "best_r2_loso": 0.5594
+    },
+    {
+      "model": "zero_deviation_classical",
+      "best_r2_graph5": -0.3386,
+      "best_r2_loso": -0.3386
+    }
+  ],
+  "new_core_hours": 0.0,
+  "not_done": [
+    "LEARNING_CURVES (train-size curves) not computed",
+    "PHYSICAL_INFORMATION_VALUE.md narrative lives in docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md §16",
+    "no L1/L2/L3/L4 block ablation possible for the 119 pairs (blocks unavailable)",
+    "E09/E11/E12 parts not covered here"
+  ]
+}

@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 74
+    assert len(rows) >= 81
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 21 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 10 and st["wp_counts"]["NOT_STARTED"] == 47
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 21 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 11 and st["wp_counts"]["NOT_STARTED"] == 46
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -657,3 +657,36 @@ def test_e08_followup_controls_missing_indicators_complete_case():
     assert st["first_batch_results"]["E08_followup"]["missingness_pattern_is_informative"] is True
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "31. **E08 跟进：电子块与同维噪声/置换不可区分" in neg
+
+
+def test_e14_q4_products_bundle():
+    s = _j(OUT / "q4/E14_SUMMARY.json")
+    assert s["n_pairs"] == 119 and s["n_components"] == 34 and s["new_core_hours"] == 0.0
+    assert s["n_model_registry_rows"] == 137 and s["n_oof_rows"] == 1666 and s["n_block_ablation_rows"] == 57 and s["n_model_information_rows"] == 70 and s["n_grouped_rows"] == 60 and s["n_cost_rows"] == 12
+    o = s["oof_main_models_graph5"]
+    assert o["L0a_endpoints|ridge_a1"] == {"r2": 0.3064, "mae": 1.2707, "rmse": 2.2087}
+    assert o["L0a_endpoints|huber"] == {"r2": 0.3211, "mae": 1.0559, "rmse": 2.1851}
+    assert o["L0a_endpoints|svr_C10"]["r2"] == 0.0919 and o["L0a_endpoints|random_forest"]["r2"] == 0.0146 and o["L0a_endpoints|extra_trees"]["r2"] == 0.0218
+    assert o["L0b_pure_component_extended|ridge_a1"]["r2"] == 0.4793 and o["L0b_pure_component_extended|elasticnet_a0.03"] == {"r2": 0.489, "mae": 1.1597, "rmse": 1.8957}
+    assert o["L0b_pure_component_extended|huber"]["r2"] == 0.4577 and o["L0b_pure_component_extended|svr_C10"]["r2"] == 0.0968 and o["L0b_pure_component_extended|random_forest"]["r2"] == -0.0781 and o["L0b_pure_component_extended|extra_trees"]["r2"] == -0.018
+    oof = _csv(OUT / "q4/E14_OOF_PREDICTIONS.csv")
+    assert len(oof) == 1666 and set(r["model"] for r in oof) == {"mean_baseline", "ridge_a1", "elasticnet_a0.03", "huber", "svr_C10", "random_forest", "extra_trees"}
+    assert set(r["feature_set"] for r in oof) == {"L0a_endpoints", "L0b_pure_component_extended"} and len(set(r["pair_key"] for r in oof)) == 119
+    reg = _csv(OUT / "q4/E14_MODEL_REGISTRY.csv")
+    assert len(reg) == 137 and sum(1 for r in reg if r["oof_predictions_in_E14"] == "True") == 14
+    assert "r2_ci95_low" in reg[0] and "delta_mae_ci95_includes_zero" in reg[0]
+    mi = _csv(OUT / "q4/E14_MODEL_INFORMATION_INTERACTION.csv")
+    assert len(mi) == 70 and all(r["rank_r2_within_split_feature_set"].isdigit() for r in mi)
+    rr = {r["model"]: r for r in s["rank_reversal_graph5_vs_loso"]}
+    assert rr["svr_rbf_C10"] == {"model": "svr_rbf_C10", "best_r2_graph5": 0.0968, "best_r2_loso": 0.6981} and rr["gp_rbf_white"]["best_r2_loso"] == 0.6751 and rr["elasticnet_a0.03"]["best_r2_loso"] == 0.638
+    assert len(_csv(OUT / "q4/E14_BLOCK_ABLATION.csv")) == 57 and len(_csv(OUT / "q4/E14_GROUPED_GENERALIZATION.csv")) == 60
+    fr = _csv(OUT / "q4/E14_COST_ACCURACY_FRONTIER.csv")
+    assert len(fr) == 12
+    actual = [r for r in fr if r["cost_status"] == "actual"]
+    assert len(actual) == 7 and all(float(r["new_core_hours"]) == 0.0 for r in actual)
+    plan = [r for r in fr if r["cost_status"] == "planning_ceiling_not_quote_not_authorized"]
+    assert sorted(float(r["new_core_hours"]) for r in plan) == [31.5, 63.0, 126.0] and all(r["r2"] == "" for r in plan)
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-E14"]["status"] == "PARTIAL" and "E14_MODEL_REGISTRY.csv" in wp["V12-E14"]["note"]
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "32. **成本—精度前沿目前只有零成本点" in neg

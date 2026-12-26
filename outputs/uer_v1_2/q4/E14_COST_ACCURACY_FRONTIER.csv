@@ -1,0 +1,13 @@
+option,new_core_hours,cost_status,r2,mae,rmse,note
+"mean_baseline (L0a, graph5)",0.0,actual,-0.0277,1.3651,2.6884,zero-information baseline
+ridge_a1 L0a (graph5),0.0,actual,0.3064,1.2707,2.2087,classical linear
+huber L0a (graph5),0.0,actual,0.3211,1.0559,2.1851,best L0a MAE
+elasticnet_a0.03 L0b (graph5),0.0,actual,0.489,1.1597,1.8957,best graph5 R2 (fixed a-priori hp)
+huber L0b nested (graph5 outer),0.0,actual,0.4775,1.0651,1.9169,best nested-CV R2
+SVR C=10 L0a (LOSO),0.0,actual,0.6981,0.8248,,best LOSO R2; split-type dependent
+"structure-only Morgan ridge_a10 (LOSO, full 119)",0.0,actual,0.5359,1.163,,E07 structure-only; no gain over L0b
++21 L1 pairs to reach 30 L1 pairs (scenario 1.5 core-h/pair),31.5,planning_ceiling_not_quote_not_authorized,,,,accuracy unknown; D03 budget scenario only
++21 L1 pairs (scenario 3 core-h/pair),63.0,planning_ceiling_not_quote_not_authorized,,,,accuracy unknown; D03 budget scenario only
++21 L1 pairs (scenario 6 core-h/pair),126.0,planning_ceiling_not_quote_not_authorized,,,,accuracy unknown; D03 budget scenario only
+L2/L3 additional pairs,,not_costed,,,,"no cost estimate; coverage L2 4/124, L3 unknown"
+fill GFN2/ORCA electronic coverage on 119 pairs,,not_costed_not_authorized,,,,needed for a clean electronic-block test; no cost estimate in v1.2

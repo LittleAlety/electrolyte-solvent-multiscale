@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T16:26:14+08:00",
+  "generated_at": "2026-12-26T16:27:54+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -10,8 +10,8 @@
     "total": 80,
     "DONE": 21,
     "IN_PROGRESS": 2,
-    "NOT_STARTED": 47,
-    "PARTIAL": 10
+    "NOT_STARTED": 46,
+    "PARTIAL": 11
   },
   "done_wps": [
     "V12-A01",
@@ -705,6 +705,49 @@
         ]
       },
       "verdict": "classical, hbond-pair and stratum blocks show real gain above permutation; GFN2/ORCA blocks are indistinguishable from dimension-matched noise/permutation; missingness pattern alone (16 flags) is as informative as stratum (R2 0.4412) -> coverage confounding; complete-case electronic subsets tiny (9 or 27 pairs) with weak inconsistent signals -> no confirmable electronic gain; E08 remains PARTIAL (nested increment/provenance flags not done)"
+    },
+    "E14_q4_products": {
+      "n_model_registry_rows": 137,
+      "n_oof_rows": 1666,
+      "n_block_ablation_rows": 57,
+      "n_model_information_rows": 70,
+      "n_grouped_rows": 60,
+      "n_cost_rows": 12,
+      "oof_recomputed_reproduces_E02_E04": true,
+      "actual_cost_points_new_core_hours": 0.0,
+      "rank_reversal": {
+        "svr_rbf_C10": {
+          "graph5": 0.0968,
+          "loso": 0.6981
+        },
+        "gp_rbf_white": {
+          "graph5": 0.0122,
+          "loso": 0.6751
+        },
+        "xgboost": {
+          "graph5": 0.0905,
+          "loso": 0.5594
+        },
+        "elasticnet_a0.03": {
+          "graph5": 0.489,
+          "loso": 0.638
+        },
+        "ridge_a1": {
+          "graph5": 0.4793,
+          "loso": 0.6313
+        },
+        "ols": {
+          "graph5": 0.4597,
+          "loso": 0.6092
+        }
+      },
+      "not_done": [
+        "LEARNING_CURVES",
+        "E09/E11/E12 parts",
+        "L1/L2/L3/L4 block ablation",
+        "cost estimates for L2/L3 and electronic coverage fill"
+      ],
+      "verdict": "Q4 product bundle assembled from existing zero-compute outputs; all actual accuracy points cost 0 new core-h; no cost-accuracy frontier beyond zero-cost L0 models exists (L1+ accuracy unknown)"
     }
   },
   "overall_scientific_status": {
