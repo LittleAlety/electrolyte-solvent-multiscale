@@ -1438,3 +1438,34 @@ def test_final_report_external_evaluation_annex():
     assert fr2.count("## 附录 V（外部数据评估，Round 37–48）") == 1
     assert fr2.count("8. **外部评估（G04–G11，回顾性）**") == 1
     assert fr2.count("7. 外部 NMA+DMA 数据已冻结并刻画") == 1
+
+
+def test_g12_low_deviation_regime_and_g11_recalibration():
+    d = _j(OUT / "external/G12_LOW_DEVIATION_REGIME.json")
+    assert d["schema"] == "uer.v1_2.g12_low_deviation_regime/1.0" and d["new_core_hours"] == 0.0
+    assert abs(d["zero_deviation_baseline_mae"] - 0.3295) < 5e-4
+    assert abs(d["design06_share_true_below_0.37"] - 0.2353) < 5e-4
+    reg = d["part_a_low_deviation_regime_out_of_fold"]
+    # low-deviation out-of-fold over-prediction holds for every model; high-deviation under-prediction too
+    for k, v in reg.items():
+        assert 0.25 < v["low_true_lt_0.5"]["bias"] < 0.6, k
+        assert v["high_ge_1.5"]["bias"] < -1.0, k
+        assert v["low_true_lt_0.5"]["n"] == 44 and v["high_ge_1.5"]["n"] == 32
+        assert v["oof_pred_min"] < 0.1, k                      # no hard range floor: OOF predictions go to ~0 or below
+    rb = d["part_b_recalibration_on_g11"]
+    assert rb["L0b|elasticnet_a0.03"]["isotonic"] == 0.3422 and rb["L0b|elasticnet_a0.03"]["raw"] == 0.5484
+    assert rb["L0b|ridge_a1"]["isotonic"] == 0.3641 and rb["L0a|svr_C10"]["isotonic"] == 0.9229
+    assert d["models_beating_zero_after_recalibration"] == {}
+    # isotonic helps the L0b models but none gets below the zero-deviation baseline
+    for k in ("L0b|elasticnet_a0.03", "L0b|ridge_a1", "L0b|huber", "L0b|svr_C10"):
+        assert min(rb[k].values()) >= d["zero_deviation_baseline_mae"]
+        assert rb[k]["isotonic"] < rb[k]["raw"]
+    rows = _csv(OUT / "external/G12_G11_RECALIBRATED.csv")
+    assert len(rows) == 24 and {r["recalibration"] for r in rows} == {"raw", "linear", "isotonic"}
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    u12 = st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["G12_low_deviation_regime"]
+    assert u12["models_beating_zero_after_recalibration"] == {} and u12["new_core_hours"] == 0.0
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "57. **G11 的失败是低偏差区间高估的再现" in neg
+    fb = (ROOT / "docs/uer_v1_2/10_FIRST_BATCH_FINDINGS.md").read_text(encoding="utf-8")
+    assert "## 35. G12：G11 的失败是“低偏差区间的高估”" in fb

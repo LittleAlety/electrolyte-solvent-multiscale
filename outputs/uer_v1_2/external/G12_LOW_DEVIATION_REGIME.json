@@ -1,0 +1,250 @@
+{
+  "schema": "uer.v1_2.g12_low_deviation_regime/1.0",
+  "generated_at": "2026-12-26T21:26:03+08:00",
+  "part_a_low_deviation_regime_out_of_fold": {
+    "L0a|ridge_a1": {
+      "oof_pred_min": -0.839,
+      "oof_pred_median": 0.898,
+      "oof_pred_max": 8.766,
+      "true_min": 0.0068,
+      "low_true_lt_0.5": {
+        "n": 44,
+        "true_mean": 0.2641,
+        "pred_mean": 0.6676,
+        "bias": 0.4035
+      },
+      "mid_0.5_1.5": {
+        "n": 43,
+        "true_mean": 0.9892,
+        "pred_mean": 1.2037,
+        "bias": 0.2145
+      },
+      "high_ge_1.5": {
+        "n": 32,
+        "true_mean": 4.0459,
+        "pred_mean": 2.5188,
+        "bias": -1.5272
+      }
+    },
+    "L0b|ridge_a1": {
+      "oof_pred_min": -1.83,
+      "oof_pred_median": 0.777,
+      "oof_pred_max": 9.387,
+      "true_min": 0.0068,
+      "low_true_lt_0.5": {
+        "n": 44,
+        "true_mean": 0.2641,
+        "pred_mean": 0.6124,
+        "bias": 0.3483
+      },
+      "mid_0.5_1.5": {
+        "n": 43,
+        "true_mean": 0.9892,
+        "pred_mean": 1.138,
+        "bias": 0.1488
+      },
+      "high_ge_1.5": {
+        "n": 32,
+        "true_mean": 4.0459,
+        "pred_mean": 2.6733,
+        "bias": -1.3727
+      }
+    },
+    "L0a|elasticnet_a0.03": {
+      "oof_pred_min": -0.739,
+      "oof_pred_median": 0.988,
+      "oof_pred_max": 8.245,
+      "true_min": 0.0068,
+      "low_true_lt_0.5": {
+        "n": 44,
+        "true_mean": 0.2641,
+        "pred_mean": 0.6816,
+        "bias": 0.4175
+      },
+      "mid_0.5_1.5": {
+        "n": 43,
+        "true_mean": 0.9892,
+        "pred_mean": 1.2137,
+        "bias": 0.2245
+      },
+      "high_ge_1.5": {
+        "n": 32,
+        "true_mean": 4.0459,
+        "pred_mean": 2.475,
+        "bias": -1.571
+      }
+    },
+    "L0b|elasticnet_a0.03": {
+      "oof_pred_min": -0.85,
+      "oof_pred_median": 0.925,
+      "oof_pred_max": 9.507,
+      "true_min": 0.0068,
+      "low_true_lt_0.5": {
+        "n": 44,
+        "true_mean": 0.2641,
+        "pred_mean": 0.6664,
+        "bias": 0.4023
+      },
+      "mid_0.5_1.5": {
+        "n": 43,
+        "true_mean": 0.9892,
+        "pred_mean": 1.1415,
+        "bias": 0.1523
+      },
+      "high_ge_1.5": {
+        "n": 32,
+        "true_mean": 4.0459,
+        "pred_mean": 2.6774,
+        "bias": -1.3685
+      }
+    },
+    "L0a|huber": {
+      "oof_pred_min": -0.235,
+      "oof_pred_median": 0.946,
+      "oof_pred_max": 6.975,
+      "true_min": 0.0068,
+      "low_true_lt_0.5": {
+        "n": 44,
+        "true_mean": 0.2641,
+        "pred_mean": 0.7441,
+        "bias": 0.48
+      },
+      "mid_0.5_1.5": {
+        "n": 43,
+        "true_mean": 0.9892,
+        "pred_mean": 1.1376,
+        "bias": 0.1484
+      },
+      "high_ge_1.5": {
+        "n": 32,
+        "true_mean": 4.0459,
+        "pred_mean": 2.0838,
+        "bias": -1.9622
+      }
+    },
+    "L0b|huber": {
+      "oof_pred_min": -1.749,
+      "oof_pred_median": 0.762,
+      "oof_pred_max": 8.278,
+      "true_min": 0.0068,
+      "low_true_lt_0.5": {
+        "n": 44,
+        "true_mean": 0.2641,
+        "pred_mean": 0.6014,
+        "bias": 0.3373
+      },
+      "mid_0.5_1.5": {
+        "n": 43,
+        "true_mean": 0.9892,
+        "pred_mean": 1.1018,
+        "bias": 0.1126
+      },
+      "high_ge_1.5": {
+        "n": 32,
+        "true_mean": 4.0459,
+        "pred_mean": 2.4746,
+        "bias": -1.5714
+      }
+    },
+    "L0a|svr_C10": {
+      "oof_pred_min": 0.04,
+      "oof_pred_median": 0.842,
+      "oof_pred_max": 4.741,
+      "true_min": 0.0068,
+      "low_true_lt_0.5": {
+        "n": 44,
+        "true_mean": 0.2641,
+        "pred_mean": 0.6143,
+        "bias": 0.3502
+      },
+      "mid_0.5_1.5": {
+        "n": 43,
+        "true_mean": 0.9892,
+        "pred_mean": 1.0886,
+        "bias": 0.0994
+      },
+      "high_ge_1.5": {
+        "n": 32,
+        "true_mean": 4.0459,
+        "pred_mean": 1.8208,
+        "bias": -2.2252
+      }
+    },
+    "L0b|svr_C10": {
+      "oof_pred_min": -0.095,
+      "oof_pred_median": 0.861,
+      "oof_pred_max": 6.991,
+      "true_min": 0.0068,
+      "low_true_lt_0.5": {
+        "n": 44,
+        "true_mean": 0.2641,
+        "pred_mean": 0.7494,
+        "bias": 0.4853
+      },
+      "mid_0.5_1.5": {
+        "n": 43,
+        "true_mean": 0.9892,
+        "pred_mean": 1.119,
+        "bias": 0.1298
+      },
+      "high_ge_1.5": {
+        "n": 32,
+        "true_mean": 4.0459,
+        "pred_mean": 2.1407,
+        "bias": -1.9053
+      }
+    }
+  },
+  "design06_share_true_below_0.37": 0.2353,
+  "part_b_recalibration_on_g11": {
+    "L0a|ridge_a1": {
+      "raw": 0.4947,
+      "linear": 0.656,
+      "isotonic": 0.5364
+    },
+    "L0a|elasticnet_a0.03": {
+      "raw": 0.4196,
+      "linear": 0.5553,
+      "isotonic": 0.4712
+    },
+    "L0a|huber": {
+      "raw": 0.4776,
+      "linear": 0.5446,
+      "isotonic": 0.5124
+    },
+    "L0a|svr_C10": {
+      "raw": 0.9381,
+      "linear": 1.4072,
+      "isotonic": 0.9229
+    },
+    "L0b|ridge_a1": {
+      "raw": 0.4877,
+      "linear": 0.459,
+      "isotonic": 0.3641
+    },
+    "L0b|elasticnet_a0.03": {
+      "raw": 0.5484,
+      "linear": 0.4146,
+      "isotonic": 0.3422
+    },
+    "L0b|huber": {
+      "raw": 0.618,
+      "linear": 0.8864,
+      "isotonic": 0.4656
+    },
+    "L0b|svr_C10": {
+      "raw": 1.375,
+      "linear": 1.6511,
+      "isotonic": 1.1118
+    }
+  },
+  "zero_deviation_baseline_mae": 0.3295,
+  "models_beating_zero_after_recalibration": {},
+  "new_core_hours": 0.0,
+  "verdict": "the G11 failure is NOT a hard prediction-range floor (the out-of-fold predictions of the same models reach near zero or negative) but the SAME low-deviation over-prediction seen out-of-fold on design06: for the 44 pairs with true mean|dev| < 0.5 the models predict 0.60-0.74 on average (bias +0.34 to +0.48) and for the 32 with true >= 1.5 they under-predict (bias -1.37 to -2.23); 23.5% of design06 targets are below 0.37. Applying the design06-fitted recalibrators to G11 still does not beat the zero-deviation baseline (0.3295) for any model/recalibration combination, but isotonic recalibration brings the best L0b models close: ElasticNet 0.5484 -> 0.3422 (4% above zero), ridge 0.4877 -> 0.3641, huber 0.6180 -> 0.4656, SVR 1.3750 -> 1.1118; for L0a isotonic is neutral-to-worse; linear improves two L0b models (elasticnet -> 0.4146, ridge -> 0.4590) but worsens every L0a model",
+  "limitations": [
+    "G07 out-of-fold predictions come from 5-fold grouped CV with ~90-100 training pairs per fold, so the bin means are noisy.",
+    "The G11 external predictions come from models trained on the full design06 panel, while the recalibrators are fitted on out-of-fold predictions -> a slight mismatch in the prediction distribution.",
+    "n=10 external conditions; differences of a few hundredths are not meaningful."
+  ]
+}

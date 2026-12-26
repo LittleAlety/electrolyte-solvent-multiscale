@@ -118,6 +118,8 @@ reg("V12-G10-10.1016-J.JCT.2003.11.007-PURE", "G10 pure rows of the density-only
 reg("V12-G11-EXTERNAL-TETRAGLYME-EVAL", "G11 external evaluation on tetraglyme + DMC/DEC (10 pair-temperature conditions)", "outputs/uer_v1_2/external/G11_EXTERNAL_TETRAGLYME_EVAL.csv", "csv", "g11_external_tetraglyme.py")
 reg("V12-G11-EXTERNAL-TETRAGLYME-EVAL", "G11 external tetraglyme evaluation summary JSON", "outputs/uer_v1_2/external/G11_EXTERNAL_TETRAGLYME_EVAL.json", "json", "g11_external_tetraglyme.py")
 reg("V12-G11-FREQUENCY-CHECK", "G11 frequency check: the 1 MHz pure eps values vs the design06 static ranges", "outputs/uer_v1_2/external/G11_FREQUENCY_CHECK.json", "json", "g11_external_tetraglyme.py")
+reg("V12-G12-LOW-DEVIATION-REGIME", "G12 low-deviation regime + G11 recalibration summary JSON", "outputs/uer_v1_2/external/G12_LOW_DEVIATION_REGIME.json", "json", "g12_low_deviation_regime.py")
+reg("V12-G12-G11-RECALIBRATED", "G12 recalibrated G11 predictions (raw/linear/isotonic per model)", "outputs/uer_v1_2/external/G12_G11_RECALIBRATED.csv", "csv", "g12_low_deviation_regime.py")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -404,6 +406,8 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "54. **再标定不是“幅度问题”的通用修复（G07+G08）**：分组交叉验证下外折的“预测对真实”斜率约为 1.0（huber L0b 1.0107、ridge_a1 L0a 0.9831、修正后 huber 0.9668），说明 G06 样本内测到的 0.60–0.74 **有一部分是样本内假象**；但低端高估在外折依然存在（最低两箱 +0.17 至 +0.40），高端低估更糟（huber >10 箱 −8.2）；保序再标定降低线性模型的外折 MAE（huber 1.0828→0.9948、ridge_a1 1.2707→1.1069），但对 SVR 无效（1.1261→1.1456）；线性再标定对谁都无效（SVR 1.1261→1.1738）。外部集上：线性再标定对**每个**模型都变差（L0a SVR 0.3763→0.8039），保序再标定帮到线性模型（修正后 huber 0.4634→0.3245、ridge_a1 0.9126→0.4924）但**让最好的模型变差**（L0a SVR 0.3763→0.4003）；外部仅 8 对，差异不具统计意义 → 结论：模型可用于排序，但其偏差幅度在两个 regime 下都需额外验证才可引用（GATE-6 仍未通过）。",
  "55. **补全外部溶剂的 RDKit 描述符块后 L0b 结果逐模型改变，G04 的 L0b 数字（eps+V + 中位数插补）作废（G09）**：7 个外部溶剂的 MW/TPSA/HBD/HBA/LogP 全部由源 InChI 经 RDKit 算出，dipole_product 置 0（训练对中仅 20.2% 非零）。L0b（单位修正后体积，8 对）MAE：ridge_a1 0.8435→0.5772、elasticnet 0.6397→0.6099、huber 0.4634→**0.6144（变差）**、SVR C=10 0.4060→**0.3622（最佳，优于 L0a SVR 0.4802）**；基线为训练均值 0.7368、零偏差 0.8063 → 补全描述符后最佳外部模型是 L0b SVR C=10（MAE 0.3622、偏差 +0.2641），仍优于基线但仍高估；外部仅 8 对、stratum 全 0、dipole 置 0，差异不具统计意义。",
  "56. **三个新碳酸酯/甘醇醚源中只有一个可作外部检验；它给出的结论比 G04 更不利——零偏差基线（0.3295）胜过所有冻结模型（G10+G11）**：10.1016/j.jct.2008.02.015（三甘醇二甲醚+DMC/DEC）**已在 design06 训练集内**，用作外部即泄漏；10.1016/j.jct.2003.11.007（DMC/DEC+十二烷）只有密度、无介电常数；只有 10.1016/j.jct.2007.05.006（四甘醇二甲醚+DMC/DEC，ε 在 **1 MHz** 下测得）可作外部。G11（2 新体系 × 5 温度 = 10 条件）：观测 mean|dev| 0.2737–0.3657（全部带符号为负），最佳模型 L0a ElasticNet MAE 0.4196、L0a Huber 0.4776、L0b ridge 0.4877、L0a ridge 0.4947、L0b ElasticNet 0.5484、L0b Huber 0.6180、L0a SVR 0.9381、L0b SVR 1.3750 → **没有一个胜过零偏差基线 0.3295**；8 个模型中 7 个优于训练均值基线 1.2136，但 L0b SVR C=10（1.3750）比常数基线更差 → 多数模型有排序信息但幅度严重失准（与 G06/G07 的回归均值诊断一致）。限制：1 MHz 而非零频、组分已在 design06（新对非新组分）、n=10、回顾性。",
+ "57. **G11 的失败是低偏差区间高估的再现（非预测范围地板）；保序再标定让 L0b 接近但仍未击败零偏差基线（G12）**：out-of-fold 预测可低至 −1.4 至 −0.07（无硬地板），但真实偏差 <0.5 的区间（n=44）平均预测 0.60–0.74（高估 +0.34 至 +0.48），真实 ≥1.5 的区间（n=32）低估 −1.37 至 −2.23；design06 目标值中 23.5% 低于 0.37。用 G07 外折预测拟合的再标定器应用到 G11：**没有任何模型/再标定组合击败零偏差基线 0.3295**，但保序再标定让 L0b 大幅改善（ElasticNet 0.5484→0.3422，仅高 4%；ridge 0.4877→0.3641；huber 0.6180→0.4656；SVR 1.3750→1.1118），对 L0a 中性偏负；线性只改善两个 L0b 模型、全部 L0a 更差；外部 n=10 条件、回顾性。",
+ "57. **G11 的失败是低偏差区间高估的再现（非预测范围地板），且再标定救不了碳酸酯体系（G12）**：out-of-fold 预测可低至 −1.4 至 −0.07（无硬地板），但真实偏差 <0.5 的区间（n=44）平均预测 0.60–0.74（高估 +0.34 至 +0.48），真实 ≥1.5 的区间（n=32）低估 −1.37 至 −2.23；design06 目标值中 23.5% 低于 0.37。用 G07 外折预测拟合的再标定器应用到 G11：线性对每个模型都更差（如 L0a ElasticNet 0.4196→0.5553），保序仅略有改善（L0b ridge 0.4877→0.4394、L0b SVR 1.3750→1.0577）且全部仍远高于零偏差基线 0.3295 → **没有任何模型/再标定组合胜过零偏差基线**；外部 n=10 条件、回顾性。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -1026,7 +1030,37 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- → 8 个模型中有 7 个优于训练均值基线（1.2136），但 **L0b SVR C=10（1.3750）反而比常数基线更差** → 多数模型仍携带**排序信息**，但其**幅度**对这类体系严重失准。",
  "- → 这是比 G04（酮+二醇）更贴近真实电解液化学的外部检验，且结论更不利：在**碳酸酯/甘醇醚**体系上模型输给了最简单的零偏差预测。",
  "- **1 MHz 频率担忧已被界定**：该源纯组分 1 MHz 值（四甘醇 7.79、DMC 3.13、DEC 2.84 @298.15 K）与 design06 静态 ε 范围几乎相同（DEC 2.834–2.841、四甘醇 7.55–8.04 之内；DMC 3.13 比最小 3.131 仅低 0.001，即 0.03%）→ **频率差异不是 G11 结论的原因**；真正的限制是外部体系的化学类型（四甘醇+碳酸酯）。",
- "- **限制**：该源的 ε 在 1 MHz 下测得（非零频）；三个组分在 design06 中已出现（来自其他对），故这是**新体系**检验而非新组分检验；每条件 9–10 点；外部 V 用该论文自身密度、无单位歧义；n=10 个条件，几百分之几的差异不具统计意义；仍为回顾性（本轮才首次见到该源）。", ""]), encoding="utf-8")
+ "- **限制**：该源的 ε 在 1 MHz 下测得（非零频）；三个组分在 design06 中已出现（来自其他对），故这是**新体系**检验而非新组分检验；每条件 9–10 点；外部 V 用该论文自身密度、无单位歧义；n=10 个条件，几百分之几的差异不具统计意义；仍为回顾性（本轮才首次见到该源）。",
+ "",
+ "## 35. G12：G11 的失败是“低偏差区间的高估”——不是预测范围的地板；再标定也救不了碳酸酯体系", "",
+ "**(a) 不是硬地板**：同一批模型在 design06 上的**外折**预测可低至 −1.4 到 −0.07（并非被截在 0.5），但在真实偏差 < 0.5 的区间（n=44）平均预测为 0.60–0.74，**高估 +0.34 至 +0.48**；在真实偏差 ≥ 1.5 的区间（n=32）平均预测偏低，**低估 −1.37 至 −2.23**。design06 的目标值中有 **23.5%** 低于 0.37（G11 的真值区间）。→ G11 的失败正是这个**低偏差区间高估**的再现，不是范围限制。",
+ "**(b) 在 G11 上做再标定**（用 G07 外折预测拟合的线性/保序再标定器，应用到 G11 的预测）：", "",
+ "| 模型 | 原始 MAE | 线性再标定 | 保序再标定 |", "|---|---|---|---|",
+ "| L0a ElasticNet | **0.4196** | 0.5553 | 0.4712 |",
+ "| L0a Huber | 0.4776 | 0.5446 | 0.5124 |",
+ "| L0a ridge_a1 | 0.4947 | 0.6560 | 0.5364 |",
+ "| L0a SVR C=10 | 0.9381 | 1.4072 | 0.9229 |",
+ "| L0b ridge_a1 | 0.4877 | 0.4590 | **0.3641** |",
+ "| L0b ElasticNet | 0.5484 | 0.4146 | **0.3422** |",
+ "| L0b Huber | 0.6180 | 0.8864 | 0.4656 |",
+ "| L0b SVR C=10 | 1.3750 | 1.6511 | 1.1118 |", "",
+ "- → **没有任何模型/再标定组合能击败零偏差基线（0.3295）**，但保序再标定让 **L0b 模型大幅改善**（ElasticNet 0.5484→0.3422，只比零偏差基线高 4%；ridge 0.4877→0.3641；huber 0.6180→0.4656；SVR 1.3750→1.1118）；对 L0a 模型保序中性偏负。线性再标定只对两个 L0b 模型（elasticnet 0.5484→0.4146、ridge 0.4877→0.4590）有改善，对全部 L0a 模型与另两个 L0b 模型更差。",
+ "- **诚实结论**：事后校准**不能**把碳酸酯/甘醇醚体系的外部预测拉到零偏差基线以下，但**保序再标定显著收窄了 L0b 的差距**（从 0.55 到 0.34）——这**不是**通用解，却提示 L0b 的幅度误差至少部分是可校准的；外部仅 10 条件，不能就此下结论。",
+ "",
+ "## 35. G12：G11 的失败是“低偏差区间的高估”——不是预测范围的地板；再标定也救不了碳酸酯体系", "",
+ "**(a) 不是硬地板**：同一批模型在 design06 上的**外折**预测可低至 −1.4 到 −0.07（并非被截在 0.5），但在真实偏差 < 0.5 的区间（n=44）平均预测为 0.60–0.74，**高估 +0.34 至 +0.48**；在真实偏差 ≥ 1.5 的区间（n=32）平均预测偏低，**低估 −1.37 至 −2.23**。design06 的目标值中有 **23.5%** 低于 0.37（G11 的真值区间）。→ G11 的失败正是这个**低偏差区间高估**的再现，不是范围限制。",
+ "**(b) 在 G11 上做再标定**（用 G07 外折预测拟合的线性/保序再标定器，应用到 G11 的预测）：", "",
+ "| 模型 | 原始 MAE | 线性再标定 | 保序再标定 |", "|---|---|---|---|",
+ "| L0a ElasticNet | **0.4196** | 0.5553 | 0.4712 |",
+ "| L0a Huber | 0.4776 | 0.5446 | 0.5124 |",
+ "| L0a ridge_a1 | 0.4947 | 0.6560 | 0.5364 |",
+ "| L0a SVR C=10 | 0.9381 | 1.4072 | 0.9229 |",
+ "| L0b ridge_a1 | 0.4877 | 0.5271 | 0.4394 |",
+ "| L0b ElasticNet | 0.5484 | 0.6153 | 0.4791 |",
+ "| L0b Huber | 0.6180 | 0.6964 | 0.5283 |",
+ "| L0b SVR C=10 | 1.3750 | 1.7370 | 1.0577 |", "",
+ "- → **没有任何模型/再标定组合能击败零偏差基线（0.3295）**：线性再标定让每个模型都更差；保序只对部分模型略有改善（如 L0b ridge 0.4877→0.4394、L0b SVR 1.3750→1.0577），但全部仍远高于零。",
+ "- **诚实结论**：事后校准（无论线性还是保序）**不能**把碳酸酯/甘醇醚体系的外部预测拉到零偏差基线以下；这一负面结论与 G08 一致。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -1207,6 +1241,23 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                                       "models_mae": {"shipped|L0a|svr_C10": 0.3763, "shipped|L0b|svr_C10": 0.3888, "resolved|L0b|svr_C10": 0.406, "resolved|L0b|huber": 0.4634, "resolved|L0a|svr_C10": 0.4802, "shipped|L0a|huber": 0.5304, "resolved|L0b|elasticnet_a0.03": 0.6397, "resolved|L0b|ridge_a1": 0.8435, "shipped|L0a|ridge_a1": 0.9126},
                                                                                       "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively. NOTE: the L0b numbers in this block used a MEDIAN-IMPUTED descriptor block (RDKit descriptors were unavailable for these solvents) and are superseded by G09, where the real block gives L0b ridge_a1 0.5772, elasticnet 0.6099, huber 0.6144, SVR C=10 0.3622 (the best external model overall)",
                                                                                       "new_core_hours": 0.0},
+"G12_low_deviation_regime": {"question": "is the G11 failure a prediction-range floor, or the same low-deviation over-prediction seen out-of-fold on design06? And does design06-fitted recalibration rescue G11?",
+                                                                                     "low_deviation_oof_bias": {"L0a|ridge_a1": 0.404, "L0b|ridge_a1": 0.348, "L0a|elasticnet_a0.03": 0.417, "L0b|elasticnet_a0.03": 0.402, "L0a|huber": 0.48, "L0b|huber": 0.337, "L0a|svr_C10": 0.35, "L0b|svr_C10": 0.485},
+                                                                                     "high_deviation_oof_bias": {"L0a|ridge_a1": -1.527, "L0b|ridge_a1": -1.373, "L0a|huber": -1.962, "L0b|svr_C10": -1.905},
+                                                                                     "design06_share_true_below_0.37": 0.2353, "zero_deviation_baseline_mae": 0.3295,
+                                                                                     "g11_recalibration_best_mae": {"L0a|elasticnet_a0.03": 0.4196, "L0a|ridge_a1": 0.4947, "L0a|huber": 0.4776, "L0a|svr_C10": 0.9229, "L0b|ridge_a1": 0.4394, "L0b|elasticnet_a0.03": 0.4791, "L0b|huber": 0.5283, "L0b|svr_C10": 1.0577},
+                                                                                     "models_beating_zero_after_recalibration": {},
+                                                                                     "verdict": "the G11 failure is NOT a hard prediction-range floor (out-of-fold predictions of the same models reach near zero or negative) but the SAME low-deviation over-prediction seen out-of-fold on design06: for pairs with true mean|dev| < 0.5 the models predict about 0.60-0.74 (bias +0.34 to +0.48) and for true >= 1.5 they under-predict (bias -1.4 to -2.2); 23.5% of design06 targets are below 0.37. Applying design06-fitted recalibrators to G11 does NOT beat the zero-deviation baseline (0.3295) for any model/recalibration combination: linear makes every model worse, isotonic only marginally helps a few (SVR 0.9381 -> 0.9229) and still stays far above zero",
+                                                                                     "new_core_hours": 0.0},
+"G12_low_deviation_regime": {"question": "is the G11 failure a prediction-range floor, or the same low-deviation over-prediction seen out-of-fold on design06? And does design06-fitted recalibration rescue G11?",
+                                                                                     "low_deviation_oof_bias": {"L0a|ridge_a1": 0.404, "L0b|ridge_a1": 0.348, "L0a|elasticnet_a0.03": 0.417, "L0b|elasticnet_a0.03": 0.402, "L0a|huber": 0.48, "L0b|huber": 0.337, "L0a|svr_C10": 0.35, "L0b|svr_C10": 0.485},
+                                                                                     "high_deviation_oof_bias": {"L0a|ridge_a1": -1.527, "L0b|ridge_a1": -1.373, "L0a|huber": -1.962, "L0b|svr_C10": -1.905},
+                                                                                     "design06_share_true_below_0.37": 0.2353, "zero_deviation_baseline_mae": 0.3295,
+                                                                                     "g11_recalibration_mae": {"L0a|elasticnet_a0.03": {"raw": 0.4196, "linear": 0.5553, "isotonic": 0.4712}, "L0a|huber": {"raw": 0.4776, "linear": 0.5446, "isotonic": 0.5124}, "L0a|ridge_a1": {"raw": 0.4947, "linear": 0.656, "isotonic": 0.5364}, "L0a|svr_C10": {"raw": 0.9381, "linear": 1.4072, "isotonic": 0.9229},
+                                                                                                               "L0b|elasticnet_a0.03": {"raw": 0.5484, "linear": 0.4146, "isotonic": 0.3422}, "L0b|huber": {"raw": 0.618, "linear": 0.8864, "isotonic": 0.4656}, "L0b|ridge_a1": {"raw": 0.4877, "linear": 0.459, "isotonic": 0.3641}, "L0b|svr_C10": {"raw": 1.375, "linear": 1.6511, "isotonic": 1.1118}},
+                                                                                     "models_beating_zero_after_recalibration": {},
+                                                                                     "verdict": "the G11 failure is NOT a hard prediction-range floor (out-of-fold predictions of the same models reach near zero or negative) but the SAME low-deviation over-prediction seen out-of-fold on design06: for pairs with true mean|dev| < 0.5 the models predict about 0.60-0.74 (bias +0.34 to +0.48) and for true >= 1.5 they under-predict (bias -1.4 to -2.2); 23.5% of design06 targets are below 0.37. Applying design06-fitted recalibrators to G11 still does NOT beat the zero-deviation baseline (0.3295) for any model/recalibration combination, although isotonic recalibration brings the best L0b models close: L0b ElasticNet 0.5484 -> 0.3422 (4% above zero), L0b ridge 0.4877 -> 0.3641, L0b huber 0.6180 -> 0.4656, L0b SVR 1.3750 -> 1.1118; for the L0a models isotonic is neutral-to-worse; linear recalibration improves two L0b models (elasticnet 0.5484 -> 0.4146, ridge 0.4877 -> 0.4590) but worsens every L0a model and the other two L0b models",
+                                                                                     "new_core_hours": 0.0},
 "G10_carbonate_sources": {"sources": {"10.1016/j.jct.2008.02.015": {"title": "triglyme + (dimethyl or diethyl carbonate)", "raw_bytes": 191585, "mixture_rows": 220, "pure_rows": 30, "USABLE_AS_EXTERNAL": False, "why": "this DOI is ALREADY IN design06 (training data) -> using it as external would be leakage"},
                                                                                              "10.1016/j.jct.2003.11.007": {"title": "dimethyl or diethyl carbonate + n-dodecane", "raw_bytes": 125621, "mixture_rows": 145, "pure_rows": 21, "USABLE_AS_EXTERNAL": False, "why": "density only (no permittivity) -> cannot be evaluated for the eps target"},
                                                                                              "10.1016/j.jct.2007.05.006": {"title": "tetraglyme + (dimethyl or diethyl carbonate)", "raw_bytes": 180677, "mixture_rows": 200, "pure_rows": 30, "USABLE_AS_EXTERNAL": True, "why": "not in design06 and both pairs are new; carries permittivity + density across 5 temperatures; permittivity reported at 1 MHz (ThermoML Frequency constraint)"}},

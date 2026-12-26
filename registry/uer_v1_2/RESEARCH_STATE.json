@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T21:24:32+08:00",
+  "generated_at": "2026-12-26T21:26:12+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1566,6 +1566,72 @@
             "shipped|L0a|ridge_a1": 0.9126
           },
           "verdict": "CORRECTED after fixing the composition convention (the source mole-fraction variable belongs to component B; the round-38 numbers assumed component A and are withdrawn): observed mean abs dev is 0.32-1.32, the models OVER-predict (bias +0.23 to +0.91), and the best model (L0a SVR, shipped volumes, MAE 0.3763) beats both constants (training mean 0.7368, zero deviation 0.8063) -> the frozen models DO transfer to these weakly non-ideal ketone+diol systems; the real issue is calibration: the external deviations are an order of magnitude smaller than the design06 panel, so models trained on the wider distribution predict 1-2 and over-predict relatively. NOTE: the L0b numbers in this block used a MEDIAN-IMPUTED descriptor block (RDKit descriptors were unavailable for these solvents) and are superseded by G09, where the real block gives L0b ridge_a1 0.5772, elasticnet 0.6099, huber 0.6144, SVR C=10 0.3622 (the best external model overall)",
+          "new_core_hours": 0.0
+        },
+        "G12_low_deviation_regime": {
+          "question": "is the G11 failure a prediction-range floor, or the same low-deviation over-prediction seen out-of-fold on design06? And does design06-fitted recalibration rescue G11?",
+          "low_deviation_oof_bias": {
+            "L0a|ridge_a1": 0.404,
+            "L0b|ridge_a1": 0.348,
+            "L0a|elasticnet_a0.03": 0.417,
+            "L0b|elasticnet_a0.03": 0.402,
+            "L0a|huber": 0.48,
+            "L0b|huber": 0.337,
+            "L0a|svr_C10": 0.35,
+            "L0b|svr_C10": 0.485
+          },
+          "high_deviation_oof_bias": {
+            "L0a|ridge_a1": -1.527,
+            "L0b|ridge_a1": -1.373,
+            "L0a|huber": -1.962,
+            "L0b|svr_C10": -1.905
+          },
+          "design06_share_true_below_0.37": 0.2353,
+          "zero_deviation_baseline_mae": 0.3295,
+          "g11_recalibration_mae": {
+            "L0a|elasticnet_a0.03": {
+              "raw": 0.4196,
+              "linear": 0.5553,
+              "isotonic": 0.4712
+            },
+            "L0a|huber": {
+              "raw": 0.4776,
+              "linear": 0.5446,
+              "isotonic": 0.5124
+            },
+            "L0a|ridge_a1": {
+              "raw": 0.4947,
+              "linear": 0.656,
+              "isotonic": 0.5364
+            },
+            "L0a|svr_C10": {
+              "raw": 0.9381,
+              "linear": 1.4072,
+              "isotonic": 0.9229
+            },
+            "L0b|elasticnet_a0.03": {
+              "raw": 0.5484,
+              "linear": 0.4146,
+              "isotonic": 0.3422
+            },
+            "L0b|huber": {
+              "raw": 0.618,
+              "linear": 0.8864,
+              "isotonic": 0.4656
+            },
+            "L0b|ridge_a1": {
+              "raw": 0.4877,
+              "linear": 0.459,
+              "isotonic": 0.3641
+            },
+            "L0b|svr_C10": {
+              "raw": 1.375,
+              "linear": 1.6511,
+              "isotonic": 1.1118
+            }
+          },
+          "models_beating_zero_after_recalibration": {},
+          "verdict": "the G11 failure is NOT a hard prediction-range floor (out-of-fold predictions of the same models reach near zero or negative) but the SAME low-deviation over-prediction seen out-of-fold on design06: for pairs with true mean|dev| < 0.5 the models predict about 0.60-0.74 (bias +0.34 to +0.48) and for true >= 1.5 they under-predict (bias -1.4 to -2.2); 23.5% of design06 targets are below 0.37. Applying design06-fitted recalibrators to G11 still does NOT beat the zero-deviation baseline (0.3295) for any model/recalibration combination, although isotonic recalibration brings the best L0b models close: L0b ElasticNet 0.5484 -> 0.3422 (4% above zero), L0b ridge 0.4877 -> 0.3641, L0b huber 0.6180 -> 0.4656, L0b SVR 1.3750 -> 1.1118; for the L0a models isotonic is neutral-to-worse; linear recalibration improves two L0b models (elasticnet 0.5484 -> 0.4146, ridge 0.4877 -> 0.4590) but worsens every L0a model and the other two L0b models",
           "new_core_hours": 0.0
         },
         "G10_carbonate_sources": {
