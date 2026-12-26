@@ -1,0 +1,144 @@
+{
+  "schema": "uer.v1_2.g04_external_with_v/1.0",
+  "generated_at": "2026-12-26T18:46:35+08:00",
+  "evaluation_type": "RETROSPECTIVE (the source data were first seen in v1.2 round 37; NOT a blind test)",
+  "dataset": {
+    "doi": "10.1021/acs.jced.9b01100",
+    "n_binary_pairs": 8,
+    "T_K": 298.15,
+    "n_interior_points_per_pair": [
+      6,
+      10
+    ],
+    "pure_components_with_density_and_molar_volume": 7,
+    "mixture_density_available": true
+  },
+  "observed_mean_abs_dev_range": [
+    3.7164,
+    11.3132
+  ],
+  "observed_mean_signed_dev_range": [
+    -11.3132,
+    2.0144
+  ],
+  "baselines": {
+    "zero_deviation": {
+      "mae": 7.6014,
+      "rmse": 7.9408,
+      "bias": -7.6014,
+      "n_pairs": 8
+    },
+    "design06_training_mean": {
+      "mae": 6.0583,
+      "rmse": 6.479,
+      "bias": -6.0583,
+      "n_pairs": 8
+    }
+  },
+  "models": {
+    "shipped|L0a|ridge_a1": {
+      "mae": 5.8825,
+      "rmse": 6.2797,
+      "bias": -5.8825,
+      "n_pairs": 8
+    },
+    "shipped|L0a|elasticnet_a0.03": {
+      "mae": 5.9065,
+      "rmse": 6.3046,
+      "bias": -5.9065,
+      "n_pairs": 8
+    },
+    "shipped|L0a|huber": {
+      "mae": 6.2698,
+      "rmse": 6.6611,
+      "bias": -6.2698,
+      "n_pairs": 8
+    },
+    "shipped|L0a|svr_C10": {
+      "mae": 6.556,
+      "rmse": 6.9167,
+      "bias": -6.556,
+      "n_pairs": 8
+    },
+    "shipped|L0b|ridge_a1": {
+      "mae": 5.8816,
+      "rmse": 6.2353,
+      "bias": -5.8816,
+      "n_pairs": 8
+    },
+    "shipped|L0b|elasticnet_a0.03": {
+      "mae": 6.1354,
+      "rmse": 6.4817,
+      "bias": -6.1354,
+      "n_pairs": 8
+    },
+    "shipped|L0b|huber": {
+      "mae": 6.3153,
+      "rmse": 6.6619,
+      "bias": -6.3153,
+      "n_pairs": 8
+    },
+    "shipped|L0b|svr_C10": {
+      "mae": 6.5698,
+      "rmse": 6.9332,
+      "bias": -6.5698,
+      "n_pairs": 8
+    },
+    "resolved|L0a|ridge_a1": {
+      "mae": 5.8627,
+      "rmse": 6.3659,
+      "bias": -5.8627,
+      "n_pairs": 8
+    },
+    "resolved|L0a|elasticnet_a0.03": {
+      "mae": 5.8914,
+      "rmse": 6.3814,
+      "bias": -5.8914,
+      "n_pairs": 8
+    },
+    "resolved|L0a|huber": {
+      "mae": 6.2511,
+      "rmse": 6.7043,
+      "bias": -6.2511,
+      "n_pairs": 8
+    },
+    "resolved|L0a|svr_C10": {
+      "mae": 6.8955,
+      "rmse": 7.2744,
+      "bias": -6.8955,
+      "n_pairs": 8
+    },
+    "resolved|L0b|ridge_a1": {
+      "mae": 5.9516,
+      "rmse": 6.2987,
+      "bias": -5.9516,
+      "n_pairs": 8
+    },
+    "resolved|L0b|elasticnet_a0.03": {
+      "mae": 6.2146,
+      "rmse": 6.5422,
+      "bias": -6.2146,
+      "n_pairs": 8
+    },
+    "resolved|L0b|huber": {
+      "mae": 6.4646,
+      "rmse": 6.7002,
+      "bias": -6.4646,
+      "n_pairs": 8
+    },
+    "resolved|L0b|svr_C10": {
+      "mae": 6.6011,
+      "rmse": 6.9536,
+      "bias": -6.6011,
+      "n_pairs": 8
+    }
+  },
+  "new_core_hours": 0.0,
+  "limitations": [
+    "RETROSPECTIVE, not blind: the source was fetched and parsed in v1.2 round 37, i.e. after the models were frozen (the models were frozen in round 1-27 but the source itself was not inspected before this evaluation).",
+    "The external solvents (cyclic ketones + alkanediols) are NOT typical electrolyte solvents and are largely outside the design06 component pool; this is a stress test of extrapolation.",
+    "For the L0b models the RDKit descriptor block is unavailable for these solvents (no SMILES in the source table), so those columns are NaN and are median-imputed inside the pipeline -> the L0b numbers here are eps+V only, and are labelled as such.",
+    "All external pairs sit at 298.15 K, whereas the design06 panel is mostly ~298 K but not exclusively.",
+    "The design06 models are trained on the pair-level target mean|dev|; the external target is computed from the paper's own pure-component molar volumes, i.e. a slightly different (but internally consistent) definition of the reference line."
+  ]
+}

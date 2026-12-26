@@ -1,19 +1,16 @@
 # -*- coding: utf-8 -*-
-"""G01 round 41: fetch and parse a NEW NIST ThermoML source that contains BOTH permittivity AND mass density:
-10.1021/acs.jced.9b01100 (Gilani & Dafrazi, J. Chem. Eng. Data 2020, 65, 1886-1899; cyclic ketones + alkanediols, 298.15 K).
+"""G03 rebuild: parse the new NIST ThermoML source 10.1021/acs.jced.9b01100 with CORRECT per-element navigation
+(the earlier version resolved every Component/Variable through a subtree lookup, which always returned the first element's
+RegNum and mislabelled the mixture components).
 
-Two purposes:
- (1) a new external dataset (new DOI) that ALSO carries pure-component and mixture densities -> pure-component molar volumes
-     V = M/rho are computable, which unlocks the full L0a/L0b pair models for an external evaluation (the NMA+DMA file had no
-     density -> BLOCKER B004);
- (2) an INDEPENDENT check of the recorded molar volumes of the shared pure components (V_check = M_formula / rho_kg_m3),
-     which is the first per-component verification of the unit question that does NOT come from the repository's own mw1/mw2 columns
-     (those are order-corrupted) and does NOT come from the density x volume product (the thing being checked).
-
-Outputs outputs/uer_v1_2/external/G03_JCED9B01100_*.csv/.json ; raw XML in the workspace evidence area (not in git).
+Produces a frozen external dataset:
+  * pure-component eps, density -> molar volume V (M from the molecular formula, rho from the paper)
+  * per binary pair: the mixture eps vs mole-fraction grid and the mixture density vs the same grid
+Outputs outputs/uer_v1_2/external/G03_JCED9B01100_PAIRS.csv, G03_JCED9B01100_PURE.csv, G03_JCED9B01100_MIXTURE.csv
 """
 from __future__ import annotations
-import csv, hashlib, json, re, sys, urllib.request
+import csv, hashlib, json, sys
+from collections import defaultdict
 from pathlib import Path
 import numpy as np, pandas as pd
 sys.stdout.reconfigure(encoding="utf-8")
@@ -24,86 +21,130 @@ WS = rg.WS; EXT = ROOT / "outputs/uer_v1_2/external"; RAW = WS / "08_evidence/ue
 DOI = "10.1021/acs.jced.9b01100"; URL = f"https://trc.nist.gov/ThermoML/{DOI}.xml"; FN = "10.1021_acs.jced.9b01100.xml"
 raw_path = RAW / FN
 if not raw_path.exists():
+    import urllib.request
     req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (UER v1.2 external data retrieval)"})
-    with urllib.request.urlopen(req, timeout=90) as r: data = r.read()
-    raw_path.write_bytes(data)
+    with urllib.request.urlopen(req, timeout=90) as r: raw_path.write_bytes(r.read())
 raw = raw_path.read_bytes(); sha = hashlib.sha256(raw).hexdigest()
-print("raw bytes", len(raw), "sha256", sha[:16])
 from xml.etree import ElementTree as ET
-NS = {"t": "http://www.iupac.org/namespaces/ThermoML"}
+NSU = "{http://www.iupac.org/namespaces/ThermoML}"
 root = ET.fromstring(raw)
-def txt(node, path): 
-    e = node.find(path, NS); return e.text.strip() if e is not None and e.text else None
+def text_of(el):
+    return (el.text or "").strip() if el is not None and el.text else None
+def child_val(el, tag):
+    return text_of(el.find(NSU + tag)) if el is not None else None
 # compounds
-compounds = []
-for c in root.findall("t:Compound", NS):
-    compounds.append({"reg": int(txt(c, "t:RegNum/t:nOrgNum")), "name": txt(c, "t:sCommonName"), "formula": txt(c, "t:sFormulaMolec"),
-                      "inchikey": txt(c, "t:sStandardInChIKey"), "inchi": txt(c, "t:sStandardInChI")})
-for c in compounds: print(c["reg"], c["name"], c["formula"], c["inchikey"])
+compounds = {}
+for c in root.findall(NSU + "Compound"):
+    reg = int(child_val(c.find(NSU + "RegNum"), "nOrgNum"))
+    compounds[reg] = {"reg": reg, "name": child_val(c, "sCommonName"), "formula": child_val(c, "sFormulaMolec"), "inchikey": child_val(c, "sStandardInChIKey")}
 MOLAR_MASS = {"C6H10O": 98.145, "C9H14O": 138.211, "C2H6O2": 62.068, "C3H8O2": 76.095, "C4H10O2": 90.121, "C5H12O2": 104.149, "C6H12": 84.162}
-rows = []
-for pd_ in root.findall("t:PureOrMixtureData", NS):
-    n = int(txt(pd_, "t:nPureOrMixtureDataNumber"))
-    comps = [int(txt(pd_, f"t:Component/t:RegNum/t:nOrgNum")) for _ in pd_.findall("t:Component", NS)]
-    pg = pd_.find("t:Property/t:Property-MethodID/t:PropertyGroup", NS)
-    prop = None; method = None
-    if pg is not None:
-        for el in pg.iter():                      # ePropName/eMethodName sit inside a wrapper (e.g. <VolumetricProp>)
+for v in compounds.values(): v["M_g_per_mol"] = MOLAR_MASS.get(v["formula"])
+# per PureOrMixtureData: components, property, constraints, variables (with their own RegNum), values
+blocks = []
+for pd_ in root.findall(NSU + "PureOrMixtureData"):
+    n = int(child_val(pd_.find(NSU + "nPureOrMixtureDataNumber"), "nOrgNum") or 0)
+    regs = []
+    for comp in pd_.findall(NSU + "Component"):
+        rn = comp.find(NSU + "RegNum")
+        if rn is not None and rn.find(NSU + "nOrgNum") is not None:
+            regs.append(int(rn.find(NSU + "nOrgNum").text))
+    prop = method = None
+    prop_el = pd_.find(NSU + "Property")
+    if prop_el is not None:
+        for el in prop_el.iter():
             tag = el.tag.rsplit("}", 1)[-1]
             if tag == "ePropName" and prop is None: prop = (el.text or "").strip()
             if tag == "eMethodName" and method is None: method = (el.text or "").strip()
-    T = None; P = None
-    for con in pd_.findall("t:Constraint", NS):
-        if "Temperature" in (txt(con, "t:ConstraintID/t:ConstraintType/*") or ""): T = float(txt(con, "t:nConstraintValue"))
-        if "Pressure" in (txt(con, "t:ConstraintID/t:ConstraintType/*") or ""): P = float(txt(con, "t:nConstraintValue"))
-    xreg = None; xname = None
-    for v in pd_.findall("t:Variable", NS):
-        vt = txt(v, "t:VariableID/t:VariableType/*")
-        if vt and "ComponentComposition" in vt:
-            xreg = txt(v, "t:VariableID/t:RegNum/t:nOrgNum"); xname = txt(v, "t:VariableID/t:eComponentComposition")
+    T = P = None
+    for con in pd_.findall(NSU + "Constraint"):
+        cid = con.find(NSU + "ConstraintID")
+        ctype = None
+        if cid is not None:
+            for el in cid.iter():
+                if el.tag.rsplit("}", 1)[-1].startswith("e"): ctype = (el.text or "").strip(); break
+        val = con.find(NSU + "nConstraintValue")
+        v = float(val.text) if val is not None and val.text else None
+        if ctype and "Temperature" in ctype: T = v
+        if ctype and "Pressure" in ctype: P = v
+    # variables: each may carry its own RegNum (the component whose mole fraction it is)
+    varlist = []
+    for v in pd_.findall(NSU + "Variable"):
+        vid = v.find(NSU + "VariableID")
+        vtype = None; vreg = None
+        if vid is not None:
+            for el in vid.iter():
+                tag = el.tag.rsplit("}", 1)[-1]
+                if tag == "eComponentComposition" and vtype is None: vtype = (el.text or "").strip()
+                if tag == "nOrgNum" and vreg is None: vreg = int(el.text)
+        varlist.append({"type": vtype, "reg": vreg})
     vals = []
-    for nv in pd_.findall("t:NumValues", NS):
+    for nv in pd_.findall(NSU + "NumValues"):
         xv = None; pv = None; unc = None
-        for vv in nv.findall("t:VariableValue", NS):
-            if int(txt(vv, "t:nVarNumber")) == 1: xv = float(txt(vv, "t:nVarValue"))
-        for pv_ in nv.findall("t:PropertyValue", NS):
-            pv = float(txt(pv_, "t:nPropValue"))
-            unc = txt(pv_, "t:CombinedUncertainty/t:nCombExpandUncertValue")
+        for vv in nv.findall(NSU + "VariableValue"):
+            if int(child_val(vv, "nVarNumber") or 0) == 1: xv = float(child_val(vv, "nVarValue"))
+        for pvv in nv.findall(NSU + "PropertyValue"):
+            pv = float(child_val(pvv, "nPropValue"))
+            u = pvv.find(NSU + "CombinedUncertainty")
+            if u is not None and u.find(NSU + "nCombExpandUncertValue") is not None:
+                unc = float(u.find(NSU + "nCombExpandUncertValue").text)
         vals.append((xv, pv, unc))
-    for (xv, pv, unc) in vals:
-        rows.append({"pure_or_mixture_data_number": n, "n_components": len(comps), "component_regs": ";".join(map(str, comps)),
-                     "property": prop, "method": method, "temperature_K": T, "pressure_kPa": P, "x_reg": xreg, "x_name": xname, "x": xv, "value": pv, "expanded_uncertainty": unc})
-df = pd.DataFrame(rows)
-print("rows", len(df)); print(df.property.value_counts().to_dict())
-df.to_csv(EXT / "G03_JCED9B01100_RAW_TIDY.csv", index=False)
-# ---- pure-component densities -> molar volumes (independent of the repository's mw1/mw2) ----
+    blocks.append({"n": n, "regs": regs, "prop": prop, "method": method, "T": T, "P": P, "vars": varlist, "vals": vals})
+print("blocks", len(blocks))
+# pure component properties
+pure = {}
+for b in blocks:
+    if len(b["regs"]) != 1: continue
+    reg = b["regs"][0]
+    for (xv, pv, unc) in b["vals"]:
+        pure.setdefault(reg, {"T": b["T"], "P": b["P"], "props": {}})["props"].setdefault(b["prop"], []).append({"value": pv, "unc": unc})
 pure_rows = []
-for c in compounds:
-    M = MOLAR_MASS.get(c["formula"])
-    for prop in ["Mass density, kg/m3"]:
-        sub = df[(df.n_components == 1) & (df.component_regs == str(c["reg"])) & (df.property == prop)]
-        for r in sub.itertuples():
-            rho = float(r.value); unc = float(r.expanded_uncertainty) if r.expanded_uncertainty else float("nan")
-            V_L = (M / rho) if (M and rho > 0) else float("nan")     # m3/kg * kg/mol -> L/mol
-            V_cm3 = 1000.0 * V_L
-            pure_rows.append({"reg": c["reg"], "name": c["name"], "formula": c["formula"], "inchikey": c["inchikey"], "M_g_per_mol": M, "temperature_K": r.temperature_K,
-                              "density_kg_m3": rho, "density_expanded_unc": unc, "V_L_per_mol": round(V_L, 6) if np.isfinite(V_L) else None,
-                              "V_cm3_per_mol": round(V_cm3, 4) if np.isfinite(V_cm3) else None, "source": DOI})
-pure = pd.DataFrame(pure_rows)
-if len(pure): pure = pure.drop_duplicates(["inchikey", "temperature_K"]).sort_values(["reg", "temperature_K"])
-pure.to_csv(EXT / "G03_JCED9B01100_PURE_DENSITY.csv", index=False)
-print(pure.to_string(index=False))
-# ---- mixture permittivity + density rows for the external dataset ----
-mix = df[(df.n_components == 2)].copy()
-mix.to_csv(EXT / "G03_JCED9B01100_MIXTURE_ROWS.csv", index=False)
-summary = {"schema": "uer.v1_2.g03_jced9b01100/1.0", "generated_at": rg.now_iso(), "doi": DOI, "url": URL, "raw_file": str(raw_path).replace("\\", "/"),
-           "raw_bytes": len(raw), "raw_sha256": sha, "citation": {"authors": "Gilani, A. G.; Dafrazi, A. A.", "journal": "J. Chem. Eng. Data", "year": 2020, "volume": 65, "pages": "1886-1899",
-                                                               "title": "Systematic Study on Physicochemical and Related Excess Properties of Several Binary Systems of Cyclic Ketones and Alkanediols (C2-C5)"},
-           "compounds": compounds, "n_raw_rows": int(len(df)), "property_counts": df.property.value_counts().to_dict(),
-           "n_mixture_rows": int(len(mix)), "pure_density_rows": int(len(pure)),
-           "molar_volumes_from_density": pure[["name", "formula", "M_g_per_mol", "density_kg_m3", "V_L_per_mol", "V_cm3_per_mol"]].to_dict("records"),
-           "value": "the only retrieved external source so far that carries BOTH permittivity and mass density -> pure-component molar volumes are computable, which removes the V-missing blocker (B004) for an external evaluation of the full L0a/L0b models, and gives an INDEPENDENT per-component molar-volume reference (M from the molecular formula, rho from this paper) that is not derived from the repository's own mw1/mw2 columns (order-corrupted) nor from the density x volume product being checked",
-           "licence": {"status": "not_formally_cleared", "note": "the file is publicly served by NIST TRC; the ACS JCED reuse terms were not reviewed; the raw XML is kept in the local workspace evidence area and is not redistributed or committed"},
+for reg, d in pure.items():
+    c = compounds.get(reg, {})
+    dens = d["props"].get("Mass density, kg/m3", [])
+    eps = d["props"].get("Relative permittivity at zero frequency", [])
+    refr = d["props"].get("Refractive index (Na D-line)", [])
+    M = c.get("M_g_per_mol")
+    rho = float(dens[0]["value"]) if dens else None
+    V_L = (M / rho) if (M and rho) else None
+    pure_rows.append({"reg": reg, "name": c.get("name"), "formula": c.get("formula"), "inchikey": c.get("inchikey"), "M_g_per_mol": M, "temperature_K": d["T"], "pressure_kPa": d["P"],
+                      "eps_pure": float(eps[0]["value"]) if eps else None, "eps_unc": float(eps[0]["unc"]) if eps and eps[0]["unc"] else None,
+                      "density_kg_m3": rho, "density_unc": float(dens[0]["unc"]) if dens and dens[0]["unc"] else None,
+                      "refractive_index": float(refr[0]["value"]) if refr else None,
+                      "V_L_per_mol": round(V_L, 6) if V_L else None, "V_cm3_per_mol": round(1000 * V_L, 4) if V_L else None, "source": DOI})
+pure_df = pd.DataFrame(pure_rows).sort_values("reg"); pure_df.to_csv(EXT / "G03_JCED9B01100_PURE.csv", index=False)
+print(pure_df[["reg", "name", "formula", "eps_pure", "density_kg_m3", "V_L_per_mol"]].to_string(index=False))
+# mixtures
+mix_rows = []
+for b in blocks:
+    if len(b["regs"]) != 2: continue
+    reg = None
+    for v in b["vars"]:
+        if v["type"] and "ComponentComposition" in v["type"]: reg = v["reg"]
+    for (xv, pv, unc) in b["vals"]:
+        mix_rows.append({"block": b["n"], "reg_a": b["regs"][0], "reg_b": b["regs"][1], "x_reg": reg, "x": xv, "property": b["prop"], "value": pv, "expanded_uncertainty": unc,
+                         "temperature_K": b["T"], "pressure_kPa": b["P"], "method": b["method"], "source": DOI})
+mix_df = pd.DataFrame(mix_rows); mix_df.to_csv(EXT / "G03_JCED9B01100_MIXTURE.csv", index=False)
+# pair summary: which pairs, x-grid, eps range, and the mixture density available?
+eps_mix = mix_df[mix_df.property == "Relative permittivity at zero frequency"]
+dens_mix = mix_df[mix_df.property == "Mass density, kg/m3"]
+pairs = []
+for (ra, rb), g in eps_mix.groupby(["reg_a", "reg_b"]):
+    gd = dens_mix[(dens_mix.reg_a == ra) & (dens_mix.reg_b == rb)]
+    pairs.append({"reg_a": ra, "reg_b": rb, "component_a": compounds.get(ra, {}).get("name"), "component_b": compounds.get(rb, {}).get("name"),
+                  "n_eps_points": int(g.x.notna().sum()), "n_density_points": int(gd.x.notna().sum()),
+                  "x_min": float(g.x.min()), "x_max": float(g.x.max()), "eps_min": float(g.value.min()), "eps_max": float(g.value.max()),
+                  "eps_at_x0": float(g.loc[g.x == g.x.min(), "value"].iloc[0]) if g.x.notna().any() else None,
+                  "eps_at_x1": float(g.loc[g.x == g.x.max(), "value"].iloc[0]) if g.x.notna().any() else None,
+                  "n_pure_densities_available": int(sum(1 for r in (ra, rb) if r in pure_df.reg.tolist())), "source": DOI})
+pairs_df = pd.DataFrame(pairs).sort_values(["reg_a", "reg_b"]); pairs_df.to_csv(EXT / "G03_JCED9B01100_PAIRS.csv", index=False)
+print(pairs_df.to_string(index=False))
+summary = {"schema": "uer.v1_2.g03_jced9b01100/2.0", "generated_at": rg.now_iso(), "doi": DOI, "url": URL, "raw_file": str(raw_path).replace("\\", "/"), "raw_bytes": len(raw), "raw_sha256": sha,
+           "citation": {"authors": "Gilani, A. G.; Dafrazi, A. A.", "journal": "J. Chem. Eng. Data", "year": 2020, "volume": 65, "pages": "1886-1899",
+                        "title": "Systematic Study on Physicochemical and Related Excess Properties of Several Binary Systems of Cyclic Ketones and Alkanediols (C2-C5)"},
+           "compounds": list(compounds.values()), "n_blocks": len(blocks), "n_pure_components": int(len(pure_df)), "n_mixture_rows": int(len(mix_df)),
+           "property_counts": mix_df.property.value_counts().to_dict(), "pairs": pairs_df.to_dict("records"),
+           "value": "first retrieved external source carrying permittivity AND mass density: pure-component molar volumes V = M/rho are computable, so the full L0a/L0b pair models become applicable to this source (the V-missing blocker B004 is removed for this dataset)",
+           "licence": {"status": "not_formally_cleared", "note": "publicly served by NIST TRC; ACS JCED reuse terms not reviewed; raw XML kept in the local workspace evidence area, not committed"},
            "new_core_hours": 0.0}
 (EXT / "G03_JCED9B01100_SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(json.dumps({k: summary[k] for k in ("n_raw_rows", "n_mixture_rows", "pure_density_rows", "property_counts")}, ensure_ascii=False))
+print("pairs", len(pairs_df), "| pure", len(pure_df), "| mix rows", len(mix_df))

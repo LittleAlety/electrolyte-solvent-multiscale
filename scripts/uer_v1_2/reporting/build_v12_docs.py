@@ -89,6 +89,11 @@ reg("V12-E01-SAVED-SVR-C10", "E01 saved model state (svr_C10)", "outputs/uer_v1_
 reg("V12-C01-STATE-TRANSITION-TABLE", "C01 state transition table summary JSON", "outputs/uer_v1_2/q2/C01_STATE_TRANSITION_TABLE.json", "json", "c01_state_table.py")
 reg("V12-D02-VOLUME-UNITS-VERIFIED", "D02 unit verification summary JSON", "outputs/uer_v1_2/q3/D02_VOLUME_UNITS_VERIFIED.json", "json", "d02_volume_units_verified.py")
 reg("V12-D02-VOLUME-CHECK-INDEPENDENT", "D02 independent volume check summary JSON", "outputs/uer_v1_2/q3/D02_VOLUME_CHECK_INDEPENDENT.json", "json", "d02_volume_check_independent.py")
+reg("V12-G03-JCED9B01100-PAIRS", "G03 per-pair summary (8 binary systems, eps + density grids)", "outputs/uer_v1_2/external/G03_JCED9B01100_PAIRS.csv", "csv", "g03_jced9b01100.py")
+reg("V12-G03-JCED9B01100-PURE", "G03 pure-component eps/density/molar volume (7 components)", "outputs/uer_v1_2/external/G03_JCED9B01100_PURE.csv", "csv", "g03_jced9b01100.py")
+reg("V12-G03-JCED9B01100-MIXTURE", "G03 mixture property rows (correct per-element parse)", "outputs/uer_v1_2/external/G03_JCED9B01100_MIXTURE.csv", "csv", "g03_jced9b01100.py")
+reg("V12-G04-EXTERNAL-WITH-V-EVAL", "G04 first V-including external evaluation (8 pairs, shipped vs resolved)", "outputs/uer_v1_2/external/G04_EXTERNAL_WITH_V_EVAL.csv", "csv", "g04_external_with_v_eval.py")
+reg("V12-G04-EXTERNAL-WITH-V-SUMMARY", "G04 external-with-V summary JSON (models vs baselines)", "outputs/uer_v1_2/external/G04_EXTERNAL_WITH_V_SUMMARY.json", "json", "g04_external_with_v_eval.py")
 reg("V12-BASELINE-FREEZE", "A01 baseline freeze", "outputs/uer_v1_2/baseline/BASELINE_FREEZE.json", "json", "a01_baseline_freeze.py")
 reg("V12-EVIDENCE-MANIFEST", "A01 frozen evidence manifest (242 files)", "outputs/uer_v1_2/baseline/EVIDENCE_MANIFEST.json", "json", "a01_baseline_freeze.py")
 reg("V12-BASELINE-AUDIT", "A01 baseline audit md", "docs/uer_v1_2/01_BASELINE_AUDIT.md", "md", "a01_baseline_freeze.py")
@@ -369,6 +374,7 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "48. **仓库内不存在可用的逐组分独立参照：B005 只能靠原始文献收口（D02 验证）**：design04 源表的 mw1/mw2 在 2788 行中有 1264 行（45%）与 ik_a/ik_b **互换**（直接误差中位 0.0，互换 0.0453），故上游 mw 不能充当逐组分参照；用其做单位检验在 114 条可比记录中有 4 条与结构参照不一致（残差中位 0.0742 vs 0.000289，p95 0.885）；InChIKey 键控的结构推导摩尔质量是唯一无顺序歧义的参照（2.9e−4），各修正重算据此；真正核对原始论文写明的摩尔体积属外部工作 → B005 仍 OPEN，修正数字仍为候选。",
  "49. **B005 部分推进：新外部源 10.1021/acs.jced.9b01100 既是首个含密度的外部源（解锁 B004），也给出首个逐组分独立摩尔体积参照（5/5 吻合 ≤0.19%、5/5 与 D02 判定一致）**：原始 XML 284795 B / sha256 dcfaed7698d49413，解析 318 行（介电常数 110 + 密度 98 + 折射率 110）、298 条混合物行、6 条纯组分密度行；V = M_式/ρ 给出参照摩尔体积，与 design06 记录值在两种尺度解释下比较后全部判为 L/mol 且残差 ≤0.19%；但该源只覆盖 6 个组分，其余溶剂仍需回原始论文核对，许可未正式核查、原始 XML 不入库。",
  "50. **资产登记完整性曾静默丢失 15 项（第 33 轮 git 恢复 builder 造成），已修复并加永久守卫**：现 135 个登记项 / 127 个在盘产物 / 0 个未登记；新增 scripts/uer_v1_2/audit/asset_register_completeness.py（audit/repair 两种模式），测试套件包含该守卫。",
+ "51. **第一次含摩尔体积的外部评估：冻结模型对强非理想酮+二醇体系系统性低估，量化迁移失败（G04）**：新源 10.1021/acs.jced.9b01100 的 8 个二元体系（298.15 K，含密度）观测 mean abs dev 为 3.7164–11.3132（带符号偏差 6 对为负、2 对为正：+2.0144 与 +0.5243），design06 训练的模型只预测出约 1–2：最佳模型 MAE 5.8816（shipped L0b ridge_a1）/ 5.8627（单位修正后 L0a ridge_a1）、偏差约 −5.9；基线为训练均值 MAE 6.0583、零偏差 MAE 7.6014 → 模型只把偏差从 7.60 缩到约 5.9，并未定量迁移；单位修正对外部 MAE 的影响 ≤0.1 → 单位问题不是失败原因；评估为回顾性（非盲），组分为酮+二醇（非典型电解液溶剂、基本在 design06 组分池外），L0b 的 RDKit 块不可得故其实为 eps+V。",
  ""]), encoding="utf-8")
 
 (DOC / "07_DATA_PROVENANCE.md").write_text("\n".join([
@@ -853,7 +859,28 @@ reg("V12-SCIENTIFIC-CONCLUSIONS-INTERIM", "Interim scientific conclusions (Q1-Q5
  "- → **5/5 检查都在 0.19% 以内吻合，且 5/5 与 D02 的结构推导判定一致** → 单位判定在**有独立外部参照的组分**上得到确认（B005 部分推进）。",
  "- **仍未闭合**：该源只覆盖 6 个纯组分（多元醇/酮），design06 的其余溶剂仍需回到各自原始论文核对；新源许可未正式核查，原始 XML 只保存在本地工作区证据区、不入库。", "",
  "### 28.3 资产登记完整性修复（Round 37）", "",
- "审计发现：**15 个已存在于磁盘的产物没有登记在 `ASSET_REGISTER.csv` 中**——原因是第 33 轮用 `git checkout` 从 git 恢复被括号错误破坏的 reporting builder 时，丢失了那些 `reg(...)` 调用。已全部补回（现为 135 个登记项、127 个在盘产物、**0 个未登记**），并新增永久守卫脚本 `scripts/uer_v1_2/audit/asset_register_completeness.py`（`audit` 模式返回未登记清单并以非零码退出，`repair` 模式补登记），测试套件已包含该守卫 → **这类静默丢失不会再发生**。", ""]), encoding="utf-8")
+ "审计发现：**15 个已存在于磁盘的产物没有登记在 `ASSET_REGISTER.csv` 中**——原因是第 33 轮用 `git checkout` 从 git 恢复被括号错误破坏的 reporting builder 时，丢失了那些 `reg(...)` 调用。已全部补回（现为 135 个登记项、127 个在盘产物、**0 个未登记**），并新增永久守卫脚本 `scripts/uer_v1_2/audit/asset_register_completeness.py`（`audit` 模式返回未登记清单并以非零码退出，`repair` 模式补登记），测试套件已包含该守卫 → **这类静默丢失不会再发生**。", "",
+ "## 29. G04：第一次能带上摩尔体积的外部评估——**冻结模型对强非理想酮+二醇体系系统性低估，量化迁移失败**", "",
+ "新外部源 `10.1021/acs.jced.9b01100` 提供 8 个二元体系（环己酮/异佛尔酮 × 1,2-/1,3-/1,4-/1,5-二醇，298.15 K）的介电常数与密度网格，以及 7 个纯组分的 ε、ρ → **V = M/ρ 可算**（这是第一次外部数据允许使用含 V 的完整模型）。外部目标按该论文自身的纯组分摩尔体积计算 φ 与线性参照。", "",
+ "| 二元体系 | 内点数 | 观测 mean abs dev | 观测带符号 dev |", "|---|---|---|---|",
+ "| 环己酮 + 1,2-乙二醇 | 6 | **11.3132** | −11.3132 |",
+ "| 环己酮 + 1,3-丙二醇 | 10 | 9.2065 | −0.3407 |",
+ "| 环己酮 + 1,4-丁二醇 | 10 | 7.7988 | −1.6868 |",
+ "| 环己酮 + 1,5-戊二醇 | 10 | 5.5188 | −0.2849 |",
+ "| 异佛尔酮 + 1,2-乙二醇 | 10 | 9.5709 | −0.9906 |",
+ "| 异佛尔酮 + 1,3-丙二醇 | 10 | 7.6626 | **+2.0144** |",
+ "| 异佛尔酮 + 1,4-丁二醇 | 10 | 6.0240 | **+0.5243** |",
+ "| 异佛尔酮 + 1,5-戊二醇 | 10 | 3.7164 | −0.0678 |", "",
+ "| 模型（8 对 MAE / 偏差） | MAE | 偏差 |", "|---|---|---|",
+ "| 最佳模型（shipped L0b ridge_a1） | **5.8816** | −5.8816 |",
+ "| L0a ridge_a1（单位修正后） | 5.8627 | −5.8627 |",
+ "| L0a ElasticNet（修正后） | 5.8914 | −5.8914 |",
+ "| L0b Huber（修正后） | 6.4646 | −6.4646 |",
+ "| 基线：design06 训练均值 | 6.0583 | −6.0583 |",
+ "| 基线：零偏差 | 7.6014 | −7.6014 |", "",
+ "- → **冻结模型在这些强非理想体系上系统性低估**：真值 mean abs dev 为 3.72–11.31，模型只给出约 1–2，偏差 −5.9 至 −6.9。注意观测的**带符号**偏差并非全负（6 对为负、2 对为正：异佛尔酮 + 1,3-丙二醇 +2.0144、异佛尔酮 + 1,4-丁二醇 +0.5243），说明外部体系本身既有强烈负偏差（强氢键导致的过剩量）也有正偏差；模型对**两者都低估**（把正偏差也压向 0），这正是 abs dev 预测系统性偏小的原因。",
+ "- → **单位问题不是失败原因**：单位修正后与原值的外部 MAE 差异 ≤0.1（5.8816 vs 5.8627 等）→ 上一轮的修正并未改变这一负面结论。",
+ "- **诚实限制**：这是**回顾性**评估（该源在 round 37 才首次被抓取与解析，不构成盲测）；外部组分（酮 + 二醇）不是典型电解液溶剂、且基本在 design06 组分池之外；L0b 模型的 RDKit 描述符块对这批溶剂不可得（源表无 SMILES），故为 NaN 并由管线内中位数插补，L0b 数字实为 eps+V；所有体系在 298.15 K；外部目标用论文自身的纯组分摩尔体积定义参照线，与 design06 的目标定义内部一致但不完全相同。", ""]), encoding="utf-8")
 
 # ---------------- v1.2 state ----------------
 state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": "UER v1.2 — BOUNDARY", "branch": "research/uer-v1.2-boundary",
@@ -1027,6 +1054,12 @@ state = {"schema": "uer.v1_2.research_state/1.0", "generated_at": NOW, "stage": 
                                                                                      "upstream_mw_alignment": {"rows_checked": 2788, "direct": 1524, "swapped": 1264, "ambiguous": 0, "median_direct_err": 0.0, "median_swap_err": 0.0453},
                                                                                      "conclusion": "the upstream mw1/mw2 columns are swapped relative to ik_a/ik_b in 45% of rows and therefore cannot serve as a per-component reference; the InChIKey-keyed structure-derived mass (median relative error 2.9e-4) is the only ordering-safe reference and is the basis of the corrected re-runs; B005 stays OPEN because the ORIGINAL PAPER's stated molar volume still has to be checked, which the repository cannot supply"},
                                                              "open_blocker": "B005",
+                                                             "G04_external_with_V": {"evaluation_type": "RETROSPECTIVE (source first seen in round 37; not a blind test)", "doi": "10.1021/acs.jced.9b01100", "n_binary_pairs": 8,
+                                                                                      "observed_mean_abs_dev_range": [3.7164, 11.3132], "observed_mean_signed_dev_range": [-11.3132, 2.0144],
+                                                                                      "baselines": {"zero_deviation_mae": 7.6014, "design06_training_mean_mae": 6.0583},
+                                                                                      "models_mae": {"shipped|L0a|ridge_a1": 5.8825, "shipped|L0b|ridge_a1": 5.8816, "resolved|L0a|ridge_a1": 5.8627, "resolved|L0a|elasticnet_a0.03": 5.8914, "resolved|L0b|ridge_a1": 5.9516, "resolved|L0b|huber": 6.4646, "resolved|L0a|svr_C10": 6.8955},
+                                                                                      "verdict": "the models systematically UNDER-predict the strongly non-ideal ketone+diol mixtures (bias about -5.9 to -6.9, i.e. they predict mean|dev| ~1-2 while the truth is 3.7-11.3); the best model MAE 5.86 is slightly below the design06 training-mean baseline 6.06 but the zero-deviation baseline has MAE 7.60 and a bias of -7.60 (the models beat it in bias and are comparable in MAE) -> the frozen models do NOT transfer quantitatively to this regime; unit-corrected vs shipped volumes change the external MAE by <=0.1 -> the unit artefact is not the cause of the failure",
+                                                                                      "new_core_hours": 0.0},
                                                              "B005_progress": {"independent_check": {"source": "10.1021/acs.jced.9b01100 (pure-component densities; M from formula)", "n_checks": 5, "n_within_2pct": 5, "max_rel_err_of_matching_interpretation": 0.00188, "agree_with_D02_structure_decision": 5, "disagree": 0},
                                                                                 "new_external_source": {"doi": "10.1021/acs.jced.9b01100", "raw_bytes": 284795, "raw_sha256": "dcfaed7698d49413", "n_raw_rows": 318, "n_mixture_rows": 298, "pure_density_rows": 6,
                                                                                                                                                 "property_counts": {"Relative permittivity at zero frequency": 110, "Mass density, kg/m3": 98, "Refractive index (Na D-line)": 110},

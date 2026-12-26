@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T18:44:37+08:00",
+  "generated_at": "2026-12-26T18:49:58+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1536,6 +1536,34 @@
           "conclusion": "the upstream mw1/mw2 columns are swapped relative to ik_a/ik_b in 45% of rows and therefore cannot serve as a per-component reference; the InChIKey-keyed structure-derived mass (median relative error 2.9e-4) is the only ordering-safe reference and is the basis of the corrected re-runs; B005 stays OPEN because the ORIGINAL PAPER's stated molar volume still has to be checked, which the repository cannot supply"
         },
         "open_blocker": "B005",
+        "G04_external_with_V": {
+          "evaluation_type": "RETROSPECTIVE (source first seen in round 37; not a blind test)",
+          "doi": "10.1021/acs.jced.9b01100",
+          "n_binary_pairs": 8,
+          "observed_mean_abs_dev_range": [
+            3.7164,
+            11.3132
+          ],
+          "observed_mean_signed_dev_range": [
+            -11.3132,
+            2.0144
+          ],
+          "baselines": {
+            "zero_deviation_mae": 7.6014,
+            "design06_training_mean_mae": 6.0583
+          },
+          "models_mae": {
+            "shipped|L0a|ridge_a1": 5.8825,
+            "shipped|L0b|ridge_a1": 5.8816,
+            "resolved|L0a|ridge_a1": 5.8627,
+            "resolved|L0a|elasticnet_a0.03": 5.8914,
+            "resolved|L0b|ridge_a1": 5.9516,
+            "resolved|L0b|huber": 6.4646,
+            "resolved|L0a|svr_C10": 6.8955
+          },
+          "verdict": "the models systematically UNDER-predict the strongly non-ideal ketone+diol mixtures (bias about -5.9 to -6.9, i.e. they predict mean|dev| ~1-2 while the truth is 3.7-11.3); the best model MAE 5.86 is slightly below the design06 training-mean baseline 6.06 but the zero-deviation baseline has MAE 7.60 and a bias of -7.60 (the models beat it in bias and are comparable in MAE) -> the frozen models do NOT transfer quantitatively to this regime; unit-corrected vs shipped volumes change the external MAE by <=0.1 -> the unit artefact is not the cause of the failure",
+          "new_core_hours": 0.0
+        },
         "B005_progress": {
           "independent_check": {
             "source": "10.1021/acs.jced.9b01100 (pure-component densities; M from formula)",

@@ -1211,15 +1211,30 @@ def test_asset_register_completeness_guard_and_g03_new_source():
     # the guard must fail loudly if something is unregistered
     reg = _csv(REG / "ASSET_REGISTER.csv")
     ids = {r["asset_id"] for r in reg}
-    for need in ("V12-G03-JCED9B01100-SUMMARY", "V12-D02-VOLUME-CHECK-INDEPENDENT", "V12-D02-VOLUME-UNITS-VERIFIED", "V12-E01-SAVED-HUBER"):
+    for need in ("V12-G03-JCED9B01100-SUMMARY", "V12-G03-JCED9B01100-PAIRS", "V12-G03-JCED9B01100-PURE", "V12-G03-JCED9B01100-MIXTURE", "V12-G04-EXTERNAL-WITH-V-EVAL", "V12-D02-VOLUME-CHECK-INDEPENDENT", "V12-D02-VOLUME-UNITS-VERIFIED", "V12-E01-SAVED-HUBER"):
         assert need in ids, need
     # new external source: the first density-bearing external source
     g = _j(OUT / "external/G03_JCED9B01100_SUMMARY.json")
-    assert g["doi"] == "10.1021/acs.jced.9b01100" and g["n_raw_rows"] == 318 and g["n_mixture_rows"] == 298 and g["pure_density_rows"] == 6
-    assert g["property_counts"] == {"Relative permittivity at zero frequency": 110, "Mass density, kg/m3": 98, "Refractive index (Na D-line)": 110}
+    assert g["doi"] == "10.1021/acs.jced.9b01100" and g["n_blocks"] == 46 and g["n_mixture_rows"] == 298 and g["n_pure_components"] == 7
+    assert g["property_counts"] == {"Refractive index (Na D-line)": 103, "Relative permittivity at zero frequency": 103, "Mass density, kg/m3": 92}
     assert g["raw_bytes"] == 284795 and g["raw_sha256"].startswith("dcfaed7698d49413") and g["new_core_hours"] == 0.0
-    pure = _csv(OUT / "external/G03_JCED9B01100_PURE_DENSITY.csv")
-    assert len(pure) == 6 and all(float(r["V_L_per_mol"]) > 0 for r in pure)
+    assert len(g["pairs"]) == 9 and sum(1 for p in g["pairs"] if p["n_eps_points"] > 0 and p["n_density_points"] > 0) == 8
+    pure = _csv(OUT / "external/G03_JCED9B01100_PURE.csv")
+    assert len(pure) == 7 and all(float(r["V_L_per_mol"]) > 0 for r in pure if r["V_L_per_mol"])
+    pairs = _csv(OUT / "external/G03_JCED9B01100_PAIRS.csv")
+    assert len(pairs) == 9 and all(r["eps_at_x0"] and r["eps_at_x1"] for r in pairs if int(r["n_eps_points"]) > 0)
+    # G04: the first external evaluation that includes the molar volume
+    e4 = _j(OUT / "external/G04_EXTERNAL_WITH_V_SUMMARY.json")
+    assert e4["evaluation_type"].startswith("RETROSPECTIVE") and e4["dataset"]["n_binary_pairs"] == 8 and e4["dataset"]["T_K"] == 298.15
+    assert e4["observed_mean_abs_dev_range"] == [3.7164, 11.3132] and e4["observed_mean_signed_dev_range"] == [-11.3132, 2.0144]
+    assert abs(e4["baselines"]["zero_deviation"]["mae"] - 7.6014) < 5e-4 and abs(e4["baselines"]["design06_training_mean"]["mae"] - 6.0583) < 5e-4
+    assert abs(e4["models"]["shipped|L0b|ridge_a1"]["mae"] - 5.8816) < 5e-4 and abs(e4["models"]["resolved|L0a|ridge_a1"]["mae"] - 5.8627) < 5e-4
+    assert all(v["bias"] < 0 for v in e4["models"].values())
+    ev4 = _csv(OUT / "external/G04_EXTERNAL_WITH_V_EVAL.csv")
+    assert len(ev4) == 8
+    signed = [float(r["observed_mean_signed_dev"]) for r in ev4]
+    assert sum(1 for s in signed if s < 0) == 6 and sum(1 for s in signed if s > 0) == 2   # 6 negative, 2 positive
+    assert all(abs(s) <= float(r["observed_mean_abs_dev"]) + 1e-9 for s, r in zip(signed, ev4))
     # independent molar-volume check
     c = _j(OUT / "q3/D02_VOLUME_CHECK_INDEPENDENT.json")
     assert c["n_checks"] == 5 and c["n_within_2pct"] == 5
@@ -1231,4 +1246,4 @@ def test_asset_register_completeness_guard_and_g03_new_source():
     bp = st["first_batch_results"]["D02_volume_unit_audit"]["UNIT_ARTEFACT_CONSOLIDATED"]["B005_progress"]
     assert bp["independent_check"]["n_checks"] == 5 and bp["asset_register_completeness"]["n_unregistered"] == 0
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
-    assert "49. **B005 部分推进：新外部源 10.1021/acs.jced.9b01100" in neg and "50. **资产登记完整性曾静默丢失 15 项" in neg
+    assert "49. **B005 部分推进：新外部源 10.1021/acs.jced.9b01100" in neg and "50. **资产登记完整性曾静默丢失 15 项" in neg and "51. **第一次含摩尔体积的外部评估" in neg
