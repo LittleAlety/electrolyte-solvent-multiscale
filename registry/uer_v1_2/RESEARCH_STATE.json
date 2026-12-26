@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T17:58:03+08:00",
+  "generated_at": "2026-12-26T18:01:29+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -1227,6 +1227,87 @@
           },
           "verdict": "with unit-corrected volumes the SIMPLER L0a (eps + V) is as good as or better than the extended L0b on the same panel; the published L0b figures must be read as unit-scale-contaminated; GATE-4 still 0 passes and the resolved variant fails one more criterion"
         }
+      },
+      "E13_unit_corrected": {
+        "nested_cv_shipped_to_resolved": {
+          "L0a_ridge": [
+            0.2929,
+            0.291
+          ],
+          "L0a_EN": [
+            0.291,
+            0.3126
+          ],
+          "L0a_huber": [
+            0.3212,
+            0.392
+          ],
+          "L0a_SVR": [
+            0.0505,
+            0.062
+          ],
+          "L0b_ridge": [
+            0.2859,
+            0.2398
+          ],
+          "L0b_EN": [
+            0.2998,
+            0.3919
+          ],
+          "L0b_huber": [
+            0.4798,
+            0.401
+          ],
+          "L0b_SVR": [
+            0.0662,
+            0.0826
+          ]
+        },
+        "redraw_shipped_to_resolved": {
+          "L0a_ridge": [
+            0.3515,
+            0.4074
+          ],
+          "L0a_EN": [
+            0.3449,
+            0.3961
+          ],
+          "L0a_huber": [
+            0.3338,
+            0.3792
+          ],
+          "L0a_SVR": [
+            0.0938,
+            0.1242
+          ],
+          "L0b_ridge": [
+            0.45,
+            0.4046
+          ],
+          "L0b_EN": [
+            0.4504,
+            0.4169
+          ],
+          "L0b_huber": [
+            0.4895,
+            0.3814
+          ],
+          "L0b_SVR": [
+            0.0897,
+            0.125
+          ]
+        },
+        "ci_excluding_zero_models_shipped": [
+          "L0a huber",
+          "L0b SVR"
+        ],
+        "ci_excluding_zero_models_resolved": [
+          "L0a huber",
+          "L0a SVR",
+          "L0b SVR"
+        ],
+        "ci_exclusion_set_changes": true,
+        "verdict": "E13's whole picture moves under unit correction: L0b huber's nested-CV advantage (0.4798) largely vanishes (0.4010) and L0a huber becomes the best nested model (0.3920); the redraw ranking flips (L0a up, L0b down, L0b huber SD 0.0621 -> 0.1031); the set of CI-excluding models changes (L0b huber loses its exclusion, L0a SVR gains it) -> even the statistical summary was unit-contaminated"
       },
       "D02_volume_unit_final": {
         "a_side_units": {

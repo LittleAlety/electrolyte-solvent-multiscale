@@ -169,7 +169,7 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 110
+    assert len(rows) >= 112
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
@@ -1047,3 +1047,31 @@ def test_d03_unit_corrected_downstream_recompute():
     assert st["first_batch_results"]["D02_volume_unit_audit"]["D02_volume_units_resolved"]["D03_unit_corrected_downstream"]["gate4_L0b_ridge"]["resolved"]["C4"] is False
     neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
     assert "43. **单位修正后 L0a 不劣于 L0b，已发布的 L0b 数字应读作受单位污染（D03 下游重算）**" in neg
+
+
+def test_e13_unit_corrected_rerun():
+    d = _j(OUT / "q4/E13_UNIT_CORRECTED.json")
+    assert d["schema"] == "uer.v1_2.e13_unit_corrected/1.0" and d["n_pairs"] == 119 and d["B"] == 2000 and d["new_core_hours"] == 0.0
+    n = {(r["feature_set"], r["variant"], r["model"]): r for r in d["nested_cv"]}
+    assert abs(n[("L0b", "shipped", "huber")]["r2"] - 0.4798) < 5e-4 and abs(n[("L0b", "resolved", "huber")]["r2"] - 0.401) < 5e-4
+    assert abs(n[("L0a", "resolved", "huber")]["r2"] - 0.392) < 5e-4 and abs(n[("L0b", "resolved", "ridge")]["r2"] - 0.2398) < 5e-4
+    assert abs(n[("L0a", "shipped", "huber")]["r2"] - 0.3212) < 5e-4
+    rd = {(r["feature_set"], r["variant"], r["model"]): r for r in d["fold_redraw"]}
+    assert abs(rd[("L0a", "shipped", "ridge")]["r2_mean"] - 0.3515) < 5e-4 and abs(rd[("L0a", "resolved", "ridge")]["r2_mean"] - 0.4074) < 5e-4
+    assert abs(rd[("L0b", "shipped", "huber")]["r2_mean"] - 0.4895) < 5e-4 and abs(rd[("L0b", "resolved", "huber")]["r2_mean"] - 0.3814) < 5e-4
+    assert abs(rd[("L0b", "shipped", "huber")]["r2_sd"] - 0.0621) < 5e-4 and abs(rd[("L0b", "resolved", "huber")]["r2_sd"] - 0.1031) < 5e-4
+    bt = {(r["feature_set"], r["variant"], r["model"]): r for r in d["cluster_bootstrap"]}
+    assert bt[("L0b", "shipped", "huber")]["delta_mae_ci_excludes_zero"] is False and bt[("L0b", "resolved", "huber")]["delta_mae_ci_excludes_zero"] is False
+    assert bt[("L0a", "shipped", "huber")]["delta_mae_ci_excludes_zero"] is True and bt[("L0a", "resolved", "huber")]["delta_mae_ci_excludes_zero"] is True
+    assert bt[("L0a", "resolved", "svr")]["delta_mae_ci_excludes_zero"] is True and bt[("L0a", "shipped", "svr")]["delta_mae_ci_excludes_zero"] is False
+    assert bt[("L0b", "resolved", "svr")]["delta_mae_ci_excludes_zero"] is True
+    # relative-MAE improvement CIs still cross zero for nearly every model
+    assert sum(1 for r in d["cluster_bootstrap"] if r["rel_mae_ci_excludes_zero"]) <= 6   # 5 of 16: L0a huber x2 variants, L0a SVR resolved, L0b SVR x2
+    assert len(_csv(OUT / "q4/E13_UNIT_CORRECTED.csv")) == 64
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert "UNIT-CORRECTED E13 RE-RUN" in wp["V12-E13"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["E13_unit_corrected"]["ci_exclusion_set_changes"] is True
+    assert st["first_batch_results"]["D02_volume_unit_audit"]["E13_unit_corrected"]["nested_cv_shipped_to_resolved"]["L0b_huber"] == [0.4798, 0.401]
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "44. **E13 的统计摘要在单位修正后同样改变（E13 单位修正重跑）**" in neg
