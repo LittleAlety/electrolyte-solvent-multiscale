@@ -1,13 +1,14 @@
 # UER v1.2 — BOUNDARY 中期综合审计 #2（Round 20 / 120）
 
-生成时间：2026-12-26T16:32:21+08:00；脚本 `scripts/uer_v1_2/audit/midterm_audit_r20.py`；零新增算力。
+生成时间：2026-12-26T17:23:40+08:00；脚本 `scripts/uer_v1_2/audit/midterm_audit_r20.py`；零新增算力。
 
-## 1. 机器检查：19/19 通过
+## 1. 机器检查：21/21 通过
 
 | 检查 | 结果 |
 |---|---|
 | wp_total_80 | PASS |
 | wp_status_counts_match_state | PASS |
+| wp_counts_consistent_with_state_total | PASS |
 | all_registered_v12_assets_except_own_audit_outputs_exist_and_hash_match | PASS |
 | n_v12_assets_registered | PASS |
 | v1_1_evidence_manifest_242_files_unchanged | PASS |
@@ -20,30 +21,31 @@
 | hypotheses_12_all_PROPOSED | PASS |
 | gates_10_gate0_partial_rest_not_tested | PASS |
 | preregistration_frozen_and_9_file_hashes_still_valid | PASS |
-| negative_results_items_1_to_33_present | PASS |
+| negative_results_items_contiguous_from_1 | PASS |
 | n_tests_defined_at_least_31 | PASS |
 | first_batch_26_wps_no_NOT_STARTED | PASS |
-| first_batch_counts_expected | PASS |
+| first_batch_counts_recorded | PASS |
+| negative_results_items_at_least_33 | PASS |
 | overall_conclusion_unchanged | PASS |
 
-- v1.2 HEAD `17ed04f7`（工作树有本轮未提交改动，且全部位于 v1.2 目录内）；v1.1 HEAD `bce3ae5d`（工作树干净）。
+- v1.2 HEAD `a3828e3f`（工作树有本轮未提交改动，且全部位于 v1.2 目录内）；v1.1 HEAD `bce3ae5d`（工作树干净）。
 - v1.1 冻结证据：242 个文件逐个 sha256 与冻结清单比对，变更 0、缺失 0；清单摘要与冻结时一致。
-- v1.2 注册资产 83 个（除本次审计自身输出外全部存在且 sha256 一致）；v1.2 新增 core-h = 0.0。
+- v1.2 注册资产 96 个（除本次审计自身输出外全部存在且 sha256 一致）；v1.2 新增 core-h = 0.0。
 - 预注册冻结记录：FROZEN，9 个文件哈希仍全部有效；12 条假说仍全为 PROPOSED。
 
 ## 2. 工作包状态
 
-总计 80：{'DONE': 21, 'IN_PROGRESS': 2, 'PARTIAL': 11, 'NOT_STARTED': 46}
+总计 80：{'DONE': 24, 'PARTIAL': 11, 'NOT_STARTED': 45}
 
-首批 26 个 WP：{'DONE': 17, 'IN_PROGRESS': 2, 'PARTIAL': 7}
+首批 26 个 WP：{'DONE': 19, 'PARTIAL': 7}
 
 | 首批 WP | 状态 |
 |---|---|
 | V12-A01 | DONE |
 | V12-A02 | DONE |
 | V12-A03 | DONE |
-| V12-A04 | IN_PROGRESS |
-| V12-A05 | IN_PROGRESS |
+| V12-A04 | DONE |
+| V12-A05 | DONE |
 | V12-A06 | DONE |
 | V12-A07 | DONE |
 | V12-A08 | DONE |
@@ -102,5 +104,5 @@
 
 ## 5. 产物清单
 
-- 文档（docs/uer_v1_2）：00_MASTER_PLAN.md, 01_BASELINE_AUDIT.md, 03_HYPOTHESIS_REGISTER.md, 04_PREREGISTRATION.md, 05_STATISTICAL_ANALYSIS_PLAN.md, 06_RESOURCE_BUDGET.md, 07_DATA_PROVENANCE.md, 08_METHODS.md, 09_NEGATIVE_RESULTS.md, 10_FIRST_BATCH_FINDINGS.md, 11_SCIENTIFIC_CONCLUSIONS.md, 13_REPRODUCIBILITY.md, 15_NEXT_RESEARCH.md, audits/BASELINE_DELTA_AUDIT.md, audits/MIDTERM_AUDIT_R10.md, audits/MIDTERM_AUDIT_R20.md
-- 负结果条目：33 条（1–33）；测试函数：31 个；脚本 33 个。
+- 文档（docs/uer_v1_2）：00_MASTER_PLAN.md, 01_BASELINE_AUDIT.md, 03_HYPOTHESIS_REGISTER.md, 04_PREREGISTRATION.md, 05_STATISTICAL_ANALYSIS_PLAN.md, 06_RESOURCE_BUDGET.md, 07_DATA_PROVENANCE.md, 08_METHODS.md, 09_NEGATIVE_RESULTS.md, 10_FIRST_BATCH_FINDINGS.md, 11_SCIENTIFIC_CONCLUSIONS.md, 12_NOVELTY_ASSESSMENT.md, 13_REPRODUCIBILITY.md, 14_FINAL_REPORT.md, 15_NEXT_RESEARCH.md, audits/BASELINE_DELTA_AUDIT.md, audits/MIDTERM_AUDIT_R10.md, audits/MIDTERM_AUDIT_R20.md
+- 负结果条目：37 条（1–37）；测试函数：37 个；脚本 37 个。

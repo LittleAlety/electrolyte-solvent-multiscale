@@ -1,6 +1,6 @@
 {
   "schema": "uer.v1_2.research_state/1.0",
-  "generated_at": "2026-12-26T16:51:45+08:00",
+  "generated_at": "2026-12-26T17:24:09+08:00",
   "stage": "UER v1.2 — BOUNDARY",
   "branch": "research/uer-v1.2-boundary",
   "worktree": "05_code/uer-v1.2-boundary",
@@ -8,8 +8,8 @@
   "v11_head_short": "bce3ae5d",
   "wp_counts": {
     "total": 80,
-    "DONE": 22,
-    "IN_PROGRESS": 2,
+    "DONE": 24,
+    "IN_PROGRESS": 0,
     "NOT_STARTED": 45,
     "PARTIAL": 11
   },
@@ -17,6 +17,8 @@
     "V12-A01",
     "V12-A02",
     "V12-A03",
+    "V12-A04",
+    "V12-A05",
     "V12-A06",
     "V12-A07",
     "V12-A08",
@@ -37,10 +39,7 @@
     "V12-F01",
     "V12-F03"
   ],
-  "in_progress_wps": [
-    "V12-A04",
-    "V12-A05"
-  ],
+  "in_progress_wps": [],
   "hypotheses": {
     "H1201": "PROPOSED",
     "H1202": "PROPOSED",
@@ -84,7 +83,9 @@
     "frozen_v1_1_evidence_files_verified": 242,
     "v1_1_evidence_changed": 0,
     "preregistration_freeze_valid": true,
-    "n_checks": 19
+    "n_checks": 21,
+    "living_audit": true,
+    "snapshot_drift_since_round20": "outputs/uer_v1_2/audit/MIDTERM_AUDIT_R20.json#/snapshot_drift_since_round20"
   },
   "preregistration": {
     "status": "FROZEN",
@@ -948,6 +949,54 @@
         "cost estimates for L2/L3 and electronic coverage fill"
       ],
       "verdict": "Q4 product bundle assembled from existing zero-compute outputs; all actual accuracy points cost 0 new core-h; no cost-accuracy frontier beyond zero-cost L0 models exists (L1+ accuracy unknown)"
+    },
+    "A04_A05_v2": {
+      "A04": {
+        "v11_asset_nodes": 314,
+        "v11_wp_nodes": 34,
+        "v11_edges": 435,
+        "v12_asset_nodes": 93,
+        "v12_script_nodes": 34,
+        "v12_wp_nodes": 80,
+        "v12_edges": 250,
+        "v12_edges_breakdown": {
+          "produces": 89,
+          "depends_on_hard": 153,
+          "evidence_link": 8
+        },
+        "assets_exist": 93,
+        "assets_sha256_match": 93,
+        "scripts_missing": [],
+        "dangling_edges": 0,
+        "totals": {
+          "nodes": 555,
+          "edges": 685
+        }
+      },
+      "A05": {
+        "n_items": 16,
+        "status_counts": {
+          "PASS": 11,
+          "RISK": 4,
+          "NOT_APPLICABLE": 1
+        },
+        "l0b_columns_checked": 13,
+        "forbidden_present": [],
+        "test_fold_perturbation_same_params": true,
+        "scaler_mean_equals_train_fold_means": true,
+        "full_data_scaler_mean_diff": 3.1118,
+        "pairs_with_multiple_T": 87,
+        "max_unique_T_per_pair": 11,
+        "remaining_structural_risks": [
+          "37 solvents span multiple graph-component folds (shared-solvent overlap)",
+          "effective sample size < row count (119 pairs in 36 components)"
+        ],
+        "v12_specific_risks": [
+          "missingness pattern informativeness (R2 0.4412)",
+          "external dataset component overlap/licence/retrospective status"
+        ],
+        "RCI10_RCI11_stay": "EXPLORATORY"
+      }
     },
     "E14_learning_curves": {
       "n_rows": 50,

@@ -1,6 +1,6 @@
 # UER v1.2 — 10 FIRST BATCH FINDINGS（滚动：零新增算力分析结果）
 
-生成时间：2026-12-26T16:51:45+08:00。
+生成时间：2026-12-26T17:24:09+08:00。
 
 ## 1. C02 四点能量循环（wB97X-D4/def2-TZVP/SMD，单位 eV）
 
@@ -407,3 +407,21 @@ Ridge α=1、graph5、基准 eps 端点（R² 0.3392 / MAE 1.2373 / RMSE 2.1558�
 - → **30 个 ΔMAE 比较中只有 2 个的 95% CI 不含 0**：都是 L0a huber 优于 L0a ridge（+0.215 [0.116, 0.317]）与 L0a elasticnet（+0.206 [0.112, 0.306]）；**0/30 个 ΔRMSE 比较的 CI 不含 0**；L0b 内没有任何一对差异显著（ridge vs EN +0.011 [−0.040, 0.071] 等）；L0a huber vs SVR 也不显著（−0.070 [−0.279, 0.100]）。
 - 注意：huber 在 L0a 的**逐对胜率只有 30.2%/26.0%**（按对数它常输给 ridge/EN），但它在尾部大误差对上赢得更多，因而平均 MAE 更低——“平均 MAE 更优”不等于“在多数对上更好”。
 - 30 个比较未做多重性校正（探索性）；结论：**唯一稳健的配对 MAE 排序是 L0a huber 优于 L0a ridge/elasticnet，其余所有模型排序都在聚类 bootstrap 噪声内**。E13 至此完成（→ DONE）。
+
+## 21. A04/A05 收尾：谱系图 v2 与泄漏审计 v2——三个 OPEN 项解决，四个结构性风险保留
+
+### 21.1 A04 谱系图 v2（`A04_LINEAGE_GRAPH_V2.json`）
+
+- **v1.1 层**（不变）：314 资产节点 + 34 WP 节点，435 条边。
+- **v1.2 层**：93 个 v1.2 资产（全部存在、sha256 全部一致）、34 个产出脚本节点（全部存在）、80 个 v1.2 WP 节点（状态 DONE 22 / PARTIAL 11 / IN_PROGRESS 2 / NOT_STARTED 45）、250 条边（89 produces + 153 depends_on_hard + 8 evidence_link）、4 个手写资产、**0 条悬空边**。
+- 合并图：**555 节点 / 685 边**。→ A04 DONE。
+
+### 21.2 A05 泄漏审计 v2（`A05_LEAKAGE_AUDIT_V2.csv/.json`）：16 项 = 11 PASS、4 RISK、1 NOT_APPLICABLE
+
+三个原 OPEN 项的解决：
+1. **L0b 列来源机检 PASS**：13 个数值列（eps_a, eps_b, V_a, V_b, MW_mean, MW_diff, TPSA_mean, TPSA_diff, HBD_mean, HBA_mean, LogP_mean, dipole_product, hb_complement）+ stratum 哑变量；不含 eps_meas、phi_meas、phi_ideal、x、T 中的任何一个；均为纯组分端点/纯组分描述符/纯组分对组合。
+2. **折内插补/标准化 PASS（直接扰动检验）**：在 folds≠0 上拟合 make_pipeline(SimpleImputer(median), StandardScaler(), Ridge)；把 TEST 折特征 +1000/−500 后、用同一训练折重拟合，imputer 统计与 scaler 均值完全相同、未改动行的预测相同；scaler 均值等于训练折列均值；若误用全数据拟合 scaler，其均值最多相差 **3.1118**（这正是被避免的泄漏）。
+3. **温度项 PASS**：124 对中 **87 对有 >1 个唯一 T**（每对最多 11 个 T）；但 fold 单位是 pair_key（DOI-pair 图分量，cross_fold_pairs=0），一对的所有 T 被聚合进同一个 dev_mean 目标并留在同一折 → **无跨折温度泄漏**；T 混合影响的是目标解释（dev_mean 跨 T 平均），D02 的 T 分辨端点仍推荐作为敏感性检查。
+- **保留的两个确认结构性 RISK**：① 37 个溶剂跨多个图分量折（共享溶剂重叠）——已由 E10 的 LOSO（73 溶剂）/LOFO/LOCO 与 E13 的 34 分量聚类 bootstrap 量化与缓解，但风险是结构性的；② 有效样本量小于行数（119 对在 36 个分量中；ICC 0.1 时 n_eff 96.7）。→ RCI10/RCI11 保持 EXPLORATORY。
+- **新增两个 v1.2 特有 RISK**：③ 缺失模式本身有信息（eps + 16 个 GFN2 缺失标志 R² 0.4412 ≈ stratum；GFN2 完整仅 9/119 对）；④ 外部数据集（NMA+DMA）组分重叠（DMA 已在 design06）、许可未清、非盲、仅回顾性。
+- 审计结论：**未发现目标泄漏**；插补/标准化折内、配对/DOI 分组与温度聚合均机检通过；剩余 4 项 RISK 已文档化并有缓解/量化；不构成任何确认性依据。→ A05 DONE。

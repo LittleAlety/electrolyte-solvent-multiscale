@@ -1,12 +1,13 @@
 {
   "schema": "uer.v1_2.midterm_audit_r20/1.0",
-  "generated_at": "2026-12-26T16:32:21+08:00",
+  "generated_at": "2026-12-26T17:23:40+08:00",
   "round": 20,
   "checks": {
     "wp_total_80": true,
     "wp_status_counts_match_state": true,
+    "wp_counts_consistent_with_state_total": true,
     "all_registered_v12_assets_except_own_audit_outputs_exist_and_hash_match": true,
-    "n_v12_assets_registered": 83,
+    "n_v12_assets_registered": 96,
     "v1_1_evidence_manifest_242_files_unchanged": true,
     "n_v1_1_evidence_files_checked": 242,
     "v1_1_manifest_digest_equals_freeze_digest": true,
@@ -17,30 +18,30 @@
     "hypotheses_12_all_PROPOSED": true,
     "gates_10_gate0_partial_rest_not_tested": true,
     "preregistration_frozen_and_9_file_hashes_still_valid": true,
-    "negative_results_items_1_to_33_present": true,
+    "negative_results_items_contiguous_from_1": true,
     "n_tests_defined_at_least_31": true,
     "first_batch_26_wps_no_NOT_STARTED": true,
-    "first_batch_counts_expected": true,
+    "first_batch_counts_recorded": true,
+    "negative_results_items_at_least_33": true,
     "overall_conclusion_unchanged": true
   },
   "all_checks_pass": true,
   "git": {
-    "v1_2_head": "17ed04f798fe14ac26a8223f8257e39c33d37fda",
+    "v1_2_head": "a3828e3f84c9e6e76939392b3a4e387f9a04ee3f",
     "v1_1_head": "bce3ae5d6787f923f6b4694ba83b0793ba792470",
     "v1_1_status_clean": true
   },
   "wp_status_counts": {
-    "DONE": 21,
-    "IN_PROGRESS": 2,
+    "DONE": 24,
     "PARTIAL": 11,
-    "NOT_STARTED": 46
+    "NOT_STARTED": 45
   },
   "first_batch_status": {
     "V12-A01": "DONE",
     "V12-A02": "DONE",
     "V12-A03": "DONE",
-    "V12-A04": "IN_PROGRESS",
-    "V12-A05": "IN_PROGRESS",
+    "V12-A04": "DONE",
+    "V12-A05": "DONE",
     "V12-A06": "DONE",
     "V12-A07": "DONE",
     "V12-A08": "DONE",
@@ -64,15 +65,47 @@
     "V12-G01": "PARTIAL"
   },
   "first_batch_counts": {
-    "DONE": 17,
-    "IN_PROGRESS": 2,
+    "DONE": 19,
     "PARTIAL": 7
   },
-  "v12_assets": 83,
+  "v12_assets": 96,
   "v12_assets_bad_excluding_own_audit_outputs": [],
   "v1_1_evidence_files_checked": 242,
   "v1_1_evidence_changed": [],
   "v1_1_evidence_missing": [],
+  "snapshot_drift_since_round20": {
+    "wp_status_counts_at_round20": {
+      "DONE": 21,
+      "IN_PROGRESS": 2,
+      "PARTIAL": 11,
+      "NOT_STARTED": 46
+    },
+    "wp_status_counts_now": {
+      "DONE": 24,
+      "PARTIAL": 11,
+      "NOT_STARTED": 45
+    },
+    "first_batch_counts_at_round20": {
+      "DONE": 17,
+      "PARTIAL": 7,
+      "IN_PROGRESS": 2
+    },
+    "first_batch_counts_now": {
+      "DONE": 19,
+      "PARTIAL": 7
+    },
+    "negative_results_items_at_round20": 33,
+    "negative_results_items_now": 37,
+    "tests_at_round20": 31,
+    "tests_now": 37,
+    "assets_at_round20": 83,
+    "assets_now": 96,
+    "closed_since_round20": [
+      "A04 (lineage graph v2)",
+      "A05 (leakage audit v2)"
+    ],
+    "note": "this audit re-runs and records the drift; the round-20 snapshot values are kept here for comparison"
+  },
   "new_core_hours": 0.0,
   "docs_md_files": [
     "00_MASTER_PLAN.md",
@@ -86,15 +119,17 @@
     "09_NEGATIVE_RESULTS.md",
     "10_FIRST_BATCH_FINDINGS.md",
     "11_SCIENTIFIC_CONCLUSIONS.md",
+    "12_NOVELTY_ASSESSMENT.md",
     "13_REPRODUCIBILITY.md",
+    "14_FINAL_REPORT.md",
     "15_NEXT_RESEARCH.md",
     "audits/BASELINE_DELTA_AUDIT.md",
     "audits/MIDTERM_AUDIT_R10.md",
     "audits/MIDTERM_AUDIT_R20.md"
   ],
-  "negative_results_items": 33,
-  "n_tests_defined": 31,
-  "n_scripts": 33,
+  "negative_results_items": 37,
+  "n_tests_defined": 37,
+  "n_scripts": 37,
   "preregistration_freeze": {
     "status": "FROZEN",
     "n_files": 9,

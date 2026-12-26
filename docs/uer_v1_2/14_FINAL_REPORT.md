@@ -8,15 +8,15 @@
 目标：恢复最新仓库状态、冻结基线、在不覆盖 v1.1 冻结证据的前提下审计 RCI01–18 验收结论；建立 80-WP 寄存器/依赖图、12 条假说寄存器与预注册；实际执行第一批零新增量化算力分析（A01–A08、B01–B04、C01–C04、D01–D03、E01–E03、F01–F03、G01 源搜索），记录证据、测试、成本与诚实的负面/局限发现；除非证据通过冻结门，否则保持 NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE。
 
 执行结果（Round 24 时点）：
-- 80 个 WP：**DONE 22 / PARTIAL 11 / IN_PROGRESS 2 / NOT_STARTED 45**；首批 26 个 WP：**DONE 17 / PARTIAL 7 / IN_PROGRESS 2**（无 NOT_STARTED）。
+- 80 个 WP：**DONE 24 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 45**；首批 26 个 WP：**DONE 19 / PARTIAL 7 / IN_PROGRESS 0**（无 NOT_STARTED、无 IN_PROGRESS）。
 - **v1.2 新增量化算力 0.0 core-h**；未提交任何 HPC 作业；v1.1 台账 652.47 core-h / 402 jobs 未动；v1.1 冻结证据 242 个文件 sha256 在 Round 10 与 Round 20 两次审计中均未变。
 - 12 条假说全部仍为 **PROPOSED**；预注册已于 goal round 12 **FROZEN**（9 个规则文件哈希，假说仍 PROPOSED；此前所有分析均为探索性）。
 - 测试：`tests/uer_v1_2` **35 passed**；v1.1 `tests/unified` 289 项可收集、未改动。
-- 负结果 **36 条**；文档 15 份；注册资产 91 项（Round 20 审计时 83 项，其后新增 G02 回顾性评估、E13 GATE-4 与配对差异、E13 配对等）；v1.2 脚本位于 `scripts/uer_v1_2/`，输出位于 `outputs/uer_v1_2/`。
+- 负结果 **37 条**；文档 15 份；注册资产 91 项（Round 20 审计时 83 项，其后新增 G02 回顾性评估、E13 GATE-4 与配对差异、E13 配对等）；v1.2 脚本位于 `scripts/uer_v1_2/`，输出位于 `outputs/uer_v1_2/`。
 
 ## 2. 已完成的工作（按任务组）
 
-**A 组（基线、审计、预注册、规划）**：A01 冻结 v1.1 基线（HEAD `bce3ae5d`，242 文件 sha256 清单 `71cbefcee0d7…`）；A02/A03 逐条审计 RCI01–18 验收结论并建立问题追踪（`RECOVERY_ACCEPTANCE.csv`：9 SUPPORTED、7 CONDITIONALLY_SUPPORTED、RCI11 NOT_IDENTIFIABLE、RCI17 NOT_CONVERGED）；A04/A05 谱系图（314 资产 + 34 WP 节点、435 边）与泄漏审计（14 项：10 PASS、2 RISK、1 OPEN、1 N/A；design06 119 对有目标的对覆盖 34 个图分量、37 个溶剂跨折、cross_fold_pairs=0、DOI 不跨折）——A04/A05 仍为 IN_PROGRESS（部分资产/WP 节点与残余风险未闭合）；A06 功效模拟（n=9 power@ΔR²=0.10 仅 0.119；n=30 0.415；n=50 0.670；119 对聚类后 ICC 0.1 时 n_eff 96.7）；A07 预注册冻结（9 个规则文件 sha256；阈值：H1201–H1212、Holm 0.05 / BH FDR 0.10、GATE-4 相对改善 ≥10% 且 95% CI 不含 0 等）；A08 计算台账/资源预算（50/200/500 core-h 只是规划上限、非授权）。
+**A 组（基线、审计、预注册、规划）**：A01 冻结 v1.1 基线（HEAD `bce3ae5d`，242 文件 sha256 清单 `71cbefcee0d7…`）；A02/A03 逐条审计 RCI01–18 验收结论并建立问题追踪（`RECOVERY_ACCEPTANCE.csv`：9 SUPPORTED、7 CONDITIONALLY_SUPPORTED、RCI11 NOT_IDENTIFIABLE、RCI17 NOT_CONVERGED）；A04/A05 谱系图（314 资产 + 34 WP 节点、435 边）与泄漏审计（14 项：10 PASS、2 RISK、1 OPEN、1 N/A；design06 119 对有目标的对覆盖 34 个图分量、37 个溶剂跨折、cross_fold_pairs=0、DOI 不跨折）——A04/A05 已于 Round 25 闭合（A04 v2：555 节点/685 边、0 悬空边；A05 v2：16 项 = 11 PASS / 4 RISK / 1 N/A，三个 OPEN 项解决）；A06 功效模拟（n=9 power@ΔR²=0.10 仅 0.119；n=30 0.415；n=50 0.670；119 对聚类后 ICC 0.1 时 n_eff 96.7）；A07 预注册冻结（9 个规则文件 sha256；阈值：H1201–H1212、Holm 0.05 / BH FDR 0.10、GATE-4 相对改善 ≥10% 且 95% CI 不含 0 等）；A08 计算台账/资源预算（50/200/500 core-h 只是规划上限、非授权）。
 
 **B 组（方法边界）**：B01 四个 Li⁺–溶剂络合物 × 3 层级对齐；B02 r2SCAN-3c vs wB97X-D4/def2-TZVP 垂直 EA：MAE 0.1158 eV、偏差 −0.1158、最大 0.1303、Pearson 0.9089、**Spearman 0.40、Kendall 0.3333**；常数偏移把 MAE 降到 0.0121 eV 但排序不变；TZVP→TZVPD 只动 EA +0.0157 eV，却使 Li Löwdin 自旋 MAE 0.1055（3/4 体系降约 0.13）；B03 排序稳定性：5 协议 × 4 溶剂，10 对协议 9 对反转；裸溶剂绝热 vs Li 络合物垂直/绝热 r2SCAN Spearman −1.0；B04 绝对值 vs 差分：差分响应可比、绝对值不可迁移。
 
@@ -57,11 +57,11 @@
 
 ## 5. 尚未完成与阻塞
 
-- **首批未闭合**：A04、A05（IN_PROGRESS）；B02、D02、E01、E02、E07（首版 DONE）、E08、E10、E13（DONE）、E14、F02、G01、G02 等 11 个 PARTIAL 的具体剩余项见 `registry/uer_v1_2/WP_REGISTER.csv` 备注。
+- **首批未闭合（Round 25 后）**：B02、D02、E01、E02、E07、E08、E10、E14、F02、G01、G02 等 11 个 PARTIAL 的具体剩余项见 `registry/uer_v1_2/WP_REGISTER.csv` 备注；A04、A05 已闭合。
 - **BLOCKERS**：B001（外部数据集不足，部分由 G01 新源缓解但仅 1 个新 DOI）；B002（wB97X NDO 缺 DME CN=2、n=1 → 需新 HPC，未授权）；B003（无湿实验 → G03 NOT_TESTED）；B004（NMA+DMA 无密度 → 缺 V → L0a/L0b 无法外部评估）。
 - **需新算力（未授权、未提交）**：C05–C14（NDO 补全、弥散基组/电子束缚审计、弛豫路径/势垒、前瞻预测）；D04–D16（L1/L2/L3 新对、新二元/温度外推）；补齐 GFN2/ORCA 电子覆盖；小规模 L1 二体试点。
 - **外部**：许可正式核查；盲外部测试数据（未见过、含完整 V/密度）；湿实验（G03）。
-- **文档**：`12_NOVELTY_ASSESSMENT.md`（新颖性评估，草案）；本文件为 Round 24 草案，后续轮次若继续工作应更新。
+- **文档**：`12_NOVELTY_ASSESSMENT.md`（新颖性评估，草案）；本文件为 Round 24 起草、Round 25 更新计数，后续轮次若继续工作应继续更新。
 
 ## 6. 复现与审计
 

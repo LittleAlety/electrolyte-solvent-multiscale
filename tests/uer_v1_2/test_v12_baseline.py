@@ -169,13 +169,13 @@ def test_run_guard_refuses_overwrite_and_frozen_paths(tmp_path):
 
 def test_v12_registry_asset_hashes_and_state_consistency():
     rows = _csv(REG / "ASSET_REGISTER.csv")
-    assert len(rows) >= 93
+    assert len(rows) >= 96
     for r in rows:
         p = ROOT / r["path"]
         assert p.exists(), r["path"]
         assert rg.sha256_file(p) == r["sha256"], r["asset_id"]
     st = _j(REG / "RESEARCH_STATE.json")
-    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 22 and st["wp_counts"]["IN_PROGRESS"] == 2 and st["wp_counts"]["PARTIAL"] == 11 and st["wp_counts"]["NOT_STARTED"] == 45
+    assert st["wp_counts"]["total"] == 80 and st["wp_counts"]["DONE"] == 24 and st["wp_counts"]["IN_PROGRESS"] == 0 and st["wp_counts"]["PARTIAL"] == 11 and st["wp_counts"]["NOT_STARTED"] == 45
     assert st["new_core_hours"] == 0.0 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
     assert st["first_batch_results"]["C02_four_point_cycle_eV"]["DME_n2_CN4"]["EA_vert"] == -0.04079
@@ -727,12 +727,16 @@ def test_e14_learning_curves():
 def test_midterm_audit_r20():
     a = _j(OUT / "audit/MIDTERM_AUDIT_R20.json")
     assert a["round"] == 20 and a["all_checks_pass"] is True
-    assert len(a["checks"]) == 19 and all(a["checks"].values()), [k for k, v in a["checks"].items() if not v]
+    assert len(a["checks"]) == 21 and all(a["checks"].values()), [k for k, v in a["checks"].items() if not v]
     assert a["v1_1_evidence_files_checked"] == 242 and a["v1_1_evidence_changed"] == [] and a["v1_1_evidence_missing"] == []
     assert a["new_core_hours"] == 0.0 and a["v12_assets_bad_excluding_own_audit_outputs"] == [] and a["v12_assets"] >= 83
-    assert a["wp_status_counts"] == {"DONE": 21, "IN_PROGRESS": 2, "PARTIAL": 11, "NOT_STARTED": 46}
-    assert a["first_batch_counts"] == {"DONE": 17, "PARTIAL": 7, "IN_PROGRESS": 2} and len(a["first_batch_status"]) == 26
-    assert a["negative_results_items"] == 33 and a["n_tests_defined"] >= 31
+    assert a["wp_status_counts"] == {"DONE": 24, "PARTIAL": 11, "NOT_STARTED": 45}
+    assert a["first_batch_counts"] == {"DONE": 19, "PARTIAL": 7} and len(a["first_batch_status"]) == 26
+    assert a["negative_results_items"] == 37 and a["n_tests_defined"] >= 37
+    drift = a["snapshot_drift_since_round20"]
+    assert drift["wp_status_counts_at_round20"] == {"DONE": 21, "IN_PROGRESS": 2, "PARTIAL": 11, "NOT_STARTED": 46}
+    assert drift["first_batch_counts_at_round20"] == {"DONE": 17, "PARTIAL": 7, "IN_PROGRESS": 2} and drift["assets_at_round20"] == 83
+    assert "A04 (lineage graph v2)" in drift["closed_since_round20"] and "A05 (leakage audit v2)" in drift["closed_since_round20"]
     assert a["preregistration_freeze"] == {"status": "FROZEN", "n_files": 9, "hashes_valid": True}
     assert any(d.endswith("MIDTERM_AUDIT_R20.md") for d in a["docs_md_files"]) and "11_SCIENTIFIC_CONCLUSIONS.md" in a["docs_md_files"]
     assert len(a["midterm_reading"]["new_since_r10_audit"]) == 9
@@ -741,7 +745,7 @@ def test_midterm_audit_r20():
     conc = (ROOT / "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md").read_text(encoding="utf-8")
     assert "Round 20 中期更新" in conc and "NOT_ACCEPTED" in conc and "GATE-1..9 NOT_TESTED" in conc
     st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
-    assert st["midterm_audit_r20"]["all_checks_pass"] is True and st["midterm_audit_r20"]["preregistration_freeze_valid"] is True and st["midterm_audit_r20"]["n_checks"] == 19
+    assert st["midterm_audit_r20"]["all_checks_pass"] is True and st["midterm_audit_r20"]["preregistration_freeze_valid"] is True and st["midterm_audit_r20"]["n_checks"] == 21
     assert st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED" and st["overall_scientific_status"]["MPIST"] == "NOT_IDENTIFIABLE"
 
 
@@ -836,17 +840,47 @@ def test_e13_paired_model_differences():
 def test_final_report_and_novelty_assessment_drafts():
     fr = (ROOT / "docs/uer_v1_2/14_FINAL_REPORT.md").read_text(encoding="utf-8")
     assert "14 FINAL REPORT（草案，Round 24/120；非结题）" in fr and "NOT_ACCEPTED" in fr and "MPIST = NOT_IDENTIFIABLE" in fr
-    assert "DONE 22 / PARTIAL 11 / IN_PROGRESS 2 / NOT_STARTED 45" in fr and "DONE 17 / PARTIAL 7 / IN_PROGRESS 2" in fr
+    assert "DONE 24 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 45" in fr and "DONE 19 / PARTIAL 7 / IN_PROGRESS 0" in fr
     assert "0.0 core-h" in fr and "0/14" in fr and "12 条假说全部仍为 **PROPOSED**" in fr
-    assert "B004" in fr and "G02" in fr and "36 条" in fr
+    assert "B004" in fr and "G02" in fr and "37 条" in fr
     nv = (ROOT / "docs/uer_v1_2/12_NOVELTY_ASSESSMENT.md").read_text(encoding="utf-8")
     assert "12 NOVELTY ASSESSMENT（草案，Round 24/120；临时判断）" in nv and "不是新的" in nv and "1/(12√3)" in nv
     assert "N1" in nv and "N9" in nv and "NOT_ACCEPTED / MPIST NOT_IDENTIFIABLE" in nv
     conc = (ROOT / "docs/uer_v1_2/11_SCIENTIFIC_CONCLUSIONS.md").read_text(encoding="utf-8")
-    assert "Round 24 更新" in conc and "0/14 模型通过 GATE-4" in conc and "DONE 22 / PARTIAL 11 / IN_PROGRESS 2 / NOT_STARTED 45" in conc
+    assert "Round 24 更新" in conc and "0/14 模型通过 GATE-4" in conc and "DONE 24 / PARTIAL 11 / IN_PROGRESS 0 / NOT_STARTED 45" in conc
     assets = _csv(ROOT / "registry/uer_v1_2/ASSET_REGISTER.csv")
     ids = {a["asset_id"] for a in assets}
     assert {"V12-FINAL-REPORT-DRAFT", "V12-NOVELTY-ASSESSMENT-DRAFT"} <= ids
     st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
-    assert st["wp_counts"]["DONE"] == 22 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
+    assert st["wp_counts"]["DONE"] == 24 and st["overall_scientific_status"]["overall_scientific_closeout"] == "NOT_ACCEPTED"
     assert all(h["status"] == "PROPOSED" for h in _csv(ROOT / "registry/uer_v1_2/HYPOTHESIS_STATUS.csv"))
+
+
+def test_a04_lineage_v2_and_a05_leakage_v2():
+    g = _j(OUT / "audit/A04_LINEAGE_GRAPH_V2.json")
+    assert g["schema"] == "uer.v1_2.a04_lineage_graph/2.0"
+    assert g["v11_layer"] == {"n_asset_nodes": 314, "n_wp_nodes": 34, "n_edges": 435, "assets_present": 314}
+    v = g["v12_layer"]
+    assert v["n_asset_nodes"] == 93 and v["n_script_nodes"] == 34 and v["n_wp_nodes"] == 80 and v["n_edges"] == 250 and v["n_evidence_links_mapped"] == 8
+    assert v["assets_exist"] == 93 and v["assets_sha256_match"] == 93 and v["assets_bad"] == [] and v["scripts_missing"] == [] and v["dangling_edges"] == 0
+    assert v["edge_relations"] == {"produces": 89, "depends_on_hard": 153, "evidence_link": 8} and v["hand_written_assets"] == 4
+    assert g["totals"] == {"n_nodes": 555, "n_edges": 685}
+    a = _j(OUT / "audit/A05_LEAKAGE_AUDIT_V2.json")
+    assert a["schema"] == "uer.v1_2.a05_leakage_audit/2.0" and a["n_items"] == 16 and a["status_counts"] == {"PASS": 11, "RISK": 4, "NOT_APPLICABLE": 1}
+    mf = a["machine_findings"]
+    assert len(mf["l0b_columns_checked"]) == 13 and mf["l0b_columns_forbidden_present"] == []
+    assert mf["scaler_imputer_test_fold_invariance"] == {"same_params_after_test_perturbation": True, "scaler_mean_equals_train_fold_means": True, "max_abs_mean_diff_if_scaler_fitted_on_full_data": 3.1118}
+    assert mf["design06_pairs_with_multiple_T"] == 87 and mf["design06_max_unique_T_per_pair"] == 11
+    rows = _csv(OUT / "audit/A05_LEAKAGE_AUDIT_V2.csv")
+    assert len(rows) == 16
+    stt = {r["leakage_item"]: r["status"] for r in rows}
+    assert stt["descriptors derived from the target"].startswith("PASS") and stt["test-set participation in standardisation or imputation"].startswith("PASS") and stt["same mixture at different temperatures across folds"].startswith("PASS")
+    assert stt["same molecule across folds (shared solvent)"].startswith("RISK") and stt["row count vs effective sample size"].startswith("RISK")
+    assert sum(1 for r in rows if r["status"].startswith("RISK")) == 4
+    wp = {r["wp_id"]: r for r in _csv(ROOT / "registry/uer_v1_2/WP_REGISTER.csv")}
+    assert wp["V12-A04"]["status"] == "DONE" and "A04_LINEAGE_GRAPH_V2.json" in wp["V12-A04"]["note"]
+    assert wp["V12-A05"]["status"] == "DONE" and "A05_LEAKAGE_AUDIT_V2" in wp["V12-A05"]["note"]
+    st = _j(ROOT / "registry/uer_v1_2/RESEARCH_STATE.json")
+    assert st["first_batch_results"]["A04_A05_v2"]["A04"]["totals"] == {"nodes": 555, "edges": 685} and st["first_batch_results"]["A04_A05_v2"]["A05"]["n_items"] == 16
+    neg = (ROOT / "docs/uer_v1_2/09_NEGATIVE_RESULTS.md").read_text(encoding="utf-8")
+    assert "37. **泄漏审计 v2：三个 OPEN 项解决，但四个 RISK 保留（A05）**" in neg
